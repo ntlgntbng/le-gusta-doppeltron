@@ -185,6 +185,20 @@
         
         .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .hack-card:hover { transform: translateY(-3px); border-color: #00e5ff; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2); }
+
+        /* Mobile layout fixes */
+        @media (max-width: 640px) {
+            .cad-btn { 
+                padding: 5px 10px; 
+                font-size: 10px; 
+                letter-spacing: 0.5px;
+            }
+            header { padding: 12px 8px; }
+            .studio-panel, .cad-panel { padding: 16px !important; }
+            .ascii-art { font-size: 5.5px !important; }
+            #nav-menu { gap: 6px; }
+            main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative">
@@ -220,7 +234,7 @@
             
             <!-- ASCII Block Title & Hero Detail -->
             <div class="flex-1 w-full">
-                <div class="ascii-art ascii-glow-cyan text-[7px] sm:text-[9px] md:text-[10.5px] leading-tight overflow-x-auto max-w-full pb-2">
+                <div class="ascii-art ascii-glow-cyan text-[5.5px] sm:text-[8px] md:text-[10.5px] leading-tight overflow-x-auto max-w-full pb-2">
 ███╗   ██╗████████╗██╗      ██████╗ ███╗   ██╗████████╗██████╗ ███╗   ██╗██████╗ 
 ████╗  ██║╚══██╔══╝██║     ██╔════╝ ████╗  ██║╚══██╔══╝██╔══██╗████╗  ██║██╔════╝
 ██╔██╗ ██║   ██║   ██║     ██║  ███╗██╔██╗ ██║   ██║   ██████╔╝██╔██╗ ██║██║  ███╗
@@ -258,7 +272,7 @@
         </div>
 
         <!-- Navigation Bar -->
-        <div class="max-w-7xl mx-auto flex gap-3 font-mono text-xs overflow-x-auto mt-4 pb-2 pt-1 px-1 scrollbar-none items-center flex-nowrap" id="nav-menu">
+        <div class="max-w-7xl mx-auto flex flex-wrap gap-2 font-mono text-xs mt-4 pb-2 pt-1 px-1 items-center" id="nav-menu">
             <span class="text-cadCyanDim font-bold mr-2 text-[10px] tracking-widest hidden sm:inline shrink-0">NAVIGATE:</span>
             <a href="#sec-rta" class="cad-btn shrink-0 whitespace-nowrap flex items-center gap-1.5 active"><span class="led-dot w-1.5 h-1.5 bg-cadCyan"></span> DSP & RTA</a>
             <a href="#sec-sandbox" class="cad-btn shrink-0 whitespace-nowrap text-cadYellow border-cadYellow flex items-center gap-1.5"><span class="led-dot w-1.5 h-1.5 bg-cadYellow"></span> 🎛️ Rack Sandbox</a>
