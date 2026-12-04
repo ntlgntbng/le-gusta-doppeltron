@@ -11,16 +11,7 @@
             theme: {
                 extend: {
                     colors: {
-                        cvred: '#00e5ff',
-                        cvredDark: '#007a8c',
-                        cvyellow: '#ffeb3b',
-                        cvyellowDark: '#b2a429',
                         obsidian: '#000f1f',
-                        chassis: '#001b36',
-                        copper: '#e0f7fa',
-                        neonCyan: '#00e5ff',
-                        neonEmerald: '#e0f7fa',
-                        neonPurple: '#ffeb3b',
                         cadNavy: '#001b36',
                         cadNavyDark: '#000f1f',
                         cadCyan: '#00e5ff',
@@ -113,6 +104,7 @@
         .cad-btn.active { background: #00e5ff; color: #000f1f; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
 
         .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+        .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
         .ascii-glow-cyan { color: #00e5ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.9); }
         .ascii-glow-yellow { color: #ffeb3b; text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
         
@@ -378,11 +370,11 @@
                     
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">31.5Hz</span><input type="range" min="-12" max="12" value="2" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-0')"><span id="lbl-eq-0" class="text-cadYellow mt-2 font-bold w-6 text-center">+2</span></div>
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">50Hz</span><input type="range" min="-12" max="12" value="0" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-1')"><span id="lbl-eq-1" class="text-cadCyanDim mt-2 w-6 text-center">0</span></div>
-                    <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyan font-bold mb-2 shadow-cadCyan">160Hz</span><input type="range" min="-12" max="12" value="-2" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-2')"><span id="lbl-eq-2" class="text-cadCyan mt-2 font-bold w-6 text-center">-2</span></div>
+                    <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyan font-bold mb-2 shadow-sm shadow-cadCyan">160Hz</span><input type="range" min="-12" max="12" value="-2" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-2')"><span id="lbl-eq-2" class="text-cadCyan mt-2 font-bold w-6 text-center">-2</span></div>
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">500Hz</span><input type="range" min="-12" max="12" value="0" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-3')"><span id="lbl-eq-3" class="text-cadCyanDim mt-2 w-6 text-center">0</span></div>
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">1.0kHz</span><input type="range" min="-12" max="12" value="0" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-4')"><span id="lbl-eq-4" class="text-cadCyanDim mt-2 w-6 text-center">0</span></div>
-                    <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadYellow font-bold mb-2 shadow-cadYellow">3.15kHz</span><input type="range" min="-12" max="12" value="-3" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-5')"><span id="lbl-eq-5" class="text-cadYellow mt-2 font-bold w-6 text-center">-3</span></div>
-                    <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadYellow font-bold mb-2 shadow-cadYellow">4.0kHz</span><input type="range" min="-12" max="12" value="-3" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-6')"><span id="lbl-eq-6" class="text-cadYellow mt-2 font-bold w-6 text-center">-3</span></div>
+                    <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadYellow font-bold mb-2 shadow-sm shadow-cadYellow">3.15kHz</span><input type="range" min="-12" max="12" value="-3" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-5')"><span id="lbl-eq-5" class="text-cadYellow mt-2 font-bold w-6 text-center">-3</span></div>
+                    <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadYellow font-bold mb-2 shadow-sm shadow-cadYellow">4.0kHz</span><input type="range" min="-12" max="12" value="-3" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-6')"><span id="lbl-eq-6" class="text-cadYellow mt-2 font-bold w-6 text-center">-3</span></div>
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">10kHz</span><input type="range" min="-12" max="12" value="1" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-7')"><span id="lbl-eq-7" class="text-cadYellow mt-2 font-bold w-6 text-center">+1</span></div>
                 </div>
             </div>
@@ -569,7 +561,7 @@
             <div class="grid lg:grid-cols-12 gap-6 items-start">
                 <!-- Granular 2D SVG Blueprint Canvas -->
                 <div id="schematic-2d-container" class="lg:col-span-8 bg-cadNavyDark rounded-sm border border-cadCyanDim h-[600px] lg:h-[720px] relative overflow-hidden flex items-center justify-center shadow-inner cursor-move" onmousedown="startPan(event)" onmouseup="endPan()" onmouseleave="endPan()" onmousemove="pan(event)">
-                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ4d0PSIyMCI+PHBhdGggZD0iTTAgMjBoMjBWMHptMTktMXYxOEgxVjFoMTh6IiBmaWxsPSIjMDA3YThjIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')] pointer-events-none"></div>
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTAgMjBoMjBWMHptMTktMXYxOEgxVjFoMTh6IiBmaWxsPSIjMDA3YThjIiBmaWxsLW9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==')] pointer-events-none"></div>
                     <div class="absolute top-4 left-4 text-[8px] text-cadCyanDim font-mono pointer-events-none tracking-widest border border-cadCyanDim/30 p-1 bg-cadNavyDark/80">SCALE: NTS | REV: A.03 | PROJ: DX9_MOD_GRANULAR</div>
                     
                     <svg id="schematic-svg" viewBox="0 0 1000 780" class="w-full h-full select-none transition-transform duration-100 ease-out origin-center">
@@ -1641,7 +1633,7 @@
 	    // --- GLOBAL SYSTEM CLOCK & TOOLTIP ---
 	    function updateClock() {
 	        const now = new Date();
-	        const timeStr = now.toISOString().replace('T', ' ').substring(0, 19) + ' SYS_LOCAL';
+	        const timeStr = now.toISOString().replace('T', ' ').substring(0, 19) + ' SYS_UTC';
 	        const sysTimeEl = document.getElementById('sys-time');
 	        if (sysTimeEl) sysTimeEl.textContent = timeStr;
 	    }
@@ -2298,18 +2290,19 @@
 	        if (!canvas) return;
 	        const ctx = canvas.getContext('2d');
 	        setupHiDPICanvas(canvas, ctx);
+	        const W = canvas.clientWidth, H = canvas.clientHeight;
 	        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
 	        // Canvas Grid
 	        ctx.strokeStyle = 'rgba(0, 122, 140, 0.2)'; ctx.lineWidth = 1;
-	        for (let x = 0; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
-	        for (let y = 0; y < canvas.height; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
+	        for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+	        for (let y = 0; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
 	        // Optimal Target Reference Curve (Yellow)
 	        ctx.strokeStyle = '#ffeb3b'; ctx.lineWidth = 2; ctx.beginPath();
-	        for (let x = 0; x < canvas.width; x++) {
-	            let freqRatio = x / canvas.width;
-	            let targetY = canvas.height / 2 - Math.sin(freqRatio * Math.PI * 2) * 15;
+	        for (let x = 0; x < W; x++) {
+	            let freqRatio = x / W;
+	            let targetY = H / 2 - Math.sin(freqRatio * Math.PI * 2) * 15;
 	            if (freqRatio < 0.15) targetY -= 12; // 30Hz Sub
 	            if (freqRatio > 0.6 && freqRatio < 0.8) targetY += 10; // Horn Trim
 	            if (x === 0) ctx.moveTo(x, targetY); else ctx.lineTo(x, targetY);
@@ -2322,9 +2315,9 @@
 	        const dod = sandboxState.dod;
 	        const dbx = sandboxState.dbx120;
 
-	        for (let x = 0; x < canvas.width; x++) {
-	            let freqRatio = x / canvas.width;
-	            let userY = canvas.height / 2;
+	        for (let x = 0; x < W; x++) {
+	            let freqRatio = x / W;
+	            let userY = H / 2;
 
 	            if (!sandboxBypassed) {
 	                // Sub Bass Range (<25% width)
@@ -2355,6 +2348,51 @@
 	                katex.render("X_L = 2\\pi f L", document.getElementById('math-eq-react'));
 	            }
 	        } catch(e){}
+	    }
+
+	    function drawCrossoverPlot() {
+	        const canvas = document.getElementById('crossover-plot-canvas');
+	        if (!canvas) return;
+	        const ctx = canvas.getContext('2d');
+	        setupHiDPICanvas(canvas, ctx);
+	        const W = canvas.clientWidth, H = canvas.clientHeight;
+	        ctx.clearRect(0, 0, W, H);
+	        // Draw Grid
+	        ctx.strokeStyle = '#007a8c'; ctx.lineWidth = 0.5;
+	        for (let i = 0; i < W; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, H); ctx.stroke(); }
+	        for (let i = 0; i < H; i += 20) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(W, i); ctx.stroke(); }
+	        // Centerline
+	        ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+	        ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke(); ctx.setLineDash([]);
+	        // Low-Pass (250 Hz)
+	        ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2.5; ctx.beginPath();
+	        for (let x = 0; x < W; x++) {
+	            let freq = Math.pow(10, (x / W) * 3 + 1);
+	            let mag = 1 / Math.sqrt(1 + Math.pow(freq / 250, 4));
+	            let y = H - (mag * (H - 30) + 15);
+	            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+	        }
+	        ctx.stroke();
+	        // Bandpass (250 Hz - 3.5 kHz)
+	        ctx.strokeStyle = '#ffeb3b'; ctx.lineWidth = 2.5; ctx.beginPath();
+	        for (let x = 0; x < W; x++) {
+	            let freq = Math.pow(10, (x / W) * 3 + 1);
+	            let hp = Math.pow(freq / 250, 2) / Math.sqrt(1 + Math.pow(freq / 250, 4));
+	            let lp = 1 / Math.sqrt(1 + Math.pow(freq / 3500, 4));
+	            let mag = hp * lp;
+	            let y = H - (mag * (H - 30) + 15);
+	            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+	        }
+	        ctx.stroke();
+	        // High-Pass (3.5 kHz)
+	        ctx.strokeStyle = '#e0f7fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+	        for (let x = 0; x < W; x++) {
+	            let freq = Math.pow(10, (x / W) * 3 + 1);
+	            let mag = Math.pow(freq / 3500, 2) / Math.sqrt(1 + Math.pow(freq / 3500, 4));
+	            let y = H - (mag * (H - 30) + 15);
+	            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+	        }
+	        ctx.stroke();
 	    }
 
 	    function computeFilterFc() {
@@ -2423,18 +2461,19 @@
 	        if (!canvas) return;
 	        const ctx = canvas.getContext('2d');
 	        setupHiDPICanvas(canvas, ctx);
+	        const W = canvas.clientWidth, H = canvas.clientHeight;
 	        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
 	        ctx.strokeStyle = '#007a8c'; ctx.lineWidth = 0.5;
-	        for (let i = 0; i < canvas.width; i += 20) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
-	        for (let i = 0; i < canvas.height; i += 20) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+	        for (let i = 0; i < W; i += 20) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, H); ctx.stroke(); }
+	        for (let i = 0; i < H; i += 20) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(W, i); ctx.stroke(); }
 
 	        const spkX = 25 + (wallDist * 7);
-	        const spkY = canvas.height / 2;
+	        const spkY = H / 2;
 	        ctx.fillStyle = '#00e5ff'; ctx.fillRect(spkX - 8, spkY - 12, 16, 24);
 
 	        const listenerX = spkX + (seatDist * 10);
-	        if (listenerX < canvas.width - 20) {
+	        if (listenerX < W - 20) {
 	            ctx.fillStyle = '#e0f7fa'; ctx.beginPath(); ctx.arc(listenerX, spkY, 7, 0, Math.PI * 2); ctx.fill();
 	        }
 	    }
@@ -2444,17 +2483,18 @@
 	        if (!canvas) return;
 	        const ctx = canvas.getContext('2d');
 	        setupHiDPICanvas(canvas, ctx);
+	        const W = canvas.clientWidth, H = canvas.clientHeight;
 	        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
 	        ctx.strokeStyle = '#007a8c'; ctx.lineWidth = 0.5;
-	        for (let i = 0; i < canvas.width; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
-	        for (let i = 0; i < canvas.height; i += 20) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke(); }
+	        for (let i = 0; i < W; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, H); ctx.stroke(); }
+	        for (let i = 0; i < H; i += 20) { ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(W, i); ctx.stroke(); }
 
 	        ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2.5; ctx.beginPath();
 	        let boost = boundary === 'corner' ? 25 : (boundary === 'wall' ? 16 : 0);
-	        for (let x = 0; x < canvas.width; x++) {
-	            let freq = Math.pow(10, (x / canvas.width) * 3 + 1);
-	            let y = canvas.height / 2;
+	        for (let x = 0; x < W; x++) {
+	            let freq = Math.pow(10, (x / W) * 3 + 1);
+	            let y = H / 2;
 	            if (freq < 150) y -= (boost * (1 - freq / 150));
 	            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
 	        }
@@ -2487,15 +2527,15 @@
 	            statusLbl.textContent = 'PASS (Zero Short)';
 	            descLbl.textContent = 'Infinite open circuit across raw input power terminals.';
 	        } else if (tp === 'tp-breaker-loop') {
-	            readout.textContent = dmmMode === 'ohms' ? '0.01 Ω' : '0.00 Ω (BEEP!)';
+	            readout.textContent = dmmMode === 'ohms' ? '0.01 Ω' : (dmmMode === 'volts' ? '0.00 Vrms' : '0.00 Ω (BEEP!)');
 	            statusLbl.textContent = 'PASS (Breaker Closed)';
 	            descLbl.textContent = 'Solid continuity through Klixon 5A thermal breaker.';
 	        } else if (tp === 'tp-woof-dcr') {
-	            readout.textContent = dmmMode === 'ohms' ? '3.42 Ω DCR' : '0.03 Ω (BEEP!)';
+	            readout.textContent = dmmMode === 'ohms' ? '3.42 Ω DCR' : (dmmMode === 'volts' ? '0.00 Vrms' : '0.03 Ω (BEEP!)');
 	            statusLbl.textContent = 'PASS (152WR Normal)';
 	            descLbl.textContent = 'Measures DC resistance of 152WR voice coil plus C-Coil toroid.';
 	        } else if (tp === 'tp-mid-dcr') {
-	            readout.textContent = dmmMode === 'ohms' ? '6.15 Ω DCR' : 'O.L (Cap Isolated)';
+	            readout.textContent = dmmMode === 'ohms' ? '6.15 Ω DCR' : (dmmMode === 'volts' ? '0.00 Vrms' : 'O.L (Cap Isolated)');
 	            statusLbl.textContent = 'PASS (DXM6 Normal)';
 	            descLbl.textContent = 'Series cap bank blocks DC; AC audio passes freely.';
 	        }
@@ -2533,7 +2573,14 @@
 
 	    function initAudio() {
 	        if (!audioCtx) {
-	            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+	            try {
+	                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+	            } catch (e) {
+	                audioCtx = null;
+	                const badge = document.getElementById('flow-telemetry-badge');
+	                if (badge) badge.textContent = 'DSP unavailable';
+	                return;
+	            }
 	            masterGain = audioCtx.createGain(); 
                 masterGain.gain.value = 0.2;
                 analyser = audioCtx.createAnalyser();
@@ -2547,7 +2594,7 @@
 	    function setWaveType(val) { if (activeOsc) activeOsc.type = val; }
 
 	    function playTone(freq) {
-	        initAudio(); if (audioCtx.state === 'suspended') audioCtx.resume();
+	        initAudio(); if (!audioCtx) return; if (audioCtx.state === 'suspended') audioCtx.resume();
 	        stopTone();
 	        activeOsc = audioCtx.createOscillator();
 	        const waveSelect = document.getElementById('dsp-wave-type');
@@ -2586,7 +2633,7 @@
 	    }
 
 	    function playPinkNoise() {
-	        initAudio(); if (audioCtx.state === 'suspended') audioCtx.resume();
+	        initAudio(); if (!audioCtx) return; if (audioCtx.state === 'suspended') audioCtx.resume();
 	        stopTone();
             noiseNode = audioCtx.createBufferSource();
             noiseNode.buffer = generatePinkNoiseBuffer();
@@ -2695,8 +2742,10 @@
 
             document.addEventListener('visibilitychange', () => {
                 if (document.hidden) {
+                    isRunning = false;
                     if (rafId) cancelAnimationFrame(rafId);
                 } else {
+                    isRunning = true;
                     rafId = requestAnimationFrame(draw);
                 }
             });
@@ -2704,10 +2753,22 @@
             rafId = requestAnimationFrame(draw);
         }
 
+	    // --- WINDOW RESIZE: redraw diagnostic canvases (debounced 150ms) ---
+	    let resizeDebounce = null;
+	    window.addEventListener('resize', () => {
+	        if (resizeDebounce) clearTimeout(resizeDebounce);
+	        resizeDebounce = setTimeout(() => {
+	            try { if (typeof drawSandboxResponseCanvas === 'function') drawSandboxResponseCanvas(); } catch (e) {}
+	            try { if (typeof updateRoomSim === 'function') updateRoomSim(); } catch (e) {}
+	            try { if (typeof drawCrossoverPlot === 'function') drawCrossoverPlot(); } catch (e) {}
+	        }, 150);
+	    });
+
 	    // --- INITIALIZATION ON WINDOW LOAD ---
 	    window.onload = function() {
 	        inspectNode('t3-pos-ring');
 	        renderMathFormulas();
+	        drawCrossoverPlot();
 	        computeFilterFc();
 	        computeLPad();
 	        computeReactance();
