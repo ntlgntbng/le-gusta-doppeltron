@@ -1647,6 +1647,22 @@
 	        tooltip.style.opacity = 0;
 	    }
 
+	    // High-DPI canvas helper (used by visualizers and diagnostic canvases)
+	    function setupHiDPICanvas(canvas, ctx) {
+	        if (!canvas || !ctx) return;
+	        const dpr = window.devicePixelRatio || 1;
+	        const cssW = canvas.clientWidth;
+	        const cssH = canvas.clientHeight;
+	        if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
+	            canvas.width = Math.floor(cssW * dpr);
+	            canvas.height = Math.floor(cssH * dpr);
+	            canvas.style.width = cssW + 'px';
+	            canvas.style.height = cssH + 'px';
+	            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	        }
+	    }
+
+
 	    // --- GRANULAR HARDWARE INSPECTOR HUD DATA ---
 	    const nodeInspectorData = {
 	        'raw-pos': {
@@ -2267,8 +2283,8 @@
 	        const canvas = document.getElementById('sb-response-canvas');
 	        if (!canvas) return;
 	        const ctx = canvas.getContext('2d');
-	        canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
-	        ctx.clearRect(0, 0, canvas.width, canvas.height);
+	        setupHiDPICanvas(canvas, ctx);
+	        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
 	        // Canvas Grid
 	        ctx.strokeStyle = 'rgba(0, 122, 140, 0.2)'; ctx.lineWidth = 1;
@@ -2392,8 +2408,8 @@
 	        const canvas = document.getElementById('room-canvas');
 	        if (!canvas) return;
 	        const ctx = canvas.getContext('2d');
-	        canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
-	        ctx.clearRect(0, 0, canvas.width, canvas.height);
+	        setupHiDPICanvas(canvas, ctx);
+	        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
 	        ctx.strokeStyle = '#007a8c'; ctx.lineWidth = 0.5;
 	        for (let i = 0; i < canvas.width; i += 20) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
@@ -2413,8 +2429,8 @@
 	        const canvas = document.getElementById('spl-canvas');
 	        if (!canvas) return;
 	        const ctx = canvas.getContext('2d');
-	        canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
-	        ctx.clearRect(0, 0, canvas.width, canvas.height);
+	        setupHiDPICanvas(canvas, ctx);
+	        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 
 	        ctx.strokeStyle = '#007a8c'; ctx.lineWidth = 0.5;
 	        for (let i = 0; i < canvas.width; i += 40) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke(); }
@@ -2595,54 +2611,83 @@
             const freqData = new Uint8Array(31);
             const timeData = new Uint8Array(2048);
             
+            let lastRtaW = 0, lastRtaH = 0, lastScopeW = 0, lastScopeH = 0;
+            let rafId = null;
+            let isRunning = true;
+
+            function resizeCanvas(canvas, ctx, lastW, lastH) {
+                const dpr = window.devicePixelRatio || 1;
+                const cssW = canvas.clientWidth;
+                const cssH = canvas.clientHeight;
+                if (cssW === lastW && cssH === lastH && canvas.width === Math.floor(cssW * dpr)) return lastW;
+                canvas.width = Math.floor(cssW * dpr);
+                canvas.height = Math.floor(cssH * dpr);
+                canvas.style.width = cssW + 'px';
+                canvas.style.height = cssH + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                return cssW;
+            }
+
             function draw() {
-                requestAnimationFrame(draw);
+                if (!isRunning || document.hidden) {
+                    rafId = requestAnimationFrame(draw);
+                    return;
+                }
                 
                 if (analyser) {
                     const fullFreq = new Uint8Array(analyser.frequencyBinCount);
                     analyser.getByteFrequencyData(fullFreq);
-                    const step = Math.floor(fullFreq.length / 31);
-                    for(let i=0; i<31; i++) freqData[i] = fullFreq[i * step];
+                    const step = Math.max(1, Math.floor(fullFreq.length / 31));
+                    for (let i = 0; i < 31; i++) freqData[i] = fullFreq[i * step];
                     analyser.getByteTimeDomainData(timeData);
                 } else {
-                    for(let i=0; i<31; i++) freqData[i] = 10 + Math.random()*10;
-                    for(let i=0; i<2048; i++) timeData[i] = 128;
+                    for (let i = 0; i < 31; i++) freqData[i] = 10 + Math.random() * 10;
+                    for (let i = 0; i < 2048; i++) timeData[i] = 128;
                 }
 
-                // Render RTA
-                rtaCanvas.width = rtaCanvas.clientWidth; 
-                rtaCanvas.height = rtaCanvas.clientHeight;
-                rCtx.clearRect(0, 0, rtaCanvas.width, rtaCanvas.height);
-                const barWidth = (rtaCanvas.width / 31);
-                
-                for(let i = 0; i < 31; i++) {
-                    const h = (freqData[i] / 255) * rtaCanvas.height;
-                    rCtx.fillStyle = '#ffeb3b';
-                    rCtx.shadowBlur = 10; 
-                    rCtx.shadowColor = '#ffeb3b';
-                    rCtx.fillRect(i * barWidth + 1, rtaCanvas.height - h, barWidth - 2, h);
-                    rCtx.shadowBlur = 0;
+                // RTA (high-DPI, resize only when needed)
+                lastRtaW = resizeCanvas(rtaCanvas, rCtx, lastRtaW, lastRtaH);
+                lastRtaH = rtaCanvas.clientHeight;
+                rCtx.clearRect(0, 0, rtaCanvas.clientWidth, rtaCanvas.clientHeight);
+                const barWidth = rtaCanvas.clientWidth / 31;
+                rCtx.fillStyle = '#ffeb3b';
+                rCtx.shadowBlur = 8;
+                rCtx.shadowColor = '#ffeb3b';
+                for (let i = 0; i < 31; i++) {
+                    const h = (freqData[i] / 255) * rtaCanvas.clientHeight;
+                    rCtx.fillRect(i * barWidth + 1, rtaCanvas.clientHeight - h, barWidth - 2, h);
                 }
-                
-                // Render Scope
-                scopeCanvas.width = scopeCanvas.clientWidth; 
-                scopeCanvas.height = scopeCanvas.clientHeight;
-                sCtx.clearRect(0, 0, scopeCanvas.width, scopeCanvas.height);
-                sCtx.beginPath(); 
-                sCtx.strokeStyle = '#00e5ff'; 
+                rCtx.shadowBlur = 0;
+
+                // Scope
+                lastScopeW = resizeCanvas(scopeCanvas, sCtx, lastScopeW, lastScopeH);
+                lastScopeH = scopeCanvas.clientHeight;
+                sCtx.clearRect(0, 0, scopeCanvas.clientWidth, scopeCanvas.clientHeight);
+                sCtx.beginPath();
+                sCtx.strokeStyle = '#00e5ff';
                 sCtx.lineWidth = 2;
-                
-                const sliceWidth = scopeCanvas.width / 2048;
+                const sliceWidth = scopeCanvas.clientWidth / 2048;
                 let x = 0;
-                for(let i = 0; i < 2048; i++) {
-                    const y = (timeData[i] / 128.0) * scopeCanvas.height / 2;
-                    if(i === 0) sCtx.moveTo(x, y); 
+                for (let i = 0; i < 2048; i++) {
+                    const y = (timeData[i] / 128.0) * scopeCanvas.clientHeight / 2;
+                    if (i === 0) sCtx.moveTo(x, y);
                     else sCtx.lineTo(x, y);
                     x += sliceWidth;
                 }
                 sCtx.stroke();
+
+                rafId = requestAnimationFrame(draw);
             }
-            draw();
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (rafId) cancelAnimationFrame(rafId);
+                } else {
+                    rafId = requestAnimationFrame(draw);
+                }
+            });
+
+            rafId = requestAnimationFrame(draw);
         }
 
 	    // --- INITIALIZATION ON WINDOW LOAD ---
