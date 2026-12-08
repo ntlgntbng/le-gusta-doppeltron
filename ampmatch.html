@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmpMatch — Amp / Speaker Matching Calculator | NTLGNTBNG</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#000f1f',
+                        cadNavy: '#001b36',
+                        cadNavyDark: '#000f1f',
+                        cadCyan: '#00e5ff',
+                        cadCyanDim: '#007a8c',
+                        cadWhite: '#e0f7fa',
+                        cadYellow: '#ffeb3b',
+                    },
+                    fontFamily: {
+                        sans: ['JetBrains Mono', 'monospace'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for Typeset Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        body {
+            background-color: #000f1f;
+            color: #e0f7fa;
+            margin: 0; padding: 0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            /* CAD Blueprint Grid Background */
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #000f1f; border-left: 1px solid #007a8c; }
+        ::-webkit-scrollbar-thumb { background: #00e5ff; }
+
+        .studio-panel, .cad-panel {
+            background: rgba(0, 27, 54, 0.85);
+            border: 1px solid #007a8c;
+            backdrop-filter: blur(8px);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .studio-panel:hover, .cad-panel:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .studio-panel::before, .studio-panel::after,
+        .cad-panel::before, .cad-panel::after {
+            content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none;
+        }
+        .studio-panel::before, .cad-panel::before { top: -1px; left: -1px; border-top: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
+        .studio-panel::after, .cad-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+
+        .cad-subpanel {
+            background: rgba(0, 15, 31, 0.9);
+            border: 1px solid #007a8c;
+            position: relative;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .cad-subpanel:hover {
+             background: rgba(0, 27, 54, 0.95);
+        }
+
+        .cad-btn {
+            background: transparent; border: 1px solid #007a8c; color: #00e5ff;
+            text-transform: uppercase; font-size: 11px; padding: 6px 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 1px; font-weight: bold;
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .cad-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .cad-btn:hover::after { left: 100%; }
+        .cad-btn:hover { background: rgba(0, 229, 255, 0.15); border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        .cad-btn.active { background: #00e5ff; color: #000f1f; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+
+        .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+        .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+        .ascii-glow-cyan { color: #00e5ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.9); }
+        .ascii-glow-yellow { color: #ffeb3b; text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
+
+        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 235, 59, 1); } }
+        .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
+
+        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px #00e5ff) brightness(1.5); transform: scale(1.05); transform-origin: center; }
+
+        .svg-wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s ease; cursor: pointer; }
+        .svg-wire:hover, .wire-active { stroke-width: 8 !important; filter: drop-shadow(0 0 16px currentColor) !important; opacity: 1 !important; }
+        .wire-dimmed { opacity: 0.15 !important; filter: grayscale(100%); }
+
+        @keyframes signalPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+        .wire-pulse { stroke-dasharray: 8 6; animation: signalPulse 1.0s linear infinite; }
+
+        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        .canvas-scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
+        }
+
+        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; transition: all 0.2s;}
+        .led-pulse { animation: ledPulse 1.5s ease-in-out infinite alternate; }
+        @keyframes ledPulse { 0% { opacity: 0.5; box-shadow: 0 0 4px currentColor; } 100% { opacity: 1; box-shadow: 0 0 12px currentColor; } }
+
+        input[type=range].eq-slider {
+            -webkit-appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
+            width: 20px; height: 110px; background: #000f1f; border-radius: 2px; border: 1px solid #007a8c; cursor: pointer;
+            box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.1);
+        }
+        input[type=range].eq-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 20px; height: 6px; background: #00e5ff; cursor: ns-resize; border-radius: 1px;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+        }
+
+        input[type=number] { box-shadow: inset 0 0 8px rgba(0,229,255,0.1); }
+
+        .formula-card { position: relative; overflow: hidden;
+            background: rgba(0, 15, 31, 0.8); border: 1px solid #007a8c;
+            border-radius: 6px; padding: 20px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
+        .formula-card:hover::before { left: 150%; }
+        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 229, 255, 0.1); border-color: #00e5ff; }
+
+        .checklist-cb {
+            appearance: none; width: 16px; height: 16px; border: 1px solid #007a8c; border-radius: 3px;
+            background: #000f1f; cursor: pointer; position: relative; display: inline-block;
+            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(0,229,255,0.2);
+        }
+        .checklist-cb:checked { background: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+        .checklist-cb:checked::after {
+            content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #000f1f; font-size: 12px; font-weight: bold;
+        }
+        .checklist-cb:checked + label { color: #00e5ff; text-decoration: line-through; opacity: 0.7; }
+
+        .tooltip {
+            position: absolute; background: rgba(0, 15, 31, 0.95); border: 1px solid #00e5ff;
+            color: #e0f7fa; padding: 8px 12px; font-size: 10px; border-radius: 4px;
+            pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); white-space: pre-wrap; max-width: 250px;
+        }
+
+        .bom-link { cursor: pointer; color: #e0f7fa; text-decoration: underline; text-decoration-style: dashed; text-decoration-color: #00e5ff; text-underline-offset: 4px; transition: all 0.2s; }
+        .bom-link:hover { color: #ffeb3b; text-decoration-color: #ffeb3b; text-shadow: 0 0 8px rgba(255,235,59,0.6); }
+
+        .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hack-card:hover { transform: translateY(-3px); border-color: #00e5ff; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2); }
+
+        /* Mobile layout fixes */
+        @media (max-width: 640px) {
+            .cad-btn {
+                padding: 5px 10px;
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+            header { padding: 12px 8px; }
+            .studio-panel, .cad-panel { padding: 16px !important; }
+            .ascii-art { font-size: 5.5px !important; }
+            #nav-menu { gap: 6px; }
+            main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
+        }
+    </style>
+    <style>
+        /* AmpMatch page-specific controls — mobile-safe, no fixed min-widths */
+        input[type=range].amp-slider {
+            -webkit-appearance: none; appearance: none;
+            width: 100%; max-width: 100%; height: 36px;
+            background: transparent; cursor: pointer; display: block;
+        }
+        input[type=range].amp-slider::-webkit-slider-runnable-track {
+            height: 8px; background: #000f1f; border: 1px solid #007a8c; border-radius: 4px;
+            box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.15);
+        }
+        input[type=range].amp-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 28px; height: 28px; margin-top: -11px;
+            background: #00e5ff; border: 1px solid #000f1f; border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); cursor: pointer;
+        }
+        input[type=range].amp-slider::-moz-range-track {
+            height: 8px; background: #000f1f; border: 1px solid #007a8c; border-radius: 4px;
+        }
+        input[type=range].amp-slider::-moz-range-thumb {
+            width: 26px; height: 26px; background: #00e5ff; border: 1px solid #000f1f; border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); cursor: pointer;
+        }
+        .step-btn {
+            width: 44px; height: 44px; font-size: 18px; line-height: 1;
+            flex: 0 0 auto; padding: 0;
+        }
+        .seg-btn { flex: 1 1 0; height: 44px; }
+        .value-row {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+            gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid rgba(0, 122, 140, 0.35);
+        }
+        .value-row:last-child { border-bottom: none; }
+        .headroom-track {
+            width: 100%; height: 10px; border-radius: 9999px;
+            background: rgba(224, 247, 250, 0.15); overflow: hidden;
+        }
+        .headroom-fill {
+            height: 100%; border-radius: 9999px; background: #00e5ff;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.7); transition: width 0.15s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- SIMPLE TOP BAR -->
+    <header class="bg-cadNavyDark/95 backdrop-blur-xl border-b border-cadCyan sticky top-0 z-50 p-4 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <a href="index.html" class="text-cadCyan font-black tracking-widest uppercase text-sm">NTLGNTBNG <span class="text-cadYellow">/ LE-GUSTA-DOPPELTRON</span></a>
+            <nav id="nav-menu" class="flex flex-wrap gap-2">
+                <a class="cad-btn" href="index.html">Home</a>
+                <a class="cad-btn" href="crossover-builder.html">Crossover Builder</a>
+                <a class="cad-btn" href="bose-901-eq.html">Bose 901 EQ</a>
+                <a class="cad-btn" href="bose-301.html">Bose 301</a>
+                <a class="cad-btn" href="signal-chains.html">Signal Chains</a>
+                <a class="cad-btn active" href="ampmatch.html">AmpMatch</a>
+                <a class="cad-btn" href="telemetry.html">Telemetry</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- HERO -->
+        <section id="top" class="studio-panel p-6 sm:p-8 scroll-mt-32">
+            <div class="ascii-art ascii-glow-yellow text-[10px] sm:text-xs mb-4" aria-hidden="true">  __  __    ____  __  __
+ |  \/  |  | ___| |  \/  |
+ | |\/| |  |  _|  | |\/| |
+ |_|  |_|   \___| |_|  |_|  GUSTA.</div>
+            <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm inline-block mb-3">Amp / Speaker Matching Calculator &middot; Web port of the iOS app</span>
+            <h1 class="text-2xl sm:text-4xl font-black text-cadWhite uppercase tracking-widest mb-3">AmpMatch</h1>
+            <p class="text-cadYellow font-bold uppercase tracking-widest text-sm sm:text-base mb-4">Will this amp actually drive these speakers to the level you want?</p>
+            <p class="text-sm leading-relaxed mb-4">Set the amp, the speaker, and your seat. AmpMatch works out the SPL at your ear, the watts your target level really costs, what clean peaks demand on top of that, and whether the pairing is underpowered, overpowered, or a good match. Every number below updates live as you move a control &mdash; same model, same math, and same verdicts as the iOS app.</p>
+            <p class="text-sm text-cadCyan font-bold">AmpMatch by ntlgntbng</p>
+        </section>
+
+        <!-- AMPLIFIER -->
+        <section id="amplifier" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Amplifier</h2>
+            <div class="flex flex-wrap justify-between items-baseline gap-2">
+                <label for="ampPower" class="text-sm text-cadWhite">Power (RMS)</label>
+                <span id="ampPowerValue" class="text-base font-bold text-cadCyan">125 W</span>
+            </div>
+            <input type="range" class="amp-slider" id="ampPower" min="5" max="2000" step="5" value="125" aria-label="Amplifier power in watts RMS">
+            <div class="flex justify-between text-[10px] text-cadCyanDim font-mono"><span>5 W</span><span>2000 W</span></div>
+            <div class="mt-3">
+                <div class="value-row"><span class="text-sm" style="color:#8fb8c4;">Voltage into load</span><span id="voltageOut" class="text-sm font-bold">31.6 V</span></div>
+                <div class="value-row"><span class="text-sm" style="color:#8fb8c4;">Current into load</span><span id="currentOut" class="text-sm font-bold">4.0 A</span></div>
+            </div>
+        </section>
+
+        <!-- SPEAKER -->
+        <section id="speaker" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Speaker</h2>
+
+            <div class="value-row">
+                <span class="text-sm" style="color:#8fb8c4;">Sensitivity (@ 1 W, 1 m)</span>
+                <span class="flex items-center gap-2">
+                    <button type="button" class="cad-btn step-btn" data-stepper="sensitivity" data-dir="-1" aria-label="Decrease sensitivity">&minus;</button>
+                    <span id="sensitivityValue" class="text-sm font-bold">98.0 dB</span>
+                    <button type="button" class="cad-btn step-btn" data-stepper="sensitivity" data-dir="1" aria-label="Increase sensitivity">+</button>
+                </span>
+            </div>
+            <input type="range" class="amp-slider" id="sensitivity" min="80" max="110" step="0.5" value="98" aria-label="Speaker sensitivity in decibels">
+            <div class="flex justify-between text-[10px] text-cadCyanDim font-mono"><span>80 dB</span><span>110 dB</span></div>
+
+            <p class="text-sm mt-5 mb-2" style="color:#8fb8c4;">Nominal impedance</p>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Nominal impedance">
+                <button type="button" class="cad-btn seg-btn" data-impedance="4">4 &Omega;</button>
+                <button type="button" class="cad-btn seg-btn" data-impedance="6">6 &Omega;</button>
+                <button type="button" class="cad-btn seg-btn active" data-impedance="8">8 &Omega;</button>
+                <button type="button" class="cad-btn seg-btn" data-impedance="16">16 &Omega;</button>
+            </div>
+
+            <div class="value-row mt-4">
+                <span class="text-sm" style="color:#8fb8c4;">Power handling (RMS)</span>
+                <span class="flex items-center gap-2">
+                    <button type="button" class="cad-btn step-btn" data-stepper="powerHandling" data-dir="-1" aria-label="Decrease power handling">&minus;</button>
+                    <span id="powerHandlingValue" class="text-sm font-bold">300 W</span>
+                    <button type="button" class="cad-btn step-btn" data-stepper="powerHandling" data-dir="1" aria-label="Increase power handling">+</button>
+                </span>
+            </div>
+            <input type="range" class="amp-slider" id="powerHandling" min="10" max="2000" step="10" value="300" aria-label="Speaker power handling in watts RMS">
+            <div class="flex justify-between text-[10px] text-cadCyanDim font-mono"><span>10 W</span><span>2000 W</span></div>
+        </section>
+
+        <!-- ROOM & TARGET -->
+        <section id="room-target" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Room &amp; Target</h2>
+
+            <div class="value-row">
+                <span class="text-sm" style="color:#8fb8c4;">Listening distance</span>
+                <span class="flex items-center gap-2">
+                    <button type="button" class="cad-btn step-btn" data-stepper="distance" data-dir="-1" aria-label="Decrease listening distance">&minus;</button>
+                    <span id="distanceValue" class="text-sm font-bold">3.0 m</span>
+                    <button type="button" class="cad-btn step-btn" data-stepper="distance" data-dir="1" aria-label="Increase listening distance">+</button>
+                </span>
+            </div>
+            <input type="range" class="amp-slider" id="distance" min="1" max="10" step="0.5" value="3" aria-label="Listening distance in meters">
+            <div class="flex justify-between text-[10px] text-cadCyanDim font-mono"><span>1 m</span><span>10 m</span></div>
+
+            <div class="value-row mt-4">
+                <span class="text-sm" style="color:#8fb8c4;">Target average level</span>
+                <span class="flex items-center gap-2">
+                    <button type="button" class="cad-btn step-btn" data-stepper="target" data-dir="-1" aria-label="Decrease target average level">&minus;</button>
+                    <span id="targetValue" class="text-sm font-bold">78 dB</span>
+                    <button type="button" class="cad-btn step-btn" data-stepper="target" data-dir="1" aria-label="Increase target average level">+</button>
+                </span>
+            </div>
+            <input type="range" class="amp-slider" id="target" min="60" max="95" step="1" value="78" aria-label="Target average level in decibels">
+            <div class="flex justify-between text-[10px] text-cadCyanDim font-mono"><span>60 dB</span><span>95 dB</span></div>
+        </section>
+
+        <!-- RESULTS -->
+        <section id="results" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Results</h2>
+            <div class="value-row"><span class="text-sm" style="color:#8fb8c4;">SPL at full power (sustained)</span><span id="splFullOut" class="text-sm font-bold">109.4 dB</span></div>
+            <div class="value-row"><span class="text-sm" style="color:#8fb8c4;">Peak capability (+20 dB)</span><span id="peakOut" class="text-sm font-bold">129.4 dB</span></div>
+            <div class="value-row"><span class="text-sm" style="color:#8fb8c4;">Power for target average</span><span id="powerTargetOut" class="text-sm font-bold">0.1 W</span></div>
+            <div class="value-row"><span class="text-sm" style="color:#8fb8c4;">Power for clean peaks</span><span id="powerPeaksOut" class="text-sm font-bold">9.0 W</span></div>
+
+            <div class="py-3">
+                <div class="flex flex-wrap justify-between items-baseline gap-2 mb-2">
+                    <span class="text-sm" style="color:#8fb8c4;">Amp headroom</span>
+                    <span id="headroomText" class="text-sm font-bold">0% used for target</span>
+                </div>
+                <div class="headroom-track"><div id="headroomFill" class="headroom-fill" style="width:0%;"></div></div>
+                <p id="headroomCaption" class="text-[11px] mt-2" style="color:#8fb8c4;">Portion of the amp's power needed to hit 78 dB average</p>
+            </div>
+        </section>
+
+        <!-- VERDICT -->
+        <section id="verdict" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Verdict</h2>
+            <div id="verdictBox" class="cad-subpanel p-4" style="border-color:#4ade80;">
+                <p class="text-sm sm:text-base font-bold leading-relaxed"><span id="verdictIcon" aria-hidden="true">&#10003;</span> <span id="verdictText">Good match: the amp covers your target level with headroom for peaks.</span></p>
+            </div>
+            <div class="cad-subpanel p-4 mt-4">
+                <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">The math underneath</h3>
+                <ul class="text-sm leading-relaxed list-disc pl-5 space-y-1">
+                    <li>SPL at ear = sensitivity + 10&middot;log&#8321;&#8320;(power) &minus; 20&middot;log&#8321;&#8320;(distance).</li>
+                    <li>Peak capability = full-power SPL + 20 dB &mdash; peaks run about 20 dB above average on well-mastered music, and +20 dB costs 100&times; the power.</li>
+                    <li>Power for target = 10^((target &minus; sensitivity + 20&middot;log&#8321;&#8320;(distance)) / 10); power for clean peaks is that &times; 100.</li>
+                    <li>RMS voltage = &radic;(P&middot;R); RMS current = &radic;(P/R), at the amp's rated power into the selected load.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-cadCyanDim p-4 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+            <p class="text-[11px] text-cadCyanDim uppercase tracking-widest">AmpMatch by ntlgntbng</p>
+            <p class="text-[11px] text-cadCyanDim uppercase tracking-widest">NTLGNTBNG &middot; le-gusta-doppeltron &middot; AmpMatch</p>
+        </div>
+    </footer>
+
+    <script>
+    // AmpMatch — faithful vanilla-JS port of AmpMatchModel (SwiftUI source).
+    // Same inputs, defaults, ranges/steps, formulas, verdict logic and wording.
+    (function () {
+        var state = {
+            ampPowerWatts: 125,        // RMS continuous power per channel
+            speakerSensitivity: 98,    // dB SPL @ 1W (or 2.83V) @ 1 meter
+            speakerImpedanceOhms: 8,   // nominal impedance
+            speakerPowerHandling: 300, // RMS power handling (watts)
+            listeningDistanceMeters: 3,
+            targetAverageSPL: 78       // desired average listening level (dB)
+        };
+
+        // Core acoustics: SPL at distance d = sensitivity + 10*log10(power) - 20*log10(d)
+        function splAtEar(powerWatts) {
+            if (!(powerWatts > 0) || !(state.listeningDistanceMeters > 0)) { return 0; }
+            var gainFromPower = 10 * Math.log10(powerWatts);
+            var distanceLoss = 20 * Math.log10(state.listeningDistanceMeters);
+            return state.speakerSensitivity + gainFromPower - distanceLoss;
+        }
+
+        function compute() {
+            var splAtFullPower = splAtEar(state.ampPowerWatts);
+            var peakSPL = splAtEar(state.ampPowerWatts) + 20; // ~20 dB crest factor
+            var powerNeededForTarget = 0;
+            if (state.listeningDistanceMeters > 0) {
+                powerNeededForTarget = Math.pow(10, (state.targetAverageSPL - state.speakerSensitivity + 20 * Math.log10(state.listeningDistanceMeters)) / 10);
+            }
+            var powerNeededForTargetPeaks = powerNeededForTarget * 100; // +20 dB = 100x power
+            // Swift also defines usableAverageSPL (= splAtFullPower) and ampCoversTarget
+            // (amp >= powerNeededForTargetPeaks); neither drives the Swift UI or verdict,
+            // so they are carried here for parity only.
+            var usableAverageSPL = splAtEar(state.ampPowerWatts);
+            var ampCoversTarget = state.ampPowerWatts >= powerNeededForTargetPeaks;
+            var rmsVoltage = Math.sqrt(state.ampPowerWatts * state.speakerImpedanceOhms);
+            var rmsCurrent = state.speakerImpedanceOhms > 0 ? Math.sqrt(state.ampPowerWatts / state.speakerImpedanceOhms) : 0;
+            var isAmpTooPowerful = state.ampPowerWatts > state.speakerPowerHandling * 2;
+
+            var verdict, verdictColor, verdictIcon;
+            if (state.ampPowerWatts < powerNeededForTarget) {
+                verdict = 'Underpowered: you can reach ' + Math.trunc(state.targetAverageSPL) + ' dB average, but peaks will clip. More power or more sensitive speakers.';
+                verdictColor = '#ff9800'; // SwiftUI .orange
+                verdictIcon = '\u26A0';   // exclamationmark.triangle
+            } else if (isAmpTooPowerful) {
+                verdict = 'Plenty of power \u2014 but watch the volume knob: ' + Math.trunc(state.ampPowerWatts) + ' W is a lot into a ' + Math.trunc(state.speakerPowerHandling) + ' W speaker.';
+                verdictColor = '#ffeb3b'; // SwiftUI .yellow
+                verdictIcon = '\u25CE';   // speedometer
+            } else {
+                verdict = 'Good match: the amp covers your target level with headroom for peaks.';
+                verdictColor = '#4ade80'; // SwiftUI .green
+                verdictIcon = '\u2713';   // checkmark.seal
+            }
+
+            var fraction = powerNeededForTarget / Math.max(state.ampPowerWatts, 0.001);
+            return {
+                splAtFullPower: splAtFullPower,
+                usableAverageSPL: usableAverageSPL,
+                ampCoversTarget: ampCoversTarget,
+                peakSPL: peakSPL,
+                powerNeededForTarget: powerNeededForTarget,
+                powerNeededForTargetPeaks: powerNeededForTargetPeaks,
+                rmsVoltage: rmsVoltage,
+                rmsCurrent: rmsCurrent,
+                isAmpTooPowerful: isAmpTooPowerful,
+                verdict: verdict,
+                verdictColor: verdictColor,
+                verdictIcon: verdictIcon,
+                headroomText: (fraction * 100).toFixed(0) + '% used for target',
+                barFraction: Math.min(fraction, 1)
+            };
+        }
+
+        function fmt1(x) { return x.toFixed(1); }
+
+        var els = {
+            ampPower: document.getElementById('ampPower'),
+            sensitivity: document.getElementById('sensitivity'),
+            powerHandling: document.getElementById('powerHandling'),
+            distance: document.getElementById('distance'),
+            target: document.getElementById('target'),
+            ampPowerValue: document.getElementById('ampPowerValue'),
+            sensitivityValue: document.getElementById('sensitivityValue'),
+            powerHandlingValue: document.getElementById('powerHandlingValue'),
+            distanceValue: document.getElementById('distanceValue'),
+            targetValue: document.getElementById('targetValue'),
+            voltageOut: document.getElementById('voltageOut'),
+            currentOut: document.getElementById('currentOut'),
+            splFullOut: document.getElementById('splFullOut'),
+            peakOut: document.getElementById('peakOut'),
+            powerTargetOut: document.getElementById('powerTargetOut'),
+            powerPeaksOut: document.getElementById('powerPeaksOut'),
+            headroomText: document.getElementById('headroomText'),
+            headroomFill: document.getElementById('headroomFill'),
+            headroomCaption: document.getElementById('headroomCaption'),
+            verdictBox: document.getElementById('verdictBox'),
+            verdictText: document.getElementById('verdictText'),
+            verdictIcon: document.getElementById('verdictIcon')
+        };
+
+        function readInputs() {
+            state.ampPowerWatts = parseFloat(els.ampPower.value);
+            state.speakerSensitivity = parseFloat(els.sensitivity.value);
+            state.speakerPowerHandling = parseFloat(els.powerHandling.value);
+            state.listeningDistanceMeters = parseFloat(els.distance.value);
+            state.targetAverageSPL = parseFloat(els.target.value);
+            // speakerImpedanceOhms is held by the segmented control.
+        }
+
+        function update() {
+            readInputs();
+            var r = compute();
+            els.ampPowerValue.textContent = Math.trunc(state.ampPowerWatts) + ' W';
+            els.sensitivityValue.textContent = fmt1(state.speakerSensitivity) + ' dB';
+            els.powerHandlingValue.textContent = Math.trunc(state.speakerPowerHandling) + ' W';
+            els.distanceValue.textContent = fmt1(state.listeningDistanceMeters) + ' m';
+            els.targetValue.textContent = Math.trunc(state.targetAverageSPL) + ' dB';
+            els.voltageOut.textContent = fmt1(r.rmsVoltage) + ' V';
+            els.currentOut.textContent = fmt1(r.rmsCurrent) + ' A';
+            els.splFullOut.textContent = fmt1(r.splAtFullPower) + ' dB';
+            els.peakOut.textContent = fmt1(r.peakSPL) + ' dB';
+            els.powerTargetOut.textContent = fmt1(r.powerNeededForTarget) + ' W';
+            els.powerPeaksOut.textContent = fmt1(r.powerNeededForTargetPeaks) + ' W';
+            els.headroomText.textContent = r.headroomText;
+            els.headroomFill.style.width = (r.barFraction * 100) + '%';
+            els.headroomCaption.textContent = "Portion of the amp's power needed to hit " + Math.trunc(state.targetAverageSPL) + ' dB average';
+            els.verdictText.textContent = r.verdict;
+            els.verdictIcon.textContent = r.verdictIcon;
+            els.verdictBox.style.borderColor = r.verdictColor;
+            els.verdictText.style.color = r.verdictColor;
+            els.verdictIcon.style.color = r.verdictColor;
+        }
+
+        [els.ampPower, els.sensitivity, els.powerHandling, els.distance, els.target].forEach(function (input) {
+            input.addEventListener('input', update);
+            input.addEventListener('change', update);
+        });
+
+        // Steppers: nudge the matching slider by exactly one step, clamped to its range.
+        var sliderByKey = {
+            sensitivity: els.sensitivity,
+            powerHandling: els.powerHandling,
+            distance: els.distance,
+            target: els.target
+        };
+        document.querySelectorAll('[data-stepper]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var input = sliderByKey[btn.getAttribute('data-stepper')];
+                if (!input) { return; }
+                var step = parseFloat(input.step), dir = parseFloat(btn.getAttribute('data-dir'));
+                var min = parseFloat(input.min), max = parseFloat(input.max);
+                var next = parseFloat(input.value) + dir * step;
+                next = Math.round(next / step) * step;
+                next = Math.min(max, Math.max(min, next));
+                input.value = next;
+                update();
+            });
+        });
+
+        // Segmented impedance control: 4 / 6 / 8 / 16 ohms.
+        document.querySelectorAll('[data-impedance]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('[data-impedance]').forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                state.speakerImpedanceOhms = parseFloat(btn.getAttribute('data-impedance'));
+                update();
+            });
+        });
+
+        update();
+    })();
+    </script>
+</body>
+</html>

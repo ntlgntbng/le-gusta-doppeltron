@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal Chains — Knob-by-Knob, Front and Back | NTLGNTBNG</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#000f1f',
+                        cadNavy: '#001b36',
+                        cadNavyDark: '#000f1f',
+                        cadCyan: '#00e5ff',
+                        cadCyanDim: '#007a8c',
+                        cadWhite: '#e0f7fa',
+                        cadYellow: '#ffeb3b',
+                    },
+                    fontFamily: {
+                        sans: ['JetBrains Mono', 'monospace'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for Typeset Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        body {
+            background-color: #000f1f;
+            color: #e0f7fa;
+            margin: 0; padding: 0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            /* CAD Blueprint Grid Background */
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #000f1f; border-left: 1px solid #007a8c; }
+        ::-webkit-scrollbar-thumb { background: #00e5ff; }
+
+        .studio-panel, .cad-panel {
+            background: rgba(0, 27, 54, 0.85);
+            border: 1px solid #007a8c;
+            backdrop-filter: blur(8px);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .studio-panel:hover, .cad-panel:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .studio-panel::before, .studio-panel::after,
+        .cad-panel::before, .cad-panel::after {
+            content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none;
+        }
+        .studio-panel::before, .cad-panel::before { top: -1px; left: -1px; border-top: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
+        .studio-panel::after, .cad-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+
+        .cad-subpanel {
+            background: rgba(0, 15, 31, 0.9);
+            border: 1px solid #007a8c;
+            position: relative;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .cad-subpanel:hover {
+             background: rgba(0, 27, 54, 0.95);
+        }
+
+        .cad-btn {
+            background: transparent; border: 1px solid #007a8c; color: #00e5ff;
+            text-transform: uppercase; font-size: 11px; padding: 6px 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 1px; font-weight: bold;
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .cad-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .cad-btn:hover::after { left: 100%; }
+        .cad-btn:hover { background: rgba(0, 229, 255, 0.15); border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        .cad-btn.active { background: #00e5ff; color: #000f1f; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+
+        .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+        .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+        .ascii-glow-cyan { color: #00e5ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.9); }
+        .ascii-glow-yellow { color: #ffeb3b; text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
+
+        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 235, 59, 1); } }
+        .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
+
+        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px #00e5ff) brightness(1.5); transform: scale(1.05); transform-origin: center; }
+
+        .svg-wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s ease; cursor: pointer; }
+        .svg-wire:hover, .wire-active { stroke-width: 8 !important; filter: drop-shadow(0 0 16px currentColor) !important; opacity: 1 !important; }
+        .wire-dimmed { opacity: 0.15 !important; filter: grayscale(100%); }
+
+        @keyframes signalPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+        .wire-pulse { stroke-dasharray: 8 6; animation: signalPulse 1.0s linear infinite; }
+
+        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        .canvas-scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
+        }
+
+        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; transition: all 0.2s;}
+        .led-pulse { animation: ledPulse 1.5s ease-in-out infinite alternate; }
+        @keyframes ledPulse { 0% { opacity: 0.5; box-shadow: 0 0 4px currentColor; } 100% { opacity: 1; box-shadow: 0 0 12px currentColor; } }
+
+        input[type=range].eq-slider {
+            -webkit-appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
+            width: 20px; height: 110px; background: #000f1f; border-radius: 2px; border: 1px solid #007a8c; cursor: pointer;
+            box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.1);
+        }
+        input[type=range].eq-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 20px; height: 6px; background: #00e5ff; cursor: ns-resize; border-radius: 1px;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+        }
+
+        input[type=number] { box-shadow: inset 0 0 8px rgba(0,229,255,0.1); }
+
+        .formula-card { position: relative; overflow: hidden;
+            background: rgba(0, 15, 31, 0.8); border: 1px solid #007a8c;
+            border-radius: 6px; padding: 20px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
+        .formula-card:hover::before { left: 150%; }
+        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 229, 255, 0.1); border-color: #00e5ff; }
+
+        .checklist-cb {
+            appearance: none; width: 16px; height: 16px; border: 1px solid #007a8c; border-radius: 3px;
+            background: #000f1f; cursor: pointer; position: relative; display: inline-block;
+            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(0,229,255,0.2);
+        }
+        .checklist-cb:checked { background: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+        .checklist-cb:checked::after {
+            content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #000f1f; font-size: 12px; font-weight: bold;
+        }
+        .checklist-cb:checked + label { color: #00e5ff; text-decoration: line-through; opacity: 0.7; }
+
+        .tooltip {
+            position: absolute; background: rgba(0, 15, 31, 0.95); border: 1px solid #00e5ff;
+            color: #e0f7fa; padding: 8px 12px; font-size: 10px; border-radius: 4px;
+            pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); white-space: pre-wrap; max-width: 250px;
+        }
+
+        .bom-link { cursor: pointer; color: #e0f7fa; text-decoration: underline; text-decoration-style: dashed; text-decoration-color: #00e5ff; text-underline-offset: 4px; transition: all 0.2s; }
+        .bom-link:hover { color: #ffeb3b; text-decoration-color: #ffeb3b; text-shadow: 0 0 8px rgba(255,235,59,0.6); }
+
+        .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hack-card:hover { transform: translateY(-3px); border-color: #00e5ff; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2); }
+
+        /* Mobile layout fixes */
+        @media (max-width: 640px) {
+            .cad-btn {
+                padding: 5px 10px;
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+            header { padding: 12px 8px; }
+            .studio-panel, .cad-panel { padding: 16px !important; }
+            .ascii-art { font-size: 5.5px !important; }
+            #nav-menu { gap: 6px; }
+            main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
+        }
+
+        /* Signal-chains page: config tables + chain diagrams */
+        .cfg-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        .cfg-table th, .cfg-table td { border: 1px solid #007a8c; padding: 6px 8px; vertical-align: top; text-align: left; word-break: break-word; }
+        .cfg-table th { background: rgba(0, 229, 255, 0.08); color: #00e5ff; text-transform: uppercase; letter-spacing: 1px; font-size: 10px; }
+        .cfg-table td:first-child { color: #e0f7fa; font-weight: bold; }
+        .nd { color: #ffeb3b; font-style: italic; }
+        .approx { color: #ffeb3b; }
+        .chain-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+        .chain-box { background: rgba(0, 15, 31, 0.9); border: 1px solid #00e5ff; padding: 8px 10px; font-size: 11px; font-weight: bold; color: #e0f7fa; display: flex; flex-direction: column; justify-content: center; max-width: 100%; }
+        .chain-box small { color: #007a8c; font-weight: normal; font-size: 9px; text-transform: uppercase; letter-spacing: 1px; }
+        .chain-arrow { display: flex; align-items: center; color: #00e5ff; font-weight: bold; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- CAD WORKSTATION HEADER & NAV -->
+    <header class="bg-cadNavyDark/95 backdrop-blur-xl border-b border-cadCyan sticky top-0 z-50 p-4 shrink-0 shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+        <div class="max-w-7xl mx-auto flex flex-col gap-4">
+            <div class="flex-1 w-full">
+                <div class="text-cadYellow text-xs sm:text-sm font-black tracking-[0.3em] uppercase title-pulse border-l-2 border-cadYellow pl-3">
+                    *LE ME'S AUDIO ADDICTION. ME GUSTA.
+                </div>
+                <h1 class="text-xl sm:text-3xl font-black text-cadWhite uppercase tracking-widest text-shadow-sm mt-3">Signal Chains — Knob-by-Knob, Front and Back</h1>
+                <p class="text-cadCyanDim text-[10px] sm:text-xs font-mono mt-2 max-w-3xl">Every documented control position for every system in the house — living-room 901 rig, bedroom DX-9 Slam Stack, Christmas / Bose 10.2 rig, and the Spotify streaming variant. Owner alias: ntlgntbng.</p>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="max-w-7xl mx-auto flex flex-wrap gap-2 font-mono text-xs mt-4 pb-2 pt-1 px-1 items-center" id="nav-menu">
+            <span class="text-cadCyanDim font-bold mr-2 text-[10px] tracking-widest hidden sm:inline shrink-0">NAVIGATE:</span>
+            <a href="index.html" class="cad-btn shrink-0">Home</a>
+            <a href="crossover-builder.html" class="cad-btn shrink-0">Crossover Builder</a>
+            <a href="bose-901-eq.html" class="cad-btn shrink-0">Bose 901 EQ</a>
+            <a href="bose-301.html" class="cad-btn shrink-0">Bose 301</a>
+            <a href="signal-chains.html" class="cad-btn shrink-0 active"><span class="led-dot w-1.5 h-1.5 bg-cadNavyDark"></span> Signal Chains</a>
+            <a href="telemetry.html" class="cad-btn shrink-0">Telemetry</a>
+        </div>
+        <div class="max-w-7xl mx-auto flex flex-wrap gap-2 font-mono text-xs pb-2 px-1 items-center">
+            <span class="text-cadCyanDim font-bold mr-2 text-[10px] tracking-widest hidden sm:inline shrink-0">ON THIS PAGE:</span>
+            <a href="#sys-901" class="cad-btn shrink-0">1 · Living-Room 901 Rig</a>
+            <a href="#sys-dx9" class="cad-btn shrink-0">2 · DX-9 Bedroom Slam Stack</a>
+            <a href="#sys-christmas" class="cad-btn shrink-0">3 · Christmas / 10.2 Rig</a>
+            <a href="#sys-streaming" class="cad-btn shrink-0">4 · Spotify Streaming Variant</a>
+        </div>
+    </header>
+
+    <!-- MASTER CONTENT CONTAINER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- HOW TO READ THIS PAGE -->
+        <section class="studio-panel rounded-sm p-6 scroll-mt-32">
+            <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm">READ FIRST · SOURCING RULES</span>
+            <h2 class="text-lg sm:text-xl font-bold text-cadWhite mt-3 uppercase tracking-widest">Only what the sources state — nothing filled in</h2>
+            <div class="text-cadWhite font-mono text-[11px] sm:text-xs leading-relaxed space-y-3 mt-3">
+                <p>Every knob position, switch position and setting on this page is taken from the owner's own blueprint documents: the Signal Chain Blueprint Rev A (901 rig), the Slam Stack Master Blueprint (Dec 5, 2026), the Christmas Rig Rev A (Bose 10.2 + Dynamo), the Slam Stack Spotify Streaming Blueprint, and the Aphex 104 / dbx 1066 CD-settings file.</p>
+                <p><span class="nd">not documented</span> — no source states a position for that control. The cell is left honest instead of filled with a plausible guess.</p>
+                <p><span class="approx">approximate (photo read)</span> — the value was read from an angled photograph of the owner's actual units, not measured. Clock positions are best-effort reads from zoomed photo crops.</p>
+                <p>Where two sources conflict, the conflict is printed on the page, not silently resolved.</p>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SYSTEM 1: LIVING-ROOM 901 RIG -->
+        <!-- ============================================================ -->
+        <section id="sys-901" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
+            <div class="border-b border-cadCyanDim pb-4">
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm">SYSTEM 1 · LIVING ROOM</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Bose 901 Rig — Rev A Chain</h2>
+                <p class="text-cadCyanDim text-[10px] sm:text-xs mt-1 font-mono max-w-3xl">Sources: Signal Chain Blueprint Rev A (901 rig) + Slam Stack Master Blueprint §3. Hard rule from the Bose manual, carried in both documents: <span class="text-cadYellow">NOTHING sits between the 901 EQ and the power amp input</span> — the amp receives the fully equalized, heavily bass-boosted signal at all times.</p>
+            </div>
+
+            <div>
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest mb-3">Chain Diagram</h3>
+                <div class="chain-flow">
+                    <div class="chain-box">Mac mini<small>Source · USB</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Fosi ZD3<small>DAC · Bypass ON</small></div>
+                    <div class="chain-arrow">──XLR──▶</div>
+                    <div class="chain-box">Fosi ZP3<small>Preamp · Master Volume</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">dbx 1066<small>Dynamics</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Aphex 104<small>Aural Exciter + Big Bottom</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Bose 901 Series I Active EQ<small>Last before amp — nothing after it</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Phonic MAX 1500<small>Power Amp · Stereo</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Bose 901 Series I<small>Speakers L / R</small></div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Order note (from the sources, printed honestly): the Rev A document and the Master Blueprint document the rack wired Aphex 104 → dbx 1066, and Aphex's own manual states a compressor for dynamics should sit <em>before</em> the Exciter, with only a protective limiter last. In dbx Config A (transparent unity) the order is sonically irrelevant; it matters only if compression is engaged (Config B).</p>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-2">Out of this chain by specification: the dbx 120 and BBE 882i are excluded. If ever added, both go line-level upstream of the Aphex 104, before the 901 EQ.</p>
+            </div>
+
+            <!-- Mac mini -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Apple Mac mini — Source</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Program source: Spotify Premium / local FLAC (Rev A); local FLAC library (Master Blueprint §2.3). Model/year is not recorded in any source.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>System Settings → Sound → Output</td><td>Fosi ZD3 (not BlackHole — retire the virtual driver entirely)</td><td>Master Blueprint §2.3 / Christmas Rig doctrine</td></tr>
+                        <tr><td>System volume</td><td>~70% fixed reference — set-and-forget, not a daily control</td><td>Master Blueprint §2.3</td></tr>
+                        <tr><td>ParaEQ (software EQ)</td><td>Do not stack a software EQ curve on top of the 901 hardware EQ curve — one equalization stage per system</td><td>Master Blueprint §2.3</td></tr>
+                        <tr><td>Hardware panel controls</td><td><span class="nd">not documented</span></td><td>No source states any hardware control position</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ZD3 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Fosi ZD3 — DAC</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Balanced DAC (XMOS XU316 + ESS 9039Q2M). Verification: OLED shows USB + current sample rate; no mute icon.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Main knob — power</td><td>Short-press = power on; hold ~2 s = power off. Screen shows “Fosi Audio” for 2 s on power-on, “OFF” for 2 s on power-off. The unit powers on automatically when plugged in.</td><td>Master Blueprint §3.1 (ZD3 manual)</td></tr>
+                        <tr><td>Input selector</td><td><strong>USB</strong> (Mac mini). Short-press the main knob to cycle inputs, or use the remote's input buttons; OLED confirms input + sample rate.</td><td>Rev A §2 / Master Blueprint §3.1</td></tr>
+                        <tr><td>Volume</td><td>N/A in Bypass — volume adjustment is disabled in Bypass mode and control passes to the ZP3</td><td>Rev A §2 / Master Blueprint §3.1</td></tr>
+                        <tr><td>Digital filter</td><td><strong>None — there is no filter setting.</strong> CORRECTION: the Rev A document claims seven selectable ESS filters with a “Default (Fast Linear Phase)” starting point. Fosi support confirms the ESS chip's filter modes are disabled and only the default filter is used. Do not hunt for a filter menu that does not exist.</td><td>Master Blueprint §3.1 / §8.12 — Fosi support wins; the Rev A claim is wrong</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Bottom Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Bypass switch</td><td><strong>BYPASS ON</strong> — pure DAC mode: fixed 0 dB output, no internal preamp. The ZP3 becomes the single master volume.</td><td>Rev A §2 / Master Blueprint §3.1</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Connection</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>XLR output</td><td><strong>→ ZP3</strong>. XLR = 5 Vrms fixed in Bypass. RCA and XLR outputs are both live simultaneously.</td><td>Master Blueprint §3.1 (manual, Specifications)</td></tr>
+                        <tr><td>RCA output</td><td>2.5 Vrms fixed in Bypass; live simultaneously with XLR</td><td>Master Blueprint §3.1</td></tr>
+                        <tr><td>USB-B input</td><td>Connected — Mac mini (selected input)</td><td>Rev A §2</td></tr>
+                        <tr><td>Optical input</td><td>Sony DVP-CX860D changer (per the Rev O signal-flow diagram in the Master Blueprint — verify the physical cable is optical, not coaxial)</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Coaxial input</td><td><span class="nd">not documented</span> as in use</td><td>Listed on the panel in Rev A §2; no source connects it</td></tr>
+                        <tr><td>HDMI ARC input</td><td><span class="nd">not documented</span> as in use (HDMI CEC volume works in ARC mode; eARC is NOT supported)</td><td>Master Blueprint §3.1</td></tr>
+                        <tr><td>12V trigger out</td><td>Optional 3.5 mm cable to ZP3 trigger in — synchronized power-on of the Fosi pair</td><td>Rev A §2 / Master Blueprint §3.1</td></tr>
+                        <tr><td>DC 12V input</td><td>12 V / 1.5 A supply</td><td>Master Blueprint §3.1 (manual specs)</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ZP3 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Fosi ZP3 — Preamp (Master Volume)</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">This knob is the master volume for the entire system. Warning from Fosi: on first connection, turn the volume knob 3–4 full turns counterclockwise, and reduce volume before first use of any new input — the per-input volume memory can restore a loud level without warning.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Input selector</td><td>ZD3 input. Short-press the O/M button to cycle RCA 1 → RCA 2 → XLR. The ZP3 remembers volume per input, so each input develops its own calibrated level.</td><td>Master Blueprint §3.2</td></tr>
+                        <tr><td>Volume knob</td><td>Start at minimum / low; bring up gradually after the full chain is powered. Set final level only after amp gain staging.</td><td>Rev A §3 / Master Blueprint §3.2</td></tr>
+                        <tr><td>Balance knob</td><td>Center detent — neutral. Never used to compensate a weak channel; that masks faults.</td><td>Rev A §3 / Master Blueprint §3.2</td></tr>
+                        <tr><td>Bass knob</td><td>Center detent (0) — tone circuit is bypassed; knob parked at neutral</td><td>Rev A §3 / Master Blueprint §3.2</td></tr>
+                        <tr><td>Treble knob</td><td>Center detent (0) — same</td><td>Rev A §3 / Master Blueprint §3.2</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Bottom / Rear Panel Switches</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Tone Bypass switch</td><td><strong>BYPASS ENGAGED / ON</strong> — tone controls out of circuit</td><td>Rev A §3 / Master Blueprint §3.2 (switch location given as bottom panel in Rev A, rear in the Master Blueprint — sources differ)</td></tr>
+                        <tr><td>HPF switch</td><td>Full range (20 Hz–20 kHz). <strong>In Bypass, the bottom-panel HPF does nothing</strong> — it is processed through the tone-circuit op-amp, so with Bypass ON the line outputs are full range regardless (Fosi support, confirmed). No subwoofer output is used in this chain.</td><td>Rev A §3 / Master Blueprint §3.2</td></tr>
+                        <tr><td>Tone Bypass OFF — hiss warning</td><td><strong>Bypass OFF adds low-level tweeter hiss</strong> (documented in the Fosi community thread; vanishes in Bypass mode) — one more reason Bypass stays engaged for critical listening</td><td>Master Blueprint §3.2</td></tr>
+                        <tr><td>12V trigger in</td><td>Optional, from ZD3 trigger out — power sync with the ZD3</td><td>Master Blueprint §3.2</td></tr>
+                        <tr><td>Subwoofer out</td><td>Not used in this chain</td><td>Rev A §3</td></tr>
+                    </table>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Connection conflict, printed honestly: the Master Blueprint §3.2 text assigns “RCA 1 = ZD3” to the ZP3 input selector, while the verified connection documented for this chain is ZD3 XLR out → ZP3. The sources are not reconciled on which physical input carries the ZD3 — check the back of the rack before re-patching.</p>
+            </div>
+
+            <!-- dbx 1066 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">dbx 1066 — Compressor / Limiter / Gate</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Dual-channel compressor/limiter/gate with PeakStopPlus. Manual ranges: expander defeated by turning its Threshold fully to OFF; PeakStopPlus +4 dBu to +24 dBu (off); Output Gain −20 to +20 dB.</p>
+
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel — Config A: Transparent Unity Pass-Through (starting point / documented rack config)</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Expander/Gate Threshold</td><td>Fully counterclockwise to OFF — gate disabled entirely, no expansion artifacts</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Compressor Threshold</td><td>Fully clockwise to +20 dBu — signal never crosses threshold; zero gain reduction (GR meter stays at 0)</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Ratio</td><td>1:1 (fully counterclockwise) — even if threshold moved, 1:1 passes signal unchanged</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Output Gain</td><td>0 dB (center) — unity in, unity out</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>PeakStopPlus Threshold</td><td>Fully clockwise to OFF (+24) — no brickwall action; preserves every transient</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>OverEasy</td><td>Out — irrelevant at these settings; parked</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Auto</td><td>IN — classic dbx auto attack/release, parked and harmless at unity</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Contour</td><td>Out — no low-frequency detector filtering</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>SC Enable / SC Mon</td><td>Out — sidechain unused</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>I/O Meter</td><td>I/O — meters show actual signal level, useful for verifying gain staging</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Bypass</td><td>Out (processing engaged) — with Config A settings this is sonically a straight wire; use Bypass for true A/B confirmation</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Stereo Couple</td><td>IN — both channels slaved to Channel 1 controls</td><td>Rev A §5 / Master Blueprint §3.4</td></tr>
+                        <tr><td>Attack / Release (manual controls)</td><td><span class="nd">not documented</span> for Config A — Auto is IN, so attack/release run under Auto</td><td>No source states manual knob positions for this config</td></tr>
+                    </table>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Config B (optional gentle OverEasy compression, Rev A §5): Threshold −20 dBu, Ratio 2:1, OverEasy IN, Auto IN, Output Gain +3 to +6 dB to make up GR, PeakStopPlus OFF. Target: GR meter kissing 1–3 dB on peaks only.</p>
+
+                <h4 class="text-cadYellow text-[11px] font-bold uppercase tracking-widest mt-5 mb-2">Front Panel — The Owner's Own Settings, Dec 8, 2026 <span class="approx">(approximate — photo read)</span></h4>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2">The owner re-set both units hotter himself on Dec 8, 2026 — his verdict on the earlier low settings: “weak as fuck.” These are HIS settings, read from an angled photo; treat numbers as approximate, not measured. Stereo Couple: lit/engaged (yellow).</p>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Channel 1</th><th>Channel 2</th></tr>
+                        <tr><td>OverEasy</td><td><span class="approx">Lit (IN) — approximate (photo read)</span></td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                        <tr><td>Auto</td><td><span class="approx">Lit (IN) — approximate (photo read)</span></td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                        <tr><td>Contour</td><td><span class="approx">LED lit — approximate (photo read)</span></td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                        <tr><td>Gate Threshold</td><td><span class="approx">~10:30, roughly −30s dBu, gate engaged — approximate (photo read)</span></td><td><span class="approx">Similar read, threshold in the −30s dBu — approximate (photo read)</span></td></tr>
+                        <tr><td>Gate Ratio</td><td><span class="approx">Low, ~1.2–1.5:1 — approximate (photo read)</span></td><td><span class="approx">Low — approximate (photo read)</span></td></tr>
+                        <tr><td>Compressor Threshold</td><td><span class="approx">~8 o'clock, roughly −30s dBu — approximate (photo read)</span></td><td><span class="approx">Threshold in the −30s dBu — approximate (photo read)</span></td></tr>
+                        <tr><td>Compressor Ratio</td><td><span class="approx">~2:1 — approximate (photo read)</span></td><td><span class="approx">~2:1 — approximate (photo read)</span></td></tr>
+                        <tr><td>Attack</td><td><span class="nd">not documented</span> — not resolved in the photo</td><td><span class="nd">not documented</span> — not resolved in the photo</td></tr>
+                        <tr><td>Release</td><td><span class="nd">not documented</span> — not resolved in the photo</td><td><span class="nd">not documented</span> — not resolved in the photo</td></tr>
+                        <tr><td>Output Gain</td><td><span class="approx">~1–2 o'clock, up a few dB — approximate (photo read)</span></td><td><span class="approx">~1–2 o'clock — approximate (photo read)</span></td></tr>
+                        <tr><td>PeakStopPlus Threshold</td><td><span class="approx">~7:30, appears set low-ish — approximate (photo read), unconfirmed</span></td><td><span class="approx">~2 o'clock, +12 area — approximate (photo read), unconfirmed</span></td></tr>
+                        <tr><td>SC Enable / SC Mon</td><td><span class="nd">not documented</span> in the Dec 8 read</td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                        <tr><td>I/O Meter</td><td><span class="nd">not documented</span> in the Dec 8 read</td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                        <tr><td>Bypass</td><td><span class="nd">not documented</span> in the Dec 8 read</td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                        <tr><td>Meters at photo instant</td><td colspan="2"><span class="approx">Input/output LEDs green up to ~0 area on both channels; no gain-reduction LEDs lit — instant read only (paused / between peaks or below threshold at that moment). Approximate (photo read).</span></td></tr>
+                    </table>
+                </div>
+
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Inputs / outputs</td><td>In chain between the ZP3 and the Aphex 104 (this page's order; see order note above). Connector format as fitted: <span class="nd">not documented</span></td><td>No source states the 1066's rear connector/level-switch positions for this rig</td></tr>
+                        <tr><td>Operating level / other rear switches</td><td><span class="nd">not documented</span></td><td>No source states them</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Aphex 104 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Aphex 104 — Aural Exciter Type C2 with Big Bottom</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Harmonic detail + bass sustain. Big Bottom shapes 20–120 Hz (Aphex data sheet). Verification: with the unit IN, the Drive LED flickers on bass hits and never burns steady; In/Out A/B shows added presence without hardness.</p>
+
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel — Starting Point (Rev A reference settings)</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control (both channels)</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>In/Out (Process) switch</td><td>OUT (bypass) at power-up, then IN to audition</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>High/Normal switch</td><td>Normal — the reference process intensity for playback chains; High is for aggressive enhancement</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>Big Bottom — Overhang/Drive</td><td>~9–10 o'clock to start. Raise only until the green LED flashes on bass peaks and fades; never steady.</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>Big Bottom — Girth/Mix</td><td>~9 o'clock to start, raise slowly — the wet/dry blend; restraint wins</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>Aural Exciter — Tune</td><td>~12 o'clock — sets the high-pass corner feeding the harmonics generator (800 Hz–6 kHz per the data sheet)</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>Aural Exciter — Harmonics/Mix</td><td>~9 o'clock to start — raise until just audible, then back off 20%</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>Harmonics Normal/High switch</td><td><span class="nd">not documented</span> — not readable from the owner's photos; a straight-on close-up is still needed</td><td>CD-settings file / Master Blueprint §3.3</td></tr>
+                    </table>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Earlier photo read (Dec 4, 2026, <span class="approx">approximate — photo read</span>): both channels gentle and near-identical — Drive ~2/10, Girth ~1.5/10, Tune ~1.5–2/10, Mix ~1.5–2/10, Process Active, both channel LEDs green. That gentle setup is why it sounded clean on CD — and it is NOT the owner's current preference (see Dec 8 settings below).</p>
+
+                <h4 class="text-cadYellow text-[11px] font-bold uppercase tracking-widest mt-5 mb-2">Front Panel — The Owner's Own Settings, Dec 8, 2026 <span class="approx">(approximate — photo read)</span></h4>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2">Process Active: lit (red). Both Big Bottom Drive LEDs green/lit. Angled photo — treat numbers as approximate, not measured.</p>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Channel 1</th><th>Channel 2</th></tr>
+                        <tr><td>Big Bottom — Overhang/Drive</td><td><span class="approx">~9 o'clock — approximate (photo read)</span></td><td><span class="approx">~9 o'clock — approximate (photo read)</span></td></tr>
+                        <tr><td>Big Bottom — Girth/Mix</td><td><span class="approx">~7:30 — approximate (photo read)</span></td><td><span class="approx">Appears much higher, ~4–4:30, near the top of travel — approximate (photo read). ⚠ CHANNEL ASYMMETRY FLAGGED: unconfirmed whether intentional or a crop misread.</span></td></tr>
+                        <tr><td>Aural Exciter — Tune</td><td><span class="approx">~7:30 — approximate (photo read)</span></td><td><span class="approx">~7:30 — approximate (photo read)</span></td></tr>
+                        <tr><td>Aural Exciter — Harmonics/Mix</td><td><span class="approx">~7:30–8 — approximate (photo read)</span></td><td><span class="approx">Appears much higher, ~4–4:30, near the top of travel — approximate (photo read). ⚠ CHANNEL ASYMMETRY FLAGGED: unconfirmed whether intentional or a crop misread.</span></td></tr>
+                        <tr><td>In/Out (Process) switch</td><td colspan="2"><span class="approx">Process Active — red LED lit (both channels' Drive LEDs green/lit). Approximate (photo read).</span></td></tr>
+                        <tr><td>High/Normal switch</td><td><span class="nd">not documented</span> in the Dec 8 read</td><td><span class="nd">not documented</span> in the Dec 8 read</td></tr>
+                    </table>
+                </div>
+
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Nominal Operating Level switch</td><td><strong>−10 dBV</strong> — the feeding signal is consumer-level analog (ZP3 output). On +4 dBu the Drive LEDs barely move and the processes stay dormant.</td><td>Rev A §4 / Master Blueprint §3.3</td></tr>
+                        <tr><td>Inputs / outputs</td><td>Balanced inputs/outputs (XLR/TRS as fitted — the connector set varies by revision; match your unit's jacks). RCA↔TRS adapters acceptable; keep unbalanced runs short.</td><td>Rev A §4</td></tr>
+                        <tr><td>Power</td><td>External 24 V, 300 mA transformer (6 W max)</td><td>Master Blueprint §3.3</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bose 901 EQ -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Bose 901 Series I Active Equalizer</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Mandatory system equalization — the speakers do not sound as designed without it. Front panel: four rocker switches + one five-position rotary. Verification: moving the rotary off the dot audibly changes mid-treble; if nothing changes, the EQ is not in the signal path.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Power rocker (illuminated)</td><td>ON — confirm pilot light</td><td>Rev A §6 / Master Blueprint §3.5</td></tr>
+                        <tr><td>Tape-Monitor rocker</td><td>SOURCE — the EQ is wired pre-out-to-amp-in style, not in a tape loop; it must pass source audio through its equalization continuously</td><td>Rev A §6 / Master Blueprint §3.5</td></tr>
+                        <tr><td>Below-40 Hz rocker</td><td>NORMAL — use DECREASE only to fight turntable rumble; pointless with the all-digital source chain</td><td>Rev A §6 / Master Blueprint §3.5</td></tr>
+                        <tr><td>Treble-contour rocker</td><td>NORMAL — DECREASE attenuates the mid-high range except in rotary position 5</td><td>Rev A §6 / Master Blueprint §3.5</td></tr>
+                        <tr><td>Five-position treble rotary</td><td>Center — black dot (flat / design-reference position). The full 901 EQ curve lives underneath. Deviate only after a week of listening.</td><td>Rev A §6 / Master Blueprint §3.5</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Output connection</td><td>Directly to the Phonic MAX 1500 input — <strong>nothing ever patched into its output except the amp</strong> (Bose's standing caution on the equalized amplifier output)</td><td>Rev A §6 / Master Blueprint §3.5</td></tr>
+                        <tr><td>Other rear-panel controls</td><td><span class="nd">not documented</span></td><td>No source states any other rear control position</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Phonic MAX 1500 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Phonic MAX 1500 — Power Amplifier</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Rated output (Plus V1.2 manual): <strong>280 W/ch @ 8Ω, 450 W/ch @ 4Ω</strong>; input sensitivity <strong>1.23 V (+4 dBu)</strong> for rated output. <span class="text-cadYellow">Plus vs non-Plus is settled only by the rear label of his unit</span> — the manuals differ, and switch presence (limiter / HPF) is unit-variant dependent. Verify against the chassis.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Power switch</td><td>Powered LAST on power-up, OFF FIRST on power-down</td><td>Rev A §8 / Master Blueprint §6.1</td></tr>
+                        <tr><td>CH1 / CH2 GAIN knobs (21 detents, center detented)</td><td>Start at center detent; final-set during gain staging. The ZP3's output comfortably exceeds the 1.23 V sensitivity, so gains do not need to be maxed. Center detent is the repeatable reference. Amp gains are set once — never used as a daily volume control.</td><td>Rev A §7 / Master Blueprint §3.6, §6.1</td></tr>
+                        <tr><td>PEAK LEDs (red)</td><td>Must stay dark at listening level. If they flash on bass peaks, turn the ZP3 volume down — do not reach for the amp gains.</td><td>Master Blueprint §6.1</td></tr>
+                        <tr><td>SIGNAL LEDs (green) / POWER LED (blue)</td><td>SIGNAL LEDs pulse green with program at normal level</td><td>Rev A §9</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Operation mode slide switch</td><td><strong>STEREO</strong> — power OFF before switching (Phonic requirement). Never bridge for the 901s.</td><td>Rev A §7 / Master Blueprint §3.6</td></tr>
+                        <tr><td>Limiter switch (unit-variant dependent)</td><td>OFF for critical listening; ON during the first week / first high-level sessions while gain-staging, if you want protection</td><td>Rev A §7 / Master Blueprint §3.6</td></tr>
+                        <tr><td>HPF switch (30 Hz / 50 Hz selectors — if your rear panel has them; unit-variant dependent)</td><td>30 Hz — or skip if absent. Keeps infrasonic energy out of the amp without touching the 901 EQ's designed 35–40 Hz region. Caveat: the HPF is confirmed by Phonic marketing/catalogs but is NOT described in the V1.2 manual text — verify against your chassis.</td><td>Rev A §7 / Master Blueprint §3.6</td></tr>
+                        <tr><td>Inputs</td><td>XLR / TRS — fed directly from the 901 EQ output, nothing in between</td><td>Rev A §7</td></tr>
+                        <tr><td>Speaker outputs</td><td>Speakon + binding posts → Bose 901 Series I input posts, positive to positive, negative to negative on both cabinets (12 AWG tinned copper standard)</td><td>Rev A §7 / Master Blueprint §3.6</td></tr>
+                        <tr><td>Current-break reset button</td><td>Know its location — protection reset if the amp trips</td><td>Rev A §7</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 901 speakers -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Bose 901 Series I — Speakers</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Item</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>On-speaker controls</td><td>None — the speakers are passive; they receive only the amplified signal. The EQ lives entirely at line level.</td><td>Rev A §7</td></tr>
+                        <tr><td>Wiring</td><td>MAX 1500 binding posts → 901 input posts, + to + and − to − on both cabinets</td><td>Rev A §7 / §10 checklist</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest">Power Sequence (Rev A §8 / Master Blueprint §6.1)</h3>
+                <p class="text-cadWhite font-mono text-[11px] leading-relaxed mt-2">Power-up (source-to-amp): Mac mini awake, source paused → ZD3 (verify USB lock) → ZP3 (volume at minimum) → Aphex 104 (In/Out OUT) → dbx 1066 (configured) → Bose 901 EQ (power ON) → <strong>Phonic MAX 1500 LAST</strong>. Play source, raise ZP3 volume gradually, engage the 104 to taste.<br>Power-down (reverse): ZP3 volume to minimum, pause source → <strong>MAX 1500 OFF FIRST</strong> → 901 EQ OFF → 104, 1066, ZP3, ZD3 off. This order keeps turn-on transients out of the 901s.</p>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SYSTEM 2: DX-9 BEDROOM SLAM STACK -->
+        <!-- ============================================================ -->
+        <section id="sys-dx9" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
+            <div class="border-b border-cadCyanDim pb-4">
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm">SYSTEM 2 · MASTER BEDROOM</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">DX-9 Slam Stack — CD + Vinyl Primary</h2>
+                <p class="text-cadCyanDim text-[10px] sm:text-xs mt-1 font-mono max-w-3xl">Source: Slam Stack Master Blueprint (Dec 5, 2026). CD + vinyl are the primary sources house-wide; Spotify is on break (see System 4). The bedroom playback chain itself is the simplest in the house: laptop, interface, amp, speakers — no dynamics processor in this chain. The Crown's built-in protection covers DC, transients, shorts and overheating — but it does NOT cap the level of a clean signal: 760 W clean into the DX-9s can still cook tweeters. The safeguards are gain staging, the sensitivity setting, and watching the yellow IOC flash.</p>
+            </div>
+
+            <div>
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest mb-3">Chain Diagram — Bedroom Playback Chain</h3>
+                <div class="chain-flow">
+                    <div class="chain-box">Alienware Laptop<small>Source · USB</small></div>
+                    <div class="chain-arrow">──USB──▶</div>
+                    <div class="chain-box">PreSonus AudioBox USB 96<small>Interface · Main Knob = Volume</small></div>
+                    <div class="chain-arrow">──TRS──▶</div>
+                    <div class="chain-box">Crown PowerTech 3<small>Power Amp · Stereo</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Cerwin-Vega DX-9<small>Speakers L / R · Factory Crossovers*</small></div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">*Open item (Master Blueprint §1.2 / §8): the DX-9 crossover towers are still being built. Until they are finished, the DX-9s run on their factory internal crossovers — confirm this is actually how they are wired right now. The towers, once built, sit between the Crown and the DX-9s via the WS28 umbilical; they change nothing upstream of the amp.</p>
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest mb-3 mt-5">House Sources — CD + Vinyl (feed the living-room rack per the Master Blueprint)</h3>
+                <div class="chain-flow">
+                    <div class="chain-box">Sony DVP-CX860D<small>CD/DVD Changer · TOSLINK</small></div>
+                    <div class="chain-arrow">──Optical──▶</div>
+                    <div class="chain-box">Fosi ZD3 (Optical Input)<small>Living-room rack — see System 1</small></div>
+                </div>
+                <div class="chain-flow mt-2">
+                    <div class="chain-box">Angel Turntable<small>Vinyl · Phono Path OPEN — see table</small></div>
+                    <div class="chain-arrow">──RCA──▶</div>
+                    <div class="chain-box">Fosi ZP3<small>Living-room rack — see System 1</small></div>
+                </div>
+            </div>
+
+            <!-- Alienware -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Alienware Laptop (ntlgnt-Alienware-01) — Bedroom Source</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">The laptop is a transport here, not a processor: all conversion happens in the AudioBox. No model/spec recorded in any source.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Output device</td><td>AudioBox USB 96 selected as the system/app output device (ASIO or WDM)</td><td>Master Blueprint §4.1 / §4.2</td></tr>
+                        <tr><td>Power</td><td>Keep the laptop on AC power during listening sessions so Windows power management never throttles the USB bus</td><td>Master Blueprint §4.1</td></tr>
+                        <tr><td>Pops / clicks</td><td>Raise the AudioBox buffer before blaming anything else</td><td>Master Blueprint §4.1 / §4.2</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- AudioBox -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">PreSonus AudioBox USB 96 — USB Interface (Bedroom DAC)</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">2-in/2-out USB interface, 24-bit/96 kHz, USB-bus-powered (no external supply). Manual tip: “You must connect speakers or headphones directly to your AudioBox USB96 in order to monitor playback from your computer.” The Crown hangs off the Main Outs — nothing else.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting (playback-only use)</th><th>Source note</th></tr>
+                        <tr><td>Mixer knob</td><td><strong>Fully to Playback</strong> — for playback-only use the manual's tip is explicit: turn it all the way to Playback, or monitoring through a DAW doubles the signal. (12 o'clock = equal balance; left favors inputs, right favors playback.)</td><td>Master Blueprint §4.2 (manual §2.1)</td></tr>
+                        <tr><td>Main knob</td><td><strong>Master volume</strong> for the bedroom (range −80 dB to +10 dB). Start at minimum during gain staging.</td><td>Master Blueprint §4.2 / §6.2</td></tr>
+                        <tr><td>Phantom power (48V)</td><td><strong>OFF</strong> — global for both mic inputs; only for condenser mics, can severely damage ribbon mics. No mics are connected.</td><td>Master Blueprint §4.2</td></tr>
+                        <tr><td>Mic / instrument inputs</td><td>Unused — nothing is plugged in. Do NOT patch a line-level source into the instrument inputs later without a D.I. box into the mic input.</td><td>Master Blueprint §4.2</td></tr>
+                        <tr><td>Input trim knobs</td><td><span class="nd">not documented</span> for playback-only use — inputs are unused. (The manual itself conflicts on gain ranges: §2.1 Mic 0 to +60 dB / Instrument −10 to +30 dB vs §5.1 Mic +6 to +52 dB / Instrument +2 to +48 dB — both values are in the same official manual; irrelevant to playback.)</td><td>Master Blueprint §4.2 / §8.11</td></tr>
+                        <tr><td>Headphone output</td><td><span class="nd">not documented</span> as in use (¼″ TRS, max 60 mW/ch @ 60 Ω)</td><td>Master Blueprint §4.2</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Software / Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Sample rate (Universal Control, Windows)</td><td>44.1 kHz for CD-sourced material; 48 kHz otherwise — pick one and leave it. (Available: 44.1 / 48 / 88.2 / 96 kHz; 24-bit depth.)</td><td>Master Blueprint §4.2</td></tr>
+                        <tr><td>Block Size (buffer)</td><td>512–1024 samples to start (range 64–8192). Pops/clicks/distortion → raise the buffer.</td><td>Master Blueprint §4.2</td></tr>
+                        <tr><td>Driver (Windows)</td><td>Universal Control from My PreSonus (register the unit first); provides ASIO + WDM. Do not connect the unit until the installer prompts. macOS needs no driver (class-compliant).</td><td>Master Blueprint §4.2</td></tr>
+                        <tr><td>Main Outs (rear)</td><td>Balanced ¼″ TRS → Crown PT-3 inputs. TRS-to-TRS cables, no adapters needed.</td><td>Master Blueprint §4.2 / §4.3</td></tr>
+                        <tr><td>MIDI I/O (rear, dual 5-pin DIN)</td><td><span class="nd">not documented</span> as in use</td><td>Master Blueprint §4.2 (ports exist; no use documented)</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Crown PT-3 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Crown PowerTech 3 (PT-3) — Mains Amplifier</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Ratings (manual §4, guaranteed minimums): <strong>540 W into 8Ω · 760 W into 4Ω</strong>. Files claiming “540 W into 4 Ω” are wrong — 540 W is the 8 Ω rating (Master Blueprint §8.21). Protection: ODEP limits drive as output transistors approach their safe operating area, plus DC/subsonic drive protection, transformer thermal protection, turn-on transient protection (4-second delay). There is NO conventional clip limiter.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Level controls</td><td>Start low; set during gain staging (§6.2 procedure: AudioBox Main knob first, Crown levels second). In Stereo each channel has its own control. Amp levels are set once — not a daily volume control.</td><td>Master Blueprint §4.3 / §6.2</td></tr>
+                        <tr><td>Signal / IOC indicators</td><td>Green = signal. <strong>Yellow = input vs output differ by &gt;0.05% (IOC) — back off immediately.</strong> That yellow flash is your clip light, your tweeter warning, and your only limiter in this room.</td><td>Master Blueprint §4.3 / §6.2</td></tr>
+                        <tr><td>Turn-on behavior</td><td>4-second delay, no dangerous transients — no sound for the first 4 seconds after power-on is normal, not a fault. Power the Crown LAST; power it down FIRST.</td><td>Master Blueprint §4.3 / §6.2</td></tr>
+                        <tr><td>Dust filter (front grille)</td><td>Clean it — remove 3 screws on the front grille, wash with mild detergent/warm water. A clogged filter means less efficient cooling and possibly lower output.</td><td>Master Blueprint §4.3</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Rear / Internal Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Stereo/mono switch (back panel)</td><td><strong>STEREO</strong> — both channels independent. Never change the switch while powered on.</td><td>Master Blueprint §4.3</td></tr>
+                        <tr><td>Input sensitivity switch (inside the back panel)</td><td><strong>0.775 V (factory setting)</strong> to start. Remove the access cover; <strong>unplug from AC first</strong>. Switchable to 1.4 V or 26 dB gain. The 1.4 V setting is the conservative choice — if normal listening leaves the AudioBox Main knob below 9 o'clock on 0.775 V, switch to 1.4 V for finer control travel.</td><td>Master Blueprint §4.3 / §6.2</td></tr>
+                        <tr><td>Inputs</td><td>Balanced ¼″ phone jacks (XLR requires the MT-XLR accessory). Fed by the AudioBox Main Outs, balanced TRS.</td><td>Master Blueprint §4.3</td></tr>
+                        <tr><td>Outputs</td><td>Binding posts → DX-9s (or the crossover towers, once built). 12 AWG tinned copper standard.</td><td>Master Blueprint §4.3</td></tr>
+                        <tr><td>Reset breaker (120 V units)</td><td>Back panel — know its location</td><td>Master Blueprint §4.3</td></tr>
+                        <tr><td>Ventilation / placement</td><td>Flow-through front-to-side cooling. The amp has a strong magnetic field, strongest above/below the unit — keep unshielded gear away; in a rack, amp at the bottom, sensitive gear at the top.</td><td>Master Blueprint §4.3</td></tr>
+                    </table>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Mono-mode warnings (manual, via Master Blueprint §4.3): Bridge-Mono and Parallel-Mono have strict load/jumper rules — do not experiment with mono modes on the DX-9s without reading the manual. Not used in this chain: Stereo only.</p>
+            </div>
+
+            <!-- DX-9 speakers -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Cerwin-Vega DX-9 — Speakers</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Item</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>On-speaker controls</td><td><span class="nd">not documented</span> — no user manual, service manual, or schematic for the DX-9 was found anywhere (manuals database records this as not-found). Everything documented about the DX-9 comes from the owner's own documents, not from Cerwin-Vega.</td><td>Master Blueprint §4.4</td></tr>
+                        <tr><td>Crossovers (current state)</td><td>Factory internal crossovers until the crossover towers are finished — <strong>confirm the current wiring</strong> (open item)</td><td>Master Blueprint §1.2 / §4.4 / §8</td></tr>
+                        <tr><td>Rating vs amp</td><td>DX-9 rated 400 W; the Crown delivers 760 W/ch into 4 Ω — exceeds the rating on paper. The Crown protects against DC, transients, shorts, mismatched loads, input overload, high-frequency blowups and overheating — it does NOT cap a clean signal's level.</td><td>Master Blueprint §4.4</td></tr>
+                        <tr><td>Fuse warning (tower build, safety)</td><td>The factory backing plate warns “Fuse Value 2.5 amp 3 AG Slow Blow” but the upgraded terminal plate's fuse cap is stamped “5”. A 5 A fuse lets far more current through before blowing — swap to a proper 2.5 A slow-blow. (Full fuse set still unresolved.)</td><td>Master Blueprint §4.4 / §7 item 1</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CX860D -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Sony DVP-CX860D — CD/DVD Changer (301-Disc Mega Changer)</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">300-disc carousel + 1 front Easy Play slot. US docs call it DVP-CX860 (no “D”). Remote: RMT-D123A. Connects TOSLINK optical → ZD3 optical input (per the Rev O signal-flow diagram — verify the physical cable). Digital out is preferred: it lets the ZD3's ESS DAC do the conversion; analog stereo RCA out is the fallback.</p>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Front Panel / Operation (Operating Instructions)</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Power</td><td>Front-panel power button to standby (red LED), then remote power to on (green LED). Never turn the unit off with the front-panel button while a disc is playing — stop first, then remote-off, then panel-off.</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Loading</td><td>OPEN/CLOSE; discs label-side up</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>1/ALL DISCS button</td><td>Selects 1-disc or all-discs play mode (position per session: <span class="nd">not documented</span> as a standing setting)</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Disc selection</td><td>Number buttons select discs directly; the dial (press DIRECT SEARCH first on VIDEO CDs) scrubs. EASY PLAY slot plays one disc immediately without opening the carousel.</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Disc Explorer / Disc Browser (p. 32)</td><td>On-screen database — file discs into folders, sort, search by disc/title/chapter/track</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>FLIP (p. 25)</td><td>Plays side B of dual-side DVDs (the “Disc Flip Mechanism” on the badge). Does nothing on a disc with no side B.</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Resume Play (p. 27)</td><td>Resumes from the point where you stopped the disc</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Screen saver / Auto Power Off</td><td>Screen saver after 15 minutes in pause/stop (or 15 minutes of CD playback); press play to clear. Auto Power Off after 30 minutes with no disc playing (settable in CUSTOM SETUP, p. 70).</td><td>Master Blueprint §2.1</td></tr>
+                    </table>
+                </div>
+                <h4 class="text-cadCyan text-[11px] font-bold uppercase tracking-widest mt-4 mb-2">Setup Menu / Rear Panel</h4>
+                <div style="overflow-x:auto">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>AUDIO SETUP (p. 74)</td><td>Set sound to <strong>STEREO</strong> when playing DTS sound tracks on a CD. <span class="text-cadYellow">Warning from the manual: DTS-encoded CDs output loud noise from the analog stereo jacks and can damage ears/speakers</span> — do not play DTS CDs through the analog outputs without a DTS decoder in the path.</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Digital output (TOSLINK)</td><td>→ ZD3 optical input (preferred path)</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>AUDIO IN + MEGA CONTROL (rear)</td><td>Not in use — chaining inputs for a second Sony changer; nothing is chained</td><td>Master Blueprint §2.1</td></tr>
+                        <tr><td>Other rear-panel settings</td><td><span class="nd">not documented</span></td><td>No source states them</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Turntable -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Angel's Horn Turntable (HT-002 / HP-H002BT-BK) — Vinyl</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">33⅓ / 45 RPM. Cartridge: Audio-Technica AT3600L (stock), 3.0–4.0 g tracking force, 3.5 g standard — the known-good baseline. Cartridge decision still open: AT3600L at 3.5 g vs AT-VM95E swap at 2.0 g; no decision recorded. Do not swap cartridges mid-calibration.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Phono / LINE switch</td><td><span class="text-cadYellow">OPEN QUESTION — sources conflict, do not guess.</span> Rev O / Bible: turntable's internal preamp permanently bypassed, feeding the ZP3 as raw MM phono (RIAA inside the ZP3). Christmas Rig: switch = <strong>LINE</strong>, Bluetooth OFF (internal preamp ON, feeding a line-level ZP3 input). These cannot both be right for the same turntable — check the switch on the turntable and which ZP3 input it feeds. Never both: RIAA applied twice is the failure mode to avoid.</td><td>Master Blueprint §2.2 / §8.8</td></tr>
+                        <tr><td>Bluetooth</td><td>OFF (vinyl-night setting)</td><td>Master Blueprint §2.2 (Christmas Rig)</td></tr>
+                        <tr><td>Speed selector</td><td>33⅓ / 45 RPM per record — no standing position documented</td><td>Master Blueprint §2.2</td></tr>
+                        <tr><td>Tracking force</td><td>3.5 g standard (AT3600L, range 3.0–4.0 g)</td><td>Master Blueprint §2.2</td></tr>
+                        <tr><td>Rear-panel controls</td><td><span class="nd">not documented</span> beyond the phono/LINE switch question above</td><td>No source states them</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest">Power / Gain Sequence — Bedroom (Master Blueprint §6.2)</h3>
+                <p class="text-cadWhite font-mono text-[11px] leading-relaxed mt-2">Power-up: laptop first → AudioBox (USB-powered, comes up with the laptop) → <strong>Crown LAST</strong>. Power-down reverse: Crown first off. AudioBox: Mixer fully to Playback, sample rate set, buffer 512–1024, phantom OFF, Main knob at minimum to start. Crown: Stereo, sensitivity 0.775 V to start, level controls low. Bring level up with the Main knob first, Crown levels second. At your loudest normal listening level the Crown's IOC indicators stay green — yellow = back off immediately.</p>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SYSTEM 3: CHRISTMAS / BOSE 10.2 RIG -->
+        <!-- ============================================================ -->
+        <section id="sys-christmas" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
+            <div class="border-b border-cadCyanDim pb-4">
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm">SYSTEM 3 · SEASONAL · LIVING ROOM</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Christmas Rig — Bose 10.2 II + MartinLogan Dynamo</h2>
+                <p class="text-cadCyanDim text-[10px] sm:text-xs mt-1 font-mono max-w-3xl">Source: Christmas Tree Season Rig Rev A (Bose 10.2 II + Dynamo). Seasonal substitution rig while the 901s are mothballed. <span class="text-cadYellow">The big doctrine change: the 10.2 Series II requires NO corrective EQ</span> — it is a conventional Direct/Reflecting design with its own integral 8″ woofer and runs directly off a normal amp. The 901 curve must NOT ride on these speakers, and the Bose Series I EQ stays off-line. Lean chain wins: the fewest boxes touching the signal.</p>
+            </div>
+
+            <div>
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest mb-3">Chain Diagram</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2">SOURCES → ZP3 INPUTS</p>
+                <div class="chain-flow">
+                    <div class="chain-box">Mac mini<small>USB</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Fosi ZD3<small>DAC</small></div>
+                    <div class="chain-arrow">──RCA──▶</div>
+                    <div class="chain-box">ZP3 Input 1</div>
+                </div>
+                <div class="chain-flow mt-2">
+                    <div class="chain-box">Angels Horn HT-002<small>Switch = LINE · BT off</small></div>
+                    <div class="chain-arrow">──RCA──▶</div>
+                    <div class="chain-box">ZP3 Input 2</div>
+                </div>
+                <div class="chain-flow mt-2">
+                    <div class="chain-box">Sony DVP-CX860D<small>CD Changer</small></div>
+                    <div class="chain-arrow">──RCA──▶</div>
+                    <div class="chain-box">ZP3 Input 3</div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2 mt-5">MAIN CHAIN</p>
+                <div class="chain-flow">
+                    <div class="chain-box">Fosi ZP3 Pre-Out<small>Master Volume</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">dbx 1066<small>PeakStop-Only Protection</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">BDS PP-31<small>Watchdog · Passthrough</small></div>
+                    <div class="chain-arrow">──RCA→TRS/XLR──▶</div>
+                    <div class="chain-box">Phonic MAX 1500<small>Stereo · Never Bridge</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Bose 10.2 Series II<small>L / R</small></div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2 mt-5">SUB CHAIN (parallel branch, split at the ZP3 output)</p>
+                <div class="chain-flow">
+                    <div class="chain-box">ZP3 Pre-Out<small>Y-Splitter Pair</small></div>
+                    <div class="chain-arrow">──Branch B──▶</div>
+                    <div class="chain-box">MartinLogan Dynamo<small>Stereo Line-Level L/R In · NOT LFE</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">10″ Driver<small>200 W Internal Amp</small></div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">The Y-splitter feeds ONE output into TWO high-impedance inputs — electrically legal (the “no Y-cable” rule bans summing two outputs into one input, not splitting one output). The Dynamo's line-level input impedance is 20,000 Ω — it loads the ZP3 negligibly. dbx 120 and BBE 882i are physically OUT of the chain this season. Seasonal gremlin rule: Christmas tree light strings go on a COMPLETELY different outlet/strip from all audio gear — if hum appears mid-December, unplug the tree lights FIRST.</p>
+            </div>
+
+            <!-- Mac mini software -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Mac mini / Software (§5.1)</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>ParaEQ</td><td><strong>DISABLED or preset = “Flat”</strong> — the single most important software setting this season. The 901 curve's +18 dB low shelf would be torture on the 10.2's woofers, and the Dynamo would duplicate it all.</td><td>Christmas Rig §1 / §5.1</td></tr>
+                        <tr><td>System Settings → Sound → Output</td><td>Fosi ZD3 (not BlackHole — retire the virtual driver entirely)</td><td>Christmas Rig §5.1</td></tr>
+                        <tr><td>Spotify normalization</td><td>Off during calibration; taste thereafter</td><td>Christmas Rig §5.1</td></tr>
+                        <tr><td>System volume</td><td>~70% fixed reference, doctrine unchanged</td><td>Christmas Rig §5.1</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ZD3/ZP3 christmas -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Fosi ZD3 / ZP3 (§5.2)</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>ZD3 output</td><td>Default output level, no DSP (as documented for this rig in Christmas Rig §5.2)</td><td>Christmas Rig §5.2</td></tr>
+                        <tr><td>ZD3 digital filter</td><td>None — no digital-filter menu exists on the ZD3 (see System 1 correction)</td><td>Master Blueprint §3.1 / §8.12</td></tr>
+                        <tr><td>ZP3 volume</td><td>Master volume — ~70% for calibration, then daily riding position</td><td>Christmas Rig §5.2</td></tr>
+                        <tr><td>ZP3 tone / balance / defeat</td><td>All centered / defeated</td><td>Christmas Rig §5.2</td></tr>
+                        <tr><td>ZP3 source select</td><td>Input 1 / 2 / 3 per the wiring order above</td><td>Christmas Rig §3 / §5.2</td></tr>
+                        <tr><td>ZP3 bottom/rear switches (this rig)</td><td><span class="nd">not documented</span> separately for this rig beyond “tone/balance/defeat: all centered/defeated” above</td><td>Christmas Rig §5.2 states no more</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 1066 christmas -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">dbx 1066 — “PeakStop-Only” (§5.3)</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Tonight's bench-verified config, adjusted for these speakers. The unit stays in the chain as the protection stage: the 10.2s are capped at 180 W and the Phonic can likely exceed that into 8Ω on peaks.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Compressor Threshold</td><td>Max (effectively OFF) — the compressor over-grabbed LF-weighted program; conventional speakers get even less benefit</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>Ratio</td><td>6:1 (inert while threshold is maxed) — documented, harmless</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>Attack / Release</td><td>Slowest available (inert) — documented, harmless</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>PeakStop limiter threshold</td><td><strong>+8 dBu, both channels</strong> — primary protection. Re-verify at calibrated max volume because the gain structure changed.</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>Stereo Couple</td><td>IN — both channels defend as one</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>OverEasy / Auto / Contour</td><td>Labeled positions from Rev A.2, inert with the compressor off — photograph anyway. (Exact positions: <span class="nd">not documented</span> in the Christmas Rig text beyond this note.)</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>Gate threshold</td><td>OFF, both channels — always</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>Bypass</td><td>OUT (unit processes/passes signal)</td><td>Christmas Rig §5.3</td></tr>
+                        <tr><td>Output Gain</td><td><span class="nd">not documented</span> for this rig</td><td>Christmas Rig §5.3 does not state it</td></tr>
+                        <tr><td>Rear panel</td><td><span class="nd">not documented</span> for this rig</td><td>No source states rear positions for this rig</td></tr>
+                    </table>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Do not mix PeakStop configs across rigs (Master Blueprint §8.17): +6 dBu (Bible, archived context), OFF/+24 (901 Config A), +8 dBu (this rig) are three different configs for three different rigs.</p>
+            </div>
+
+            <!-- PP-31 -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">BDS PP-31 — Spectrum Analyzer / Watchdog (§5.4)</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Power / signal path</td><td>Powered, in-line, lossless passthrough, bars live. It shows the signal the Phonic eats INCLUDING the sub's parallel feed region.</td><td>Christmas Rig §5.4</td></tr>
+                        <tr><td>Other controls</td><td><span class="nd">not documented</span> — no manual for the PP-31 was found (manuals database: not-found)</td><td>Christmas Rig §5.4 / Master Blueprint §9.2</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Phonic christmas -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Phonic MAX 1500 (§5.5)</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Mode (rear)</td><td><strong>Stereo — NEVER bridge</strong> (180 W-rated speakers make this more urgent, not less)</td><td>Christmas Rig §5.5</td></tr>
+                        <tr><td>Channel attenuators (front)</td><td>Recalibrate from scratch for this rig — do NOT carry over the 901 calibration; the 10.2s' sensitivity and the sub's parallel load change the arithmetic. Procedure: ZP3 to 70%, play your loudest reference track, bring both attenuators up slowly, matched, to your honest-maximum listening level. Photo, tape-mark, done.</td><td>Christmas Rig §5.5 / §6.1</td></tr>
+                        <tr><td>Rear filters</td><td>Whatever was verified in the 901 config — if an HPF exists, it's less critical here since the Dynamo takes deep bass duty, but full bandwidth remains the clean default</td><td>Christmas Rig §5.5</td></tr>
+                        <tr><td>Limiter switch (this rig)</td><td><span class="nd">not documented</span> for this rig (protection duty here belongs to the 1066's PeakStop at +8 dBu)</td><td>Christmas Rig §5.5 does not state it</td></tr>
+                    </table>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Power ceiling warning (flagged in the source as engineering inference, not gospel): the Phonic into 8Ω can likely exceed the 10.2's 180 W rating on peaks. At calibrated max volume: GR meters dark, PeakStop winking only on extreme hits, Phonic clip LEDs never lit.</p>
+            </div>
+
+            <!-- Dynamo -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">MartinLogan Dynamo (2004) — Subwoofer (§5.6)</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">10″ aluminum cone, 200 W RMS internal amp, 25–120 Hz ±3 dB. Controls are on the bottom/backplate depending on front- vs down-firing orientation. <strong>Never amp-driven — line-level only</strong> in the documented configuration.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Connection</td><td>Stereo line-level L/R inputs (branch B of the Y-splitter) — these inputs engage the internal low-pass filter. NOT the LFE input (LFE expects external bass management this rig doesn't have).</td><td>Christmas Rig §3 / §5.6</td></tr>
+                        <tr><td>Low-Pass</td><td>~70 Hz to start (variable range 30–80 Hz; MartinLogan's own manual recommends 70 Hz as the starting point). Seam test 60–100 Hz: thick/boomy → lower toward 60 Hz; thin/withdrawn → raise toward 80 Hz.</td><td>Christmas Rig §5.6 / §6.3</td></tr>
+                        <tr><td>Level</td><td>Start at 9 o'clock (low), walk up during calibration. Correct blend: you notice the sub when it's ON, not when it plays. If you can localize the bass as “coming from the corner box,” the level or the low-pass is too high — walk it back down 10%.</td><td>Christmas Rig §5.6 / §6.2</td></tr>
+                        <tr><td>Phase (variable)</td><td>0° to start, then A/B flip: whichever position yields MORE bass at the listening couch is correct. If the difference is inaudible, ML's manual says leave it at 0°.</td><td>Christmas Rig §5.6 / §6.4</td></tr>
+                        <tr><td>Power mode</td><td>Auto — sleeps between sessions, wakes on signal</td><td>Christmas Rig §5.6</td></tr>
+                        <tr><td>Orientation</td><td>Front- or down-firing per room — down-firing = gentler, less placement-critical; front-firing = more impact. Taste call.</td><td>Christmas Rig §5.6</td></tr>
+                        <tr><td>Speaker-level inputs</td><td>Exist on the backplate per the spec sheet, but the documented configuration is line-level only — <span class="nd">not documented</span> as in use</td><td>Christmas Rig §2 / Master Blueprint §5.2</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 10.2 speakers -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Bose 10.2 Series II — Speakers</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">8Ω, 10–180 W rated; dual 2″ tweeters + 8″ midrange + 8″ integral woofer. The 180 W rating is a Bose-spec'd hard ceiling, not a suggestion.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Item</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>On-speaker controls</td><td>None — there are no controls on the speakers. No corrective EQ, ever.</td><td>Master Blueprint §5.1</td></tr>
+                        <tr><td>Placement</td><td>Flanking the tree / listening position, at least 6–12″ from side walls where the room allows; light toe-in toward the couch. Left and right cabinets are distinct (Part 1 / Part 2) — swapping them defeats the Direct/Reflecting design. At least 3″ from the wall behind per the Owner's Guide. Keep gifts/boxes away from the driver arrays.</td><td>Christmas Rig §4 / Master Blueprint §5.1</td></tr>
+                        <tr><td>Wiring</td><td>18 AWG to 30 ft, 16 AWG to 45 ft, 14 AWG to 70 ft; strip ~½″; ribbed/striped/copper = positive (+, red), plain/silver = negative (−, black). Keep wire lengths roughly equal. Phase test: reverse +/− on one speaker if deep bass is weak.</td><td>Master Blueprint §5.1 (Owner's Guide §III)</td></tr>
+                        <tr><td>Protection</td><td>Built-in internal overload circuit; optional 2 A fast-blow AGC fuse in a holder on the + wire (fuse kit Part No. 108938.2). Caution: Acoustimass technology reduces audible distortion, so overdriving may not sound distorted — exercise caution at high volume.</td><td>Master Blueprint §5.1 (Owner's Guide §IV)</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest">Seasonal Operations (Christmas Rig §7)</h3>
+                <p class="text-cadWhite font-mono text-[11px] leading-relaxed mt-2">Power sequence: sources + rack on first, Phonic last; shutdown reversed. The Dynamo on Auto handles itself. Vinyl night: HT-002 switch = LINE, Bluetooth off — and the dbx 120 STAYS OUT (the Dynamo does the subharmonic work with actual headroom). Movie-night option: re-patch the 120 (ZP3 → 120, bypassed by default → 1066 → BBE, process off default → PP-31 → Phonic), OPERATE mode at 40 Hz, boost ~4, and knock the Dynamo Level DOWN — never stack synth + sub. Hum protocol, December edition: tree lights OFF first, then check Y-splitter junctions, then the RCA-to-TRS adapter at the Phonic — in that order.</p>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- SYSTEM 4: SPOTIFY STREAMING VARIANT -->
+        <!-- ============================================================ -->
+        <section id="sys-streaming" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
+            <div class="border-b border-cadCyanDim pb-4">
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow uppercase tracking-widest rounded-sm">SYSTEM 4 · SEPARATE CHAIN · STREAMING VARIANT</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Spotify Streaming — Companion Chain</h2>
+                <p class="text-cadCyanDim text-[10px] sm:text-xs mt-1 font-mono max-w-3xl">Source: Slam Stack Spotify Streaming Blueprint. This is a SEPARATE chain document from the CD + vinyl master blueprint — use it when Spotify comes back; the master blueprint stays primary. Almost nothing in the rack changes: every per-device setting (ZD3, ZP3, Aphex 104, dbx 1066, 901 EQ, Phonic, AudioBox, Crown) is identical to the master blueprint and cross-referenced, not repeated. Only the source moves.</p>
+            </div>
+
+            <div>
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest mb-3">Chain Diagrams</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2">LIVING ROOM (STREAMING)</p>
+                <div class="chain-flow">
+                    <div class="chain-box">Mac mini<small>Spotify Desktop App</small></div>
+                    <div class="chain-arrow">──USB──▶</div>
+                    <div class="chain-box">Fosi ZD3<small>USB Input — not Optical</small></div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Fosi ZP3</div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Aphex 104</div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">dbx 1066</div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">901 EQ</div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Phonic MAX 1500</div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Bose 901 Series I</div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mb-2 mt-5">BEDROOM (STREAMING)</p>
+                <div class="chain-flow">
+                    <div class="chain-box">Alienware Laptop<small>Spotify Desktop App</small></div>
+                    <div class="chain-arrow">──USB──▶</div>
+                    <div class="chain-box">AudioBox USB 96<small>Mixer Fully to Playback · Main = Volume</small></div>
+                    <div class="chain-arrow">──TRS──▶</div>
+                    <div class="chain-box">Crown PT-3</div>
+                    <div class="chain-arrow">──▶</div>
+                    <div class="chain-box">Cerwin-Vega DX-9</div>
+                </div>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-3">Differences that matter: ZD3 source input is USB instead of Optical (confirm the OLED reads USB + sample rate before judging the sound); no vinyl path while streaming; the signal is lossy or lossless-compressed, not CD-PCM (Very High = 320 kbps; Lossless = FLAC up to 24-bit/44.1 kHz); normalization is a dynamics processor sitting in front of the whole chain — see the app table.</p>
+            </div>
+
+            <!-- Spotify app -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Spotify App Settings — Desktop App Only</h3>
+                <p class="text-cadCyanDim text-[10px] font-mono mt-1">Use the desktop app, NOT the web player — the web player has no quality picker and no EQ.</p>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Setting</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>Streaming quality</td><td><strong>Very High (320 kbps)</strong> — or <strong>Lossless</strong> if your Premium tier and market support it (FLAC up to 24-bit/44.1 kHz, desktop app 1.2.67+)</td><td>Streaming Blueprint §2</td></tr>
+                        <tr><td>Download quality</td><td>Very High (same as streaming)</td><td>Streaming Blueprint §2</td></tr>
+                        <tr><td>Normalize Volume</td><td><strong>OFF during calibration; Quiet afterwards if you want it.</strong> For critical listening, leave it off. Do not enable both Spotify normalization AND 1066 Config B — one dynamics stage at a time.</td><td>Streaming Blueprint §2 / §6</td></tr>
+                        <tr><td>Volume level (if Normalize is on)</td><td>Quiet — preserves the most dynamic range of Loud / Normal / Quiet</td><td>Streaming Blueprint §2</td></tr>
+                        <tr><td>Data Saver</td><td><strong>OFF</strong> — it overrides your quality settings and forces lower bitrates</td><td>Streaming Blueprint §2</td></tr>
+                        <tr><td>Desktop EQ (Settings → Playback)</td><td>Flat / off — do not stack an app EQ curve on top of the 901 hardware EQ curve</td><td>Streaming Blueprint §2</td></tr>
+                        <tr><td>Crossfade / Gapless</td><td>Crossfade OFF; Gapless ON — crossfade breaks gapless albums and masks natural decay</td><td>Streaming Blueprint §2</td></tr>
+                        <tr><td>In-app volume</td><td>Maximum — control the level at the ZP3 (living room) or the AudioBox Main knob (bedroom)</td><td>Streaming Blueprint §2</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mac mini streaming -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Mac mini — Streaming Settings</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Control</th><th>Setting</th><th>Source note</th></tr>
+                        <tr><td>System Settings → Sound → Output</td><td>Fosi ZD3. Retire the BlackHole virtual driver entirely — it was the old streaming workaround and is no longer in the path.</td><td>Streaming Blueprint §3</td></tr>
+                        <tr><td>System volume</td><td>~70% fixed reference</td><td>Streaming Blueprint §3</td></tr>
+                        <tr><td>ParaEQ</td><td>DISABLED or Flat — no software EQ stacked on the 901 hardware EQ</td><td>Streaming Blueprint §3</td></tr>
+                        <tr><td>Other audio apps</td><td>Spotify is the only audio app running — close browser tabs with audio and other players so nothing else grabs the ZD3</td><td>Streaming Blueprint §3</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Living room streaming cross-refs -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Living Room — Streaming (no per-device changes)</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Device</th><th>Streaming state</th><th>Source note</th></tr>
+                        <tr><td>Fosi ZD3</td><td>Bypass ON (fixed 0 dB), input <strong>USB</strong>. OLED should read USB + the current sample rate.</td><td>Streaming Blueprint §4 (master §3.1)</td></tr>
+                        <tr><td>Fosi ZP3</td><td>ZD3 input, tone bypass engaged, HPF full range, balance center, volume = master volume. Note: the per-input volume memory is shared between CD and streaming sessions on the same physical input.</td><td>Streaming Blueprint §4 (master §3.2)</td></tr>
+                        <tr><td>Aphex 104</td><td>Unchanged — rear −10 dBV, gentle settings, Drive LED flickering on bass peaks only. Do NOT raise Drive/Mix to “make up” for lossy compression; the gentle settings are the ceiling for every source.</td><td>Streaming Blueprint §4 / §6 (master §3.3)</td></tr>
+                        <tr><td>dbx 1066</td><td>Unchanged — Config A or Config B per your decision; the config does not change for streaming. Config A is the safer streaming choice if normalization is on (two compressors in series is one too many).</td><td>Streaming Blueprint §4 (master §3.4)</td></tr>
+                        <tr><td>Bose 901 EQ</td><td>Unchanged — power ON, tape-monitor SOURCE, Below-40 NORMAL, treble-contour NORMAL, rotary on the black dot</td><td>Streaming Blueprint §4 (master §3.5)</td></tr>
+                        <tr><td>Phonic MAX 1500</td><td>Unchanged — STEREO, limiter OFF for critical listening, gains at the calibrated positions, PEAK LEDs never lit</td><td>Streaming Blueprint §4 (master §3.6)</td></tr>
+                        <tr><td>Gain staging</td><td>Identical to the CD procedure. Spotify tracks vary in loudness more than CD tracks — if the variation bothers you, turn Normalize ON at Quiet rather than chasing per-track loudness with the master volume.</td><td>Streaming Blueprint §4</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bedroom streaming -->
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadWhite text-sm font-bold uppercase tracking-widest">Bedroom — Streaming</h3>
+                <div style="overflow-x:auto" class="mt-3">
+                    <table class="cfg-table">
+                        <tr><th>Device</th><th>Streaming state</th><th>Source note</th></tr>
+                        <tr><td>Alienware laptop</td><td>Spotify desktop app; AudioBox USB 96 selected as the output device; laptop on AC power during sessions</td><td>Streaming Blueprint §5</td></tr>
+                        <tr><td>AudioBox USB 96</td><td>Mixer knob fully to Playback; Main knob = master volume; phantom OFF. <strong>Sample rate: 44.1 kHz</strong> — Spotify Lossless tops out at 44.1 kHz, so 44.1 kHz avoids resampling the stream. Buffer 512–1024 samples; raise it if you hear pops/clicks.</td><td>Streaming Blueprint §5 (master §4.2)</td></tr>
+                        <tr><td>Crown PT-3</td><td>Unchanged — Stereo, sensitivity per the bedroom procedure (0.775 V factory; 1.4 V the conservative choice), IOC green at listening level, yellow = back off. A loud normalized stream at full Main-knob travel is still 760 W clean into the DX-9s.</td><td>Streaming Blueprint §5 (master §4.3)</td></tr>
+                        <tr><td>DX-9s</td><td>Unchanged — factory crossovers until the towers are built</td><td>Streaming Blueprint §5 (master §4.4)</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadCyan text-xs font-bold uppercase tracking-widest">Switching Back to CD / Vinyl (Streaming Blueprint §7)</h3>
+                <p class="text-cadWhite font-mono text-[11px] leading-relaxed mt-2">1. Spotify app: nothing to undo — the app settings are set-and-forget. 2. ZD3: switch input from USB back to Optical (CX860D). 3. ZP3: input stays on the ZD3 input for CD; for vinyl, switch to the turntable input per the resolved phono path (still an open question — System 2). 4. Check the ZP3 volume — per-input volume memory is shared across sources on the same input. 5. The master blueprint is the governing document again from this point.</p>
+            </div>
+        </section>
+
+        <footer class="text-center text-cadCyanDim text-[10px] font-mono pb-6">
+            <p>SIGNAL CHAINS · LE-GUSTA-DOPPELTRON · NTLGNTBNG</p>
+            <p class="mt-2">Compiled only from the owner's blueprint documents. Anything a source doesn't state is printed as “not documented” — no plausible values were filled in.</p>
+        </footer>
+
+    </main>
+</body>
+</html>

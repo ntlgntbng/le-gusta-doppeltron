@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX-9 CROSSOVER TOWER BUILDER | NTLGNTBNG</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#000f1f',
+                        cadNavy: '#001b36',
+                        cadNavyDark: '#000f1f',
+                        cadCyan: '#00e5ff',
+                        cadCyanDim: '#007a8c',
+                        cadWhite: '#e0f7fa',
+                        cadYellow: '#ffeb3b',
+                    },
+                    fontFamily: {
+                        sans: ['JetBrains Mono', 'monospace'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+    <!-- KaTeX for Typeset Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        body {
+            background-color: #000f1f;
+            color: #e0f7fa;
+            margin: 0; padding: 0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #000f1f; border-left: 1px solid #007a8c; }
+        ::-webkit-scrollbar-thumb { background: #00e5ff; }
+
+        .studio-panel, .cad-panel {
+            background: rgba(0, 27, 54, 0.85);
+            border: 1px solid #007a8c;
+            backdrop-filter: blur(8px);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .studio-panel:hover, .cad-panel:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .studio-panel::before, .studio-panel::after,
+        .cad-panel::before, .cad-panel::after {
+            content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none;
+        }
+        .studio-panel::before, .cad-panel::before { top: -1px; left: -1px; border-top: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
+        .studio-panel::after, .cad-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+
+        .cad-subpanel {
+            background: rgba(0, 15, 31, 0.9);
+            border: 1px solid #007a8c;
+            position: relative;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .cad-subpanel:hover {
+             background: rgba(0, 27, 54, 0.95);
+        }
+
+        .cad-btn {
+            background: transparent; border: 1px solid #007a8c; color: #00e5ff;
+            text-transform: uppercase; font-size: 11px; padding: 6px 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 1px; font-weight: bold;
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .cad-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .cad-btn:hover::after { left: 100%; }
+        .cad-btn:hover { background: rgba(0, 229, 255, 0.15); border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        .cad-btn.active { background: #00e5ff; color: #000f1f; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+
+        .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+        .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+        .ascii-glow-cyan { color: #00e5ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.9); }
+        .ascii-glow-yellow { color: #ffeb3b; text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
+
+        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 235, 59, 1); } }
+        .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
+
+        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px #00e5ff) brightness(1.5); transform: scale(1.05); transform-origin: center; }
+
+        .svg-wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s ease; cursor: pointer; }
+        .svg-wire:hover, .wire-active { stroke-width: 8 !important; filter: drop-shadow(0 0 16px currentColor) !important; opacity: 1 !important; }
+        .wire-dimmed { opacity: 0.15 !important; filter: grayscale(100%); }
+
+        @keyframes signalPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+        .wire-pulse { stroke-dasharray: 8 6; animation: signalPulse 1.0s linear infinite; }
+
+        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        .canvas-scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
+        }
+
+        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; transition: all 0.2s;}
+        .led-pulse { animation: ledPulse 1.5s ease-in-out infinite alternate; }
+        @keyframes ledPulse { 0% { opacity: 0.5; box-shadow: 0 0 4px currentColor; } 100% { opacity: 1; box-shadow: 0 0 12px currentColor; } }
+
+        input[type=range].eq-slider {
+            -webkit-appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
+            width: 20px; height: 110px; background: #000f1f; border-radius: 2px; border: 1px solid #007a8c; cursor: pointer;
+            box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.1);
+        }
+        input[type=range].eq-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 20px; height: 6px; background: #00e5ff; cursor: ns-resize; border-radius: 1px;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+        }
+
+        input[type=number] { box-shadow: inset 0 0 8px rgba(0,229,255,0.1); }
+
+        .formula-card { position: relative; overflow: hidden;
+            background: rgba(0, 15, 31, 0.8); border: 1px solid #007a8c;
+            border-radius: 6px; padding: 20px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
+        .formula-card:hover::before { left: 150%; }
+        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 229, 255, 0.1); border-color: #00e5ff; }
+
+        .checklist-cb {
+            appearance: none; width: 16px; height: 16px; border: 1px solid #007a8c; border-radius: 3px;
+            background: #000f1f; cursor: pointer; position: relative; display: inline-block;
+            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(0,229,255,0.2);
+        }
+        .checklist-cb:checked { background: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+        .checklist-cb:checked::after {
+            content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #000f1f; font-size: 12px; font-weight: bold;
+        }
+        .checklist-cb:checked + label { color: #00e5ff; text-decoration: line-through; opacity: 0.7; }
+
+        .tooltip {
+            position: absolute; background: rgba(0, 15, 31, 0.95); border: 1px solid #00e5ff;
+            color: #e0f7fa; padding: 8px 12px; font-size: 10px; border-radius: 4px;
+            pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); white-space: pre-wrap; max-width: 250px;
+        }
+
+        .bom-link { cursor: pointer; color: #e0f7fa; text-decoration: underline; text-decoration-style: dashed; text-decoration-color: #00e5ff; text-underline-offset: 4px; transition: all 0.2s; }
+        .bom-link:hover { color: #ffeb3b; text-decoration-color: #ffeb3b; text-shadow: 0 0 8px rgba(255,235,59,0.6); }
+
+        .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hack-card:hover { transform: translateY(-3px); border-color: #00e5ff; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2); }
+
+        /* Page-specific: warning panels + table wrapping (mobile-safe) */
+        .warn-panel {
+            background: rgba(60, 30, 0, 0.55);
+            border: 2px solid #ffeb3b;
+            box-shadow: 0 0 24px rgba(255, 235, 59, 0.18);
+            position: relative;
+        }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-wrap table { width: 100%; border-collapse: collapse; }
+        .table-wrap th, .table-wrap td { word-break: break-word; vertical-align: top; }
+        svg.schematic { width: 100%; height: auto; display: block; }
+        select, input[type=number] { max-width: 100%; }
+
+        /* Mobile layout fixes */
+        @media (max-width: 640px) {
+            .cad-btn {
+                padding: 5px 10px;
+                font-size: 10px;
+                letter-spacing: 0.5px;
+            }
+            header { padding: 12px 8px; }
+            .studio-panel, .cad-panel { padding: 16px !important; }
+            .ascii-art { font-size: 5.5px !important; }
+            #nav-menu { gap: 6px; }
+            main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- TOP BAR -->
+    <header class="bg-cadNavyDark/95 backdrop-blur-xl border-b border-cadCyan sticky top-0 z-50 p-4 shrink-0 shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+            <div class="ascii-art ascii-glow-cyan text-[7px] sm:text-[9px] leading-tight overflow-x-auto max-w-full pb-1">DX-9 CROSSOVER TOWER BUILDER — SLAM-STACK REV O GOVERNS</div>
+            <nav id="nav-menu" class="flex flex-wrap justify-center gap-2">
+                <a class="cad-btn" href="index.html">Home</a>
+                <a class="cad-btn active" href="crossover-builder.html">Crossover Builder</a>
+                <a class="cad-btn" href="bose-901-eq.html">Bose 901 EQ</a>
+                <a class="cad-btn" href="bose-301.html">Bose 301</a>
+                <a class="cad-btn" href="signal-chains.html">Signal Chains</a>
+                <a class="cad-btn" href="telemetry.html">Telemetry</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+        <!-- HERO -->
+        <section id="top" class="scroll-mt-32 cad-panel p-6 sm:p-8">
+            <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm inline-block mb-3">Cerwin-Vega DX-9 · External Crossover Towers · Owner: ntlgntbng</span>
+            <h1 class="text-2xl sm:text-4xl font-black uppercase tracking-widest text-cadWhite text-shadow-sm title-pulse">Interactive Crossover Tower Builder</h1>
+            <p class="mt-4 text-sm leading-relaxed text-cadWhite/90">Build, calculate and assemble the Slam-Stack external crossover towers from scratch — per-driver networks, Tier 3 star hub, WS28 cabinet plates, Klixon midrange breaker and fused tweeter leg. <strong class="text-cadYellow">Rev O governs this build.</strong> Authority order: (1) physical as-built towers + in-system measurements, (2) Rev O, (3) legacy manuals, (4) website data — manifest only.</p>
+            <p class="mt-3 text-sm leading-relaxed text-cadWhite/90">Factory reference: DX-9 crossovers <strong>250 Hz / 5,000 Hz</strong>, 12 dB/octave, 400 W cont., 101 dB/W/m, 4 Ω system. Stock parts: caps 100 µF / 30 µF (mid) / 7+2 = 9.0 µF, inductors 2.4 mH / 0.60 mH, self-resetting tweeter protection.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+                <a class="cad-btn" href="#builder">1 · Builder</a>
+                <a class="cad-btn" href="#assembly">2 · Assembly Steps</a>
+                <a class="cad-btn" href="#wiring">3 · Wiring Diagram</a>
+                <a class="cad-btn" href="#unresolved">4 · Unresolved Items</a>
+                <a class="cad-btn" href="#qa">5 · QA Checklist</a>
+            </div>
+        </section>
+
+        <!-- UNRESOLVED — PROMINENT, UP TOP -->
+        <section id="unresolved" class="scroll-mt-32 space-y-4">
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadYellow">⚠ Unresolved Items — Read Before You Build</h2>
+            <p class="text-sm text-cadWhite/90">Nothing in this section is settled fact. Each item stays flagged on the diagrams and in the steps until the physical as-built check named here closes it.</p>
+
+            <div class="warn-panel p-5 sm:p-6">
+                <h3 class="font-black uppercase tracking-widest text-cadYellow">OPEN (a) — Tweeter Fuse: Type &amp; Rating — Owner Has NOT Decided</h3>
+                <p class="mt-2 text-sm leading-relaxed">Rev O / Bible specify a <strong>1.25 A</strong> fuse in the Pin 7 → tweeter (−) leg and call it “ABC-1.25-R slow-blow.” <strong>Verified problem:</strong> Eaton’s ABC family is <strong>FAST-acting</strong> — no ABC slow-blow exists. The true slow-blow ceramic equivalent is <strong>MDA-1-1/4-R</strong> (recommended if slow-blow is the intent). The factory plate figure is <strong>2.5 A slow-blow</strong> (standing interim on record), the re-audit used a <strong>3 A fast-blow BK/ABC-3-R</strong>, and one unverified variant pairs that 3 A fast-blow with the Klixon on the mid. <strong>Do not present any one of these as the answer.</strong> Fuse power at the real HF7 impedance: ≈10.6 W (Re 6.8 Ω) / 12.5 W (8 Ω) for a 1.25 A device. Settles by: pulling the installed fuse, reading its end caps, and the owner’s call.</p>
+            </div>
+
+            <div class="warn-panel p-5 sm:p-6">
+                <h3 class="font-black uppercase tracking-widest text-cadYellow">OPEN (b) — WS28 Pinout Conflict — Physical As-Built Is The Authority</h3>
+                <p class="mt-2 text-sm leading-relaxed">Four documented schemes disagree. <strong>Rev O + Bible (Scheme A, used provisionally on this page):</strong> 1 amp+, 2 amp−, 3 woofer+, 4 woofer−, 5 mid− (via Klixon), 6 mid+, 7 tweeter− (via fuse), 8 tweeter+. <strong>Re-audit:</strong> woofer lands on <strong>pins 7–8</strong>. <strong>Web app:</strong> woofer on <strong>pins 4–5</strong>, Pin 3 consumed by a protected feed, and <strong>no tweeter return pin exists at all</strong>. A Gemini-derived scheme matches A’s driver pairs but routes protection differently (unverified). <strong>Nothing gets powered until a DMM continuity map of the as-built plates exists</strong> — the measured map becomes the pinout of record.</p>
+            </div>
+
+            <div class="warn-panel p-5 sm:p-6">
+                <h3 class="font-black uppercase tracking-widest text-cadYellow">OPEN (c) — Mid Cap Bank: 38.56 µF vs 68.56 µF — Build To Neither Without The Census</h3>
+                <p class="mt-2 text-sm leading-relaxed">Base 7-cap bundle: 16 + 15 + 2.7 + 2.7 + 1.5 + 0.33 + 0.33 = <strong>38.56 µF</strong> (Rev O labels this “as-built”). Rev O + Bible assembly target adds a Solen PA-MKP-FC <strong>+30 µF → 68.56 µF</strong> (“gap closure” — Rev M records the rationale: closing a 546 Hz chest-register hole; rejected permanently: +18 µF and the 98.56 µF both-caps option). But Rev O lists installing/matching the 30 µF pair as a <strong>field confirmation still to perform</strong> — no file records whether it was ever installed. Settles by: opening each tower’s Tier 2, counting and reading every cap body, and measuring the bank (DST-210, one leg lifted). The two towers need not match. QA window for the 68.56 configuration: 65–72 µF.</p>
+            </div>
+
+            <div class="warn-panel p-5 sm:p-6">
+                <h3 class="font-black uppercase tracking-widest text-cadYellow">QUARANTINED (d) — The “Rev 3” Design Is A Different Speaker</h3>
+                <p class="mt-2 text-sm leading-relaxed">The Oct 16, 2026 “Rev 3” design (boards inside the cabinets) was <strong>quarantined Dec 5, 2026</strong>. Its component family is a different architecture and is <strong>intentionally not listed, not selectable, and not used anywhere on this page</strong>. If a part matching that family is found inside a tower, stop — that is a census finding, not a build value.</p>
+            </div>
+        </section>
+
+        <!-- DRIVERS + AS-BUILT PARTS -->
+        <section id="drivers" class="scroll-mt-32 cad-panel p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadCyan">Drivers &amp; Photo-Confirmed As-Built Parts</h2>
+            <div class="table-wrap mt-4">
+                <table class="text-xs sm:text-sm">
+                    <thead><tr class="text-cadCyan text-left border-b border-cadCyanDim">
+                        <th class="p-2">Driver</th><th class="p-2">Nominal</th><th class="p-2">DCR</th><th class="p-2">Notes</th>
+                    </tr></thead>
+                    <tbody>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2 font-bold">Woofer — DXW-15, 15″</td><td class="p-2">4 Ω</td><td class="p-2">3.3 Ω</td><td class="p-2">Documents also name it “152WR” — independent factory research says 152WR belongs to the D-9. <span class="text-cadYellow">OPEN: read the physical stamp.</span> QA window 3.1–3.8 Ω.</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2 font-bold">Midrange — DXM6, 6.5″ cone</td><td class="p-2">8 Ω</td><td class="p-2">4.8 Ω measured</td><td class="p-2">Rev O alone says “DXM7” (a model that exists nowhere else); Bible erratum E-18 corrected the name to DXM6. Bible log: Re 5.75 Ω. Owner’s pair to be metered. QA window 3.5–6.5 Ω.</td></tr>
+                        <tr><td class="p-2 font-bold">Tweeter — HF7, 360° radial horn</td><td class="p-2">8 Ω</td><td class="p-2">≈6.8 Ω</td><td class="p-2">Phenolic diaphragm, phase plug. The Bible’s “1″ soft dome, 6 Ω, Re 4.2 Ω” is wrong on all three counts. A genuine HF7 reads 6.8–6.9 Ω — top of the QA window is expected, not a fault.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="mt-6 font-black uppercase tracking-widest text-cadWhite">Photo-confirmed in the towers (owner photos, Dec 5, 2026)</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3 text-xs sm:text-sm">
+                <div class="cad-subpanel p-4"><strong class="text-cadCyan">Mundorf CFC16</strong><br>0.68 mH copper foil, DCR 0.29 Ω (Mundorf-confirmed) — midrange series coil, Tier 2.</div>
+                <div class="cad-subpanel p-4"><strong class="text-cadCyan">Solen 30 µF + 16 µF</strong><br>Present in the tower — the 68.56 µF configuration appears present. <span class="text-cadYellow">Census still required per tower (OPEN c).</span></div>
+                <div class="cad-subpanel p-4"><strong class="text-cadCyan">Mundorf BL100</strong><br>0.22 mH baked air core — tweeter shunt coil, Tier 2. DCR not stated in either governing document.</div>
+                <div class="cad-subpanel p-4"><strong class="text-cadCyan">Mundorf MCap 1.5 µF</strong><br>Part of both cap banks’ documented makeup (mid base bundle and tweeter bank 6.8 + 2.2 + 1.5 = 10.5 µF).</div>
+                <div class="cad-subpanel p-4"><strong class="text-cadCyan">Jantzen C-Coil toroid</strong><br>000-6085, 2.2 mH, 14 AWG — woofer series coil, Tier 1. <strong>Verified DCR 0.06 Ω</strong> (Jantzen’s own list; Rev O’s ~0.56 Ω and the Bible’s ~0.29 Ω are both wrong).</div>
+                <div class="cad-subpanel p-4"><strong class="text-cadCyan">Also documented</strong><br>Jantzen 000-1065 shunt coil 2.2 mH / DCR 0.840 Ω · Bevenbi MKPA-E 100 µF 400 V shunt · Vishay RER75F1R00R exactly 1.00 Ω, 1% (30 W heatsink-mounted / 10 W free-air).</div>
+            </div>
+            <p class="mt-4 text-xs text-cadWhite/80">As-built note: the physical towers land hub connections on <strong>ring terminals under the stud screws with yellow heat-shrink markers</strong>, where the documents specify wrap-only joints. Physical as-built wins — the steps below note both.</p>
+        </section>
+
+        <!-- INTERACTIVE BUILDER -->
+        <section id="builder" class="scroll-mt-32 cad-panel p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadCyan">1 · Interactive Builder</h2>
+            <p class="mt-3 text-sm leading-relaxed">Pick a documented design, edit the two crossover frequencies, and the textbook values recompute live — <strong>with the math shown</strong>. Two kinds of numbers live on this page and they are never mixed:</p>
+            <div class="grid sm:grid-cols-2 gap-3 mt-3 text-xs sm:text-sm">
+                <div class="cad-subpanel p-4 border-l-4" style="border-left-color:#00e5ff"><strong class="text-cadCyan">COMPUTED (textbook)</strong> — nominal-impedance formula output, recomputed in your browser. A starting point, not a measurement.</div>
+                <div class="cad-subpanel p-4 border-l-4" style="border-left-color:#ffeb3b"><strong class="text-cadYellow">AS-BUILT / DOCUMENTED</strong> — the values the selected design’s documents actually specify. Real drivers have rising, curving impedance, which is why documented values often differ from the textbook.</div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mt-6">
+                <label class="cad-subpanel p-4 block text-xs uppercase tracking-widest">Design
+                    <select id="designPicker" class="mt-2 w-full bg-cadNavyDark text-cadWhite border border-cadCyanDim p-2 text-sm normal-case tracking-normal"></select>
+                </label>
+                <label class="cad-subpanel p-4 block text-xs uppercase tracking-widest">Low / Mid crossover (Hz)
+                    <input id="fLow" type="number" min="80" max="1200" step="5" value="250" class="mt-2 w-full bg-cadNavyDark text-cadWhite border border-cadCyanDim p-2 text-sm">
+                </label>
+                <label class="cad-subpanel p-4 block text-xs uppercase tracking-widest">Mid / High crossover (Hz)
+                    <input id="fHigh" type="number" min="1200" max="9000" step="50" value="5000" class="mt-2 w-full bg-cadNavyDark text-cadWhite border border-cadCyanDim p-2 text-sm">
+                </label>
+            </div>
+            <p class="mt-3 text-xs text-cadWhite/80">Loads used in the math (nominal, editable by design): woofer <span id="zWooferLabel">4 Ω</span> · mid <span id="zMidLabel">8 Ω</span> · tweeter <span id="zTweeterLabel">8 Ω</span>. Textbook math uses nominal impedance — DCR (3.3 / 4.8 measured / ≈6.8 Ω) is for driver health checks, not the formula.</p>
+
+            <div class="cad-subpanel p-4 mt-4">
+                <h3 class="font-black uppercase tracking-widest text-cadYellow text-sm">AS-BUILT / DOCUMENTED — selected design</h3>
+                <p id="designTopology" class="mt-2 text-sm font-bold text-cadWhite"></p>
+                <p id="designDocumented" class="mt-1 text-sm leading-relaxed"></p>
+                <p id="designNote" class="mt-1 text-xs leading-relaxed text-cadWhite/80"></p>
+            </div>
+
+            <h3 class="mt-6 font-black uppercase tracking-widest text-cadCyan">COMPUTED (textbook) — live, with the math</h3>
+            <div id="mathOut" class="grid md:grid-cols-3 gap-3 mt-3"></div>
+
+            <h3 class="mt-6 font-black uppercase tracking-widest text-cadCyan">Per-network schematic — updates with the computed values</h3>
+            <div class="cad-subpanel p-3 mt-3">
+                <svg class="schematic" viewBox="0 0 900 430" role="img" aria-label="Per-network crossover schematic">
+                    <!-- Woofer LP -->
+                    <text x="10" y="28" fill="#00e5ff" font-size="15" font-weight="bold">WOOFER LP — DXW-15 (4 Ω)</text>
+                    <line x1="10" y1="70" x2="120" y2="70" stroke="#e0f7fa" stroke-width="2"/>
+                    <path d="M120 70 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" fill="none" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgWooferL" x="105" y="50" fill="#ffeb3b" font-size="14">L = —</text>
+                    <line x1="200" y1="70" x2="330" y2="70" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="265" cy="70" r="4" fill="#00e5ff"/>
+                    <line x1="265" y1="70" x2="265" y2="105" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="245" y1="105" x2="285" y2="105" stroke="#ffeb3b" stroke-width="3"/>
+                    <line x1="245" y1="115" x2="285" y2="115" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgWooferC" x="292" y="115" fill="#ffeb3b" font-size="14">C = —</text>
+                    <line x1="265" y1="115" x2="265" y2="140" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="10" y1="140" x2="890" y2="140" stroke="#007a8c" stroke-width="2"/>
+                    <text x="700" y="60" fill="#e0f7fa" font-size="13">→ woofer (+) · return → star hub</text>
+                    <!-- Mid bandpass -->
+                    <text x="10" y="185" fill="#00e5ff" font-size="15" font-weight="bold">MID BANDPASS — DXM6 (8 Ω) · INVERTED</text>
+                    <line x1="10" y1="225" x2="70" y2="225" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="70" y1="205" x2="70" y2="245" stroke="#ffeb3b" stroke-width="3"/>
+                    <line x1="80" y1="205" x2="80" y2="245" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgMidCHp" x="30" y="195" fill="#ffeb3b" font-size="13">C HP = —</text>
+                    <line x1="80" y1="225" x2="200" y2="225" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="150" cy="225" r="4" fill="#00e5ff"/>
+                    <line x1="150" y1="225" x2="150" y2="255" stroke="#e0f7fa" stroke-width="2"/>
+                    <path d="M150 255 q-22 10 0 20 q22 10 0 20 q-22 10 0 20" fill="none" stroke="#ffeb3b" stroke-width="3" transform="rotate(90 150 285)"/>
+                    <text id="svgMidLHp" x="185" y="290" fill="#ffeb3b" font-size="13">L HP shunt = —</text>
+                    <line x1="200" y1="225" x2="290" y2="225" stroke="#e0f7fa" stroke-width="2"/>
+                    <path d="M290 225 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" fill="none" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgMidLLp" x="275" y="205" fill="#ffeb3b" font-size="13">L LP = —</text>
+                    <line x1="370" y1="225" x2="480" y2="225" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="430" cy="225" r="4" fill="#00e5ff"/>
+                    <line x1="430" y1="225" x2="430" y2="260" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="410" y1="260" x2="450" y2="260" stroke="#ffeb3b" stroke-width="3"/>
+                    <line x1="410" y1="270" x2="450" y2="270" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgMidCLp" x="458" y="270" fill="#ffeb3b" font-size="13">C LP shunt = —</text>
+                    <line x1="10" y1="330" x2="890" y2="330" stroke="#007a8c" stroke-width="2"/>
+                    <text x="560" y="215" fill="#e0f7fa" font-size="13">→ via Klixon 5 A → mid (−) · mid (+) returns home</text>
+                    <!-- Tweeter HP -->
+                    <text x="10" y="368" fill="#00e5ff" font-size="15" font-weight="bold">TWEETER HP — HF7 (8 Ω) · INVERTED</text>
+                    <line x1="10" y1="405" x2="70" y2="405" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="70" y1="385" x2="70" y2="425" stroke="#ffeb3b" stroke-width="3"/>
+                    <line x1="80" y1="385" x2="80" y2="425" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgTwC" x="25" y="378" fill="#ffeb3b" font-size="13">C = —</text>
+                    <line x1="80" y1="405" x2="230" y2="405" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="160" cy="405" r="4" fill="#00e5ff"/>
+                    <line x1="160" y1="405" x2="160" y2="425" stroke="#e0f7fa" stroke-width="2"/>
+                    <path d="M160 425 q-14 5 0 10" fill="none" stroke="#ffeb3b" stroke-width="3"/>
+                    <text id="svgTwL" x="185" y="425" fill="#ffeb3b" font-size="13">L shunt = —</text>
+                    <text x="330" y="398" fill="#e0f7fa" font-size="13">→ Vishay 1 Ω → FUSE (OPEN a) → HF7 (−) · HF7 (+) returns home</text>
+                </svg>
+                <p class="text-[11px] text-cadWhite/70 mt-2">Schematic labels show COMPUTED (textbook) values for the selected design’s topology. Documented tower networks differ in structure — e.g. the Rev O mid uses a series cap bank → shunt coil → CFC16 series coil (a shelf, not a textbook bandpass pair) — see the assembly steps.</p>
+            </div>
+        </section>
+
+        <!-- WIRING DIAGRAM -->
+        <section id="wiring" class="scroll-mt-32 cad-panel p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadCyan">Master Wiring Diagram — One Tower (Pair Is Identical)</h2>
+            <p class="mt-2 text-sm">Amp ± → WS28 Pins 1/2 → Tier 3 star hub → three networks → WS28 Pins 3–8 → jack plate (Klixon, fuse) → drivers. Pinout shown is Rev O/Bible Scheme A — <span class="text-cadYellow font-bold">PROVISIONAL (OPEN b)</span>. Mid and tweeter are inverted: Pins 5/7 carry the negative legs out, Pins 6/8 bring the positive legs home.</p>
+            <div class="cad-subpanel p-3 mt-4">
+                <svg class="schematic" viewBox="0 0 900 520" role="img" aria-label="Master tower wiring diagram">
+                    <rect x="8" y="8" width="884" height="504" fill="none" stroke="#007a8c"/>
+                    <text x="20" y="36" fill="#00e5ff" font-size="15" font-weight="bold">CROWN PT-3 OUT</text>
+                    <text x="20" y="60" font-size="13" fill="#e0f7fa">+ → Pin 1 (Black harness) → Stud R1</text>
+                    <text x="20" y="82" font-size="13" fill="#e0f7fa">− → Pin 2 (Brown) → Stud B1 (+ Tier 4 foil drain)</text>
+                    <line x1="20" y1="95" x2="880" y2="95" stroke="#007a8c"/>
+                    <text x="20" y="122" fill="#00e5ff" font-size="15" font-weight="bold">TIER 3 — STAR HUB (11 studs)</text>
+                    <text x="20" y="146" font-size="13" fill="#e0f7fa">R1 raw+ (fans out by solid top-post jumpers to R3 / R4 / R5) · R2 diagnostic — UNCONNECTED</text>
+                    <text x="20" y="168" font-size="13" fill="#e0f7fa">R3 → C-Coil · R4 → mid bank · R5 → tweeter bank</text>
+                    <text x="20" y="190" font-size="13" fill="#e0f7fa">B1 raw− · B2 woofer return + 100 µF (−) · B3 Jantzen 1065 finish · B4 Pin 6 Yellow (mid +)</text>
+                    <text x="20" y="212" font-size="13" fill="#e0f7fa">B5 BL100 finish · B6 Pin 8 White (tweeter +)</text>
+                    <line x1="20" y1="225" x2="880" y2="225" stroke="#007a8c"/>
+                    <text x="20" y="252" fill="#00e5ff" font-size="15" font-weight="bold">TIER 1 — WOOFER LP</text>
+                    <text x="20" y="276" font-size="13" fill="#e0f7fa">R3 → C-Coil 2.2 mH (DCR 0.06 Ω verified) → Turret Woofer-1 → Pin 3 (Red) → woofer (+)</text>
+                    <text x="20" y="298" font-size="13" fill="#e0f7fa">Bevenbi 100 µF: (+) on Turret Woofer-1 · (−) → B2 · Woofer (−) → Pin 4 (Black) → B2</text>
+                    <text x="20" y="320" font-size="13" fill="#ffeb3b">⚠ NO wire from Turret Woofer-1 to any B stud — that is a dead short.</text>
+                    <line x1="20" y1="333" x2="880" y2="333" stroke="#007a8c"/>
+                    <text x="20" y="360" fill="#00e5ff" font-size="15" font-weight="bold">TIER 2 — MID + TWEETER</text>
+                    <text x="20" y="384" font-size="13" fill="#e0f7fa">MID: R4 → cap bank (OPEN c) → Turret Mid-1 → CFC16 0.68 mH → Pin 5 (Green) → Klixon 5 A → mid (−)</text>
+                    <text x="20" y="406" font-size="13" fill="#e0f7fa">Jantzen 1065 2.2 mH shunt: Turret Mid-1 → B3 · Mid (+) → Yellow → Pin 6 → B4</text>
+                    <text x="20" y="428" font-size="13" fill="#e0f7fa">TWEETER: R5 → 10.5 µF bank → Turret Tweet-1 → Vishay 1 Ω → Pin 7 (Blue) → FUSE → HF7 (−)</text>
+                    <text x="20" y="450" font-size="13" fill="#e0f7fa">BL100 0.22 mH shunt: Turret Tweet-1 → B5 · HF7 (+) → White → Pin 8 → B6</text>
+                    <text x="20" y="478" font-size="13" fill="#ffeb3b">⚠ OPEN tags: fuse type (a) · pinout provisional (b) · mid bank census (c) · woofer stamp DXW-15 vs 152WR</text>
+                    <text x="20" y="500" font-size="13" fill="#e0f7fa">Polarity pulse test (1.5 V): woofer OUT · mid IN · tweeter IN</text>
+                </svg>
+            </div>
+            <h3 class="mt-6 font-black uppercase tracking-widest text-cadWhite">Wire-by-wire (Rev O / Bible Scheme A)</h3>
+            <div class="table-wrap mt-3">
+                <table class="text-xs sm:text-sm">
+                    <thead><tr class="text-cadCyan text-left border-b border-cadCyanDim"><th class="p-2">Run</th><th class="p-2">From → To</th><th class="p-2">Wire</th><th class="p-2">Twist</th><th class="p-2">Termination</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Amp +</td><td class="p-2">Crown + → Pin 1 → Stud R1</td><td class="p-2">12 AWG stranded tinned, Black harness</td><td class="p-2">0.5 TPI</td><td class="p-2">WS28 solder cup; ferrule at case</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Amp −</td><td class="p-2">Crown − → Pin 2 → Stud B1</td><td class="p-2">12 AWG stranded tinned, Brown</td><td class="p-2">0.5 TPI</td><td class="p-2">WS28 solder cup; foil drain also lands B1</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Woofer +</td><td class="p-2">Turret Woofer-1 → Pin 3 → plate post → woofer (+)</td><td class="p-2">12 AWG solid home-run, Red</td><td class="p-2">0.5 TPI pair</td><td class="p-2">4 full revolutions on turret</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Woofer −</td><td class="p-2">Woofer (−) → Pin 4 → Stud B2</td><td class="p-2">12 AWG, Black</td><td class="p-2">0.5 TPI pair</td><td class="p-2">Solder lug / stud wrap</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Mid − (out)</td><td class="p-2">CFC16 finish → Pin 5 → post → jumper → Klixon in; Klixon out → green → mid (−)</td><td class="p-2">12 AWG, Green</td><td class="p-2">1.5 TPI pair</td><td class="p-2">Dedicated home-run from CFC16</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Mid + (home)</td><td class="p-2">Mid (+) → Yellow → Pin 6 → Stud B4</td><td class="p-2">12 AWG, Yellow</td><td class="p-2">1.5 TPI pair</td><td class="p-2">Direct solder to Pin 6 lug</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Tweeter − (out)</td><td class="p-2">Vishay 1 Ω out → Pin 7 → post → jumper → fuse-holder side lug; holder base → blue → HF7 (−)</td><td class="p-2">12 AWG, Blue</td><td class="p-2">1.5 TPI pair</td><td class="p-2">Dedicated line from resistor output</td></tr>
+                        <tr><td class="p-2">Tweeter + (home)</td><td class="p-2">HF7 (+) → White → Pin 8 → Stud B6</td><td class="p-2">12 AWG, White</td><td class="p-2">1.5 TPI pair</td><td class="p-2">Direct solder to Pin 8 lug</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="mt-3 text-xs text-cadWhite/80">WS28: Weipu WS28 8-pin, 25 A/pin verified. True max draw ≈15.0–15.1 A RMS (the documents’ 13.8 A is understated) — still comfortable margin. Wire doctrine: internal runs solid 12 AWG; umbilicals stranded tinned 12 AWG; all 14 AWG purged system-wide; star home-runs only, zero bus bars.</p>
+        </section>
+
+        <!-- ASSEMBLY STEPS -->
+        <section id="assembly" class="scroll-mt-32 cad-panel p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadCyan">2 · Step-By-Step Assembly — From Scratch, Lead By Lead</h2>
+            <p class="mt-2 text-sm">One tower; build the pair identically. Boards: 12″ × 8″ perforated acrylic/phenolic per tier. Joining doctrine throughout: mechanical wrap <em>before</em> solder — 3-wrap standard, 4-wrap at the Tier 1 knot/turret; Cardas Quad Eutectic; iron 370 °C; heat-sink clip on cap leads, held 60 s after the iron; every finished joint passes a 15 lb pull test; dual-wall adhesive-lined shrink until sealant extrudes.</p>
+            <ol class="mt-5 space-y-4 text-sm leading-relaxed list-none">
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 0 — Phase 0 census FIRST.</strong> Before soldering anything on a replication: photograph driver rear labels (closes the DXM6/DXM7 and DXW-15/152WR name flags), census both cap banks per tower (OPEN c), pull and read the installed fuse end caps + Klixon case markings (OPEN a), and DMM continuity-map all 8 WS28 pins per cabinet (OPEN b). <strong>No power until the map exists.</strong></li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 1 — Cut &amp; stack the tiers.</strong> Cut four 12″ × 8″ tiers per tower. Install 1.5″ brass hex standoffs: Tier 2 above Tier 1, Tier 1 above Tier 3, baseboard (Tier 4) below. Torque all brass hardware to 1.5 Nm (13.3 in-lb) with Loctite Blue.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 2 — Tier 4 shield.</strong> Line the baseboard underside with continuous adhesive-backed copper foil tape (E-14). Solder-tack a dedicated 12 AWG drain lead from the foil to Star Hub Stud B1. (Bible-only detail — Rev O never specifies Tier 4 contents.)</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 3 — Tier 3 star hub.</strong> Mount the 11-stud hub (R1–R5, B1–B6). Land Pin 1 (Black harness) on R1 and Pin 2 (Brown) on B1. Run solid top-post jumpers R1 → R3, R1 → R4, R1 → R5. Leave <strong>R2 unconnected</strong> — it is a dead-ended diagnostic post. As-built towers use ring terminals under the stud screws with yellow heat-shrink markers; document-spec is wrap joints — physical as-built wins.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 4 — Tier 1: mount the woofer parts.</strong> Bed the Jantzen C-Coil (000-6085, 2.2 mH, 14 AWG toroid) and the Bevenbi MKPA-E 100 µF 400 V cap in neutral-cure RTV; secure both with UV-stabilized nylon zip-ties. Scrape coil lead enamel to bare copper before any joint.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 5 — Tier 1: R3 → C-Coil input.</strong> Form a <strong>4-wrap mechanical knot</strong> from Stud R3 around the C-Coil input lead; solder.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 6 — Tier 1: Turret Woofer-1 (exactly three landings).</strong> Bend the C-Coil output lead into the central brass turret. Land: (1) coil output lead; (2) Bevenbi (+) lead, <strong>3 full revolutions</strong>; (3) the Pin 3 home-run (solid 12 AWG, red), <strong>4 full revolutions</strong>. Nothing else lands here — <strong>no wire from this turret to any B stud, ever (dead short).</strong></li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 7 — Tier 1: shunt return.</strong> Route the Bevenbi (−) lead down to Stud B2 with a 3-wrap mechanical joint. Pin 4 (Black) return also lands on B2.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 8 — Tier 2: build the mid cap bank.</strong> Twist the bank caps’ leads into interleaved input/output pigtails: base bundle 16 + 15 + 2.7 + 2.7 + 1.5 + 0.33 + 0.33 µF. <span class="text-cadYellow font-bold">OPEN (c):</span> the +30 µF Solen parallel addition (→ 68.56 µF) is the Rev O assembly target, but build/replicate to what your Step 0 census found — never assume. Measure both 30 µF caps, install the closer-matched pair, dress leads identically, and observe the E-2 24-hour soak before acceptance.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 9 — Tier 2 mid: feed + Turret Mid-1.</strong> Run solid 12 AWG from Stud R4 to the bank input pigtail (3 wraps). Bank output pigtail → Turret Mid-1. On the turret, 3 turns each: Jantzen 000-1065 start lead and Mundorf CFC16 start lead.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 10 — Tier 2 mid: coils + geometry.</strong> Mount the Jantzen 1065 (2.2 mH air core, DCR 0.840 Ω) <strong>vertically on edge</strong> with a non-magnetic brass screw + RTV. Mount the Mundorf CFC16 (0.68 mH, DCR 0.29 Ω) <strong>flat, exactly 90° orthogonal</strong> to the 1065. 1065 finish lead → Stud B3 (3 mechanical wraps). CFC16 finish lead → dedicated 12 AWG home-run → Pin 5 (Green).</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 11 — Tier 2: tweeter bank + Turret Tweet-1.</strong> Run solid 12 AWG from Stud R5 to the Solen PB-MKP-FC bank input (3 mechanical wraps): 6.8 + 2.2 + 1.5 = 10.5 µF. Bank output → Turret Tweet-1. On the turret, 3 turns each: Mundorf BL100 input lead and Vishay resistor input lead.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 12 — Tier 2 tweeter: shunt + series resistor.</strong> BL100 (0.22 mH) mounted flat, clear of the tweeter bank; its finish lead → Stud B5 (3 wraps). Vishay RER75F1R00R (<strong>exactly 1.00 Ω</strong> — the Bible’s two “4 Ω” mentions in its Step 4 are an internal typo) output → dedicated 12 AWG line → Pin 7 (Blue).</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 13 — Jack plate: build the plate.</strong> 1/8″ brushed aluminum plate, 1/8″ closed-cell neoprene gasket, 4× M3 stainless screws with split-ring lock washers, flat washers and brass nuts at 1.5 Nm in an alternating diagonal pattern. Fit eight solid brass gold-plated 5-way binding posts on nylon insulating shoulder washers (rear nuts 1.5 Nm). <strong>Top row = ACTIVE. Bottom row (Pin 1D–4D) = DEAD-ENDED test posts only — no internal connections.</strong></li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 14 — Jack plate: Klixon (mid guardian).</strong> Drill the left section of the plate; mount the Klixon MS26574-5 (= Sensata 7274-2, 5 A thermal, threaded collar). Solid 12 AWG jumper: Pin 5 post lug → Klixon input terminal. Green 12 AWG internal: Klixon output terminal → mid (−) lug. Must-trip 115–150% sustained (≈144 W into 5.75 Ω); short peaks pass on thermal lag. Note: ~8.8 A RMS circulating current in the R4/bank feed at full mid power never reaches the Klixon.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 15 — Jack plate: fuse holder (tweeter guardian).</strong> Install the panel-mount ceramic fuse holder. Solid jumper: Pin 7 post → holder side lug. Blue 12 AWG internal: holder base terminal → HF7 (−) lug. Fit a 1.25 A fuse — <span class="text-cadYellow font-bold">TYPE OPEN (a): MDA-1-1/4-R slow-blow vs ABC fast-acting — owner’s call pending; factory interim on record is 2.5 A slow-blow.</span></li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 16 — Jack plate: direct driver runs.</strong> Strip 1.5″ off each solid internal run and solder to the post lugs: Pin 3 red → woofer (+); Pin 4 black → woofer (−); Pin 6 yellow → mid (+); Pin 8 white → tweeter (+). Treat every rear assembly with DeoxIT Gold.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 17 — WS28 umbilical.</strong> For each conductor: treat solder cups with DeoxIT Gold, strip exactly 1.5″, tin tips with Cardas Quad Eutectic, slide a 0.3″ silicone heat-shrink boot down the conductor, solder into the designated cup (Scheme A — <span class="text-cadYellow font-bold">PROVISIONAL, OPEN b</span>), slide the boot over the cup and heat-seal. Twist pairs: woofer + power pairs 0.5 TPI; mid + tweeter pairs 1.5 TPI. Sleeve all four pairs in Techflex heavy nylon braid, zip-ties every 12″, 1.5″ dual-wall adhesive-lined shrink at each end. At the tower case interface: 12 mm strip, uninsulated OFC ferrules, ratcheting hex-die crimp. Reassemble the aluminum strain-relief housing.</li>
+                <li class="cad-subpanel p-4"><strong class="text-cadCyan">STEP 18 — Damp, dress, verify.</strong> RTV-dampen all components, dress home-runs clear of coil fields, then run the full QA checklist below before any power. First power is through the system limiter chain (dbx 1066 PeakStopPlus brickwall at +6 dBu, last before the Crown PT-3) — never a bare amp into an unverified tower.</li>
+            </ol>
+        </section>
+
+        <!-- VERIFIED BEHAVIOUR + QA -->
+        <section id="qa" class="scroll-mt-32 cad-panel p-6 sm:p-8">
+            <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadCyan">Verified Electrical Behaviour &amp; QA Checklist</h2>
+            <p class="mt-2 text-sm">Independent simulation (resistive loads + Le sensitivity) of the Rev O tower networks — this is why the documents’ labels are not repeated as fact:</p>
+            <div class="table-wrap mt-3">
+                <table class="text-xs sm:text-sm">
+                    <thead><tr class="text-cadCyan text-left border-b border-cadCyanDim"><th class="p-2">Network</th><th class="p-2">Document label</th><th class="p-2">Verified behaviour</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Woofer LP</td><td class="p-2">339 Hz, 2nd-order</td><td class="p-2">Loaded −3 dB corner ≈361–413 Hz (Le pushes toward ~444 Hz); ≈12 dB/oct; no peaking</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Mid HP</td><td class="p-2">410 Hz, Q 1.02 raw</td><td class="p-2">Corner ≈427 Hz (Re 5.75) / ≈460 Hz (Re 4.8); peak +2.5 dB @ ~650 Hz; CFC16 shelf −3 dB ≈1.23 kHz; ≈12 dB/oct</td></tr>
+                        <tr class="border-b border-cadCyanDim/40"><td class="p-2">Tweeter HP</td><td class="p-2">3.3 kHz, “3rd-order”</td><td class="p-2">Corner ≈2.48 kHz (docs’ Re) / ≈2.27 kHz (Re 6.8); peak +5.0 dB @ ~3.64 kHz (Re 6.8); slope ≈12 dB/oct — 2nd-order class, not 3rd</td></tr>
+                        <tr><td class="p-2">Combined load</td><td class="p-2">—</td><td class="p-2">Minimum 2.63 Ω @ 627 Hz; max draw ≈15.1 A RMS @ ~143 W total — an amp with real 4 Ω (and lower) manners is mandatory</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <h3 class="mt-6 font-black uppercase tracking-widest text-cadWhite">Completion QA windows</h3>
+            <div class="mt-3 space-y-2 text-sm">
+                <div><input type="checkbox" class="checklist-cb" id="qa1"><label for="qa1" class="ml-2">Driver DCR — woofer 3.1–3.8 Ω · mid 3.5–6.5 Ω · tweeter 3.8–6.8 Ω (genuine HF7 at 6.8–6.9 Ω is expected)</label></div>
+                <div><input type="checkbox" class="checklist-cb" id="qa2"><label for="qa2" class="ml-2">Mid bank measured 65–72 µF (68.56 µF configuration only — see OPEN c)</label></div>
+                <div><input type="checkbox" class="checklist-cb" id="qa3"><label for="qa3" class="ml-2">Protection continuity 0.00 Ω through Klixon and fuse paths; Klixon trip opens the mid; removing the fuse opens 7/8</label></div>
+                <div><input type="checkbox" class="checklist-cb" id="qa4"><label for="qa4" class="ml-2">Pin-to-chassis / pin-to-pin isolation &gt; 20 MΩ (Rev O governs; the Bible’s &gt; 100 MΩ is unreconciled)</label></div>
+                <div><input type="checkbox" class="checklist-cb" id="qa5"><label for="qa5" class="ml-2">Star-ground continuity 0.00 Ω at every B stud; no Turret Woofer-1 → B-stud path exists</label></div>
+                <div><input type="checkbox" class="checklist-cb" id="qa6"><label for="qa6" class="ml-2">Pulse test at 1.5 V: woofer OUT · mid IN · tweeter IN</label></div>
+                <div><input type="checkbox" class="checklist-cb" id="qa7"><label for="qa7" class="ml-2">WS28 continuity map recorded and filed — the measured map, not this page, is the pinout of record</label></div>
+            </div>
+            <p class="mt-4 text-xs text-cadWhite/80">No Zobel network is fitted in this design (a woofer-only Zobel appears only in two legacy iteration drafts for a different design point). Not fitted — by design.</p>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-cadCyanDim p-6 text-center text-[11px] text-cadWhite/70 shrink-0">
+        <p>LE ME'S AUDIO ADDICTION · ME GUSTA · ntlgntbng — DX-9 Crossover Tower Builder. Rev O governs the towers. Computed values are textbook starting points; documented values are the design record; the physical as-built is the final authority. Unresolved items stay unresolved until the bench says otherwise.</p>
+    </footer>
+
+    <script>
+    (function () {
+        var SQRT2 = Math.SQRT2;
+        var DESIGNS = [
+            { id: 'factory', name: '1 · Factory Faithful', type: 'bw2', fLow: 250, fHigh: 5000,
+              topology: '2nd-order (12 dB/oct) throughout, factory points 250 Hz / 5,000 Hz.',
+              documented: 'Woofer LP 2.4 mH series + 100 µF shunt · mid bandpass built around the factory mid cap bank · tweeter HP 9.0 µF series (7+2) + 0.60 mH shunt, factory self-resetting tweeter protection retained.',
+              note: 'The factory used smaller coils than textbook math suggests because they designed against real driver impedance, not the nominal number. Recap with the same values, film where they fit.' },
+            { id: 'revo', name: '2 · Rev O Tower — As Built (GOVERNS)', type: 'bw2', fLow: 410, fHigh: 2500,
+              topology: 'External tower networks, star hub, per-driver protection (Klixon on the mid, fused tweeter leg). Document labels: woofer 339 Hz · mid HP 410 Hz · tweeter 3.3 kHz — verified loaded corners ≈361–413 Hz / ≈427 Hz / ≈2.27–2.48 kHz.',
+              documented: 'Woofer: Jantzen C-Coil 2.2 mH + Bevenbi 100 µF shunt · Mid: cap bank (OPEN c — 38.56 base / 68.56 target) + Jantzen 1065 2.2 mH shunt + Mundorf CFC16 0.68 mH series · Tweeter: 10.5 µF bank + Mundorf BL100 0.22 mH shunt + Vishay 1 Ω series.',
+              note: 'Already built. Minimum system load 2.63 Ω @ 627 Hz. The textbook numbers below are shown at the towers’ neighbourhood frequencies for comparison only — they are NOT the tower values.' },
+            { id: 'bw2text', name: '3 · Textbook Butterworth-2', type: 'bw2', fLow: 250, fHigh: 5000,
+              topology: 'Butterworth 2nd-order everywhere at the factory points, ideal values into nominal impedance.',
+              documented: 'Computed in the design study: woofer LP 3.60 mH + 112 µF · mid HP 56 µF / 7.2 mH, mid LP 0.36 mH / 2.8 µF · tweeter HP 2.8 µF / 0.36 mH — the live calculator below should reproduce these at 250 / 5,000 Hz.',
+              note: 'The honest reference build — it shows exactly how far the factory strayed from the textbook, and why.' },
+            { id: 'firstorder', name: '4 · First-Order Minimalist', type: 'bw1', fLow: 300, fHigh: 4000,
+              topology: '6 dB/octave series-only networks, 300 Hz / 4,000 Hz.',
+              documented: 'Woofer LP 2.12 mH (one coil, nothing else) · mid 66 µF series HP + 0.32 mH series LP · tweeter HP 5.0 µF (one cap, nothing else).',
+              note: 'Fewest parts in the signal path. Shallow slopes mean the HF7 still sees serious energy an octave below its crossover — sane levels only.' },
+            { id: 'lr4', name: '5 · Linkwitz-Riley 4th Order', type: 'lr4', fLow: 350, fHigh: 3000,
+              topology: 'LR4 (24 dB/oct) — two cascaded Butterworth-2 sections per network, 350 Hz / 3,000 Hz.',
+              documented: 'Per section: woofer LP 2.57 mH / 80 µF ×2 sections · tweeter HP 4.7 µF / 0.60 mH ×2 sections · mid bandpass LR4 at both ends.',
+              note: 'Parts count and cost roughly double. Wants the HF7 resonance measured before committing to 3 kHz — that measurement has never been taken.' },
+            { id: 'lowered', name: '6 · The Lowered Tweeter (BW2)', type: 'bw2', fLow: 400, fHigh: 2800,
+              topology: 'Butterworth-2 throughout, points moved to 400 Hz / 2,800 Hz.',
+              documented: 'Woofer LP 2.25 mH / 70 µF · mid HP 35 µF / 4.5 mH, mid LP 0.64 mH / 5.0 µF · tweeter HP 5.0 µF series / 0.64 mH shunt.',
+              note: 'Genuinely split community opinion and no published HF7 resonance data exists. Measure first or don’t build this one.' },
+            { id: 'series', name: '7 · The Series Crossover', type: 'series1', fLow: 400, fHigh: 3000,
+              topology: '1st-order SERIES network — drivers share one series current path instead of parallel branches, 400 Hz / 3,000 Hz.',
+              documented: 'Woofer branch 1.59 mH · mid 49.7 µF / 0.42 mH · tweeter 6.6 µF, all in the series topology.',
+              note: 'The calculator below shows parallel-topology 1st-order equivalents for scale only — series-network values do not transfer directly. Tweeter protection has to be thought through separately.' },
+            { id: 'zobel', name: '8 · Engineer’s Build — Zobel-Corrected BW2', type: 'bw2', fLow: 400, fHigh: 2500,
+              topology: 'BW2 at 400 Hz / 2,500 Hz with impedance compensation: a Zobel across the woofer so the crossover sees the flat load the textbook assumes.',
+              documented: 'Woofer LP 2.25 mH / 70 µF + Zobel R ≈ 4.1 Ω (1.25 × DCR 3.3 Ω), C = Le ÷ Re² (waits on measuring woofer inductance) · mid HP 35 µF / 4.5 mH · tweeter HP 5.6 µF / 0.72 mH with L-pad −3 dB (series 2.34 Ω / shunt 19.4 Ω).',
+              note: 'Note: this Zobel belongs to Design 8 only — the Rev O towers fit no Zobel. The Zobel resistor eats real power at volume; use a proper high-wattage part.' },
+            { id: 'hybrid', name: '9 · The Hybrid — Passive Top, Active Bottom', type: 'hybrid', fLow: 300, fHigh: 5000,
+              topology: 'Factory-style passive BW2 between mid and tweeter at 5,000 Hz; ACTIVE crossover at ~300 Hz splitting woofer from mid/tweeter, one amp below, one amp above.',
+              documented: 'Passive top = Design 1’s top end. The big woofer coil is removed entirely — the active crossover does that work. Needs one active crossover unit in the rack and disciplined gain staging.',
+              note: 'Calculator shows the passive mid/tweeter section (BW2 at the mid/high point). The low split is active — there is no coil value to compute.' },
+            { id: 'active', name: '10 · Full Active Tri-Amp', type: 'active', fLow: 300, fHigh: 3500,
+              topology: 'No passive network at all. Three amplifier channels per side, DSP or analog active crossovers, LR4 at ~300 Hz / ~3,500 Hz, per-driver level, delay and EQ.',
+              documented: 'Only passive part: a large series safety capacitor on the tweeter (a common practice value is ~20 µF) so a DC fault or wrong preset can never put full-range energy into the HF7. The safety cap is not optional.',
+              note: 'Turn-on sequencing matters: tweeters last on, first off. One bad preset can do what no passive network ever could.' }
+        ];
+
+        var picker = document.getElementById('designPicker');
+        var fLowEl = document.getElementById('fLow');
+        var fHighEl = document.getElementById('fHigh');
+        DESIGNS.forEach(function (d, i) {
+            var o = document.createElement('option'); o.value = i; o.textContent = d.name; picker.appendChild(o);
+        });
+
+        function fmt(v, unit) { return (unit === 'mH' ? v.toFixed(2) : v.toFixed(1)) + ' ' + unit; }
+        // 2nd-order Butterworth pair into load R at f
+        function bw2(R, f) {
+            return { L: (SQRT2 * R) / (2 * Math.PI * f) * 1000, C: 1 / (SQRT2 * 2 * Math.PI * f * R) * 1e6,
+                     lMath: 'L = (√2 × ' + R + ') ÷ (2π × ' + f + ') = ' + ((SQRT2 * R) / (2 * Math.PI * f) * 1000).toFixed(2) + ' mH',
+                     cMath: 'C = 1 ÷ (√2 × 2π × ' + f + ' × ' + R + ') = ' + (1 / (SQRT2 * 2 * Math.PI * f * R) * 1e6).toFixed(1) + ' µF' };
+        }
+        function firstOrder(R, f) {
+            return { L: R / (2 * Math.PI * f) * 1000, C: 1 / (2 * Math.PI * f * R) * 1e6,
+                     lMath: 'L = ' + R + ' ÷ (2π × ' + f + ') = ' + (R / (2 * Math.PI * f) * 1000).toFixed(2) + ' mH',
+                     cMath: 'C = 1 ÷ (2π × ' + f + ' × ' + R + ') = ' + (1 / (2 * Math.PI * f * R) * 1e6).toFixed(1) + ' µF' };
+        }
+        function card(title, lines) {
+            return '<div class="formula-card"><h4 class="font-black uppercase tracking-widest text-cadCyan text-xs">' + title + '</h4>' +
+                   '<p class="mt-2 text-[11px] uppercase tracking-widest text-cadCyan">COMPUTED (textbook)</p>' +
+                   lines.map(function (s) { return '<p class="mt-1 text-xs leading-relaxed break-words">' + s + '</p>'; }).join('') + '</div>';
+        }
+        function setSvg(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+        function render() {
+            var d = DESIGNS[Number(picker.value)];
+            var fL = Math.max(40, Number(fLowEl.value) || d.fLow);
+            var fH = Math.max(fL + 100, Number(fHighEl.value) || d.fHigh);
+            document.getElementById('designTopology').textContent = d.topology;
+            document.getElementById('designDocumented').textContent = d.documented;
+            document.getElementById('designNote').textContent = d.note;
+            var out = '';
+            var wL = '—', wC = '—', mCHp = '—', mLHp = '—', mLLp = '—', mCLp = '—', tC = '—', tL = '—';
+
+            if (d.type === 'active') {
+                out += card('Woofer — active', ['No passive coil. The active crossover (LR4 @ ' + fL + ' Hz) does this work.', 'Per-driver level, delay and EQ live in the DSP/analog unit.']);
+                out += card('Mid — active', ['No passive bandpass. LR4 @ ' + fL + ' Hz and ' + fH + ' Hz in the active unit.']);
+                out += card('Tweeter — active + safety cap', ['Only passive part: series safety capacitor ~20 µF (documented practice value) between amp and HF7.', 'Tweeters last on, first off — sequencing is part of the design.']);
+                wL = 'active'; wC = 'active'; mCHp = 'active'; mLHp = 'active'; mLLp = 'active'; mCLp = 'active'; tC = '~20 µF safety'; tL = 'active';
+            } else if (d.type === 'hybrid') {
+                var tw = bw2(8, fH), md = bw2(8, fH);
+                out += card('Woofer — active', ['Active split @ ~' + fL + ' Hz. The big passive coil is removed entirely; level for the 15″ is a gain knob.']);
+                out += card('Mid LP leg (passive BW2 @ ' + fH + ' Hz, 8 Ω)', ['Formula (BW2 series L): L = (√2 × R) ÷ (2π × f)', md.lMath, 'Formula (BW2 shunt C): C = 1 ÷ (√2 × 2π × f × R)', md.cMath]);
+                out += card('Tweeter HP (passive BW2 @ ' + fH + ' Hz, 8 Ω)', ['Formula (BW2 series C): C = 1 ÷ (√2 × 2π × f × R)', tw.cMath, 'Formula (BW2 shunt L): L = (√2 × R) ÷ (2π × f)', tw.lMath]);
+                wL = 'active'; wC = 'active'; mCHp = 'active HP'; mLHp = 'active'; mLLp = fmt(md.L, 'mH'); mCLp = fmt(md.C, 'µF'); tC = fmt(tw.C, 'µF'); tL = fmt(tw.L, 'mH');
+            } else {
+                var fn = (d.type === 'bw1' || d.type === 'series1') ? firstOrder : bw2;
+                var mult = d.type === 'lr4' ? ' ×2 cascaded sections' : '';
+                var w = fn(4, fL), mHp = fn(8, fL), mLp = fn(8, fH), t = fn(8, fH);
+                var fname = d.type === 'bw2' ? 'Butterworth-2' : (d.type === 'lr4' ? 'LR4 section (Butterworth-2 values, cascaded)' : '1st-order');
+                out += card('Woofer LP — ' + fname + ' @ ' + fL + ' Hz, 4 Ω', ['Series L: L = (√2 × R) ÷ (2π × f)' + (fn === firstOrder ? ' (1st-order: L = R ÷ 2πf)' : ''), w.lMath + mult, 'Shunt C: C = 1 ÷ (√2 × 2π × f × R)' + (fn === firstOrder ? ' — 1st-order LP has NO shunt cap; shown for scale only' : ''), w.cMath + mult]);
+                out += card('Mid bandpass — HP @ ' + fL + ' Hz + LP @ ' + fH + ' Hz, 8 Ω', ['HP series C: ' + mHp.cMath + mult, 'HP shunt L: ' + mHp.lMath + mult, 'LP series L: ' + mLp.lMath + mult, 'LP shunt C: ' + mLp.cMath + mult]);
+                out += card('Tweeter HP — ' + fname + ' @ ' + fH + ' Hz, 8 Ω', ['Series C: ' + t.cMath + mult, 'Shunt L: ' + t.lMath + mult]);
+                wL = fmt(w.L, 'mH'); wC = fn === firstOrder ? 'none (1st-order)' : fmt(w.C, 'µF');
+                mCHp = fmt(mHp.C, 'µF'); mLHp = fmt(mHp.L, 'mH'); mLLp = fmt(mLp.L, 'mH'); mCLp = fmt(mLp.C, 'µF');
+                tC = fmt(t.C, 'µF'); tL = fmt(t.L, 'mH');
+                if (d.type === 'series1') {
+                    out += '<p class="text-xs text-cadYellow md:col-span-3">Series topology: the values above are parallel-topology 1st-order equivalents for scale. The documented series values are in the AS-BUILT / DOCUMENTED panel — do not substitute one for the other.</p>';
+                }
+            }
+            document.getElementById('mathOut').innerHTML = out;
+            setSvg('svgWooferL', 'L = ' + wL); setSvg('svgWooferC', 'C = ' + wC);
+            setSvg('svgMidCHp', 'C HP = ' + mCHp); setSvg('svgMidLHp', 'L HP shunt = ' + mLHp);
+            setSvg('svgMidLLp', 'L LP = ' + mLLp); setSvg('svgMidCLp', 'C LP shunt = ' + mCLp);
+            setSvg('svgTwC', 'C = ' + tC); setSvg('svgTwL', 'L shunt = ' + tL);
+        }
+
+        picker.addEventListener('change', function () {
+            var d = DESIGNS[Number(picker.value)];
+            fLowEl.value = d.fLow; fHighEl.value = d.fHigh; render();
+        });
+        fLowEl.addEventListener('input', render);
+        fHighEl.addEventListener('input', render);
+        render();
+    })();
+    </script>
+</body>
+</html>

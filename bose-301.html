@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bose 301 Series V — my upgrades | NTLGNTBNG</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#000f1f',
+                        cadNavy: '#001b36',
+                        cadNavyDark: '#000f1f',
+                        cadCyan: '#00e5ff',
+                        cadCyanDim: '#007a8c',
+                        cadWhite: '#e0f7fa',
+                        cadYellow: '#ffeb3b',
+                    },
+                    fontFamily: {
+                        sans: ['JetBrains Mono', 'monospace'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX for Typeset Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <style>
+        body { 
+            background-color: #000f1f; 
+            color: #e0f7fa; 
+            margin: 0; padding: 0;
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+            /* CAD Blueprint Grid Background */
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
+                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #000f1f; border-left: 1px solid #007a8c; }
+        ::-webkit-scrollbar-thumb { background: #00e5ff; }
+
+        .studio-panel, .cad-panel {
+            background: rgba(0, 27, 54, 0.85);
+            border: 1px solid #007a8c;
+            backdrop-filter: blur(8px);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .studio-panel:hover, .cad-panel:hover {
+            border-color: #00e5ff;
+            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .studio-panel::before, .studio-panel::after,
+        .cad-panel::before, .cad-panel::after {
+            content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none;
+        }
+        .studio-panel::before, .cad-panel::before { top: -1px; left: -1px; border-top: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
+        .studio-panel::after, .cad-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+
+        .cad-subpanel {
+            background: rgba(0, 15, 31, 0.9);
+            border: 1px solid #007a8c;
+            position: relative;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .cad-subpanel:hover {
+             background: rgba(0, 27, 54, 0.95);
+        }
+
+        .cad-btn {
+            background: transparent; border: 1px solid #007a8c; color: #00e5ff;
+            text-transform: uppercase; font-size: 11px; padding: 6px 16px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 1px; font-weight: bold;
+            position: relative; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .cad-btn::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .cad-btn:hover::after { left: 100%; }
+        .cad-btn:hover { background: rgba(0, 229, 255, 0.15); border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
+        .cad-btn.active { background: #00e5ff; color: #000f1f; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+
+        .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+        .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+        .ascii-glow-cyan { color: #00e5ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.9); }
+        .ascii-glow-yellow { color: #ffeb3b; text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
+        
+        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 235, 59, 1); } }
+        .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
+
+        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px #00e5ff) brightness(1.5); transform: scale(1.05); transform-origin: center; }
+
+        .svg-wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s ease; cursor: pointer; }
+        .svg-wire:hover, .wire-active { stroke-width: 8 !important; filter: drop-shadow(0 0 16px currentColor) !important; opacity: 1 !important; }
+        .wire-dimmed { opacity: 0.15 !important; filter: grayscale(100%); }
+
+        @keyframes signalPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
+        .wire-pulse { stroke-dasharray: 8 6; animation: signalPulse 1.0s linear infinite; }
+        
+        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        .canvas-scanline {
+            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
+        }
+
+        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; transition: all 0.2s;}
+        .led-pulse { animation: ledPulse 1.5s ease-in-out infinite alternate; }
+        @keyframes ledPulse { 0% { opacity: 0.5; box-shadow: 0 0 4px currentColor; } 100% { opacity: 1; box-shadow: 0 0 12px currentColor; } }
+
+        input[type=range].eq-slider {
+            -webkit-appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
+            width: 20px; height: 110px; background: #000f1f; border-radius: 2px; border: 1px solid #007a8c; cursor: pointer;
+            box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.1);
+        }
+        input[type=range].eq-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 20px; height: 6px; background: #00e5ff; cursor: ns-resize; border-radius: 1px;
+            box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+        }
+
+        input[type=number] { box-shadow: inset 0 0 8px rgba(0,229,255,0.1); }
+
+        .formula-card { position: relative; overflow: hidden;
+            background: rgba(0, 15, 31, 0.8); border: 1px solid #007a8c;
+            border-radius: 6px; padding: 20px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
+        .formula-card:hover::before { left: 150%; }
+        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 229, 255, 0.1); border-color: #00e5ff; }
+
+        .checklist-cb {
+            appearance: none; width: 16px; height: 16px; border: 1px solid #007a8c; border-radius: 3px;
+            background: #000f1f; cursor: pointer; position: relative; display: inline-block;
+            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(0,229,255,0.2);
+        }
+        .checklist-cb:checked { background: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+        .checklist-cb:checked::after {
+            content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            color: #000f1f; font-size: 12px; font-weight: bold;
+        }
+        .checklist-cb:checked + label { color: #00e5ff; text-decoration: line-through; opacity: 0.7; }
+        
+        .tooltip {
+            position: absolute; background: rgba(0, 15, 31, 0.95); border: 1px solid #00e5ff;
+            color: #e0f7fa; padding: 8px 12px; font-size: 10px; border-radius: 4px;
+            pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); white-space: pre-wrap; max-width: 250px;
+        }
+
+        .bom-link { cursor: pointer; color: #e0f7fa; text-decoration: underline; text-decoration-style: dashed; text-decoration-color: #00e5ff; text-underline-offset: 4px; transition: all 0.2s; }
+        .bom-link:hover { color: #ffeb3b; text-decoration-color: #ffeb3b; text-shadow: 0 0 8px rgba(255,235,59,0.6); }
+        
+        .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hack-card:hover { transform: translateY(-3px); border-color: #00e5ff; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2); }
+
+        /* Mobile layout fixes */
+        @media (max-width: 640px) {
+            .cad-btn { 
+                padding: 5px 10px; 
+                font-size: 10px; 
+                letter-spacing: 0.5px;
+            }
+            header { padding: 12px 8px; }
+            .studio-panel, .cad-panel { padding: 16px !important; }
+            .ascii-art { font-size: 5.5px !important; }
+            #nav-menu { gap: 6px; }
+            main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+
+    <!-- SIMPLE TOP BAR -->
+    <header class="bg-cadNavyDark/95 backdrop-blur-xl border-b border-cadCyan sticky top-0 z-50 p-4 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <a href="index.html" class="text-cadCyan font-black tracking-widest uppercase text-sm">NTLGNTBNG <span class="text-cadYellow">/ LE-GUSTA-DOPPELTRON</span></a>
+            <nav class="flex flex-wrap gap-2">
+                <a class="cad-btn" href="index.html">Home</a>
+                <a class="cad-btn" href="crossover-builder.html">Crossover Builder</a>
+                <a class="cad-btn" href="bose-901-eq.html">Bose 901 EQ</a>
+                <a class="cad-btn active" href="bose-301.html">Bose 301</a>
+                <a class="cad-btn" href="signal-chains.html">Signal Chains</a>
+                <a class="cad-btn" href="telemetry.html">Telemetry</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+        <!-- HERO -->
+        <section id="top" class="studio-panel p-6 sm:p-8 scroll-mt-32">
+            <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm inline-block mb-3">Owner build log &middot; Rev L.3 rebuild guide &middot; Cabinets A &amp; B, mirror-image identical builds</span>
+            <h1 class="text-2xl sm:text-4xl font-black text-cadWhite uppercase tracking-widest mb-3">Bose 301 Series V</h1>
+            <p class="text-cadYellow font-bold uppercase tracking-widest text-sm sm:text-base mb-4">My upgrades</p>
+            <p class="text-sm leading-relaxed">Two different jobs live on this page, and they are not in the same state. The <strong>crossover rebuild is done and playing</strong> &mdash; new caps, a new woofer inductor, the factory lamp protection retained, and new internal wiring, finished off with the Oct 27, 2026 root-cause fix that stopped the protection trips. The <strong>banana-plug terminal upgrade is <span class="text-cadYellow">PLANNED / PENDING</span></strong> &mdash; the posts are chosen, but no cabinet gets drilled until my five caliper measurements are taken. Both states are labelled as what they are, everywhere on this page.</p>
+        </section>
+
+        <!-- PARTS ACTUALLY USED -->
+        <section id="parts" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">The crossover parts I actually used</h2>
+            <p class="text-sm leading-relaxed mb-4"><span class="px-2 py-0.5 text-[10px] bg-cadCyan/20 text-cadCyan border border-cadCyan uppercase tracking-widest font-bold rounded-sm">From the owner&rsquo;s own build notes</span></p>
+            <div style="overflow-x:auto;">
+                <table class="w-full text-sm" style="border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Position</th>
+                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Part I used</th>
+                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Bench window (Rev L.3 guide)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Rear tweeter cap (C2)</td>
+                            <td class="border border-cadCyanDim p-3"><strong>15 &micro;F Audyn cap</strong> &mdash; basket-mounted on the woofer frame like OEM, in its insulated sleeve</td>
+                            <td class="border border-cadCyanDim p-3">14.25&ndash;15.75 &micro;F (C, 20 &micro;F range)</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Front tweeter cap (C1)</td>
+                            <td class="border border-cadCyanDim p-3"><strong>4.7 &micro;F Mundorf cap</strong> &mdash; in series after the RT1 lamp, at the eyelet board</td>
+                            <td class="border border-cadCyanDim p-3">4.47&ndash;4.94 &micro;F (C, 20 &micro;F range)</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Woofer inductor (L1)</td>
+                            <td class="border border-cadCyanDim p-3"><strong>0.33 Dayton woofer inductor</strong> &mdash; Dayton LW18-33, 0.33 mH air-core, in series with the woofer</td>
+                            <td class="border border-cadCyanDim p-3">0.31&ndash;0.34 mH (L, 2 mH range)</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Tweeter protection (RT1)</td>
+                            <td class="border border-cadCyanDim p-3"><strong>Factory lamp fuse retained</strong> &mdash; the OEM lamp, ~1.5 &Omega;, in the front-tweeter branch</td>
+                            <td class="border border-cadCyanDim p-3">~1.5 &Omega; (R, 200 &Omega; range)</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Internal wiring</td>
+                            <td class="border border-cadCyanDim p-3"><strong>16 AWG silicone wiring</strong> &mdash; 16 AWG tinned stranded copper with silicone jackets, colour-coded; spade and pigtail-spade connectors used</td>
+                            <td class="border border-cadCyanDim p-3">Fresh jumpers cut per the wiring matrix; 6 mm stripped per end, tinned before final positioning</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Cabinet treatment</td>
+                            <td class="border border-cadCyanDim p-3">Cabinets insulated with <strong>open-cell foam</strong></td>
+                            <td class="border border-cadCyanDim p-3">&mdash;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-sm leading-relaxed mt-4">Reference readings from the same notes: woofer voice coil ~4.1 &Omega;, front and rear tweeter voice coils ~2.7 &Omega; each. One clarification from my own notes: a 0.22 mH inductor I mentioned in October sits in a different (shunt) position in the network &mdash; it is not the 0.33 mH series woofer inductor above, and the two are not interchangeable in this list. The earlier 1.016 mH coil was retired &mdash; the Rev L.3 guide records it as the undersized-midrange fault in this build&rsquo;s history.</p>
+        </section>
+
+        <!-- SCHEMATIC -->
+        <section id="schematic" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">The crossover, drawn out</h2>
+            <p class="text-sm leading-relaxed mb-4">Rebuilt from my Rev L.3 / Rev L.5 schematic and wiring map. Three branches off two input nodes &mdash; and the node rule that matters most: <strong>exactly three conductors land on the amp (+) post, and exactly three land on the amp (&minus;) post.</strong></p>
+            <div class="cad-subpanel p-4">
+                <svg viewBox="0 0 760 380" style="width:100%;height:auto;display:block;" role="img" aria-label="Bose 301 Series V crossover schematic: woofer branch with 0.33 millihenry inductor, front tweeter branch with lamp and 4.7 microfarad cap, rear tweeter branch with 15 microfarad cap">
+                    <rect x="2" y="2" width="756" height="376" fill="#000f1f" stroke="#007a8c" stroke-width="2"/>
+                    <text x="20" y="38" fill="#e0f7fa" font-size="14" font-weight="bold">INPUT POSTS</text>
+                    <circle cx="50" cy="80" r="7" fill="#cc3333"/>
+                    <text x="65" y="85" fill="#e0f7fa" font-size="12" font-weight="bold">AMP (+) NODE A</text>
+                    <circle cx="50" cy="320" r="7" fill="#e0f7fa"/>
+                    <text x="65" y="325" fill="#e0f7fa" font-size="12" font-weight="bold">AMP (&minus;) NODE B</text>
+                    <line x1="50" y1="80" x2="120" y2="80" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="50" y1="320" x2="680" y2="320" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="120" y1="80" x2="120" y2="220" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="120" cy="80" r="4" fill="#00e5ff"/><circle cx="120" cy="150" r="4" fill="#00e5ff"/><circle cx="120" cy="220" r="4" fill="#00e5ff"/>
+                    <!-- Branch 1 -->
+                    <text x="140" y="62" fill="#00e5ff" font-size="12" font-weight="bold">BRANCH 1: WOOFER &mdash; 0.33 mH SERIES LOW-PASS</text>
+                    <line x1="120" y1="80" x2="180" y2="80" stroke="#e0f7fa" stroke-width="2"/>
+                    <path d="M 180 80 Q 190 65 200 80 Q 210 65 220 80 Q 230 65 240 80 Q 250 65 260 80" fill="none" stroke="#ffeb3b" stroke-width="2.5"/>
+                    <text x="192" y="55" fill="#ffeb3b" font-size="12" font-weight="bold">L1 0.33 mH</text>
+                    <line x1="260" y1="80" x2="380" y2="80" stroke="#e0f7fa" stroke-width="2"/>
+                    <rect x="380" y="60" width="90" height="40" fill="#001b36" stroke="#00e5ff" stroke-width="2"/>
+                    <text x="392" y="84" fill="#e0f7fa" font-size="12" font-weight="bold">WOOFER</text>
+                    <line x1="470" y1="80" x2="520" y2="80" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="520" y1="80" x2="520" y2="320" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="520" cy="320" r="4" fill="#00e5ff"/>
+                    <!-- Branch 2 -->
+                    <text x="140" y="132" fill="#00e5ff" font-size="12" font-weight="bold">BRANCH 2: FRONT TWEETER &mdash; LAMP RT1 + 4.7 &micro;F</text>
+                    <line x1="120" y1="150" x2="180" y2="150" stroke="#e0f7fa" stroke-width="2"/>
+                    <rect x="180" y="140" width="44" height="20" rx="10" fill="#000f1f" stroke="#ffeb3b" stroke-width="2"/>
+                    <line x1="190" y1="143" x2="214" y2="157" stroke="#ffeb3b" stroke-width="1.5"/>
+                    <line x1="190" y1="157" x2="214" y2="143" stroke="#ffeb3b" stroke-width="1.5"/>
+                    <text x="180" y="132" fill="#ffeb3b" font-size="11" font-weight="bold">RT1 LAMP ~1.5 &Omega;</text>
+                    <line x1="224" y1="150" x2="270" y2="150" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="270" y1="135" x2="270" y2="165" stroke="#00e5ff" stroke-width="3"/>
+                    <line x1="280" y1="135" x2="280" y2="165" stroke="#00e5ff" stroke-width="3"/>
+                    <text x="252" y="128" fill="#00e5ff" font-size="11" font-weight="bold">C1 4.7 &micro;F</text>
+                    <line x1="280" y1="150" x2="380" y2="150" stroke="#e0f7fa" stroke-width="2"/>
+                    <rect x="380" y="130" width="90" height="40" fill="#001b36" stroke="#00e5ff" stroke-width="2"/>
+                    <text x="390" y="154" fill="#e0f7fa" font-size="12" font-weight="bold">FRONT TW</text>
+                    <line x1="470" y1="150" x2="600" y2="150" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="600" y1="150" x2="600" y2="320" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="600" cy="320" r="4" fill="#00e5ff"/>
+                    <!-- Branch 3 -->
+                    <text x="140" y="202" fill="#00e5ff" font-size="12" font-weight="bold">BRANCH 3: REAR TWEETER &mdash; 15 &micro;F BASKET-MOUNTED CAP</text>
+                    <line x1="120" y1="220" x2="260" y2="220" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="260" y1="205" x2="260" y2="235" stroke="#00e5ff" stroke-width="3"/>
+                    <line x1="270" y1="205" x2="270" y2="235" stroke="#00e5ff" stroke-width="3"/>
+                    <text x="240" y="198" fill="#00e5ff" font-size="11" font-weight="bold">C2 15 &micro;F AUDYN</text>
+                    <line x1="270" y1="220" x2="380" y2="220" stroke="#e0f7fa" stroke-width="2"/>
+                    <rect x="380" y="200" width="90" height="40" fill="#001b36" stroke="#00e5ff" stroke-width="2"/>
+                    <text x="392" y="224" fill="#e0f7fa" font-size="12" font-weight="bold">REAR TW</text>
+                    <line x1="470" y1="220" x2="680" y2="220" stroke="#e0f7fa" stroke-width="2"/>
+                    <line x1="680" y1="220" x2="680" y2="320" stroke="#e0f7fa" stroke-width="2"/>
+                    <circle cx="680" cy="320" r="4" fill="#00e5ff"/>
+                </svg>
+            </div>
+            <div style="overflow-x:auto;" class="mt-4">
+                <table class="w-full text-sm" style="border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Branch</th>
+                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Path from amp (+)</th>
+                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Return to amp (&minus;)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">1 &mdash; Woofer</td>
+                            <td class="border border-cadCyanDim p-3">Pink jumper #1 &rarr; L1 inner lead &rarr; L1 outer lead &rarr; pink jumper #2 &rarr; red lead &rarr; woofer (+) tab. Only connection on that tab.</td>
+                            <td class="border border-cadCyanDim p-3">Black lead, woofer (&minus;) tab straight to amp (&minus;) post. Direct &mdash; no components, nothing else on these tabs.</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">2 &mdash; Front tweeter</td>
+                            <td class="border border-cadCyanDim p-3">White wire &rarr; Eyelet 1 &rarr; RT1 lamp &rarr; Eyelet 2 &rarr; 4.7 &micro;F Mundorf &rarr; Eyelet 3 &rarr; green wire &rarr; front tweeter (+)</td>
+                            <td class="border border-cadCyanDim p-3">Yellow wire, front tweeter (&minus;) to amp (&minus;) node</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">3 &mdash; Rear tweeter</td>
+                            <td class="border border-cadCyanDim p-3">Pink / OEM jumper &rarr; 15 &micro;F Audyn lead A &rarr; lead B &rarr; brown wire &rarr; rear tweeter (+)</td>
+                            <td class="border border-cadCyanDim p-3">Orange wire, rear tweeter (&minus;) to amp (&minus;) node</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Amp (+) node</td>
+                            <td class="border border-cadCyanDim p-3" colspan="2">Exactly 3 connections: pink #1 (inductor in) &middot; white (lamp feed) &middot; pink / OEM (rear cap feed)</td>
+                        </tr>
+                        <tr>
+                            <td class="border border-cadCyanDim p-3">Amp (&minus;) node</td>
+                            <td class="border border-cadCyanDim p-3" colspan="2">Exactly 3 connections: black (woofer return) &middot; yellow (front tweeter return) &middot; orange (rear tweeter return)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BUILD & VERIFY -->
+        <section id="build-verify" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">How the rebuild went together</h2>
+            <ol class="text-sm leading-relaxed list-decimal pl-5 space-y-2">
+                <li><strong>Document first:</strong> photograph every connection from at least two angles before touching a wire; tag each wire with tape labels (colour + where it lands).</li>
+                <li><strong>Strip the network:</strong> disconnect all branch connections at the terminal cup, woofer tabs and tweeter tabs; remove the inductor, both caps and the RT1 lamp; bench-test every component out of circuit against the windows in the parts table above. Anything that fails its window gets replaced before the build, not after.</li>
+                <li><strong>Mount before wiring:</strong> the inductor flat against the cabinet interior, at least 50 mm from the woofer magnet structure, mechanically secured (adhesive alone is not enough); the 15 &micro;F Audyn basket-mounted on the woofer frame in its insulated sleeve, clear of moving parts; the 4.7 &micro;F cap and RT1 lamp at the eyelet board / bracket locations. No solder joint is load-bearing.</li>
+                <li><strong>Wire branch by branch, test between branches:</strong> woofer first (foundation), then the front tweeter, then the rear tweeter &mdash; with a stop-and-test after each one.</li>
+                <li><strong>Soldering rules:</strong> film caps get 2&ndash;3 seconds of iron contact max, with an alligator-clip heatsink on the lead; enamel on magnet wire comes fully off before tinning; a joint that isn&rsquo;t shiny silver gets redone; no liquid electrical tape over fresh joints &mdash; adhesive dual-wall heat shrink instead.</li>
+            </ol>
+            <div class="cad-subpanel p-4 mt-4">
+                <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">Final verification battery (before amp power)</h3>
+                <div style="overflow-x:auto;">
+                    <table class="w-full text-sm" style="border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Test</th>
+                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Expected</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-cadCyanDim p-3">Woofer voice coil across its tabs</td><td class="border border-cadCyanDim p-3">~4.1 &Omega;</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">Amp (&minus;) post to woofer (&minus;) tab</td><td class="border border-cadCyanDim p-3">&lt; 0.5 &Omega;</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">Woofer branch alone across the posts (after Branch 1)</td><td class="border border-cadCyanDim p-3">~4.6&ndash;4.8 &Omega;</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">Full network across the binding posts</td><td class="border border-cadCyanDim p-3">~4.4&ndash;4.8 &Omega;</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">Inductor, one lead lifted</td><td class="border border-cadCyanDim p-3">0.31&ndash;0.34 mH; and lifting it makes the post reading go open (confirms series, not shunt)</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">Visual node check</td><td class="border border-cadCyanDim p-3">Amp (+) carries exactly 3 (pink, white, rear-cap feed); amp (&minus;) carries exactly 3 (black, yellow, orange); woofer tabs carry nothing but pink #2 (+) and black (&minus;)</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">Listening test</td><td class="border border-cadCyanDim p-3">Low volume first &mdash; all three drivers audible</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- OCT 27 ROOT CAUSE -->
+        <section id="root-cause" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <span class="px-2 py-0.5 text-[10px] bg-cadCyan/20 text-cadCyan border border-cadCyan uppercase tracking-widest font-bold rounded-sm inline-block mb-3">From the owner&rsquo;s own build notes &middot; Oct 27, 2026</span>
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">The root-cause fix &mdash; Oct 27, 2026</h2>
+            <p class="text-sm leading-relaxed mb-4">Before this fix, the numbers looked wrong and the amp kept tripping protection even after a full rewire: I measured 0.4 &Omega; across the main +/&minus; terminals and 0.3 &Omega; at the woofer with everything connected.</p>
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">What it actually was, in my words</h3>
+                <p class="text-sm leading-relaxed">&ldquo;The positive and negative terminals of the woofer were sharing the binding post with the rear tweeter, so once I isolated the Audyn cap leads from the woofer terminals, everything started working perfectly. It&rsquo;s much louder and clearer now than stock.&rdquo;</p>
+                <p class="text-sm leading-relaxed mt-2">&ldquo;Much deeper bass and it seems to hit a lot harder than stock.&rdquo;</p>
+            </div>
+            <p class="text-sm leading-relaxed mt-4">That is also why the wiring matrix above is so strict about the woofer tabs: pink #2 on the (+) tab and black on the (&minus;) tab, and <strong>nothing else on those tabs</strong> &mdash; no stray caps, no shared posts, no jumpers. The shared-terminal fault is exactly the failure this rebuild had already lived through once.</p>
+        </section>
+
+        <!-- BANANA PLUG UPGRADE: PLANNED -->
+        <section id="banana-upgrade" class="cad-panel p-6 sm:p-8 scroll-mt-32">
+            <span class="px-2 py-0.5 text-[10px] bg-cadYellow/20 text-cadYellow border border-cadYellow uppercase tracking-widest font-bold rounded-sm inline-block mb-3">Planned / Pending &mdash; not completed</span>
+            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Banana-plug terminal upgrade</h2>
+            <p class="text-sm leading-relaxed mb-4">The plan: replace the factory spring-clip barrier block (Bose part 1818651, &ldquo;CONN, BARRIER GLTN, 2 POS&rdquo;, a snap-in spring-clip block) with <strong>QIANRENON panel-mount binding posts</strong>. No 301 Series V&ndash;specific banana conversion kit exists &mdash; that was established early in this project &mdash; so this is a fitted conversion, not a drop-in.</p>
+            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                <div class="cad-subpanel p-4">
+                    <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">The chosen hardware (as documented for the posts themselves)</h3>
+                    <ul class="text-sm leading-relaxed list-disc pl-5 space-y-1">
+                        <li>QIANRENON panel-mount binding posts, gold-plated, 4 mm banana acceptance.</li>
+                        <li>One pole per post: one red and one black per speaker, four posts total for the pair.</li>
+                        <li>Base plate ~33 &times; 26 mm per post; 26 mm deep.</li>
+                        <li>Each post needs a &Phi;24 mm (15/16&Prime;) round hole. Dual-banana plugs at standard 19 mm spacing are impossible with 24 mm holes &mdash; single plugs only. Posts mount ~28&ndash;35 mm apart.</li>
+                        <li>Each new post still has to land all three conductors for its side (see the node map above) &mdash; not just a single red/black lead.</li>
+                    </ul>
+                </div>
+                <div class="cad-subpanel p-4">
+                    <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">The Rev B drawing approach</h3>
+                    <ul class="text-sm leading-relaxed list-disc pl-5 space-y-1">
+                        <li>Posts clamp to a 3 mm ABS / HDPE interior plate (Detail A, 118 &times; 52 mm) bridging the old terminal opening, on a 371.5 &times; 238.1 mm panel layout.</li>
+                        <li>The conversion stays reversible: the OEM barrier blocks are kept.</li>
+                        <li>A spare OEM pair of factory terminal / crossover assemblies was bought Dec 3, 2026 ($29.97, &ldquo;just in case&rdquo;) so the originals can stay intact.</li>
+                        <li>Current cabinet state (Dec 4, 2026 photo, left cabinet): the factory spring-clip block is already out and the oval terminal opening is empty, with the internal lead visible inside.</li>
+                        <li>Post-install checks already defined: network across the new posts should read ~4.4&ndash;4.8 &Omega;, and the service-manual seal test is a 45 Hz tone &mdash; listen for whooshing around the terminal.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="cad-subpanel p-4">
+                <h3 class="text-cadYellow font-bold uppercase tracking-widest text-sm mb-2">Why it is still pending &mdash; the five measure-first items</h3>
+                <p class="text-sm leading-relaxed mb-3">Rev B flags five dimensions in red that have to be confirmed with calipers against the physical cabinets, and the drawing checked against them, before any holes are drilled. None of them can be taken from a photo &mdash; there is no scale in frame. Until they are measured, every one of them stays:</p>
+                <div style="overflow-x:auto;">
+                    <table class="w-full text-sm" style="border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">#</th>
+                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Measurement needed</th>
+                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="border border-cadCyanDim p-3">1</td><td class="border border-cadCyanDim p-3">Panel thickness</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">2</td><td class="border border-cadCyanDim p-3">Old opening footprint (the oval terminal opening)</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">3</td><td class="border border-cadCyanDim p-3">Post shank length (checked against panel thickness; counterbore from inside if needed)</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">4</td><td class="border border-cadCyanDim p-3">Actual post dimensions on arrival (plus confirming the red/black colour pairing)</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
+                            <tr><td class="border border-cadCyanDim p-3">5</td><td class="border border-cadCyanDim p-3">Interior clearance</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm leading-relaxed mt-3"><strong>First milestone:</strong> measure those five items with calipers on the physical left-channel cabinet and check Rev B against them. Then &mdash; only if the numbers check out &mdash; drill the first cabinet. No deadline has been set for this job.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4">
+                <a class="cad-btn" href="bose-901-eq.html">Back: Bose 901 EQ</a>
+                <a class="cad-btn" href="index.html">Back to home</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-cadCyanDim p-4 shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+            <p class="text-[11px] text-cadCyanDim uppercase tracking-widest">NTLGNTBNG &middot; le-gusta-doppeltron &middot; Bose 301 Series V</p>
+            <p class="text-[11px] text-cadCyanDim uppercase tracking-widest">Crossover rebuild: done &middot; Banana-plug upgrade: planned / pending, awaiting measurements.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
