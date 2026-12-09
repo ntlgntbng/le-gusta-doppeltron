@@ -13,22 +13,23 @@
         extend: {
           colors: {
             rack: {
-              950: '#07090e',
-              900: '#0c1017',
-              850: '#121722',
-              800: '#18202f',
-              700: '#222d42',
-              600: '#2f3e5c',
-              border: '#26344d',
-              amber: '#ffb300',
-              cyan: '#00f0ff',
-              green: '#00ff66',
-              red: '#ff3344',
+              950: '#0B0A08',
+              900: '#171410',
+              850: '#1C1811',
+              800: '#241F16',
+              700: '#3D3627',
+              600: '#57503F',
+              border: '#3D3627',
+              amber: '#FF7A1A',
+              cyan: '#F0B429',
+              green: '#3DDC74',
+              red: '#FF5A4E',
             }
           },
           fontFamily: {
-            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
-            sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace'],
+            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            display: ['Anton', 'Space Grotesk', 'sans-serif'],
           }
         }
       }
@@ -36,29 +37,55 @@
   </script>
   <style>
     /* Custom Scrollbars & CRT Glow Effects */
-    body { background-color: #07090e; color: #e2e8f0; } /* M-09 fallback: rack-950 dark bg if Tailwind CDN fails */
+    body { background-color: #0B0A08; color: #e2e8f0; } /* M-09 fallback: rack-950 dark bg if Tailwind CDN fails */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #07090e; }
-    ::-webkit-scrollbar-thumb { background: #222d42; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
-    .glow-cyan { text-shadow: 0 0 10px rgba(0, 240, 255, 0.6); }
-    .glow-amber { text-shadow: 0 0 10px rgba(255, 179, 0, 0.6); }
-    .glow-green { text-shadow: 0 0 10px rgba(0, 255, 102, 0.6); }
-    .glow-red { text-shadow: 0 0 10px rgba(255, 51, 68, 0.6); }
-    .box-glow { box-shadow: 0 0 15px rgba(0, 240, 255, 0.15); }
-    .led-on { box-shadow: 0 0 8px #00ff66; }
-    .led-red { box-shadow: 0 0 8px #ff3344; }
-    .led-amber { box-shadow: 0 0 8px #ffb300; }
-    .active-dmm { outline: 2px solid #facc15; outline-offset: 1px; box-shadow: 0 0 8px rgba(250, 204, 21, 0.5); }
-    .grid-bg {
-      background-image: linear-gradient(to right, rgba(38, 52, 77, 0.2) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(38, 52, 77, 0.2) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
+    ::-webkit-scrollbar-track { background: #0B0A08; }
+    ::-webkit-scrollbar-thumb { background: #3D3627; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F0B429; }
+    .glow-cyan { text-shadow: 0 0 10px rgba(240, 180, 41, 0.6); }
+    .glow-amber { text-shadow: 0 0 10px rgba(255, 122, 26, 0.6); }
+    .glow-green { text-shadow: 0 0 10px rgba(61, 220, 116, 0.6); }
+    .glow-red { text-shadow: 0 0 10px rgba(255, 90, 78, 0.6); }
+    .box-glow { box-shadow: 0 0 15px rgba(240, 180, 41, 0.15); }
+    .led-on { box-shadow: 0 0 8px #3DDC74; }
+    .led-red { box-shadow: 0 0 8px #FF5A4E; }
+    .led-amber { box-shadow: 0 0 8px #FF7A1A; }
+    .active-dmm { outline: 2px solid #F0B429; outline-offset: 1px; box-shadow: 0 0 8px rgba(240, 180, 41, 0.5); }
+    
     input[type=range] {
-      accent-color: #00f0ff;
+      accent-color: #F0B429;
     }
-  </style>
+  
+    /* GUSTA NOIR reskin additions (Dec 2026 redesign) */
+    h1, h2, h3 { font-family: 'Anton', 'Space Grotesk', sans-serif; letter-spacing: 0.02em; }
+    .grid-bg {
+      background-image: radial-gradient(1100px 480px at 50% -8%, rgba(240, 180, 41, 0.09), transparent 70%),
+                        radial-gradient(rgba(240, 180, 41, 0.055) 1px, transparent 1.35px);
+      background-size: 100% 100%, 22px 22px;
+    }
+    .gnav-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .gnav-strip::-webkit-scrollbar { display: none; }
+    .gnav-strip a {
+      flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
+      color: #F3ECDC; border: 1.5px solid #8A7B52; border-radius: 999px; padding: 7px 13px;
+      background: rgba(240, 180, 41, 0.04); box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
+    }
+    .gnav-strip a:hover { color: #F0B429; border-color: #F0B429; }
+    .gnav-strip a.active { background: #F0B429; color: #171106; border-color: #F0B429; }
+    table { font-family: 'JetBrains Mono', monospace; }
+    @media (max-width: 719px) {
+      body > header { position: relative !important; }
+      table.rt { display: block; width: 100%; }
+      table.rt thead, table.rt tr.rt-head { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      table.rt tbody { display: block; }
+      table.rt tbody tr { display: block; border: 1.5px solid #3D3627; background: #14110C; border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px; }
+      table.rt tbody td { display: flow-root; padding: 5px 0 !important; border: none !important; white-space: normal !important; text-align: left; width: auto !important; }
+      table.rt tbody td::before { content: attr(data-label); float: left; width: 33%; margin-right: 12px; color: #F0B429; font-weight: 700; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.09em; padding-top: 2px; overflow-wrap: anywhere; }
+      table.rt tbody td[colspan] { display: block; }
+    }
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="bg-rack-950 text-slate-200 font-sans antialiased min-h-screen grid-bg selection:bg-rack-cyan selection:text-black pb-16">
 
@@ -78,6 +105,7 @@
       <span id="audio-engine-status" class="px-2 py-0.5 rounded bg-rack-800 text-slate-400 font-semibold border border-rack-700">DSP: IDLE</span>
     </div>
   </header>
+  <div class="bg-rack-900 border-b border-rack-border px-4 py-2.5"><div class="max-w-7xl mx-auto gnav-strip"><a href="index.html">Home</a><a href="crossover-builder.html">Crossover Builder</a><a href="bose-901-eq.html">Bose 901 EQ</a><a href="bose-301.html">Bose 301</a><a href="signal-chains.html">Signal Chains</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html" class="active">Telemetry</a></div></div>
 
   <!-- ASCII HERO BANNER & SYSTEM OVERVIEW -->
   <div class="max-w-7xl mx-auto px-4 pt-6 pb-2">
@@ -3214,5 +3242,42 @@
     }
     recomputeInventoryTotals();
   </script>
+
+
+    <script>
+    /* GUSTA NOIR enhancer — table record-cards on phones + reveal on scroll.
+       Presentation only: reads header text, never alters content or data. */
+    (function () {
+        document.querySelectorAll('table').forEach(function (t) {
+            var headRow = t.querySelector('thead tr') || t.querySelector('tr');
+            if (!headRow) { return; }
+            var labels = Array.prototype.map.call(headRow.children, function (c) {
+                return c.textContent.trim().replace(/\s+/g, ' ');
+            });
+            if (!t.querySelector('thead')) { headRow.classList.add('rt-head'); }
+            t.classList.add('rt');
+            t.querySelectorAll('tr').forEach(function (r) {
+                if (r === headRow) { return; }
+                var idx = 0;
+                Array.prototype.forEach.call(r.children, function (cell) {
+                    if (cell.tagName === 'TD') {
+                        cell.setAttribute('data-label', labels[Math.min(idx, labels.length - 1)] || '');
+                    }
+                    idx += (cell.colSpan || 1);
+                });
+            });
+        });
+        var targets = document.querySelectorAll('main section');
+        if ('IntersectionObserver' in window && targets.length) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+            targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+        }
+    })();
+    </script>
+
 </body>
 </html>

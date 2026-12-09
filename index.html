@@ -11,186 +11,384 @@
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#000f1f',
-                        cadNavy: '#001b36',
-                        cadNavyDark: '#000f1f',
-                        cadCyan: '#00e5ff',
-                        cadCyanDim: '#007a8c',
-                        cadWhite: '#e0f7fa',
-                        cadYellow: '#ffeb3b',
+                        obsidian: '#0B0A08',
+                        cadNavy: '#171410',
+                        cadNavyDark: '#100E0B',
+                        cadCyan: '#F0B429',
+                        cadCyanDim: '#8A7B52',
+                        cadWhite: '#F3ECDC',
+                        cadYellow: '#FF7A1A',
                     },
                     fontFamily: {
-                        sans: ['JetBrains Mono', 'monospace'],
+                        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
-                        display: ['JetBrains Mono', 'monospace']
+                        display: ['Anton', 'Space Grotesk', 'sans-serif']
                     }
                 }
             }
         }
     </script>
     
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
     
     <!-- KaTeX for Typeset Formulas -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 
     <style>
-        body { 
-            background-color: #000f1f; 
-            color: #e0f7fa; 
-            margin: 0; padding: 0;
-            font-family: 'JetBrains Mono', monospace;
-            overflow-x: hidden;
-            /* CAD Blueprint Grid Background */
-            background-image: 
-                linear-gradient(rgba(0, 229, 255, 0.15) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.15) 1px, transparent 1px),
-                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
-            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        /* ============================================================
+           GUSTA NOIR — design system v2 (Dec 8, 2026 redesign)
+           Warm near-black bench, cream paper ink, Mardi Gras gold.
+           Diagrams keep their instrument glow; chrome goes noir.
+           ============================================================ */
+        :root {
+            --ink: #0B0A08;
+            --panel: #171410;
+            --panel2: #100E0A;
+            --line: #3D3627;
+            --line-brass: #8A7B52;
+            --cream: #F3ECDC;
+            --gold: #F0B429;
+            --gold-dim: rgba(240, 180, 41, 0.12);
+            --orange: #FF7A1A;
+            --green: #3DDC74;
+            --red: #FF5A4E;
         }
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #000f1f; border-left: 1px solid #007a8c; }
-        ::-webkit-scrollbar-thumb { background: #00e5ff; }
+        html { scroll-behavior: smooth; }
 
+        body {
+            background-color: var(--ink);
+            color: var(--cream);
+            margin: 0; padding: 0;
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            overflow-x: hidden;
+            /* halftone dot bench mat + a low gold lamp-glow at the top */
+            background-image:
+                radial-gradient(1100px 480px at 50% -8%, rgba(240, 180, 41, 0.09), transparent 70%),
+                radial-gradient(rgba(240, 180, 41, 0.055) 1px, transparent 1.35px);
+            background-size: 100% 100%, 22px 22px;
+            background-attachment: fixed, scroll;
+        }
+
+        h1, h2, h3, .anton { font-family: 'Anton', 'Space Grotesk', sans-serif; font-weight: 400; letter-spacing: 0.015em; }
+        ::selection { background: var(--gold); color: #141005; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--ink); border-left: 1px solid var(--line); }
+        ::-webkit-scrollbar-thumb { background: var(--line-brass); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+        /* ---------- panels: printed spec-sheet cards ---------- */
         .studio-panel, .cad-panel {
-            background: rgba(0, 27, 54, 0.85);
-            border: 1px solid #007a8c;
+            background: linear-gradient(180deg, #1A1712 0%, var(--panel) 55%, #131009 100%);
+            border: 1.5px solid var(--line);
+            border-radius: 8px;
             backdrop-filter: blur(8px);
             position: relative;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
-        
         .studio-panel:hover, .cad-panel:hover {
-            border-color: #00e5ff;
-            box-shadow: 0 15px 40px rgba(0, 229, 255, 0.15);
+            border-color: var(--gold);
+            box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.5);
+            transform: translate(-2px, -2px);
         }
-
         .studio-panel::before, .studio-panel::after,
         .cad-panel::before, .cad-panel::after {
-            content: ''; position: absolute; width: 10px; height: 10px; pointer-events: none;
+            content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none; z-index: 2;
         }
-        .studio-panel::before, .cad-panel::before { top: -1px; left: -1px; border-top: 2px solid #00e5ff; border-left: 2px solid #00e5ff; }
-        .studio-panel::after, .cad-panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid #00e5ff; border-right: 2px solid #00e5ff; }
+        .studio-panel::before, .cad-panel::before { top: -2px; left: -2px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); border-top-left-radius: 8px; }
+        .studio-panel::after, .cad-panel::after { bottom: -2px; right: -2px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); border-bottom-right-radius: 8px; }
 
         .cad-subpanel {
-            background: rgba(0, 15, 31, 0.9);
-            border: 1px solid #007a8c;
+            background: var(--panel2);
+            border: 1px solid #2C2718;
+            border-radius: 6px;
             position: relative;
-            transition: background 0.3s ease, border-color 0.3s ease;
+            transition: background 0.25s ease, border-color 0.25s ease;
         }
-        .cad-subpanel:hover {
-             background: rgba(0, 27, 54, 0.95);
-        }
+        .cad-subpanel:hover { background: #17130C; border-color: var(--line-brass); }
 
+        /* ---------- buttons / nav pills ---------- */
         .cad-btn {
-            background: transparent; border: 1px solid #007a8c; color: #00e5ff;
-            text-transform: uppercase; font-size: 11px; padding: 6px 16px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 1px; font-weight: bold;
-            position: relative; overflow: hidden;
+            background: rgba(240, 180, 41, 0.04); border: 1.5px solid var(--line-brass); color: var(--cream);
+            text-transform: uppercase; font-family: 'Space Grotesk', sans-serif;
+            font-size: 11.5px; padding: 9px 16px; min-height: 38px;
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 0.1em; font-weight: 700;
+            position: relative; overflow: hidden; border-radius: 999px;
             display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
         }
         .cad-btn::after {
             content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(240, 180, 41, 0.25), transparent);
             transition: left 0.5s ease;
         }
         .cad-btn:hover::after { left: 100%; }
-        .cad-btn:hover { background: rgba(0, 229, 255, 0.15); border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.3); }
-        .cad-btn.active { background: #00e5ff; color: #000f1f; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+        .cad-btn:hover { border-color: var(--gold); color: var(--gold); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55); }
+        .cad-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
+        .cad-btn.active { background: var(--gold); color: #171106; border-color: var(--gold); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); }
 
+        /* ---------- unified site header ---------- */
+        .site-head {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(11, 10, 8, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 2.5px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+        }
+        .site-head-in {
+            max-width: 80rem; margin: 0 auto; padding: 12px 16px;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .brand {
+            font-family: 'Anton', sans-serif; font-size: 21px; letter-spacing: 0.05em;
+            color: var(--cream); text-decoration: none; line-height: 1; white-space: nowrap;
+        }
+        .brand span { color: var(--gold); }
+        .brand small {
+            display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+            letter-spacing: 0.32em; color: var(--line-brass); margin-top: 4px; font-weight: 700;
+        }
+        .gnav { display: flex; flex-wrap: wrap; gap: 8px; }
+        .gnav .cad-btn { flex: 0 0 auto; }
+        .subnav { display: flex; flex-wrap: wrap; gap: 6px; }
+        .subnav a {
+            font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
+            color: var(--line-brass); text-decoration: none; border: 1px dashed #4A4230;
+            padding: 5px 10px; border-radius: 999px; text-transform: uppercase; font-weight: 700;
+        }
+        .subnav a:hover { color: var(--gold); border-color: var(--gold); }
+        @media (min-width: 960px) {
+            .site-head-in { flex-direction: row; align-items: center; justify-content: space-between; }
+            .site-head-in.has-sub { flex-wrap: wrap; }
+            .site-head-in .subnav { flex-basis: 100%; }
+        }
+        @media (max-width: 820px) {
+            .site-head { position: relative; }
+            .gnav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            .gnav::-webkit-scrollbar { display: none; }
+            .subnav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+            .subnav::-webkit-scrollbar { display: none; }
+            .subnav a { flex: 0 0 auto; }
+            .brand { font-size: 17px; white-space: normal; }
+            .brand span { display: block; font-size: 0.74em; margin-top: 3px; }
+            .brand small { letter-spacing: 0.18em; font-size: 7.5px; }
+        }
+
+        /* ---------- ASCII art & the mascot poster ---------- */
         .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
         .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-        .ascii-glow-cyan { color: #00e5ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.9); }
-        .ascii-glow-yellow { color: #ffeb3b; text-shadow: 0 0 12px rgba(255, 235, 59, 0.9); }
-        
-        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 235, 59, 1); } }
+        .ascii-glow-cyan { color: var(--gold); text-shadow: 0 0 14px rgba(240, 180, 41, 0.55); }
+        .ascii-glow-yellow { color: var(--gold); text-shadow: 0 0 14px rgba(240, 180, 41, 0.6); }
+
+        /* the Count, printed like a gig poster: ink on cream paper */
+        #sec-mascot .ascii-art {
+            background: var(--cream); color: #16130C; text-shadow: none;
+            border: 3px solid #000; border-radius: 4px;
+            box-shadow: 12px 12px 0 rgba(240, 180, 41, 0.9);
+            padding: 20px 16px; width: fit-content; max-width: 100%;
+            margin-inline: auto; transform: rotate(-0.6deg);
+            font-size: clamp(4.2px, 1.5vw, 13.5px) !important;
+            line-height: 1.05; overflow: hidden;
+        }
+
+        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(240, 180, 41, 0.9); } }
         .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
 
-        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px #00e5ff) brightness(1.5); transform: scale(1.05); transform-origin: center; }
+        /* ---------- marquee (index hero) ---------- */
+        .marquee {
+            overflow: hidden; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+            background: #0E0C09; padding: 9px 0; white-space: nowrap; position: relative;
+        }
+        .marquee-track { display: inline-flex; gap: 0; animation: marqueeSlide 30s linear infinite; will-change: transform; }
+        .marquee-track span {
+            font-family: 'Anton', sans-serif; font-size: 15px; letter-spacing: 0.14em;
+            color: var(--cream); text-transform: uppercase; padding: 0 14px;
+        }
+        .marquee-track i { color: var(--gold); font-style: normal; padding: 0 2px; }
+        @keyframes marqueeSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
+        /* ---------- reveal on scroll ---------- */
+        .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .rv.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .rv { opacity: 1; transform: none; transition: none; }
+            .marquee-track { animation: none; }
+            .title-pulse, .led-pulse, .wire-pulse { animation: none !important; }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ---------- SVG diagram behaviour (unchanged hooks) ---------- */
+        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px var(--gold)) brightness(1.5); transform: scale(1.05); transform-origin: center; }
         .svg-wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s ease; cursor: pointer; }
         .svg-wire:hover, .wire-active { stroke-width: 8 !important; filter: drop-shadow(0 0 16px currentColor) !important; opacity: 1 !important; }
         .wire-dimmed { opacity: 0.15 !important; filter: grayscale(100%); }
-
         @keyframes signalPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
         .wire-pulse { stroke-dasharray: 8 6; animation: signalPulse 1.0s linear infinite; }
-        
+
         @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
         .canvas-scanline {
             position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-            background: rgba(0, 229, 255, 0.3);
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            background: rgba(240, 180, 41, 0.3);
+            box-shadow: 0 0 10px rgba(240, 180, 41, 0.5);
             animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
         }
 
-        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; transition: all 0.2s;}
+        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--gold); box-shadow: 0 0 8px var(--gold); transition: all 0.2s; }
         .led-pulse { animation: ledPulse 1.5s ease-in-out infinite alternate; }
         @keyframes ledPulse { 0% { opacity: 0.5; box-shadow: 0 0 4px currentColor; } 100% { opacity: 1; box-shadow: 0 0 12px currentColor; } }
 
         input[type=range].eq-slider {
-            -webkit-appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
-            width: 20px; height: 110px; background: #000f1f; border-radius: 2px; border: 1px solid #007a8c; cursor: pointer;
-            box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.1);
+            -webkit-appearance: none; appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
+            width: 20px; height: 110px; background: var(--panel2); border-radius: 2px; border: 1px solid var(--line-brass); cursor: pointer;
+            box-shadow: inset 0 0 5px rgba(240, 180, 41, 0.12);
         }
         input[type=range].eq-slider::-webkit-slider-thumb {
-            -webkit-appearance: none; width: 20px; height: 6px; background: #00e5ff; cursor: ns-resize; border-radius: 1px;
-            box-shadow: 0 0 8px rgba(0, 229, 255, 0.8);
+            -webkit-appearance: none; width: 20px; height: 6px; background: var(--gold); cursor: ns-resize; border-radius: 1px;
+            box-shadow: 0 0 8px rgba(240, 180, 41, 0.8);
         }
-
-        input[type=number] { box-shadow: inset 0 0 8px rgba(0,229,255,0.1); }
+        input[type=number] { box-shadow: inset 0 0 8px rgba(240,180,41,0.08); }
+        select, input[type=number], input[type=text] { max-width: 100%; }
 
         .formula-card { position: relative; overflow: hidden;
-            background: rgba(0, 15, 31, 0.8); border: 1px solid #007a8c;
-            border-radius: 6px; padding: 20px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: rgba(16, 14, 10, 0.85); border: 1px solid var(--line); border-radius: 8px; padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(0, 229, 255, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
+        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(240, 180, 41, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
         .formula-card:hover::before { left: 150%; }
-        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 229, 255, 0.1); border-color: #00e5ff; }
+        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); border-color: var(--gold); }
 
         .checklist-cb {
-            appearance: none; width: 16px; height: 16px; border: 1px solid #007a8c; border-radius: 3px;
-            background: #000f1f; cursor: pointer; position: relative; display: inline-block;
-            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(0,229,255,0.2);
+            appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--line-brass); border-radius: 3px;
+            background: var(--panel2); cursor: pointer; position: relative; display: inline-block;
+            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(240,180,41,0.15);
         }
-        .checklist-cb:checked { background: #00e5ff; border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
+        .checklist-cb:checked { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(240, 180, 41, 0.7); }
         .checklist-cb:checked::after {
             content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            color: #000f1f; font-size: 12px; font-weight: bold;
+            color: #171106; font-size: 12px; font-weight: bold;
         }
-        .checklist-cb:checked + label { color: #00e5ff; text-decoration: line-through; opacity: 0.7; }
-        
+        .checklist-cb:checked + label { color: var(--gold); text-decoration: line-through; opacity: 0.7; }
+
         .tooltip {
-            position: absolute; background: rgba(0, 15, 31, 0.95); border: 1px solid #00e5ff;
-            color: #e0f7fa; padding: 8px 12px; font-size: 10px; border-radius: 4px;
+            position: absolute; background: rgba(11, 10, 8, 0.97); border: 1.5px solid var(--gold);
+            color: var(--cream); padding: 8px 12px; font-size: 10px; border-radius: 6px;
             pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); white-space: pre-wrap; max-width: 250px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); white-space: pre-wrap; max-width: 250px;
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        .bom-link { cursor: pointer; color: #e0f7fa; text-decoration: underline; text-decoration-style: dashed; text-decoration-color: #00e5ff; text-underline-offset: 4px; transition: all 0.2s; }
-        .bom-link:hover { color: #ffeb3b; text-decoration-color: #ffeb3b; text-shadow: 0 0 8px rgba(255,235,59,0.6); }
-        
+        .bom-link { cursor: pointer; color: var(--cream); text-decoration: underline; text-decoration-style: dashed; text-decoration-color: var(--gold); text-underline-offset: 4px; transition: all 0.2s; }
+        .bom-link:hover { color: var(--orange); text-decoration-color: var(--orange); text-shadow: 0 0 8px rgba(255,122,26,0.5); }
+
         .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .hack-card:hover { transform: translateY(-3px); border-color: #00e5ff; box-shadow: 0 10px 25px rgba(0, 229, 255, 0.2); }
+        .hack-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); }
 
-        /* Mobile layout fixes */
-        @media (max-width: 640px) {
-            .cad-btn { 
-                padding: 5px 10px; 
-                font-size: 10px; 
-                letter-spacing: 0.5px;
-            }
-            header { padding: 12px 8px; }
-            .studio-panel, .cad-panel { padding: 16px !important; }
-            .ascii-art { font-size: 5.5px !important; }
-            #nav-menu { gap: 6px; }
-            main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
+        /* ============================================================
+           TABLES — bench-log data system.
+           Desktop: ruled spec tables. Phone: every table becomes a
+           stack of labelled record cards (JS adds data-label from
+           the header row). No column can ever crush again.
+           ============================================================ */
+        table { font-family: 'JetBrains Mono', monospace; border-collapse: collapse; }
+        table.rt thead th, table.rt tr.rt-head th {
+            background: rgba(240, 180, 41, 0.1); color: var(--gold);
+            text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px;
+            border-bottom: 2px solid var(--gold); text-align: left;
         }
+        table.rt tbody tr { transition: background 0.15s ease; }
+        @media (min-width: 720px) {
+            table.rt tbody tr:hover { background: rgba(240, 180, 41, 0.05); }
+        }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .table-wrap table { width: 100%; border-collapse: collapse; }
+        @media (max-width: 719px) {
+            table.rt { display: block; width: 100%; }
+            table.rt thead, table.rt tr.rt-head { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+            table.rt tbody { display: block; }
+            table.rt tbody tr {
+                display: block; border: 1.5px solid var(--line); background: #14110C;
+                border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px;
+                box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+            }
+            table.rt tbody td {
+                display: flow-root;
+                padding: 5px 0 !important; border: none !important;
+                white-space: normal !important; text-align: left; width: auto !important;
+            }
+            table.rt tbody td::before {
+                content: attr(data-label); float: left; width: 33%; margin-right: 12px;
+                color: var(--gold); font-weight: 700; text-transform: uppercase;
+                font-size: 9.5px; letter-spacing: 0.09em; padding-top: 2px;
+                overflow-wrap: anywhere;
+            }
+            table.rt tbody td[colspan] { display: block; }
+            table.rt tbody td[colspan]::before { display: block; float: none; width: auto; margin-bottom: 4px; }
+            .table-wrap { overflow-x: visible; }
+        }
+
+        /* ---------- crossover build progress ---------- */
+        .build-progress {
+            margin-top: 16px; border: 1.5px solid var(--line); border-radius: 8px;
+            background: var(--panel2); padding: 12px 14px;
+        }
+        .bp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .bp-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; }
+        .bp-reset {
+            font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+            background: transparent; color: var(--line-brass); border: 1px solid #4A4230; border-radius: 999px;
+            padding: 4px 10px; cursor: pointer;
+        }
+        .bp-reset:hover { color: var(--orange); border-color: var(--orange); }
+        .bp-track { height: 10px; border-radius: 999px; background: rgba(243, 236, 220, 0.12); overflow: hidden; margin-top: 10px; }
+        .bp-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #B57F14, var(--gold)); box-shadow: 0 0 10px rgba(240, 180, 41, 0.6); transition: width 0.3s ease; }
+        .build-cb { float: left; margin: 2px 10px 8px 0; width: 20px; height: 20px; }
+        #assembly li.step-done { opacity: 0.55; }
+        #assembly li.step-done strong:first-of-type { text-decoration: line-through; }
+
+        /* ---------- AmpMatch additions ---------- */
+        .qf-input {
+            width: 100%; box-sizing: border-box; background: var(--panel2); color: var(--cream);
+            border: 1.5px solid var(--line-brass); border-radius: 8px; padding: 11px 12px; margin: 4px 0 12px 0;
+            font-family: 'JetBrains Mono', monospace; font-size: 13px;
+        }
+        .qf-input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(240, 180, 41, 0.35); }
+        .qf-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+        .bm-results { display: grid; gap: 8px; margin-top: 12px; }
+        .bm-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left;
+            background: var(--panel2); border: 1.5px solid var(--line); border-radius: 8px;
+            padding: 10px 14px; cursor: pointer; color: var(--cream); width: 100%;
+            font-family: 'JetBrains Mono', monospace; transition: border-color 0.2s, transform 0.2s;
+        }
+        .bm-item:hover { border-color: var(--gold); transform: translateX(3px); }
+        .bm-item .bm-name { font-size: 12.5px; font-weight: 700; }
+        .bm-item .bm-meta { font-size: 10.5px; color: var(--line-brass); white-space: nowrap; }
+        .bm-verdict { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; border: 1.5px solid; white-space: nowrap; }
+        .bm-good { color: var(--green); border-color: var(--green); }
+        .bm-bad { color: var(--orange); border-color: var(--orange); }
+        .bm-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--line-brass); margin-top: 10px; line-height: 1.5; }
+
+        /* ---------- signal-chain diagrams: vertical flow on phones ---------- */
+        @media (max-width: 719px) {
+            .chain-flow { flex-direction: column; }
+            .chain-arrow { transform: rotate(90deg); justify-content: center; padding: 2px 0; }
+            .chain-box { width: 100%; }
+        }
+
+        /* ---------- generic mobile tightening ---------- */
+        @media (max-width: 640px) {
+            .cad-btn { padding: 8px 13px; font-size: 10.5px; letter-spacing: 0.06em; min-height: 36px; }
+            header { padding-left: 8px; padding-right: 8px; }
+            .studio-panel, .cad-panel { padding: 16px !important; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
+            .studio-panel:hover, .cad-panel:hover { transform: none; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
+            main { padding-left: 12px; padding-right: 12px; }
+            #sec-mascot .ascii-art { box-shadow: 7px 7px 0 rgba(240, 180, 41, 0.9); padding: 14px 10px; }
+        }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col relative">
@@ -199,7 +397,7 @@
 
     <!-- HARDWARE BOM MODAL -->
     <div id="bom-modal" class="fixed inset-0 z-[100] hidden bg-obsidian/90 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300 opacity-0" onclick="closeModal()">
-        <div id="bom-modal-content" class="studio-panel max-w-2xl w-full p-8 border-2 border-cadCyan rounded-sm relative shadow-[0_0_40px_rgba(0,229,255,0.2)] transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+        <div id="bom-modal-content" class="studio-panel max-w-2xl w-full p-8 border-2 border-cadCyan rounded-sm relative shadow-[0_0_40px_rgba(240,180,41,0.2)] transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
             <button onclick="closeModal()" class="absolute top-4 right-4 text-cadCyan hover:text-cadYellow font-black text-2xl transition-colors">&times;</button>
             <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm mb-3 inline-block">Hardware Spec Sheet</span>
             <h2 id="modal-title" class="text-2xl font-black text-cadWhite uppercase tracking-widest text-shadow-sm mb-4 border-b border-cadCyanDim pb-3">Component Name</h2>
@@ -209,7 +407,7 @@
 
     <!-- TIPS, TRICKS, HACKS & SECRETS MODAL -->
     <div id="hacks-modal" class="fixed inset-0 z-[110] hidden bg-obsidian/95 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300 opacity-0" onclick="closeHackModal()">
-        <div id="hacks-modal-content" class="studio-panel max-w-4xl w-full max-h-[90vh] flex flex-col p-6 sm:p-8 border-2 border-cadYellow rounded-sm relative shadow-[0_0_50px_rgba(255,235,59,0.25)] transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+        <div id="hacks-modal-content" class="studio-panel max-w-4xl w-full max-h-[90vh] flex flex-col p-6 sm:p-8 border-2 border-cadYellow rounded-sm relative shadow-[0_0_50px_rgba(255,122,26,0.25)] transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
             <button onclick="closeHackModal()" class="absolute top-4 right-4 text-cadYellow hover:text-cadWhite font-black text-2xl transition-colors">&times;</button>
             <div class="flex items-center gap-2 mb-2">
                 <span class="px-2.5 py-0.5 text-[10px] bg-cadYellow/20 text-cadYellow border border-cadYellow uppercase tracking-widest font-bold rounded-sm">Pro Audio Engineering Telemetry</span>
@@ -291,7 +489,7 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
 
                 <!-- MASCOT + DEC 8 2026 REFRESH -->
-        <section id="sec-mascot" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32 border-2 border-cadYellow shadow-[0_0_25px_rgba(255,235,59,0.15)]">
+        <section id="sec-mascot" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32 border-2 border-cadYellow shadow-[0_0_25px_rgba(255,122,26,0.15)]">
             <div class="border-b border-cadCyanDim pb-4">
                 <h2 class="text-cadYellow text-lg sm:text-xl font-black tracking-widest uppercase">The Mascot — The Couillon Slam Stack</h2>
                 <p class="text-cadCyanDim text-[10px] font-mono tracking-widest mt-1">SITE MASCOT · EST. DEC 8, 2026 · SMUGNESS: MAXIMUM</p>
@@ -356,6 +554,8 @@
                 <p class="text-xs text-cadWhite/70 mt-3">Full step-by-step build documentation, down to individual leads, wires, and connectors — with every unresolved item flagged on-page instead of smoothed over. The rage-comic &ldquo;le me&rdquo; theme runs through every page, same as it always has.</p>
             </div>
         </section>
+        <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>ME GUSTA</span><i>&#10022;</i><span>Count Couillon</span><i>&#10022;</i><span>Slam-Stack Rev O</span><i>&#10022;</i><span>Cerwin-Vega DX-9</span><i>&#10022;</i><span>Bose 901</span><i>&#10022;</i><span>Bose 301</span><i>&#10022;</i><span>Carver MXR-130</span><i>&#10022;</i><span>AmpMatch</span><i>&#10022;</i><span>Le-Gusta-Doppeltron</span><i>&#10022;</i><span>ME GUSTA</span><i>&#10022;</i><span>Count Couillon</span><i>&#10022;</i><span>Slam-Stack Rev O</span><i>&#10022;</i><span>Cerwin-Vega DX-9</span><i>&#10022;</i><span>Bose 901</span><i>&#10022;</i><span>Bose 301</span><i>&#10022;</i><span>Carver MXR-130</span><i>&#10022;</i><span>AmpMatch</span><i>&#10022;</i><span>Le-Gusta-Doppeltron</span><i>&#10022;</i></div></div>
+
 
         <!-- SECTION 1: LIVE DSP, 31-BAND RTA & OSCILLOSCOPE -->
         <section id="sec-rta" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
@@ -384,7 +584,7 @@
             <div class="grid md:grid-cols-2 gap-6 min-h-[340px]">
                 <div class="cad-subpanel p-4 flex flex-col justify-between group">
                     <div class="flex justify-between items-center mb-3 font-mono text-xs border-b border-cadCyanDim/30 pb-2">
-                        <span class="text-cadYellow font-bold flex items-center gap-2 tracking-widest"><span class="led-dot bg-cadYellow shadow-[0_0_8px_#ffeb3b] led-pulse"></span> 31-BAND SPECTRUM ANALYZER (RTA)</span>
+                        <span class="text-cadYellow font-bold flex items-center gap-2 tracking-widest"><span class="led-dot bg-cadYellow shadow-[0_0_8px_#FF7A1A] led-pulse"></span> 31-BAND SPECTRUM ANALYZER (RTA)</span>
                         <span id="flow-telemetry-badge" class="text-cadCyan font-mono text-[10px] bg-cadNavyDark px-2 py-0.5 border border-cadCyanDim rounded-sm">Status: Idle</span>
                     </div>
                     <div class="relative w-full h-64 bg-cadNavyDark border border-cadCyanDim/50 rounded-sm overflow-hidden">
@@ -409,7 +609,7 @@
                         <div class="absolute top-1/2 left-0 w-full h-px bg-cadCyanDim/40 pointer-events-none"></div>
                         <div class="absolute top-0 left-1/2 w-px h-full bg-cadCyanDim/40 pointer-events-none"></div>
                         <canvas id="scope-canvas" class="w-full h-full relative z-10"></canvas>
-                        <div class="canvas-scanline hidden group-hover:block" style="animation-duration: 2s; background: rgba(255, 235, 59, 0.2); box-shadow: 0 0 10px rgba(255, 235, 59, 0.4);"></div>
+                        <div class="canvas-scanline hidden group-hover:block" style="animation-duration: 2s; background: rgba(255, 122, 26, 0.2); box-shadow: 0 0 10px rgba(255, 122, 26, 0.4);"></div>
                     </div>
                     <div class="flex justify-between mt-2 text-[9px] text-cadCyanDim font-mono px-1">
                         <span>Amplitude (V)</span>
@@ -437,8 +637,8 @@
                 </div>
                 
                 <div class="flex justify-between gap-1 overflow-x-auto py-4 bg-cadNavyDark p-4 border border-cadCyanDim/50 rounded-sm text-[9px] shadow-inner relative">
-                    <div class="absolute inset-0 pointer-events-none" style="background-image: repeating-linear-gradient(180deg, transparent, transparent 19px, rgba(0, 122, 140, 0.2) 20px);"></div>
-                    <div class="absolute top-1/2 left-0 w-full h-px bg-cadCyan/30 pointer-events-none z-0 shadow-[0_0_5px_#00e5ff]"></div>
+                    <div class="absolute inset-0 pointer-events-none" style="background-image: repeating-linear-gradient(180deg, transparent, transparent 19px, rgba(138, 123, 82, 0.2) 20px);"></div>
+                    <div class="absolute top-1/2 left-0 w-full h-px bg-cadCyan/30 pointer-events-none z-0 shadow-[0_0_5px_#F0B429]"></div>
                     
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">31.5Hz</span><input type="range" min="-12" max="12" value="2" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-0')"><span id="lbl-eq-0" class="text-cadYellow mt-2 font-bold w-6 text-center">+2</span></div>
                     <div class="flex flex-col items-center shrink-0 z-10 group"><span class="text-cadCyanDim mb-2 group-hover:text-cadCyan transition-colors">50Hz</span><input type="range" min="-12" max="12" value="0" class="eq-slider" oninput="updateSliderLabel(this, 'lbl-eq-1')"><span id="lbl-eq-1" class="text-cadCyanDim mt-2 w-6 text-center">0</span></div>
@@ -453,7 +653,7 @@
         </section>
 
         <!-- SECTION 2: DYNAMIC AUDIO RACK PROCESSING SANDBOX -->
-        <section id="sec-sandbox" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32 border-2 border-cadYellow/70 shadow-[0_0_35px_rgba(255,235,59,0.18)]">
+        <section id="sec-sandbox" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32 border-2 border-cadYellow/70 shadow-[0_0_35px_rgba(255,122,26,0.18)]">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-cadYellow/50 pb-4">
                 <div>
                     <span class="px-2.5 py-0.5 text-[10px] bg-cadYellow/20 text-cadYellow border border-cadYellow font-bold uppercase tracking-widest rounded-sm">INTERACTIVE PROCESSING SANDBOX</span>
@@ -597,7 +797,7 @@
         <section id="sec-schematic" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 border-b border-cadCyanDim pb-4">
                 <div>
-                    <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,235,59,0.2)]">Interactive CAD Vector Engine</span>
+                    <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,122,26,0.2)]">Interactive CAD Vector Engine</span>
                     <h2 class="text-2xl font-bold text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">2D Top-Down Master Crossover Schematic</h2>
                     <p class="text-cadCyanDim text-[10px] mt-1 font-mono max-w-3xl">Granular architectural blueprint mapping every individual capacitor, inductor, resistor, breaker, solder knot, and PCB trace lead. Click any component on the board to populate the Granular HUD Inspector.</p>
                 </div>
@@ -638,83 +838,83 @@
                     
                     <svg id="schematic-svg" viewBox="0 0 1000 780" class="w-full h-full select-none transition-transform duration-100 ease-out origin-center">
                         <!-- Grid Lines -->
-                        <line x1="500" y1="0" x2="500" y2="780" stroke="#007a8c" stroke-width="0.5" stroke-dasharray="20 10"/>
-                        <line x1="0" y1="260" x2="1000" y2="260" stroke="#007a8c" stroke-width="1" stroke-dasharray="10 5" />
-                        <line x1="0" y1="530" x2="1000" y2="530" stroke="#007a8c" stroke-width="1" stroke-dasharray="10 5" />
+                        <line x1="500" y1="0" x2="500" y2="780" stroke="#8A7B52" stroke-width="0.5" stroke-dasharray="20 10"/>
+                        <line x1="0" y1="260" x2="1000" y2="260" stroke="#8A7B52" stroke-width="1" stroke-dasharray="10 5" />
+                        <line x1="0" y1="530" x2="1000" y2="530" stroke="#8A7B52" stroke-width="1" stroke-dasharray="10 5" />
 
                         <!-- Zone Labels -->
-                        <text x="30" y="35" fill="#007a8c" font-size="11" font-weight="900" font-family="JetBrains Mono">ZONE A: TIER 3 MASTER DISTRIBUTION & POWER</text>
-                        <text x="30" y="275" fill="#007a8c" font-size="11" font-weight="900" font-family="JetBrains Mono">ZONE B: TIER 2 MID & TWEETER HIGH-PASS ARRAYS</text>
-                        <text x="30" y="545" fill="#007a8c" font-size="11" font-weight="900" font-family="JetBrains Mono">ZONE C: TIER 1 WOOFER LOW-PASS FILTER & SHUNT</text>
+                        <text x="30" y="35" fill="#8A7B52" font-size="11" font-weight="900" font-family="JetBrains Mono">ZONE A: TIER 3 MASTER DISTRIBUTION & POWER</text>
+                        <text x="30" y="275" fill="#8A7B52" font-size="11" font-weight="900" font-family="JetBrains Mono">ZONE B: TIER 2 MID & TWEETER HIGH-PASS ARRAYS</text>
+                        <text x="30" y="545" fill="#8A7B52" font-size="11" font-weight="900" font-family="JetBrains Mono">ZONE C: TIER 1 WOOFER LOW-PASS FILTER & SHUNT</text>
 
                         <!-- Master Wiring Traces -->
-                        <path id="wire-raw-pos" class="svg-wire tr-pos wire-pulse tier-t3-item" stroke="#e0f7fa" d="M 40 120 L 260 120" onclick="inspectNode('raw-pos')"/>
-                        <path id="wire-raw-gnd" class="svg-wire tr-gnd tier-t3-item" stroke="#007a8c" d="M 40 180 L 760 180" onclick="inspectNode('raw-gnd')"/>
+                        <path id="wire-raw-pos" class="svg-wire tr-pos wire-pulse tier-t3-item" stroke="#F3ECDC" d="M 40 120 L 260 120" onclick="inspectNode('raw-pos')"/>
+                        <path id="wire-raw-gnd" class="svg-wire tr-gnd tier-t3-item" stroke="#8A7B52" d="M 40 180 L 760 180" onclick="inspectNode('raw-gnd')"/>
 
-                        <path id="wire-woof-pos" class="svg-wire tr-pos tier-lf-item" stroke="#00e5ff" d="M 320 160 L 320 650 L 390 650" onclick="inspectNode('woof-pos')"/>
-                        <path id="wire-mid-pos" class="svg-wire tr-pos tier-mf-item" stroke="#00e5ff" d="M 350 160 L 350 350 L 410 350" onclick="inspectNode('mid-pos')"/>
-                        <path id="wire-tweet-pos" class="svg-wire tr-pos tier-hf-item" stroke="#00e5ff" d="M 380 160 L 380 350 L 730 350" onclick="inspectNode('tweet-pos')"/>
+                        <path id="wire-woof-pos" class="svg-wire tr-pos tier-lf-item" stroke="#F0B429" d="M 320 160 L 320 650 L 390 650" onclick="inspectNode('woof-pos')"/>
+                        <path id="wire-mid-pos" class="svg-wire tr-pos tier-mf-item" stroke="#F0B429" d="M 350 160 L 350 350 L 410 350" onclick="inspectNode('mid-pos')"/>
+                        <path id="wire-tweet-pos" class="svg-wire tr-pos tier-hf-item" stroke="#F0B429" d="M 380 160 L 380 350 L 730 350" onclick="inspectNode('tweet-pos')"/>
 
-                        <path id="wire-woof-gnd" class="svg-wire tr-gnd tier-lf-item" stroke="#007a8c" d="M 800 160 L 800 650 L 740 650" onclick="inspectNode('woof-gnd')"/>
-                        <path id="wire-mid-vert" class="svg-wire tr-gnd tier-mf-item" stroke="#007a8c" d="M 830 160 L 830 470 L 620 470" onclick="inspectNode('mid-vert')"/>
-                        <path id="wire-tweet-shunt" class="svg-wire tr-gnd tier-hf-item" stroke="#007a8c" d="M 860 160 L 860 470 L 910 470" onclick="inspectNode('tweet-shunt')"/>
+                        <path id="wire-woof-gnd" class="svg-wire tr-gnd tier-lf-item" stroke="#8A7B52" d="M 800 160 L 800 650 L 740 650" onclick="inspectNode('woof-gnd')"/>
+                        <path id="wire-mid-vert" class="svg-wire tr-gnd tier-mf-item" stroke="#8A7B52" d="M 830 160 L 830 470 L 620 470" onclick="inspectNode('mid-vert')"/>
+                        <path id="wire-tweet-shunt" class="svg-wire tr-gnd tier-hf-item" stroke="#8A7B52" d="M 860 160 L 860 470 L 910 470" onclick="inspectNode('tweet-shunt')"/>
 
                         <!-- TIER 3 COMPONENTS -->
                         <g id="node-t3-pos-ring" class="svg-node tier-t3-item" onclick="inspectNode('t3-pos-ring')" onmousemove="showTooltip(event, 'Tier 3: Red Master Star Stud')" onmouseout="hideTooltip()">
-                            <circle cx="320" cy="120" r="40" fill="#000f1f" stroke="#e0f7fa" stroke-width="3" stroke-dasharray="4 4"/>
-                            <circle cx="320" cy="120" r="25" fill="rgba(0, 229, 255, 0.15)" stroke="#e0f7fa" stroke-width="2"/>
-                            <circle cx="320" cy="120" r="5" fill="#e0f7fa"/>
-                            <text x="320" y="65" fill="#e0f7fa" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">RED_STAR_HUB(+)</text>
+                            <circle cx="320" cy="120" r="40" fill="#0B0A08" stroke="#F3ECDC" stroke-width="3" stroke-dasharray="4 4"/>
+                            <circle cx="320" cy="120" r="25" fill="rgba(240, 180, 41, 0.15)" stroke="#F3ECDC" stroke-width="2"/>
+                            <circle cx="320" cy="120" r="5" fill="#F3ECDC"/>
+                            <text x="320" y="65" fill="#F3ECDC" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">RED_STAR_HUB(+)</text>
                         </g>
 
                         <g id="node-t3-gnd-ring" class="svg-node tier-t3-item" onclick="inspectNode('t3-gnd-ring')" onmousemove="showTooltip(event, 'Tier 3: Black Master Star Stud')" onmouseout="hideTooltip()">
-                            <circle cx="810" cy="120" r="40" fill="#000f1f" stroke="#007a8c" stroke-width="3" stroke-dasharray="4 4"/>
-                            <circle cx="810" cy="120" r="25" fill="rgba(0, 122, 140, 0.15)" stroke="#007a8c" stroke-width="2"/>
-                            <circle cx="810" cy="120" r="5" fill="#007a8c"/>
-                            <text x="810" y="65" fill="#007a8c" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">BLK_STAR_HUB(-)</text>
+                            <circle cx="810" cy="120" r="40" fill="#0B0A08" stroke="#8A7B52" stroke-width="3" stroke-dasharray="4 4"/>
+                            <circle cx="810" cy="120" r="25" fill="rgba(138, 123, 82, 0.15)" stroke="#8A7B52" stroke-width="2"/>
+                            <circle cx="810" cy="120" r="5" fill="#8A7B52"/>
+                            <text x="810" y="65" fill="#8A7B52" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">BLK_STAR_HUB(-)</text>
                         </g>
 
                         <!-- TIER 2 COMPONENTS (Granular Capacitors L1/C1-C12/R1-R2) -->
                         <g id="node-mid-caps" class="svg-node tier-mf-item" onclick="inspectNode('mid-caps')" onmousemove="showTooltip(event, 'C2-C8: Midrange 7-Cap Array (38.56µF)')" onmouseout="hideTooltip()">
-                            <rect x="410" y="310" width="110" height="170" fill="rgba(255, 235, 59, 0.05)" stroke="#ffeb3b" stroke-width="2.5" rx="4"/>
-                            <line x1="430" y1="330" x2="500" y2="330" stroke="#ffeb3b" stroke-width="2"/>
-                            <line x1="430" y1="350" x2="500" y2="350" stroke="#ffeb3b" stroke-width="2"/>
-                            <line x1="430" y1="370" x2="500" y2="370" stroke="#ffeb3b" stroke-width="2"/>
-                            <line x1="430" y1="390" x2="500" y2="390" stroke="#ffeb3b" stroke-width="2"/>
+                            <rect x="410" y="310" width="110" height="170" fill="rgba(255, 122, 26, 0.05)" stroke="#FF7A1A" stroke-width="2.5" rx="4"/>
+                            <line x1="430" y1="330" x2="500" y2="330" stroke="#FF7A1A" stroke-width="2"/>
+                            <line x1="430" y1="350" x2="500" y2="350" stroke="#FF7A1A" stroke-width="2"/>
+                            <line x1="430" y1="370" x2="500" y2="370" stroke="#FF7A1A" stroke-width="2"/>
+                            <line x1="430" y1="390" x2="500" y2="390" stroke="#FF7A1A" stroke-width="2"/>
                             <text x="465" y="445" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">C2-C8 BANK</text>
-                            <text x="465" y="465" fill="#ffeb3b" font-size="10" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">[38.56µF]</text>
+                            <text x="465" y="465" fill="#FF7A1A" font-size="10" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">[38.56µF]</text>
                         </g>
 
                         <g id="node-tweet-caps" class="svg-node tier-hf-item" onclick="inspectNode('tweet-caps')" onmousemove="showTooltip(event, 'C9-C12: Tweeter 4-Cap Array (10.50µF)')" onmouseout="hideTooltip()">
-                            <rect x="730" y="310" width="95" height="170" fill="rgba(0, 229, 255, 0.05)" stroke="#00e5ff" stroke-width="2.5" rx="4"/>
-                            <line x1="750" y1="340" x2="805" y2="340" stroke="#00e5ff" stroke-width="2"/>
-                            <line x1="750" y1="360" x2="805" y2="360" stroke="#00e5ff" stroke-width="2"/>
-                            <line x1="750" y1="380" x2="805" y2="380" stroke="#00e5ff" stroke-width="2"/>
+                            <rect x="730" y="310" width="95" height="170" fill="rgba(240, 180, 41, 0.05)" stroke="#F0B429" stroke-width="2.5" rx="4"/>
+                            <line x1="750" y1="340" x2="805" y2="340" stroke="#F0B429" stroke-width="2"/>
+                            <line x1="750" y1="360" x2="805" y2="360" stroke="#F0B429" stroke-width="2"/>
+                            <line x1="750" y1="380" x2="805" y2="380" stroke="#F0B429" stroke-width="2"/>
                             <text x="777" y="445" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">C9-C12 BANK</text>
-                            <text x="777" y="465" fill="#00e5ff" font-size="10" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">[10.50µF]</text>
+                            <text x="777" y="465" fill="#F0B429" font-size="10" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">[10.50µF]</text>
                         </g>
 
                         <!-- TIER 1 COMPONENTS -->
                         <g id="node-woof-toroid" class="svg-node tier-lf-item" onclick="inspectNode('woof-toroid')" onmousemove="showTooltip(event, 'L1: Jantzen 2.2mH Toroidal C-Coil')" onmouseout="hideTooltip()">
-                            <circle cx="450" cy="650" r="55" fill="rgba(0, 229, 255, 0.05)" stroke="#00e5ff" stroke-width="3"/>
-                            <circle cx="450" cy="650" r="25" fill="#000f1f" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 2"/>
+                            <circle cx="450" cy="650" r="55" fill="rgba(240, 180, 41, 0.05)" stroke="#F0B429" stroke-width="3"/>
+                            <circle cx="450" cy="650" r="25" fill="#0B0A08" stroke="#F0B429" stroke-width="1.5" stroke-dasharray="4 2"/>
                             <text x="450" y="580" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">L1_TOROID</text>
-                            <text x="450" y="730" fill="#00e5ff" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">[2.2mH 14AWG]</text>
+                            <text x="450" y="730" fill="#F0B429" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">[2.2mH 14AWG]</text>
                         </g>
 
                         <g id="node-woof-cap" class="svg-node tier-lf-item" onclick="inspectNode('woof-cap')" onmousemove="showTooltip(event, 'C1: Bevenbi 100µF Low-Pass Shunt Cap')" onmouseout="hideTooltip()">
-                            <rect x="600" y="610" width="140" height="80" fill="rgba(0, 122, 140, 0.1)" stroke="#007a8c" stroke-width="2.5" rx="4"/>
-                            <line x1="620" y1="650" x2="650" y2="650" stroke="#007a8c" stroke-width="3"/>
-                            <line x1="690" y1="650" x2="720" y2="650" stroke="#007a8c" stroke-width="3"/>
-                            <line x1="660" y1="630" x2="660" y2="670" stroke="#00e5ff" stroke-width="2"/>
-                            <line x1="680" y1="630" x2="680" y2="670" stroke="#00e5ff" stroke-width="2"/>
+                            <rect x="600" y="610" width="140" height="80" fill="rgba(138, 123, 82, 0.1)" stroke="#8A7B52" stroke-width="2.5" rx="4"/>
+                            <line x1="620" y1="650" x2="650" y2="650" stroke="#8A7B52" stroke-width="3"/>
+                            <line x1="690" y1="650" x2="720" y2="650" stroke="#8A7B52" stroke-width="3"/>
+                            <line x1="660" y1="630" x2="660" y2="670" stroke="#F0B429" stroke-width="2"/>
+                            <line x1="680" y1="630" x2="680" y2="670" stroke="#F0B429" stroke-width="2"/>
                             <text x="670" y="595" fill="#ffffff" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">C1_SHUNT</text>
-                            <text x="670" y="715" fill="#007a8c" font-size="11" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">[100µF 400V]</text>
+                            <text x="670" y="715" fill="#8A7B52" font-size="11" font-weight="bold" text-anchor="middle" font-family="JetBrains Mono">[100µF 400V]</text>
                         </g>
 
                         <g id="node-woof-knot" class="svg-node tier-lf-item" onclick="inspectNode('woof-knot')" onmousemove="showTooltip(event, 'Tier 1: Mechanical T-Knot Junction')" onmouseout="hideTooltip()">
-                            <circle cx="550" cy="650" r="14" fill="#00e5ff" stroke="#ffffff" stroke-width="2"/>
-                            <text x="550" y="625" fill="#00e5ff" font-size="10" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">T_KNOT</text>
+                            <circle cx="550" cy="650" r="14" fill="#F0B429" stroke="#ffffff" stroke-width="2"/>
+                            <text x="550" y="625" fill="#F0B429" font-size="10" font-weight="900" text-anchor="middle" font-family="JetBrains Mono">T_KNOT</text>
                         </g>
                     </svg>
                 </div>
@@ -835,10 +1035,10 @@
         </section>
 
         <!-- SECTION 4: 10-HOP SIGNAL PROCESSING ANALYSIS -->
-        <section id="sec-rack" class="studio-panel rounded-sm p-6 flex flex-col gap-8 scroll-mt-32 border-2 border-cadYellow shadow-[0_0_25px_rgba(255,235,59,0.15)]">
+        <section id="sec-rack" class="studio-panel rounded-sm p-6 flex flex-col gap-8 scroll-mt-32 border-2 border-cadYellow shadow-[0_0_25px_rgba(255,122,26,0.15)]">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-cadYellow/50 pb-4">
                 <div>
-                    <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow uppercase tracking-widest rounded-sm font-bold shadow-[0_0_8px_rgba(255,235,59,0.2)]">SIGNAL CHAIN & CROSSOVER INTEGRATION ANALYSIS</span>
+                    <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow uppercase tracking-widest rounded-sm font-bold shadow-[0_0_8px_rgba(255,122,26,0.2)]">SIGNAL CHAIN & CROSSOVER INTEGRATION ANALYSIS</span>
                     <h2 class="text-2xl font-black text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">10-Hop Pro Audio Processing Architecture & Source Optimization</h2>
                     <p class="text-cadCyanDim text-[10px] mt-1 font-mono max-w-3xl">Comprehensive linear analysis mapping signal flow ordering, source-specific tuning profiles, and the electro-acoustic synergy between outboard processors and upgraded internal crossover hardware.</p>
                 </div>
@@ -851,7 +1051,7 @@
             <!-- SUB-SECTION: SIGNAL FLOW TOPOLOGY -->
             <div class="space-y-3 font-mono text-xs">
                 <div class="flex items-center gap-2 border-b border-cadCyanDim/40 pb-2">
-                    <span class="led-dot bg-cadCyan shadow-[0_0_8px_#00e5ff]"></span>
+                    <span class="led-dot bg-cadCyan shadow-[0_0_8px_#F0B429]"></span>
                     <h3 class="text-cadCyan font-bold text-sm uppercase tracking-wider">10-Hop Linear Signal Flow Topology & Rationale</h3>
                 </div>
                 <div class="overflow-x-auto border border-cadCyanDim/30 rounded-sm">
@@ -956,7 +1156,7 @@
         <!-- SECTION 5: FIGURE 9 JACK PLATE BLUEPRINT -->
         <section id="sec-jackplate" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
             <div class="border-b border-cadCyanDim pb-4">
-                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,235,59,0.2)]">Cabinet Interface Plate</span>
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,122,26,0.2)]">Cabinet Interface Plate</span>
                 <h2 class="text-2xl font-black text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Parts Express 260-110 Figure 9 Jack Plate Blueprint</h2>
                 <p class="text-cadCyanDim text-[10px] mt-1 font-mono max-w-3xl">Schematic mapping of the external-to-internal wiring interface, replacing standard binding posts with a high-current 8-Pin Weipu WS28 aviation umbilical and a hard-wired Klixon thermal protection loop.</p>
             </div>
@@ -996,7 +1196,7 @@
         <!-- SECTION 6: TRANSDUCERS & ACOUSTIC PHASE REALIGNMENT -->
         <section id="sec-transducers" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
             <div class="border-b border-cadCyanDim pb-4">
-                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,235,59,0.2)]">Transducers & Acoustics</span>
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,122,26,0.2)]">Transducers & Acoustics</span>
                 <h2 class="text-2xl font-black text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Transducer Specs & Phase Alignment Lab</h2>
             </div>
 
@@ -1054,7 +1254,7 @@
         <!-- SECTION 7: KATEX CROSSOVER MATH & RESPONSE PLOT -->
         <section id="sec-math" class="studio-panel rounded-sm p-6 flex flex-col gap-6 scroll-mt-32">
             <div class="border-b border-cadCyanDim pb-4">
-                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,235,59,0.2)]">Mathematical Physics</span>
+                <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm shadow-[0_0_8px_rgba(255,122,26,0.2)]">Mathematical Physics</span>
                 <h2 class="text-2xl font-black text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Typeset Crossover Math & Acoustic Response Plot</h2>
             </div>
 
@@ -1359,7 +1559,7 @@
         </section>
 
         <!-- SECTION 12: FULL INVENTORY RUNDOWN -->
-        <section id="sec-inventory" class="studio-panel rounded-sm p-6 flex flex-col gap-6 border-2 border-cadYellow scroll-mt-32 shadow-[0_0_20px_rgba(255,235,59,0.1)]">
+        <section id="sec-inventory" class="studio-panel rounded-sm p-6 flex flex-col gap-6 border-2 border-cadYellow scroll-mt-32 shadow-[0_0_20px_rgba(255,122,26,0.1)]">
             <div class="border-b border-cadYellow/50 pb-4 flex justify-between items-end">
                 <div>
                     <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow uppercase tracking-widest rounded-sm">Hardware Bill of Materials</span>
@@ -1367,7 +1567,7 @@
                     <p class="text-cadCyanDim text-[10px] mt-1 font-mono max-w-3xl">Comprehensive manifest of all custom internal crossover components and external rack hardware utilized in the DX-9 Slam-Stack build. Click highlighted components for detailed technical specifications.</p>
                 </div>
                 <div class="hidden sm:block">
-                    <span class="text-4xl drop-shadow-[0_0_8px_rgba(255,235,59,0.8)]">📋</span>
+                    <span class="text-4xl drop-shadow-[0_0_8px_rgba(255,122,26,0.8)]">📋</span>
                 </div>
             </div>
 
@@ -1375,7 +1575,7 @@
                 <!-- Crossover Inventory -->
                 <div class="cad-subpanel p-6 space-y-4 border-cadYellow/30">
                     <div class="flex items-center gap-2 border-b border-cadCyanDim/50 pb-2.5">
-                        <span class="led-dot bg-cadYellow shadow-[0_0_8px_#ffeb3b]"></span>
+                        <span class="led-dot bg-cadYellow shadow-[0_0_8px_#FF7A1A]"></span>
                         <strong class="text-cadYellow text-sm tracking-wide">Custom Crossover Build (Internal)</strong>
                     </div>
                     <div class="overflow-x-auto">
@@ -1427,7 +1627,7 @@
                 <!-- Rack Inventory -->
                 <div class="cad-subpanel p-6 space-y-4 border-cadYellow/30">
                     <div class="flex items-center gap-2 border-b border-cadCyanDim/50 pb-2.5">
-                        <span class="led-dot bg-cadYellow shadow-[0_0_8px_#ffeb3b]"></span>
+                        <span class="led-dot bg-cadYellow shadow-[0_0_8px_#FF7A1A]"></span>
                         <strong class="text-cadYellow text-sm tracking-wide">Outboard Signal Rack (External)</strong>
                     </div>
                     <ul class="space-y-4 text-cadWhite text-[11px] opacity-95">
@@ -1462,7 +1662,7 @@
             <!-- Net Worth Estimation -->
             <div class="mt-8 border-t border-cadCyanDim/50 pt-8">
                 <h3 class="text-cadWhite font-black text-xl uppercase tracking-widest text-shadow-sm flex items-center gap-3 mb-6">
-                    <span class="led-dot bg-cadCyan shadow-[0_0_8px_#00e5ff]"></span> Holistic Rig Estimated Net Worth
+                    <span class="led-dot bg-cadCyan shadow-[0_0_8px_#F0B429]"></span> Holistic Rig Estimated Net Worth
                 </h3>
                 <div class="grid md:grid-cols-3 gap-6">
                     <div class="bg-cadNavy border border-cadCyan/50 p-5 rounded-sm shadow-inner group">
@@ -1482,10 +1682,10 @@
         </section>
 
         <!-- SECTION 13: TIPS, TRICKS, SECRETS, HACKS & BEST PRACTICES -->
-        <section id="sec-hacks" class="studio-panel rounded-sm p-6 flex flex-col gap-6 border-2 border-cadCyan scroll-mt-32 shadow-[0_0_30px_rgba(0,229,255,0.15)]">
+        <section id="sec-hacks" class="studio-panel rounded-sm p-6 flex flex-col gap-6 border-2 border-cadCyan scroll-mt-32 shadow-[0_0_30px_rgba(240,180,41,0.15)]">
             <div class="border-b border-cadCyan pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
                 <div>
-                    <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm font-bold shadow-[0_0_8px_rgba(255,235,59,0.2)]">PRO AUDIO ENGINEERING KNOWLEDGE BASE</span>
+                    <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadYellow border border-cadYellow/50 uppercase tracking-widest rounded-sm font-bold shadow-[0_0_8px_rgba(255,122,26,0.2)]">PRO AUDIO ENGINEERING KNOWLEDGE BASE</span>
                     <h2 class="text-2xl font-black text-cadWhite mt-2 uppercase tracking-widest text-shadow-sm">Tips, Tricks, Secrets, Hacks, & Best Practices</h2>
                     <p class="text-cadCyanDim text-[10px] mt-1 font-mono max-w-3xl">Comprehensive operational encyclopedia for all sources and rack processors. Click any device below to launch its interactive telemetry manual detailing optimal settings, free performance boosts, undocumented features, and safety guidelines.</p>
                 </div>
@@ -1691,11 +1891,11 @@
 
     <!-- FOOTER -->
     <footer class="bg-cadNavyDark border-t border-cadCyan p-6 text-center mt-12 flex flex-col items-center gap-2 relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-px bg-cadCyan shadow-[0_0_10px_#00e5ff]"></div>
+        <div class="absolute top-0 left-0 w-full h-px bg-cadCyan shadow-[0_0_10px_#F0B429]"></div>
         <div class="text-[10px] text-cadCyanDim uppercase tracking-widest font-mono font-bold">
             *LE ME'S AUDIO ADDICTION. ME GUSTA.
         </div>
-        <div class="text-xs text-cadYellow font-black font-mono tracking-widest drop-shadow-[0_0_5px_rgba(255,235,59,0.5)]">
+        <div class="text-xs text-cadYellow font-black font-mono tracking-widest drop-shadow-[0_0_5px_rgba(255,122,26,0.5)]">
             // NTLGNTBNG
         </div>
     </footer>
@@ -2849,5 +3049,42 @@
             startDSPVisualizers();
 	    };
 	</script>
+
+
+    <script>
+    /* GUSTA NOIR enhancer — table record-cards on phones + reveal on scroll.
+       Presentation only: reads header text, never alters content or data. */
+    (function () {
+        document.querySelectorAll('table').forEach(function (t) {
+            var headRow = t.querySelector('thead tr') || t.querySelector('tr');
+            if (!headRow) { return; }
+            var labels = Array.prototype.map.call(headRow.children, function (c) {
+                return c.textContent.trim().replace(/\s+/g, ' ');
+            });
+            if (!t.querySelector('thead')) { headRow.classList.add('rt-head'); }
+            t.classList.add('rt');
+            t.querySelectorAll('tr').forEach(function (r) {
+                if (r === headRow) { return; }
+                var idx = 0;
+                Array.prototype.forEach.call(r.children, function (cell) {
+                    if (cell.tagName === 'TD') {
+                        cell.setAttribute('data-label', labels[Math.min(idx, labels.length - 1)] || '');
+                    }
+                    idx += (cell.colSpan || 1);
+                });
+            });
+        });
+        var targets = document.querySelectorAll('main section');
+        if ('IntersectionObserver' in window && targets.length) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                });
+            }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+            targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+        }
+    })();
+    </script>
+
 </body>
 </html>
