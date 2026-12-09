@@ -1199,8 +1199,8 @@
   "watts_8": 280,
   "watts_4": 450,
   "min_load_ohms": null,
-  "source": "Phonic MAX 1500 Plus owner's manual (V1.2) specifications, via Mick's own Slam-Stack blueprint files",
+  "source": "Phonic MAX 1500 Plus owner's manual (V1.2) specifications, via the Slam-Stack blueprint files",
   "verified": true,
-  "notes": "Bonus entry beyond the 100 (Mick's own amp). Power figures are from the MAX 1500 Plus manual; Mick's unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by his rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null."
+  "notes": "Bonus entry beyond the 100 (the owner's amp). Power figures are from the MAX 1500 Plus manual; the owner's unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by his rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null."
  }
 ]

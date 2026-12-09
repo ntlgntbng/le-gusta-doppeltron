@@ -13,17 +13,17 @@
         extend: {
           colors: {
             rack: {
-              950: '#0B0A08',
-              900: '#171410',
-              850: '#1C1811',
-              800: '#241F16',
-              700: '#3D3627',
-              600: '#57503F',
-              border: '#3D3627',
+              950: '#0B0C0E',
+              900: '#191C22',
+              850: '#22262E',
+              800: '#2B3038',
+              700: '#3A4048',
+              600: '#4A5158',
+              border: '#3A4048',
               amber: '#FF7A1A',
-              cyan: '#F0B429',
-              green: '#3DDC74',
-              red: '#FF5A4E',
+              cyan: '#6EC3FF',
+              green: '#37E08B',
+              red: '#FF4545',
             }
           },
           fontFamily: {
@@ -37,54 +37,176 @@
   </script>
   <style>
     /* Custom Scrollbars & CRT Glow Effects */
-    body { background-color: #0B0A08; color: #e2e8f0; } /* M-09 fallback: rack-950 dark bg if Tailwind CDN fails */
+    body { background-color: #0B0C0E; color: #e2e8f0; } /* M-09 fallback: rack-950 dark bg if Tailwind CDN fails */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0B0A08; }
-    ::-webkit-scrollbar-thumb { background: #3D3627; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #F0B429; }
-    .glow-cyan { text-shadow: 0 0 10px rgba(240, 180, 41, 0.6); }
+    ::-webkit-scrollbar-track { background: #0B0C0E; }
+    ::-webkit-scrollbar-thumb { background: #3A4048; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6EC3FF; }
+    .glow-cyan { text-shadow: 0 0 10px rgba(110, 195, 255, 0.6); }
     .glow-amber { text-shadow: 0 0 10px rgba(255, 122, 26, 0.6); }
-    .glow-green { text-shadow: 0 0 10px rgba(61, 220, 116, 0.6); }
-    .glow-red { text-shadow: 0 0 10px rgba(255, 90, 78, 0.6); }
-    .box-glow { box-shadow: 0 0 15px rgba(240, 180, 41, 0.15); }
-    .led-on { box-shadow: 0 0 8px #3DDC74; }
-    .led-red { box-shadow: 0 0 8px #FF5A4E; }
+    .glow-green { text-shadow: 0 0 10px rgba(55, 224, 139, 0.6); }
+    .glow-red { text-shadow: 0 0 10px rgba(255, 69, 69, 0.6); }
+    .box-glow { box-shadow: 0 0 15px rgba(110, 195, 255, 0.15); }
+    .led-on { box-shadow: 0 0 8px #37E08B; }
+    .led-red { box-shadow: 0 0 8px #FF4545; }
     .led-amber { box-shadow: 0 0 8px #FF7A1A; }
-    .active-dmm { outline: 2px solid #F0B429; outline-offset: 1px; box-shadow: 0 0 8px rgba(240, 180, 41, 0.5); }
+    .active-dmm { outline: 2px solid #6EC3FF; outline-offset: 1px; box-shadow: 0 0 8px rgba(110, 195, 255, 0.5); }
     
     input[type=range] {
-      accent-color: #F0B429;
+      accent-color: #6EC3FF;
     }
   
     /* GUSTA NOIR reskin additions (Dec 2026 redesign) */
     h1, h2, h3 { font-family: 'Anton', 'Space Grotesk', sans-serif; letter-spacing: 0.02em; }
     .grid-bg {
-      background-image: radial-gradient(1100px 480px at 50% -8%, rgba(240, 180, 41, 0.09), transparent 70%),
-                        radial-gradient(rgba(240, 180, 41, 0.055) 1px, transparent 1.35px);
-      background-size: 100% 100%, 22px 22px;
+      background-image: radial-gradient(1200px 500px at 50% -80px, #232830 0%, transparent 60%),
+                        repeating-linear-gradient(0deg, #0d0e10 0 3px, #0b0c0e 3px 6px);
+      background-size: 100% 100%, 100% 100%;
     }
-    .gnav-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .gnav-strip::-webkit-scrollbar { display: none; }
-    .gnav-strip a {
-      flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none;
-      color: #F3ECDC; border: 1.5px solid #8A7B52; border-radius: 999px; padding: 7px 13px;
-      background: rgba(240, 180, 41, 0.04); box-shadow: 3px 3px 0 rgba(0,0,0,0.5);
-    }
-    .gnav-strip a:hover { color: #F0B429; border-color: #F0B429; }
-    .gnav-strip a.active { background: #F0B429; color: #171106; border-color: #F0B429; }
+    
     table { font-family: 'JetBrains Mono', monospace; }
     @media (max-width: 719px) {
       body > header { position: relative !important; }
       table.rt { display: block; width: 100%; }
       table.rt thead, table.rt tr.rt-head { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
       table.rt tbody { display: block; }
-      table.rt tbody tr { display: block; border: 1.5px solid #3D3627; background: #14110C; border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px; }
+      table.rt tbody tr { display: block; border: 1.5px solid #3A4048; background: #14161B; border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px; }
       table.rt tbody td { display: flow-root; padding: 5px 0 !important; border: none !important; white-space: normal !important; text-align: left; width: auto !important; }
-      table.rt tbody td::before { content: attr(data-label); float: left; width: 33%; margin-right: 12px; color: #F0B429; font-weight: 700; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.09em; padding-top: 2px; overflow-wrap: anywhere; }
+      table.rt tbody td::before { content: attr(data-label); float: left; width: 33%; margin-right: 12px; color: #6EC3FF; font-weight: 700; text-transform: uppercase; font-size: 9.5px; letter-spacing: 0.09em; padding-top: 2px; overflow-wrap: anywhere; }
       table.rt tbody td[colspan] { display: block; }
     }
-</style>
+
+
+        /* ============================================================
+           THE PATCHBAY — console chrome for the content stations.
+           Adapted from the approved concept preview stylesheet.
+           Accent hexes are authored in pre-remap space (the build
+           script maps them to the final Patchbay palette).
+           ============================================================ */
+        :root {
+            --pb-steel: #191c22; --pb-steel2: #22262e; --pb-steel3: #2b3038;
+            --pb-edge: #3a4048; --pb-edge2: #121317;
+            --pb-lcd: #0a0d10; --pb-lcdtx: #d9ecff; --pb-lcdlb: #7d8894;
+            --pb-amb: #FFB02E;
+        }
+
+        /* ---------- patchbay header ---------- */
+        .pb-shell { max-width: 1460px; margin: 0 auto; padding: 10px 10px 0; }
+        .patchbay {
+            position: sticky; top: 10px; z-index: 50;
+            background: linear-gradient(180deg, var(--pb-steel3), var(--pb-steel) 55%, #14161a);
+            border: 1px solid var(--pb-edge); border-bottom-color: var(--pb-edge2); border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+            padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+        }
+        .patchbay .brand { display: flex; flex-direction: column; line-height: 1.05; margin-right: 6px; font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: normal; white-space: normal; }
+        .patchbay .brand b { font-size: 22px; font-weight: 900; letter-spacing: .14em; color: var(--cream); font-family: 'Space Grotesk', system-ui, sans-serif; }
+        .patchbay .brand b em { font-style: normal; color: var(--gold); }
+        .patchbay .brand span { font-size: 10px; letter-spacing: .3em; color: #8b93a0; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+        .jacks { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; }
+        .jack { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; text-decoration: none; background: none; border: none; cursor: pointer; padding: 0; }
+        .jack .sock {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: radial-gradient(circle at 50% 42%, #050506 0 52%, #454b54 70%, #20232a 88%, #0c0d10 100%);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.08);
+            border: 1px solid #060708; position: relative;
+        }
+        .jack .led { width: 8px; height: 8px; border-radius: 50%; background: #2c2f34; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); }
+        .jack .lb { font-size: 9px; font-weight: 800; letter-spacing: .14em; color: #8b93a0; text-align: center; font-family: 'Space Grotesk', system-ui, sans-serif; }
+        .jack.on .sock { background: radial-gradient(circle at 50% 42%, #1a0e02 0 46%, #8a4a12 68%, #3a2c1c 88%, #0c0d10 100%); box-shadow: inset 0 2px 6px rgba(0,0,0,.85), 0 0 14px rgba(255, 122, 26, .45); }
+        .jack.on .led { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+        .jack.on .lb { color: var(--cream); }
+        .jack:hover .lb { color: var(--cream); }
+        .jack:focus-visible, .pbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+        /* local patch strip: in-page station links under the patchbay */
+        .pb-locals {
+            display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
+            margin-top: 8px; padding: 8px 14px;
+            background: #121317; border: 1px solid var(--pb-edge); border-radius: 10px;
+        }
+        .pb-locals .pl-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .26em; color: #7d8894; text-transform: uppercase; }
+        .pb-locals a {
+            font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+            letter-spacing: .08em; text-transform: uppercase; color: #8b93a0; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .pb-locals a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #2c2f34; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); flex: none; }
+        .pb-locals a:hover { color: var(--cream); }
+        .pb-locals a:hover::before { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
+
+        /* ---------- modules (bench stations on content pages) ---------- */
+        .module {
+            background: linear-gradient(180deg, var(--pb-steel2), var(--pb-steel) 60%, #15171c);
+            border: 1px solid var(--pb-edge); border-bottom-color: var(--pb-edge2); border-radius: 12px;
+            box-shadow: 0 8px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+            padding: 16px; margin-top: 14px; position: relative;
+        }
+        .mhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .screw { width: 11px; height: 11px; border-radius: 50%; flex: none;
+            background: radial-gradient(circle at 38% 35%, #9aa2ad, #565d66 55%, #26292f);
+            box-shadow: inset 0 -1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06); position: relative; }
+        .screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 50%; height: 1.6px; background: #17181b; transform: rotate(38deg); }
+        .nameplate { font-size: 15px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--cream); }
+        .nameplate small { display: block; font-size: 9.5px; letter-spacing: .26em; color: #8b93a0; font-weight: 700; margin-top: 2px; }
+        .led { width: 10px; height: 10px; border-radius: 50%; background: #2c2f34; flex: none; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); display: inline-block; }
+        .led.g { background: #37e08b; box-shadow: 0 0 9px rgba(55,224,139,.8); }
+        .led.r { background: #ff4545; box-shadow: 0 0 9px rgba(255,69,69,.8); }
+        .led.a { background: var(--pb-amb); box-shadow: 0 0 9px rgba(255, 176, 46, .8); }
+        .led.o { background: var(--gold); box-shadow: 0 0 9px rgba(255, 122, 26, .85); }
+        .mnote { color: #8b93a0; font-size: 13px; line-height: 1.55; }
+        .pbtn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(180deg, #333943, #23262d); border: 1px solid #454c56; border-bottom-color: #101215;
+            border-radius: 8px; padding: 10px 16px; font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase;
+            box-shadow: 0 3px 0 #0c0d10, 0 6px 14px rgba(0,0,0,.4); text-decoration: none; color: var(--cream);
+            font-family: 'Space Grotesk', system-ui, sans-serif; cursor: pointer;
+        }
+        .pbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0c0d10; }
+        .pbtn.hot { background: linear-gradient(180deg, #ffb27a, var(--gold)); border-color: #ffb27a; color: #180b01; }
+        .pbtn[aria-pressed="true"] { background: linear-gradient(180deg, #ffb27a, var(--gold)); border-color: #ffb27a; color: #180b01; }
+        .readout { background: var(--pb-lcd); border: 1px solid #05070a; border-radius: 8px; box-shadow: inset 0 2px 10px rgba(0,0,0,.9), inset 0 0 0 1px #1c2126; padding: 10px 12px; }
+        .readout .rl { display: block; font-size: 9.5px; letter-spacing: .24em; color: var(--pb-lcdlb); font-weight: 700; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+        .readout .rval { display: block; font-family: 'JetBrains Mono', monospace; color: var(--pb-lcdtx); font-size: 21px; font-weight: 700; margin-top: 3px; text-shadow: 0 0 8px rgba(120,190,255,.35); word-break: break-word; }
+        .readout .rval.big { font-size: 30px; }
+        .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+        .flagrow { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border: 1px solid #333842; border-radius: 8px; background: #14161b; margin-top: 8px; }
+        .flagrow p { font-size: 12.5px; line-height: 1.5; color: var(--cream); }
+        .flagrow p b { letter-spacing: .06em; }
+        .bench-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+        .bench-grid-2 .module { min-width: 0; }
+
+        /* ---------- honesty states: unpatched jacks & ghost cables ---------- */
+        td.cell-nd { background: #0a0d10 !important; color: #5c636e !important; box-shadow: inset 3px 0 0 var(--pb-amb); }
+        td.cell-approx { background: rgba(125,136,148,.07) !important; opacity: .78; }
+
+        /* ---------- crossover step sequencer: the lit step ---------- */
+        #assembly li.step-lit {
+            background: rgba(255, 122, 26, 0.07); border-radius: 8px;
+            box-shadow: 0 0 0 1.5px var(--gold), 0 0 18px rgba(255, 122, 26, 0.25);
+        }
+
+        /* ---------- job tickets (open work, stated plainly) ---------- */
+        .job-ticket { border-style: dashed !important; border-color: var(--pb-amb) !important; }
+        .ticket-tag {
+            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
+            letter-spacing: .22em; text-transform: uppercase; color: var(--pb-amb);
+            border: 1.5px solid var(--pb-amb); border-radius: 6px; padding: 5px 10px; margin-bottom: 12px;
+            background: rgba(255, 176, 46, 0.07); box-shadow: 0 0 12px rgba(255, 176, 46, 0.18);
+        }
+
+        @media (max-width: 860px) {
+            .bench-grid-2 { grid-template-columns: 1fr; }
+            .jack { width: auto; min-width: 54px; padding: 0 2px; }
+            .jack .lb { white-space: nowrap; font-size: 8.5px; letter-spacing: .08em; }
+            .jacks { gap: 10px 8px; }
+            .patchbay .brand b { font-size: 18px; }
+            .patchbay { top: 6px; padding: 10px 12px; }
+            .pb-shell { padding: 6px 6px 0; }
+        }
+
+    .patchbay { position: relative; top: auto; }
+    </style>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="bg-rack-950 text-slate-200 font-sans antialiased min-h-screen grid-bg selection:bg-rack-cyan selection:text-black pb-16">
@@ -101,11 +223,12 @@
     </div>
     <div class="flex items-center gap-4 mt-1 sm:mt-0 text-slate-400">
       <span id="telemetry-clock">SYS_TIME: --:--:--</span>
-      <span class="text-rack-amber hidden md:inline">LAT: 29.5936° N, LON: 95.7330° W</span>
       <span id="audio-engine-status" class="px-2 py-0.5 rounded bg-rack-800 text-slate-400 font-semibold border border-rack-700">DSP: IDLE</span>
     </div>
   </header>
-  <div class="bg-rack-900 border-b border-rack-border px-4 py-2.5"><div class="max-w-7xl mx-auto gnav-strip"><a href="index.html">Home</a><a href="crossover-builder.html">Crossover Builder</a><a href="bose-901-eq.html">Bose 901 EQ</a><a href="bose-301.html">Bose 301</a><a href="signal-chains.html">Signal Chains</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html" class="active">Telemetry</a></div></div>
+  <div class="pb-shell">
+    <header class="patchbay" aria-label="Patchbay navigation"><div class="brand"><b>NTLGNT<em>BNG</em></b><span>THE BENCH · PATCHBAY CONSOLE</span></div><nav class="jacks"><a class="jack" href="index.html"><span class="sock"></span><span class="led"></span><span class="lb">BENCH</span></a><a class="jack" href="crossover-builder.html"><span class="sock"></span><span class="led"></span><span class="lb">XOVER LAB</span></a><a class="jack" href="bose-901-eq.html"><span class="sock"></span><span class="led"></span><span class="lb">901 EQ</span></a><a class="jack" href="bose-301.html"><span class="sock"></span><span class="led"></span><span class="lb">301 S-V</span></a><a class="jack" href="signal-chains.html"><span class="sock"></span><span class="led"></span><span class="lb">CHAINS</span></a><a class="jack" href="ampmatch.html"><span class="sock"></span><span class="led"></span><span class="lb">AMPMATCH</span></a><span class="jack on" aria-current="page"><span class="sock"></span><span class="led"></span><span class="lb">TELEMETRY</span></span></nav></header>
+</div>
 
   <!-- ASCII HERO BANNER & SYSTEM OVERVIEW -->
   <div class="max-w-7xl mx-auto px-4 pt-6 pb-2">

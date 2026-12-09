@@ -158,19 +158,19 @@ exists (below).
 
 ## Famous documented pairings & mismatches
 
-Verified against Mick's own research records (Dec 7, 2026 team research,
+Verified against the owner's research records (Dec 7, 2026 team research,
 saved in `~/memory/2026-12-07.md`; each item below was re-checked against
 that file before inclusion):
 
 1. **Denon DRA-685 (100 W/ch receiver) — the budget receiver with proof on
-   BOTH of Mick's speakers.** Owners document it driving Cerwin-Vega DX-9s
+   BOTH of the owner's speakers.** Owners document it driving Cerwin-Vega DX-9s
    "without breaking a sweat" and powering Bose 901s "great"; it has the
    tape-monitor/pre-out connections the 901 EQ needs and is rated for 4 Ω
    loads. It is the only sub-$300 receiver with documented success on both
    pairs. → DRA-685 + DX-9 = Good; DRA-685 + 901 = Good (EQ hosted
    properly). (memory/2026-12-07.md, budget-receiver findings)
 2. **Adcom GFA-7400 (100 W/ch × 5) on Bose 901s — not enough.** The one
-   documented owner report found for Mick's own amp concluded the 901s
+   documented owner report found for the owner's amp concluded the 901s
    "still required more power" at 100 W/ch — the Step 3 headroom failure
    in real life, driven by the EQ's bass boost. → GFA-7400 + 901 = Bad
    (headroom), despite passing load and window checks.
@@ -200,17 +200,17 @@ that file before inclusion):
 
 **Checked but NOT verified — excluded:** two further anecdotes in
 circulation (a Marantz 2250B distorting on DX-9s; a Fisher receiver
-blowing a speaker fuse on DX-9s) could not be located in Mick's saved
+blowing a speaker fuse on DX-9s) could not be located in the owner's saved
 research files on re-check, so they are deliberately left out of the app
 until a source is produced. The app never repeats a pairing story it
 cannot point to.
 
 ---
 
-## Worked example (the one Mick asked for)
+## Worked example (the one the owner asked for)
 
 **2 pairs of Bose 901 Series I on a Phonic MAX 1500** (280 W/ch @ 8 Ω,
-450 W/ch @ 4 Ω — Phonic MAX 1500 Plus V1.2 manual figures, from Mick's own
+450 W/ch @ 4 Ω — Phonic MAX 1500 Plus V1.2 manual figures, from the owner's
 blueprint files):
 
 - Load: 901s are 8 Ω nominal; two paralleled pairs = **4 Ω**. The MAX 1500
@@ -222,7 +222,7 @@ blueprint files):
   be computed honestly — the overview must say so, then apply the EQ tax
   qualitatively: the mandatory Active EQ's +18 dB boost at 35 Hz means
   bass peaks demand ~63× the midband power, which is exactly what the
-  450 W/ch is for. This is Mick's actual living-room rig and it works —
+  450 W/ch is for. This is the owner's actual living-room rig and it works —
   with the documented caveat from his own testing that distortion at
   volume traced to EQ boost eating headroom plus hot gain staging, not
   the amp running out of rating.

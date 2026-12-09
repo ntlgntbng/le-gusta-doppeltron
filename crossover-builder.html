@@ -11,13 +11,13 @@
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#0B0A08',
-                        cadNavy: '#171410',
-                        cadNavyDark: '#100E0B',
-                        cadCyan: '#F0B429',
-                        cadCyanDim: '#8A7B52',
-                        cadWhite: '#F3ECDC',
-                        cadYellow: '#FF7A1A',
+                        obsidian: '#0B0C0E',
+                        cadNavy: '#191C22',
+                        cadNavyDark: '#121317',
+                        cadCyan: '#FF7A1A',
+                        cadCyanDim: '#7D8894',
+                        cadWhite: '#DDE3EA',
+                        cadYellow: '#FFB02E',
                     },
                     fontFamily: {
                         sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
@@ -42,17 +42,17 @@
            Diagrams keep their instrument glow; chrome goes noir.
            ============================================================ */
         :root {
-            --ink: #0B0A08;
-            --panel: #171410;
-            --panel2: #100E0A;
-            --line: #3D3627;
-            --line-brass: #8A7B52;
-            --cream: #F3ECDC;
-            --gold: #F0B429;
-            --gold-dim: rgba(240, 180, 41, 0.12);
-            --orange: #FF7A1A;
-            --green: #3DDC74;
-            --red: #FF5A4E;
+            --ink: #0B0C0E;
+            --panel: #191C22;
+            --panel2: #121317;
+            --line: #3A4048;
+            --line-brass: #7D8894;
+            --cream: #DDE3EA;
+            --gold: #FF7A1A;
+            --gold-dim: rgba(255, 122, 26, 0.12);
+            --orange: #FFB02E;
+            --green: #37E08B;
+            --red: #FF4545;
         }
 
         html { scroll-behavior: smooth; }
@@ -63,12 +63,11 @@
             margin: 0; padding: 0;
             font-family: 'Space Grotesk', system-ui, sans-serif;
             overflow-x: hidden;
-            /* halftone dot bench mat + a low gold lamp-glow at the top */
+            /* brushed-steel bench mat + a cool lamp-glow at the top */
             background-image:
-                radial-gradient(1100px 480px at 50% -8%, rgba(240, 180, 41, 0.09), transparent 70%),
-                radial-gradient(rgba(240, 180, 41, 0.055) 1px, transparent 1.35px);
-            background-size: 100% 100%, 22px 22px;
-            background-attachment: fixed, scroll;
+                radial-gradient(1200px 500px at 50% -80px, #232830 0%, transparent 60%),
+                repeating-linear-gradient(0deg, #0d0e10 0 3px, #0b0c0e 3px 6px);
+            background-size: 100% 100%, 100% 100%;
         }
 
         h1, h2, h3, .anton { font-family: 'Anton', 'Space Grotesk', sans-serif; font-weight: 400; letter-spacing: 0.015em; }
@@ -81,7 +80,7 @@
 
         /* ---------- panels: printed spec-sheet cards ---------- */
         .studio-panel, .cad-panel {
-            background: linear-gradient(180deg, #1A1712 0%, var(--panel) 55%, #131009 100%);
+            background: linear-gradient(180deg, #22262E 0%, var(--panel) 55%, #15171C 100%);
             border: 1.5px solid var(--line);
             border-radius: 8px;
             backdrop-filter: blur(8px);
@@ -103,7 +102,7 @@
 
         .cad-subpanel {
             background: var(--panel2);
-            border: 1px solid #2C2718;
+            border: 1px solid #262A31;
             border-radius: 6px;
             position: relative;
             transition: background 0.25s ease, border-color 0.25s ease;
@@ -112,7 +111,7 @@
 
         /* ---------- buttons / nav pills ---------- */
         .cad-btn {
-            background: rgba(240, 180, 41, 0.04); border: 1.5px solid var(--line-brass); color: var(--cream);
+            background: rgba(255, 122, 26, 0.04); border: 1.5px solid var(--line-brass); color: var(--cream);
             text-transform: uppercase; font-family: 'Space Grotesk', sans-serif;
             font-size: 11.5px; padding: 9px 16px; min-height: 38px;
             transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 0.1em; font-weight: 700;
@@ -122,13 +121,13 @@
         }
         .cad-btn::after {
             content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(240, 180, 41, 0.25), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 122, 26, 0.25), transparent);
             transition: left 0.5s ease;
         }
         .cad-btn:hover::after { left: 100%; }
         .cad-btn:hover { border-color: var(--gold); color: var(--gold); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55); }
         .cad-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
-        .cad-btn.active { background: var(--gold); color: #171106; border-color: var(--gold); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); }
+        .cad-btn.active { background: var(--gold); color: #180B01; border-color: var(--gold); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); }
 
         /* ---------- unified site header ---------- */
         .site-head {
@@ -156,7 +155,7 @@
         .subnav { display: flex; flex-wrap: wrap; gap: 6px; }
         .subnav a {
             font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
-            color: var(--line-brass); text-decoration: none; border: 1px dashed #4A4230;
+            color: var(--line-brass); text-decoration: none; border: 1px dashed #3A4048;
             padding: 5px 10px; border-radius: 999px; text-transform: uppercase; font-weight: 700;
         }
         .subnav a:hover { color: var(--gold); border-color: var(--gold); }
@@ -180,21 +179,22 @@
         /* ---------- ASCII art & the mascot poster ---------- */
         .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
         .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-        .ascii-glow-cyan { color: var(--gold); text-shadow: 0 0 14px rgba(240, 180, 41, 0.55); }
-        .ascii-glow-yellow { color: var(--gold); text-shadow: 0 0 14px rgba(240, 180, 41, 0.6); }
+        .ascii-glow-cyan { color: var(--gold); text-shadow: 0 0 14px rgba(255, 122, 26, 0.55); }
+        .ascii-glow-yellow { color: var(--gold); text-shadow: 0 0 14px rgba(255, 122, 26, 0.6); }
 
         /* the Count, printed like a gig poster: ink on cream paper */
         #sec-mascot .ascii-art {
-            background: var(--cream); color: #16130C; text-shadow: none;
-            border: 3px solid #000; border-radius: 4px;
-            box-shadow: 12px 12px 0 rgba(240, 180, 41, 0.9);
+            background: radial-gradient(600px 300px at 50% 0%, #20242c, #101216 75%);
+            color: #e8edf3; text-shadow: 0 0 6px rgba(255,255,255,.12);
+            border: 1px solid #05070a; border-radius: 8px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), 0 10px 28px rgba(0, 0, 0, 0.5);
             padding: 20px 16px; width: fit-content; max-width: 100%;
             margin-inline: auto; transform: rotate(-0.6deg);
             font-size: clamp(4.2px, 1.5vw, 13.5px) !important;
             line-height: 1.05; overflow: hidden;
         }
 
-        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(240, 180, 41, 0.9); } }
+        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 122, 26, 0.9); } }
         .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
 
         /* ---------- marquee (index hero) ---------- */
@@ -232,8 +232,8 @@
         @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
         .canvas-scanline {
             position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-            background: rgba(240, 180, 41, 0.3);
-            box-shadow: 0 0 10px rgba(240, 180, 41, 0.5);
+            background: rgba(255, 122, 26, 0.3);
+            box-shadow: 0 0 10px rgba(255, 122, 26, 0.5);
             animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
         }
 
@@ -244,32 +244,32 @@
         input[type=range].eq-slider {
             -webkit-appearance: none; appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
             width: 20px; height: 110px; background: var(--panel2); border-radius: 2px; border: 1px solid var(--line-brass); cursor: pointer;
-            box-shadow: inset 0 0 5px rgba(240, 180, 41, 0.12);
+            box-shadow: inset 0 0 5px rgba(255, 122, 26, 0.12);
         }
         input[type=range].eq-slider::-webkit-slider-thumb {
             -webkit-appearance: none; width: 20px; height: 6px; background: var(--gold); cursor: ns-resize; border-radius: 1px;
-            box-shadow: 0 0 8px rgba(240, 180, 41, 0.8);
+            box-shadow: 0 0 8px rgba(255, 122, 26, 0.8);
         }
-        input[type=number] { box-shadow: inset 0 0 8px rgba(240,180,41,0.08); }
+        input[type=number] { box-shadow: inset 0 0 8px rgba(255,122,26,0.08); }
         select, input[type=number], input[type=text] { max-width: 100%; }
 
         .formula-card { position: relative; overflow: hidden;
             background: rgba(16, 14, 10, 0.85); border: 1px solid var(--line); border-radius: 8px; padding: 20px;
             transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(240, 180, 41, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
+        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255, 122, 26, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
         .formula-card:hover::before { left: 150%; }
         .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); border-color: var(--gold); }
 
         .checklist-cb {
             appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--line-brass); border-radius: 3px;
             background: var(--panel2); cursor: pointer; position: relative; display: inline-block;
-            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(240,180,41,0.15);
+            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(255,122,26,0.15);
         }
-        .checklist-cb:checked { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(240, 180, 41, 0.7); }
+        .checklist-cb:checked { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 122, 26, 0.7); }
         .checklist-cb:checked::after {
             content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            color: #171106; font-size: 12px; font-weight: bold;
+            color: #180B01; font-size: 12px; font-weight: bold;
         }
         .checklist-cb:checked + label { color: var(--gold); text-decoration: line-through; opacity: 0.7; }
 
@@ -282,7 +282,7 @@
         }
 
         .bom-link { cursor: pointer; color: var(--cream); text-decoration: underline; text-decoration-style: dashed; text-decoration-color: var(--gold); text-underline-offset: 4px; transition: all 0.2s; }
-        .bom-link:hover { color: var(--orange); text-decoration-color: var(--orange); text-shadow: 0 0 8px rgba(255,122,26,0.5); }
+        .bom-link:hover { color: var(--orange); text-decoration-color: var(--orange); text-shadow: 0 0 8px rgba(255, 176, 46,0.5); }
 
         .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .hack-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); }
@@ -295,13 +295,13 @@
            ============================================================ */
         table { font-family: 'JetBrains Mono', monospace; border-collapse: collapse; }
         table.rt thead th, table.rt tr.rt-head th {
-            background: rgba(240, 180, 41, 0.1); color: var(--gold);
+            background: rgba(255, 122, 26, 0.1); color: var(--gold);
             text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px;
             border-bottom: 2px solid var(--gold); text-align: left;
         }
         table.rt tbody tr { transition: background 0.15s ease; }
         @media (min-width: 720px) {
-            table.rt tbody tr:hover { background: rgba(240, 180, 41, 0.05); }
+            table.rt tbody tr:hover { background: rgba(255, 122, 26, 0.05); }
         }
         .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .table-wrap table { width: 100%; border-collapse: collapse; }
@@ -310,7 +310,7 @@
             table.rt thead, table.rt tr.rt-head { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
             table.rt tbody { display: block; }
             table.rt tbody tr {
-                display: block; border: 1.5px solid var(--line); background: #14110C;
+                display: block; border: 1.5px solid var(--line); background: #14161B;
                 border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px;
                 box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
             }
@@ -339,12 +339,12 @@
         .bp-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; }
         .bp-reset {
             font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-            background: transparent; color: var(--line-brass); border: 1px solid #4A4230; border-radius: 999px;
+            background: transparent; color: var(--line-brass); border: 1px solid #3A4048; border-radius: 999px;
             padding: 4px 10px; cursor: pointer;
         }
         .bp-reset:hover { color: var(--orange); border-color: var(--orange); }
-        .bp-track { height: 10px; border-radius: 999px; background: rgba(243, 236, 220, 0.12); overflow: hidden; margin-top: 10px; }
-        .bp-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #B57F14, var(--gold)); box-shadow: 0 0 10px rgba(240, 180, 41, 0.6); transition: width 0.3s ease; }
+        .bp-track { height: 10px; border-radius: 999px; background: rgba(221, 227, 234, 0.12); overflow: hidden; margin-top: 10px; }
+        .bp-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #B57F14, var(--gold)); box-shadow: 0 0 10px rgba(255, 122, 26, 0.6); transition: width 0.3s ease; }
         .build-cb { float: left; margin: 2px 10px 8px 0; width: 20px; height: 20px; }
         #assembly li.step-done { opacity: 0.55; }
         #assembly li.step-done strong:first-of-type { text-decoration: line-through; }
@@ -355,7 +355,7 @@
             border: 1.5px solid var(--line-brass); border-radius: 8px; padding: 11px 12px; margin: 4px 0 12px 0;
             font-family: 'JetBrains Mono', monospace; font-size: 13px;
         }
-        .qf-input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(240, 180, 41, 0.35); }
+        .qf-input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(255, 122, 26, 0.35); }
         .qf-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
         .bm-results { display: grid; gap: 8px; margin-top: 12px; }
         .bm-item {
@@ -386,14 +386,143 @@
             .studio-panel, .cad-panel { padding: 16px !important; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
             .studio-panel:hover, .cad-panel:hover { transform: none; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
             main { padding-left: 12px; padding-right: 12px; }
-            #sec-mascot .ascii-art { box-shadow: 7px 7px 0 rgba(240, 180, 41, 0.9); padding: 14px 10px; }
+            #sec-mascot .ascii-art { box-shadow: inset 0 2px 10px rgba(0,0,0,0.9), 0 8px 20px rgba(0,0,0,0.5); padding: 14px 10px; }
+        }
+
+
+        /* ============================================================
+           THE PATCHBAY — console chrome for the content stations.
+           Adapted from the approved concept preview stylesheet.
+           Accent hexes are authored in pre-remap space (the build
+           script maps them to the final Patchbay palette).
+           ============================================================ */
+        :root {
+            --pb-steel: #191c22; --pb-steel2: #22262e; --pb-steel3: #2b3038;
+            --pb-edge: #3a4048; --pb-edge2: #121317;
+            --pb-lcd: #0a0d10; --pb-lcdtx: #d9ecff; --pb-lcdlb: #7d8894;
+            --pb-amb: #FFB02E;
+        }
+
+        /* ---------- patchbay header ---------- */
+        .pb-shell { max-width: 1460px; margin: 0 auto; padding: 10px 10px 0; }
+        .patchbay {
+            position: sticky; top: 10px; z-index: 50;
+            background: linear-gradient(180deg, var(--pb-steel3), var(--pb-steel) 55%, #14161a);
+            border: 1px solid var(--pb-edge); border-bottom-color: var(--pb-edge2); border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+            padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+        }
+        .patchbay .brand { display: flex; flex-direction: column; line-height: 1.05; margin-right: 6px; font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: normal; white-space: normal; }
+        .patchbay .brand b { font-size: 22px; font-weight: 900; letter-spacing: .14em; color: var(--cream); font-family: 'Space Grotesk', system-ui, sans-serif; }
+        .patchbay .brand b em { font-style: normal; color: var(--gold); }
+        .patchbay .brand span { font-size: 10px; letter-spacing: .3em; color: #8b93a0; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+        .jacks { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; }
+        .jack { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; text-decoration: none; background: none; border: none; cursor: pointer; padding: 0; }
+        .jack .sock {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: radial-gradient(circle at 50% 42%, #050506 0 52%, #454b54 70%, #20232a 88%, #0c0d10 100%);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.08);
+            border: 1px solid #060708; position: relative;
+        }
+        .jack .led { width: 8px; height: 8px; border-radius: 50%; background: #2c2f34; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); }
+        .jack .lb { font-size: 9px; font-weight: 800; letter-spacing: .14em; color: #8b93a0; text-align: center; font-family: 'Space Grotesk', system-ui, sans-serif; }
+        .jack.on .sock { background: radial-gradient(circle at 50% 42%, #1a0e02 0 46%, #8a4a12 68%, #3a2c1c 88%, #0c0d10 100%); box-shadow: inset 0 2px 6px rgba(0,0,0,.85), 0 0 14px rgba(255, 122, 26, .45); }
+        .jack.on .led { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+        .jack.on .lb { color: var(--cream); }
+        .jack:hover .lb { color: var(--cream); }
+        .jack:focus-visible, .pbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+        /* local patch strip: in-page station links under the patchbay */
+        .pb-locals {
+            display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
+            margin-top: 8px; padding: 8px 14px;
+            background: #121317; border: 1px solid var(--pb-edge); border-radius: 10px;
+        }
+        .pb-locals .pl-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .26em; color: #7d8894; text-transform: uppercase; }
+        .pb-locals a {
+            font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+            letter-spacing: .08em; text-transform: uppercase; color: #8b93a0; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .pb-locals a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #2c2f34; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); flex: none; }
+        .pb-locals a:hover { color: var(--cream); }
+        .pb-locals a:hover::before { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
+
+        /* ---------- modules (bench stations on content pages) ---------- */
+        .module {
+            background: linear-gradient(180deg, var(--pb-steel2), var(--pb-steel) 60%, #15171c);
+            border: 1px solid var(--pb-edge); border-bottom-color: var(--pb-edge2); border-radius: 12px;
+            box-shadow: 0 8px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+            padding: 16px; margin-top: 14px; position: relative;
+        }
+        .mhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .screw { width: 11px; height: 11px; border-radius: 50%; flex: none;
+            background: radial-gradient(circle at 38% 35%, #9aa2ad, #565d66 55%, #26292f);
+            box-shadow: inset 0 -1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06); position: relative; }
+        .screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 50%; height: 1.6px; background: #17181b; transform: rotate(38deg); }
+        .nameplate { font-size: 15px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--cream); }
+        .nameplate small { display: block; font-size: 9.5px; letter-spacing: .26em; color: #8b93a0; font-weight: 700; margin-top: 2px; }
+        .led { width: 10px; height: 10px; border-radius: 50%; background: #2c2f34; flex: none; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); display: inline-block; }
+        .led.g { background: #37e08b; box-shadow: 0 0 9px rgba(55,224,139,.8); }
+        .led.r { background: #ff4545; box-shadow: 0 0 9px rgba(255,69,69,.8); }
+        .led.a { background: var(--pb-amb); box-shadow: 0 0 9px rgba(255, 176, 46, .8); }
+        .led.o { background: var(--gold); box-shadow: 0 0 9px rgba(255, 122, 26, .85); }
+        .mnote { color: #8b93a0; font-size: 13px; line-height: 1.55; }
+        .pbtn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(180deg, #333943, #23262d); border: 1px solid #454c56; border-bottom-color: #101215;
+            border-radius: 8px; padding: 10px 16px; font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase;
+            box-shadow: 0 3px 0 #0c0d10, 0 6px 14px rgba(0,0,0,.4); text-decoration: none; color: var(--cream);
+            font-family: 'Space Grotesk', system-ui, sans-serif; cursor: pointer;
+        }
+        .pbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0c0d10; }
+        .pbtn.hot { background: linear-gradient(180deg, #ffb27a, var(--gold)); border-color: #ffb27a; color: #180b01; }
+        .pbtn[aria-pressed="true"] { background: linear-gradient(180deg, #ffb27a, var(--gold)); border-color: #ffb27a; color: #180b01; }
+        .readout { background: var(--pb-lcd); border: 1px solid #05070a; border-radius: 8px; box-shadow: inset 0 2px 10px rgba(0,0,0,.9), inset 0 0 0 1px #1c2126; padding: 10px 12px; }
+        .readout .rl { display: block; font-size: 9.5px; letter-spacing: .24em; color: var(--pb-lcdlb); font-weight: 700; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+        .readout .rval { display: block; font-family: 'JetBrains Mono', monospace; color: var(--pb-lcdtx); font-size: 21px; font-weight: 700; margin-top: 3px; text-shadow: 0 0 8px rgba(120,190,255,.35); word-break: break-word; }
+        .readout .rval.big { font-size: 30px; }
+        .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+        .flagrow { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border: 1px solid #333842; border-radius: 8px; background: #14161b; margin-top: 8px; }
+        .flagrow p { font-size: 12.5px; line-height: 1.5; color: var(--cream); }
+        .flagrow p b { letter-spacing: .06em; }
+        .bench-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+        .bench-grid-2 .module { min-width: 0; }
+
+        /* ---------- honesty states: unpatched jacks & ghost cables ---------- */
+        td.cell-nd { background: #0a0d10 !important; color: #5c636e !important; box-shadow: inset 3px 0 0 var(--pb-amb); }
+        td.cell-approx { background: rgba(125,136,148,.07) !important; opacity: .78; }
+
+        /* ---------- crossover step sequencer: the lit step ---------- */
+        #assembly li.step-lit {
+            background: rgba(255, 122, 26, 0.07); border-radius: 8px;
+            box-shadow: 0 0 0 1.5px var(--gold), 0 0 18px rgba(255, 122, 26, 0.25);
+        }
+
+        /* ---------- job tickets (open work, stated plainly) ---------- */
+        .job-ticket { border-style: dashed !important; border-color: var(--pb-amb) !important; }
+        .ticket-tag {
+            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
+            letter-spacing: .22em; text-transform: uppercase; color: var(--pb-amb);
+            border: 1.5px solid var(--pb-amb); border-radius: 6px; padding: 5px 10px; margin-bottom: 12px;
+            background: rgba(255, 176, 46, 0.07); box-shadow: 0 0 12px rgba(255, 176, 46, 0.18);
+        }
+
+        @media (max-width: 860px) {
+            .bench-grid-2 { grid-template-columns: 1fr; }
+            .jack { width: auto; min-width: 54px; padding: 0 2px; }
+            .jack .lb { white-space: nowrap; font-size: 8.5px; letter-spacing: .08em; }
+            .jacks { gap: 10px 8px; }
+            .patchbay .brand b { font-size: 18px; }
+            .patchbay { top: 6px; padding: 10px 12px; }
+            .pb-shell { padding: 6px 6px 0; }
         }
 
 /* Page-specific: warning panels + table wrapping (mobile-safe) */
         .warn-panel {
             background: rgba(60, 30, 0, 0.55);
-            border: 2px solid #FF7A1A;
-            box-shadow: 0 0 24px rgba(255, 122, 26, 0.18);
+            border: 2px solid #FFB02E;
+            box-shadow: 0 0 24px rgba(255, 176, 46, 0.18);
             position: relative;
         }
         .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -416,33 +545,20 @@
             main { padding-left: 12px; padding-right: 12px; padding-top: 24px; }
         }
     
-    </style>
+    
+    
+        /* THE PATCHBAY — glow overrides */
+        .ascii-glow-cyan { color: #6ec3ff; text-shadow: 0 0 14px rgba(110, 195, 255, 0.5); }
+        .ascii-glow-yellow { color: #ffb02e; text-shadow: 0 0 14px rgba(255, 176, 46, 0.55); }
+</style>
 </head>
 <body class="min-h-screen flex flex-col relative">
 
     <!-- TOP BAR -->
-    <header class="site-head">
-        <div class="site-head-in has-sub">
-            <a class="brand" href="index.html">NTLGNTBNG <span>/ LE-GUSTA-DOPPELTRON</span><small>DX-9 CROSSOVER TOWER BUILDER &mdash; SLAM-STACK REV O GOVERNS</small></a>
-            <nav class="gnav" id="nav-menu">
-                <a class="cad-btn" href="index.html">Home</a>
-                <a class="cad-btn active" href="crossover-builder.html">Crossover Builder</a>
-                <a class="cad-btn" href="bose-901-eq.html">Bose 901 EQ</a>
-                <a class="cad-btn" href="bose-301.html">Bose 301</a>
-                <a class="cad-btn" href="signal-chains.html">Signal Chains</a>
-                <a class="cad-btn" href="ampmatch.html">AmpMatch</a>
-                <a class="cad-btn" href="telemetry.html">Telemetry</a>
-            </nav>
-            <div class="subnav">
-                <a href="#unresolved">Unresolved</a>
-                <a href="#drivers">Drivers</a>
-                <a href="#builder">Builder</a>
-                <a href="#wiring">Wiring</a>
-                <a href="#assembly">Assembly</a>
-                <a href="#qa">QA</a>
-            </div>
-        </div>
-    </header>
+    <div class="pb-shell">
+    <header class="patchbay" aria-label="Patchbay navigation"><div class="brand"><b>NTLGNT<em>BNG</em></b><span>THE BENCH · PATCHBAY CONSOLE</span></div><nav class="jacks"><a class="jack" href="index.html"><span class="sock"></span><span class="led"></span><span class="lb">BENCH</span></a><span class="jack on" aria-current="page"><span class="sock"></span><span class="led"></span><span class="lb">XOVER LAB</span></span><a class="jack" href="bose-901-eq.html"><span class="sock"></span><span class="led"></span><span class="lb">901 EQ</span></a><a class="jack" href="bose-301.html"><span class="sock"></span><span class="led"></span><span class="lb">301 S-V</span></a><a class="jack" href="signal-chains.html"><span class="sock"></span><span class="led"></span><span class="lb">CHAINS</span></a><a class="jack" href="ampmatch.html"><span class="sock"></span><span class="led"></span><span class="lb">AMPMATCH</span></a><a class="jack" href="telemetry.html"><span class="sock"></span><span class="led"></span><span class="lb">TELEMETRY</span></a></nav></header>
+    <nav class="pb-locals" aria-label="On this station"><span class="pl-label">Station</span><a href="#unresolved">Unresolved</a><a href="#drivers">Drivers</a><a href="#builder">Builder</a><a href="#wiring">Wiring</a><a href="#assembly">Assembly</a><a href="#qa">QA</a></nav>
+</div>
 
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-10">
 
@@ -519,8 +635,8 @@
             <h2 class="text-xl sm:text-2xl font-black uppercase tracking-widest text-cadCyan">1 · Interactive Builder</h2>
             <p class="mt-3 text-sm leading-relaxed">Pick a documented design, edit the two crossover frequencies, and the textbook values recompute live — <strong>with the math shown</strong>. Two kinds of numbers live on this page and they are never mixed:</p>
             <div class="grid sm:grid-cols-2 gap-3 mt-3 text-xs sm:text-sm">
-                <div class="cad-subpanel p-4 border-l-4" style="border-left-color:#F0B429"><strong class="text-cadCyan">COMPUTED (textbook)</strong> — nominal-impedance formula output, recomputed in your browser. A starting point, not a measurement.</div>
-                <div class="cad-subpanel p-4 border-l-4" style="border-left-color:#FF7A1A"><strong class="text-cadYellow">AS-BUILT / DOCUMENTED</strong> — the values the selected design’s documents actually specify. Real drivers have rising, curving impedance, which is why documented values often differ from the textbook.</div>
+                <div class="cad-subpanel p-4 border-l-4" style="border-left-color:#FF7A1A"><strong class="text-cadCyan">COMPUTED (textbook)</strong> — nominal-impedance formula output, recomputed in your browser. A starting point, not a measurement.</div>
+                <div class="cad-subpanel p-4 border-l-4" style="border-left-color:#FFB02E"><strong class="text-cadYellow">AS-BUILT / DOCUMENTED</strong> — the values the selected design’s documents actually specify. Real drivers have rising, curving impedance, which is why documented values often differ from the textbook.</div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-4 mt-6">
@@ -550,53 +666,53 @@
             <div class="cad-subpanel p-3 mt-3">
                 <svg class="schematic" viewBox="0 0 900 430" role="img" aria-label="Per-network crossover schematic">
                     <!-- Woofer LP -->
-                    <text x="10" y="28" fill="#F0B429" font-size="15" font-weight="bold">WOOFER LP — DXW-15 (4 Ω)</text>
-                    <line x1="10" y1="70" x2="120" y2="70" stroke="#F3ECDC" stroke-width="2"/>
-                    <path d="M120 70 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" fill="none" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgWooferL" x="105" y="50" fill="#FF7A1A" font-size="14">L = —</text>
-                    <line x1="200" y1="70" x2="330" y2="70" stroke="#F3ECDC" stroke-width="2"/>
-                    <circle cx="265" cy="70" r="4" fill="#F0B429"/>
-                    <line x1="265" y1="70" x2="265" y2="105" stroke="#F3ECDC" stroke-width="2"/>
-                    <line x1="245" y1="105" x2="285" y2="105" stroke="#FF7A1A" stroke-width="3"/>
-                    <line x1="245" y1="115" x2="285" y2="115" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgWooferC" x="292" y="115" fill="#FF7A1A" font-size="14">C = —</text>
-                    <line x1="265" y1="115" x2="265" y2="140" stroke="#F3ECDC" stroke-width="2"/>
-                    <line x1="10" y1="140" x2="890" y2="140" stroke="#8A7B52" stroke-width="2"/>
-                    <text x="700" y="60" fill="#F3ECDC" font-size="13">→ woofer (+) · return → star hub</text>
+                    <text x="10" y="28" fill="#FF7A1A" font-size="15" font-weight="bold">WOOFER LP — DXW-15 (4 Ω)</text>
+                    <line x1="10" y1="70" x2="120" y2="70" stroke="#DDE3EA" stroke-width="2"/>
+                    <path d="M120 70 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" fill="none" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgWooferL" x="105" y="50" fill="#FFB02E" font-size="14">L = —</text>
+                    <line x1="200" y1="70" x2="330" y2="70" stroke="#DDE3EA" stroke-width="2"/>
+                    <circle cx="265" cy="70" r="4" fill="#FF7A1A"/>
+                    <line x1="265" y1="70" x2="265" y2="105" stroke="#DDE3EA" stroke-width="2"/>
+                    <line x1="245" y1="105" x2="285" y2="105" stroke="#FFB02E" stroke-width="3"/>
+                    <line x1="245" y1="115" x2="285" y2="115" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgWooferC" x="292" y="115" fill="#FFB02E" font-size="14">C = —</text>
+                    <line x1="265" y1="115" x2="265" y2="140" stroke="#DDE3EA" stroke-width="2"/>
+                    <line x1="10" y1="140" x2="890" y2="140" stroke="#7D8894" stroke-width="2"/>
+                    <text x="700" y="60" fill="#DDE3EA" font-size="13">→ woofer (+) · return → star hub</text>
                     <!-- Mid bandpass -->
-                    <text x="10" y="185" fill="#F0B429" font-size="15" font-weight="bold">MID BANDPASS — DXM6 (8 Ω) · INVERTED</text>
-                    <line x1="10" y1="225" x2="70" y2="225" stroke="#F3ECDC" stroke-width="2"/>
-                    <line x1="70" y1="205" x2="70" y2="245" stroke="#FF7A1A" stroke-width="3"/>
-                    <line x1="80" y1="205" x2="80" y2="245" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgMidCHp" x="30" y="195" fill="#FF7A1A" font-size="13">C HP = —</text>
-                    <line x1="80" y1="225" x2="200" y2="225" stroke="#F3ECDC" stroke-width="2"/>
-                    <circle cx="150" cy="225" r="4" fill="#F0B429"/>
-                    <line x1="150" y1="225" x2="150" y2="255" stroke="#F3ECDC" stroke-width="2"/>
-                    <path d="M150 255 q-22 10 0 20 q22 10 0 20 q-22 10 0 20" fill="none" stroke="#FF7A1A" stroke-width="3" transform="rotate(90 150 285)"/>
-                    <text id="svgMidLHp" x="185" y="290" fill="#FF7A1A" font-size="13">L HP shunt = —</text>
-                    <line x1="200" y1="225" x2="290" y2="225" stroke="#F3ECDC" stroke-width="2"/>
-                    <path d="M290 225 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" fill="none" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgMidLLp" x="275" y="205" fill="#FF7A1A" font-size="13">L LP = —</text>
-                    <line x1="370" y1="225" x2="480" y2="225" stroke="#F3ECDC" stroke-width="2"/>
-                    <circle cx="430" cy="225" r="4" fill="#F0B429"/>
-                    <line x1="430" y1="225" x2="430" y2="260" stroke="#F3ECDC" stroke-width="2"/>
-                    <line x1="410" y1="260" x2="450" y2="260" stroke="#FF7A1A" stroke-width="3"/>
-                    <line x1="410" y1="270" x2="450" y2="270" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgMidCLp" x="458" y="270" fill="#FF7A1A" font-size="13">C LP shunt = —</text>
-                    <line x1="10" y1="330" x2="890" y2="330" stroke="#8A7B52" stroke-width="2"/>
-                    <text x="560" y="215" fill="#F3ECDC" font-size="13">→ via Klixon 5 A → mid (−) · mid (+) returns home</text>
+                    <text x="10" y="185" fill="#FF7A1A" font-size="15" font-weight="bold">MID BANDPASS — DXM6 (8 Ω) · INVERTED</text>
+                    <line x1="10" y1="225" x2="70" y2="225" stroke="#DDE3EA" stroke-width="2"/>
+                    <line x1="70" y1="205" x2="70" y2="245" stroke="#FFB02E" stroke-width="3"/>
+                    <line x1="80" y1="205" x2="80" y2="245" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgMidCHp" x="30" y="195" fill="#FFB02E" font-size="13">C HP = —</text>
+                    <line x1="80" y1="225" x2="200" y2="225" stroke="#DDE3EA" stroke-width="2"/>
+                    <circle cx="150" cy="225" r="4" fill="#FF7A1A"/>
+                    <line x1="150" y1="225" x2="150" y2="255" stroke="#DDE3EA" stroke-width="2"/>
+                    <path d="M150 255 q-22 10 0 20 q22 10 0 20 q-22 10 0 20" fill="none" stroke="#FFB02E" stroke-width="3" transform="rotate(90 150 285)"/>
+                    <text id="svgMidLHp" x="185" y="290" fill="#FFB02E" font-size="13">L HP shunt = —</text>
+                    <line x1="200" y1="225" x2="290" y2="225" stroke="#DDE3EA" stroke-width="2"/>
+                    <path d="M290 225 q10 -22 20 0 q10 22 20 0 q10 -22 20 0 q10 22 20 0" fill="none" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgMidLLp" x="275" y="205" fill="#FFB02E" font-size="13">L LP = —</text>
+                    <line x1="370" y1="225" x2="480" y2="225" stroke="#DDE3EA" stroke-width="2"/>
+                    <circle cx="430" cy="225" r="4" fill="#FF7A1A"/>
+                    <line x1="430" y1="225" x2="430" y2="260" stroke="#DDE3EA" stroke-width="2"/>
+                    <line x1="410" y1="260" x2="450" y2="260" stroke="#FFB02E" stroke-width="3"/>
+                    <line x1="410" y1="270" x2="450" y2="270" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgMidCLp" x="458" y="270" fill="#FFB02E" font-size="13">C LP shunt = —</text>
+                    <line x1="10" y1="330" x2="890" y2="330" stroke="#7D8894" stroke-width="2"/>
+                    <text x="560" y="215" fill="#DDE3EA" font-size="13">→ via Klixon 5 A → mid (−) · mid (+) returns home</text>
                     <!-- Tweeter HP -->
-                    <text x="10" y="368" fill="#F0B429" font-size="15" font-weight="bold">TWEETER HP — HF7 (8 Ω) · INVERTED</text>
-                    <line x1="10" y1="405" x2="70" y2="405" stroke="#F3ECDC" stroke-width="2"/>
-                    <line x1="70" y1="385" x2="70" y2="425" stroke="#FF7A1A" stroke-width="3"/>
-                    <line x1="80" y1="385" x2="80" y2="425" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgTwC" x="25" y="378" fill="#FF7A1A" font-size="13">C = —</text>
-                    <line x1="80" y1="405" x2="230" y2="405" stroke="#F3ECDC" stroke-width="2"/>
-                    <circle cx="160" cy="405" r="4" fill="#F0B429"/>
-                    <line x1="160" y1="405" x2="160" y2="425" stroke="#F3ECDC" stroke-width="2"/>
-                    <path d="M160 425 q-14 5 0 10" fill="none" stroke="#FF7A1A" stroke-width="3"/>
-                    <text id="svgTwL" x="185" y="425" fill="#FF7A1A" font-size="13">L shunt = —</text>
-                    <text x="330" y="398" fill="#F3ECDC" font-size="13">→ Vishay 1 Ω → FUSE (OPEN a) → HF7 (−) · HF7 (+) returns home</text>
+                    <text x="10" y="368" fill="#FF7A1A" font-size="15" font-weight="bold">TWEETER HP — HF7 (8 Ω) · INVERTED</text>
+                    <line x1="10" y1="405" x2="70" y2="405" stroke="#DDE3EA" stroke-width="2"/>
+                    <line x1="70" y1="385" x2="70" y2="425" stroke="#FFB02E" stroke-width="3"/>
+                    <line x1="80" y1="385" x2="80" y2="425" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgTwC" x="25" y="378" fill="#FFB02E" font-size="13">C = —</text>
+                    <line x1="80" y1="405" x2="230" y2="405" stroke="#DDE3EA" stroke-width="2"/>
+                    <circle cx="160" cy="405" r="4" fill="#FF7A1A"/>
+                    <line x1="160" y1="405" x2="160" y2="425" stroke="#DDE3EA" stroke-width="2"/>
+                    <path d="M160 425 q-14 5 0 10" fill="none" stroke="#FFB02E" stroke-width="3"/>
+                    <text id="svgTwL" x="185" y="425" fill="#FFB02E" font-size="13">L shunt = —</text>
+                    <text x="330" y="398" fill="#DDE3EA" font-size="13">→ Vishay 1 Ω → FUSE (OPEN a) → HF7 (−) · HF7 (+) returns home</text>
                 </svg>
                 <p class="text-[11px] text-cadWhite/70 mt-2">Schematic labels show COMPUTED (textbook) values for the selected design’s topology. Documented tower networks differ in structure — e.g. the Rev O mid uses a series cap bank → shunt coil → CFC16 series coil (a shelf, not a textbook bandpass pair) — see the assembly steps.</p>
             </div>
@@ -608,29 +724,29 @@
             <p class="mt-2 text-sm">Amp ± → WS28 Pins 1/2 → Tier 3 star hub → three networks → WS28 Pins 3–8 → jack plate (Klixon, fuse) → drivers. Pinout shown is Rev O/Bible Scheme A — <span class="text-cadYellow font-bold">PROVISIONAL (OPEN b)</span>. Mid and tweeter are inverted: Pins 5/7 carry the negative legs out, Pins 6/8 bring the positive legs home.</p>
             <div class="cad-subpanel p-3 mt-4">
                 <svg class="schematic" viewBox="0 0 900 520" role="img" aria-label="Master tower wiring diagram">
-                    <rect x="8" y="8" width="884" height="504" fill="none" stroke="#8A7B52"/>
-                    <text x="20" y="36" fill="#F0B429" font-size="15" font-weight="bold">CROWN PT-3 OUT</text>
-                    <text x="20" y="60" font-size="13" fill="#F3ECDC">+ → Pin 1 (Black harness) → Stud R1</text>
-                    <text x="20" y="82" font-size="13" fill="#F3ECDC">− → Pin 2 (Brown) → Stud B1 (+ Tier 4 foil drain)</text>
-                    <line x1="20" y1="95" x2="880" y2="95" stroke="#8A7B52"/>
-                    <text x="20" y="122" fill="#F0B429" font-size="15" font-weight="bold">TIER 3 — STAR HUB (11 studs)</text>
-                    <text x="20" y="146" font-size="13" fill="#F3ECDC">R1 raw+ (fans out by solid top-post jumpers to R3 / R4 / R5) · R2 diagnostic — UNCONNECTED</text>
-                    <text x="20" y="168" font-size="13" fill="#F3ECDC">R3 → C-Coil · R4 → mid bank · R5 → tweeter bank</text>
-                    <text x="20" y="190" font-size="13" fill="#F3ECDC">B1 raw− · B2 woofer return + 100 µF (−) · B3 Jantzen 1065 finish · B4 Pin 6 Yellow (mid +)</text>
-                    <text x="20" y="212" font-size="13" fill="#F3ECDC">B5 BL100 finish · B6 Pin 8 White (tweeter +)</text>
-                    <line x1="20" y1="225" x2="880" y2="225" stroke="#8A7B52"/>
-                    <text x="20" y="252" fill="#F0B429" font-size="15" font-weight="bold">TIER 1 — WOOFER LP</text>
-                    <text x="20" y="276" font-size="13" fill="#F3ECDC">R3 → C-Coil 2.2 mH (DCR 0.06 Ω verified) → Turret Woofer-1 → Pin 3 (Red) → woofer (+)</text>
-                    <text x="20" y="298" font-size="13" fill="#F3ECDC">Bevenbi 100 µF: (+) on Turret Woofer-1 · (−) → B2 · Woofer (−) → Pin 4 (Black) → B2</text>
-                    <text x="20" y="320" font-size="13" fill="#FF7A1A">⚠ NO wire from Turret Woofer-1 to any B stud — that is a dead short.</text>
-                    <line x1="20" y1="333" x2="880" y2="333" stroke="#8A7B52"/>
-                    <text x="20" y="360" fill="#F0B429" font-size="15" font-weight="bold">TIER 2 — MID + TWEETER</text>
-                    <text x="20" y="384" font-size="13" fill="#F3ECDC">MID: R4 → cap bank (OPEN c) → Turret Mid-1 → CFC16 0.68 mH → Pin 5 (Green) → Klixon 5 A → mid (−)</text>
-                    <text x="20" y="406" font-size="13" fill="#F3ECDC">Jantzen 1065 2.2 mH shunt: Turret Mid-1 → B3 · Mid (+) → Yellow → Pin 6 → B4</text>
-                    <text x="20" y="428" font-size="13" fill="#F3ECDC">TWEETER: R5 → 10.5 µF bank → Turret Tweet-1 → Vishay 1 Ω → Pin 7 (Blue) → FUSE → HF7 (−)</text>
-                    <text x="20" y="450" font-size="13" fill="#F3ECDC">BL100 0.22 mH shunt: Turret Tweet-1 → B5 · HF7 (+) → White → Pin 8 → B6</text>
-                    <text x="20" y="478" font-size="13" fill="#FF7A1A">⚠ OPEN tags: fuse type (a) · pinout provisional (b) · mid bank census (c) · woofer stamp DXW-15 vs 152WR</text>
-                    <text x="20" y="500" font-size="13" fill="#F3ECDC">Polarity pulse test (1.5 V): woofer OUT · mid IN · tweeter IN</text>
+                    <rect x="8" y="8" width="884" height="504" fill="none" stroke="#7D8894"/>
+                    <text x="20" y="36" fill="#FF7A1A" font-size="15" font-weight="bold">CROWN PT-3 OUT</text>
+                    <text x="20" y="60" font-size="13" fill="#DDE3EA">+ → Pin 1 (Black harness) → Stud R1</text>
+                    <text x="20" y="82" font-size="13" fill="#DDE3EA">− → Pin 2 (Brown) → Stud B1 (+ Tier 4 foil drain)</text>
+                    <line x1="20" y1="95" x2="880" y2="95" stroke="#7D8894"/>
+                    <text x="20" y="122" fill="#FF7A1A" font-size="15" font-weight="bold">TIER 3 — STAR HUB (11 studs)</text>
+                    <text x="20" y="146" font-size="13" fill="#DDE3EA">R1 raw+ (fans out by solid top-post jumpers to R3 / R4 / R5) · R2 diagnostic — UNCONNECTED</text>
+                    <text x="20" y="168" font-size="13" fill="#DDE3EA">R3 → C-Coil · R4 → mid bank · R5 → tweeter bank</text>
+                    <text x="20" y="190" font-size="13" fill="#DDE3EA">B1 raw− · B2 woofer return + 100 µF (−) · B3 Jantzen 1065 finish · B4 Pin 6 Yellow (mid +)</text>
+                    <text x="20" y="212" font-size="13" fill="#DDE3EA">B5 BL100 finish · B6 Pin 8 White (tweeter +)</text>
+                    <line x1="20" y1="225" x2="880" y2="225" stroke="#7D8894"/>
+                    <text x="20" y="252" fill="#FF7A1A" font-size="15" font-weight="bold">TIER 1 — WOOFER LP</text>
+                    <text x="20" y="276" font-size="13" fill="#DDE3EA">R3 → C-Coil 2.2 mH (DCR 0.06 Ω verified) → Turret Woofer-1 → Pin 3 (Red) → woofer (+)</text>
+                    <text x="20" y="298" font-size="13" fill="#DDE3EA">Bevenbi 100 µF: (+) on Turret Woofer-1 · (−) → B2 · Woofer (−) → Pin 4 (Black) → B2</text>
+                    <text x="20" y="320" font-size="13" fill="#FFB02E">⚠ NO wire from Turret Woofer-1 to any B stud — that is a dead short.</text>
+                    <line x1="20" y1="333" x2="880" y2="333" stroke="#7D8894"/>
+                    <text x="20" y="360" fill="#FF7A1A" font-size="15" font-weight="bold">TIER 2 — MID + TWEETER</text>
+                    <text x="20" y="384" font-size="13" fill="#DDE3EA">MID: R4 → cap bank (OPEN c) → Turret Mid-1 → CFC16 0.68 mH → Pin 5 (Green) → Klixon 5 A → mid (−)</text>
+                    <text x="20" y="406" font-size="13" fill="#DDE3EA">Jantzen 1065 2.2 mH shunt: Turret Mid-1 → B3 · Mid (+) → Yellow → Pin 6 → B4</text>
+                    <text x="20" y="428" font-size="13" fill="#DDE3EA">TWEETER: R5 → 10.5 µF bank → Turret Tweet-1 → Vishay 1 Ω → Pin 7 (Blue) → FUSE → HF7 (−)</text>
+                    <text x="20" y="450" font-size="13" fill="#DDE3EA">BL100 0.22 mH shunt: Turret Tweet-1 → B5 · HF7 (+) → White → Pin 8 → B6</text>
+                    <text x="20" y="478" font-size="13" fill="#FFB02E">⚠ OPEN tags: fuse type (a) · pinout provisional (b) · mid bank census (c) · woofer stamp DXW-15 vs 152WR</text>
+                    <text x="20" y="500" font-size="13" fill="#DDE3EA">Polarity pulse test (1.5 V): woofer OUT · mid IN · tweeter IN</text>
                 </svg>
             </div>
             <h3 class="mt-6 font-black uppercase tracking-widest text-cadWhite">Wire-by-wire (Rev O / Bible Scheme A)</h3>
@@ -931,5 +1047,32 @@
     })();
     </script>
 
+
+
+    <script>
+    /* THE PATCHBAY — honesty-state cell tagging + crossover step-sequencer
+       light. Presentation only: adds classes, never alters text or data. */
+    (function () {
+        document.querySelectorAll('td').forEach(function (td) {
+            var t = td.textContent.replace(/\s+/g, ' ').trim();
+            if (/^not documented\b/i.test(t)) { td.classList.add('cell-nd'); }
+            else if (/approximate \(photo read\)/i.test(t)) { td.classList.add('cell-approx'); }
+        });
+        var sec = document.getElementById('assembly');
+        if (sec) {
+            var items = Array.prototype.slice.call(sec.querySelectorAll('ol > li'));
+            function lit() {
+                items.forEach(function (li) { li.classList.remove('step-lit'); });
+                for (var i = 0; i < items.length; i++) {
+                    if (!items[i].classList.contains('step-done')) { items[i].classList.add('step-lit'); break; }
+                }
+            }
+            sec.addEventListener('change', function () { setTimeout(lit, 0); });
+            var reset = document.getElementById('bpReset');
+            if (reset) { reset.addEventListener('click', function () { setTimeout(lit, 50); }); }
+            lit();
+        }
+    })();
+    </script>
 </body>
 </html>
