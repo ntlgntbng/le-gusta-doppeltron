@@ -1,841 +1,332 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bose 301 Series V — my upgrades | NTLGNTBNG</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#0B0C0E',
-                        cadNavy: '#191C22',
-                        cadNavyDark: '#121317',
-                        cadCyan: '#FF7A1A',
-                        cadCyanDim: '#7D8894',
-                        cadWhite: '#DDE3EA',
-                        cadYellow: '#FFB02E',
-                    },
-                    fontFamily: {
-                        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                        display: ['Anton', 'Space Grotesk', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-    
-    <!-- KaTeX for Typeset Formulas -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bose 301 Series V Build — The Patchbay</title>
+<style>
+/* THE PATCHBAY — fresh stylesheet for the re-authored build.
+   One instrument, seven pages. All presentation code written for this build. */
+:root{
+  --ink:#ece9e0; --ink-dim:#a7a49b; --ink-faint:#6f6c66;
+  --panel:#14161b; --panel-2:#1a1d24; --panel-edge:#2b2f3a; --inset:#060708;
+  --amber:#ffb02e; --green:#3ddc84; --red:#ff5252; --cyan:#5ec8ff; --violet:#c792ff;
+  --readout:#7dffa8;
+  --font-ui:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0a0b0e;color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.55}
+a{color:var(--cyan)}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
 
-    <style>
-        /* ============================================================
-           GUSTA NOIR — design system v2 (Dec 8, 2026 redesign)
-           Warm near-black bench, cream paper ink, Mardi Gras gold.
-           Diagrams keep their instrument glow; chrome goes noir.
-           ============================================================ */
-        :root {
-            --ink: #0B0C0E;
-            --panel: #191C22;
-            --panel2: #121317;
-            --line: #3A4048;
-            --line-brass: #7D8894;
-            --cream: #DDE3EA;
-            --gold: #FF7A1A;
-            --gold-dim: rgba(255, 122, 26, 0.12);
-            --orange: #FFB02E;
-            --green: #37E08B;
-            --red: #FF4545;
-        }
+/* ---------- top patchbay strip ---------- */
+header.rack{position:sticky;top:0;z-index:50;background:#0d0e12;border-bottom:2px solid #000;box-shadow:0 1px 0 #23262f}
+.rack-in{max-width:1180px;margin:0 auto;padding:10px 18px 12px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brand{display:flex;flex-direction:column;gap:1px;margin-right:auto}
+.brand .name{font-weight:800;letter-spacing:.14em;font-size:19px;color:var(--ink)}
+.brand .name b{color:var(--amber);font-weight:800}
+.brand .sub{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-dim);text-transform:uppercase}
+nav.jacks{display:flex;flex-wrap:wrap;gap:6px}
+a.jack{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink-dim);
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--panel-edge);border-radius:20px;padding:6px 12px 6px 9px;background:var(--panel)}
+a.jack .led{width:8px;height:8px;border-radius:50%;background:#33363f;flex:none}
+a.jack:hover{color:var(--ink);border-color:#454b5c}
+a.jack.on{color:#0b0c0e;background:var(--amber);border-color:var(--amber);font-weight:700}
+a.jack.on .led{background:#0b0c0e}
+a.jack:not(.on) .led.lit{background:var(--green);box-shadow:0 0 6px var(--green)}
 
-        html { scroll-behavior: smooth; }
+/* ---------- page furniture ---------- */
+.page-head{padding:30px 0 6px}
+.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.page-head h1{font-size:34px;font-weight:800;letter-spacing:.01em;margin:6px 0 8px}
+.lede{color:var(--ink-dim);max-width:72ch;margin:0}
+section.bay{background:var(--panel);border:1px solid var(--panel-edge);border-radius:10px;
+  padding:20px 20px 22px;margin:22px 0;position:relative}
+section.bay::before,section.bay::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#565b68,#191b20 70%);top:8px}
+section.bay::before{left:8px} section.bay::after{right:8px}
+.bay-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:12px}
+.bay-head h2{font-size:20px;font-weight:750}
+.bay-head .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+.bay p{margin:8px 0;color:#d8d5cc}
+.bay p.dim,.dim{color:var(--ink-dim)}
+.small{font-size:13.5px}
 
-        body {
-            background-color: var(--ink);
-            color: var(--cream);
-            margin: 0; padding: 0;
-            font-family: 'Space Grotesk', system-ui, sans-serif;
-            overflow-x: hidden;
-            /* brushed-steel bench mat + a cool lamp-glow at the top */
-            background-image:
-                radial-gradient(1200px 500px at 50% -80px, #232830 0%, transparent 60%),
-                repeating-linear-gradient(0deg, #0d0e10 0 3px, #0b0c0e 3px 6px);
-            background-size: 100% 100%, 100% 100%;
-        }
+/* readouts */
+.readout{background:var(--inset);border:1px solid #1d2129;border-radius:6px;color:var(--readout);
+  font-family:var(--font-mono);padding:12px 14px;font-size:14px;line-height:1.6;overflow-x:auto}
+.readout .k{color:#4d7a5c}
+.readout .warn{color:var(--amber)} .readout .bad{color:var(--red)} .readout .info{color:var(--cyan)}
+.ro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.ro-cell{background:var(--inset);border:1px solid #1d2129;border-radius:6px;padding:10px 12px}
+.ro-cell .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.ro-cell .val{font-family:var(--font-mono);font-size:19px;color:var(--readout);margin-top:2px}
+.ro-cell .val small{font-size:11px;color:var(--ink-dim)}
+.ro-cell.amber .val{color:var(--amber)} .ro-cell.red .val{color:var(--red)} .ro-cell.cyan .val{color:var(--cyan)}
 
-        h1, h2, h3, .anton { font-family: 'Anton', 'Space Grotesk', sans-serif; font-weight: 400; letter-spacing: 0.015em; }
-        ::selection { background: var(--gold); color: #141005; }
+/* lamps */
+.lamp{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;
+  letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:16px;border:1px solid var(--panel-edge);background:var(--panel-2);color:var(--ink-dim)}
+.lamp i{width:9px;height:9px;border-radius:50%;background:#3a3e48;flex:none;font-style:normal}
+.lamp.amber{color:var(--amber);border-color:#5a4517}.lamp.amber i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.lamp.red{color:var(--red);border-color:#5f2222}.lamp.red i{background:var(--red);box-shadow:0 0 8px var(--red)}
+.lamp.green{color:var(--green);border-color:#1f4d33}.lamp.green i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.lamp-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--ink); border-left: 1px solid var(--line); }
-        ::-webkit-scrollbar-thumb { background: var(--line-brass); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+/* job tickets */
+.ticket{border:1.5px dashed #4a4436;border-radius:8px;padding:14px 16px;margin:12px 0;background:#12100b}
+.ticket h3{font-size:15.5px;color:var(--amber);margin-bottom:4px}
+.ticket p{margin:4px 0}
+.ticket .meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
 
-        /* ---------- panels: printed spec-sheet cards ---------- */
-        .studio-panel, .cad-panel {
-            background: linear-gradient(180deg, #22262E 0%, var(--panel) 55%, #15171C 100%);
-            border: 1.5px solid var(--line);
-            border-radius: 8px;
-            backdrop-filter: blur(8px);
-            position: relative;
-            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.45);
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-        }
-        .studio-panel:hover, .cad-panel:hover {
-            border-color: var(--gold);
-            box-shadow: 14px 14px 0 rgba(0, 0, 0, 0.5);
-            transform: translate(-2px, -2px);
-        }
-        .studio-panel::before, .studio-panel::after,
-        .cad-panel::before, .cad-panel::after {
-            content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none; z-index: 2;
-        }
-        .studio-panel::before, .cad-panel::before { top: -2px; left: -2px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); border-top-left-radius: 8px; }
-        .studio-panel::after, .cad-panel::after { bottom: -2px; right: -2px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); border-bottom-right-radius: 8px; }
+/* tables — never crushed: scroll shell + labelled cards on phones */
+.tscroll{overflow-x:auto;border:1px solid var(--panel-edge);border-radius:8px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel-2)}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #23262f}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:#101216;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.n{font-family:var(--font-mono);white-space:nowrap}
+td .flag{color:var(--amber);font-family:var(--font-mono);font-size:11px;letter-spacing:.05em}
 
-        .cad-subpanel {
-            background: var(--panel2);
-            border: 1px solid #262A31;
-            border-radius: 6px;
-            position: relative;
-            transition: background 0.25s ease, border-color 0.25s ease;
-        }
-        .cad-subpanel:hover { background: #17130C; border-color: var(--line-brass); }
+/* signal chain diagram */
+.chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:14px 0}
+.node{background:var(--panel-2);border:1px solid var(--panel-edge);border-radius:8px;padding:10px 12px;min-width:118px;flex:1 1 118px}
+.node .t{font-weight:700;font-size:14.5px}
+.node .s{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.04em}
+.link{display:flex;align-items:center;justify-content:center;padding:0 5px;color:var(--amber);font-family:var(--font-mono);font-size:12px;flex:0 0 auto;min-height:34px}
+.link small{display:block;color:var(--ink-faint);font-size:9.5px;text-align:center}
+.src-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.src{flex:1 1 200px;background:var(--panel-2);border:1px solid var(--panel-edge);border-radius:8px;padding:10px 12px}
+.src .t{font-weight:700;font-size:14.5px}.src .s{font-family:var(--font-mono);font-size:11px;color:var(--ink-dim)}
 
-        /* ---------- buttons / nav pills ---------- */
-        .cad-btn {
-            background: rgba(255, 122, 26, 0.04); border: 1.5px solid var(--line-brass); color: var(--cream);
-            text-transform: uppercase; font-family: 'Space Grotesk', sans-serif;
-            font-size: 11.5px; padding: 9px 16px; min-height: 38px;
-            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); letter-spacing: 0.1em; font-weight: 700;
-            position: relative; overflow: hidden; border-radius: 999px;
-            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
-            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
-        }
-        .cad-btn::after {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 122, 26, 0.25), transparent);
-            transition: left 0.5s ease;
-        }
-        .cad-btn:hover::after { left: 100%; }
-        .cad-btn:hover { border-color: var(--gold); color: var(--gold); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55); }
-        .cad-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5); }
-        .cad-btn.active { background: var(--gold); color: #180B01; border-color: var(--gold); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6); }
+/* controls */
+label.ctl{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin:12px 0 5px}
+select,input[type=text]{width:100%;background:var(--inset);color:var(--ink);border:1px solid var(--panel-edge);
+  border-radius:6px;padding:10px 11px;font-size:15px;font-family:var(--font-ui)}
+input[type=range]{width:100%;accent-color:var(--amber);height:28px}
+button.btn{background:var(--amber);color:#141414;border:none;border-radius:6px;padding:10px 16px;
+  font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--font-ui)}
+button.btn.ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--panel-edge)}
+button.btn:active{transform:translateY(1px)}
+.ctl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 22px}
+.fader-val{font-family:var(--font-mono);color:var(--readout);font-size:13px}
 
-        /* ---------- unified site header ---------- */
-        .site-head {
-            position: sticky; top: 0; z-index: 50;
-            background: rgba(11, 10, 8, 0.94);
-            backdrop-filter: blur(12px);
-            border-bottom: 2.5px solid var(--gold);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
-        }
-        .site-head-in {
-            max-width: 80rem; margin: 0 auto; padding: 12px 16px;
-            display: flex; flex-direction: column; gap: 10px;
-        }
-        .brand {
-            font-family: 'Anton', sans-serif; font-size: 21px; letter-spacing: 0.05em;
-            color: var(--cream); text-decoration: none; line-height: 1; white-space: nowrap;
-        }
-        .brand span { color: var(--gold); }
-        .brand small {
-            display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
-            letter-spacing: 0.32em; color: var(--line-brass); margin-top: 4px; font-weight: 700;
-        }
-        .gnav { display: flex; flex-wrap: wrap; gap: 8px; }
-        .gnav .cad-btn { flex: 0 0 auto; }
-        .subnav { display: flex; flex-wrap: wrap; gap: 6px; }
-        .subnav a {
-            font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em;
-            color: var(--line-brass); text-decoration: none; border: 1px dashed #3A4048;
-            padding: 5px 10px; border-radius: 999px; text-transform: uppercase; font-weight: 700;
-        }
-        .subnav a:hover { color: var(--gold); border-color: var(--gold); }
-        @media (min-width: 960px) {
-            .site-head-in { flex-direction: row; align-items: center; justify-content: space-between; }
-            .site-head-in.has-sub { flex-wrap: wrap; }
-            .site-head-in .subnav { flex-basis: 100%; }
-        }
-        @media (max-width: 820px) {
-            .site-head { position: relative; }
-            .gnav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-            .gnav::-webkit-scrollbar { display: none; }
-            .subnav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-            .subnav::-webkit-scrollbar { display: none; }
-            .subnav a { flex: 0 0 auto; }
-            .brand { font-size: 17px; white-space: normal; }
-            .brand span { display: block; font-size: 0.74em; margin-top: 3px; }
-            .brand small { letter-spacing: 0.18em; font-size: 7.5px; }
-        }
+/* verdict stage */
+.verdict{border-radius:10px;padding:18px;text-align:center;margin:14px 0;border:1.5px solid var(--panel-edge);background:var(--inset)}
+.verdict .word{font-size:30px;font-weight:850;letter-spacing:.06em;font-family:var(--font-mono)}
+.verdict.good{border-color:#1f4d33}.verdict.good .word{color:var(--green);text-shadow:0 0 18px rgba(61,220,132,.35)}
+.verdict.bad{border-color:#5f2222}.verdict.bad .word{color:var(--red);text-shadow:0 0 18px rgba(255,82,82,.3)}
+.verdict.wrong{border-color:#5f2222;background:#170708}.verdict.wrong .word{color:var(--red);text-shadow:0 0 22px rgba(255,82,82,.55)}
+.verdict.nodata{border-color:#5a4517}.verdict.nodata .word{color:var(--amber)}
+.verdict .sub{font-family:var(--font-mono);color:var(--ink-dim);font-size:13px;margin-top:4px}
+ul.reasons{margin:8px 0 8px 18px;padding:0} ul.reasons li{margin:5px 0;color:#d8d5cc}
 
-        /* ---------- ASCII art & the mascot poster ---------- */
-        .ascii-art { white-space: pre; line-height: 1.0; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
-        .text-shadow-sm { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-        .ascii-glow-cyan { color: var(--gold); text-shadow: 0 0 14px rgba(255, 122, 26, 0.55); }
-        .ascii-glow-yellow { color: var(--gold); text-shadow: 0 0 14px rgba(255, 122, 26, 0.6); }
+/* mascot plate */
+.plate{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.plate pre{margin:0;font-family:var(--font-mono);color:var(--amber);line-height:1.12;
+  background:var(--inset);border:1px solid #3a3220;border-radius:8px;padding:14px 16px;overflow-x:auto}
+.plate .who{flex:1 1 260px;min-width:240px}
+.mascot-sm pre{font-size:5.2px}
+.mascot-lg pre{font-size:8.5px}
+footer.site{border-top:1px solid #23262f;margin-top:36px;padding:18px 0 8px;color:var(--ink-faint);
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:6px 20px}
+canvas.meter{width:100%;height:auto;display:block;background:var(--inset);border:1px solid #1d2129;border-radius:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.checkline{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #20232c}
+.checkline:last-child{border-bottom:none}
+.checkline input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none}
+.checkline.done span{text-decoration:line-through;color:var(--ink-faint)}
+.progress{height:12px;background:var(--inset);border:1px solid #1d2129;border-radius:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);width:0%}
+.pin-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pin-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--panel-edge);background:var(--panel-2);
+  color:var(--ink);font-family:var(--font-mono);font-weight:700;cursor:pointer;font-size:15px}
+.pin-btn.on{border-color:var(--amber);color:var(--amber);box-shadow:0 0 10px rgba(255,176,46,.35)}
 
-        /* the Count, printed like a gig poster: ink on cream paper */
-        #sec-mascot .ascii-art {
-            background: radial-gradient(600px 300px at 50% 0%, #20242c, #101216 75%);
-            color: #e8edf3; text-shadow: 0 0 6px rgba(255,255,255,.12);
-            border: 1px solid #05070a; border-radius: 8px;
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), 0 10px 28px rgba(0, 0, 0, 0.5);
-            padding: 20px 16px; width: fit-content; max-width: 100%;
-            margin-inline: auto; transform: rotate(-0.6deg);
-            font-size: clamp(4.2px, 1.5vw, 13.5px) !important;
-            line-height: 1.05; overflow: hidden;
-        }
+/* phones: tables become labelled cards, chains stack */
+@media (max-width:719px){
+  .page-head h1{font-size:27px}
+  .chain{flex-direction:column}
+  .link{transform:rotate(90deg);min-height:22px;padding:2px 0}
+  .tscroll{overflow-x:visible;border:none}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--panel-edge);border-radius:8px;margin-bottom:10px;background:var(--panel-2);padding:6px 4px}
+  td{border-bottom:1px solid #20232c;padding:7px 12px}
+  td:last-child{border-bottom:none}
+  td::before{content:attr(data-l);display:block;font-family:var(--font-mono);font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
+  td.n{white-space:normal}
+  .mascot-lg pre{font-size:6.4px}
+  .verdict .word{font-size:23px}
+}
 
-        @keyframes subtlePulse { 0% { opacity: 0.85; } 100% { opacity: 1; text-shadow: 0 0 15px rgba(255, 122, 26, 0.9); } }
-        .title-pulse { animation: subtlePulse 2s ease-in-out infinite alternate; }
-
-        /* ---------- marquee (index hero) ---------- */
-        .marquee {
-            overflow: hidden; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
-            background: #0E0C09; padding: 9px 0; white-space: nowrap; position: relative;
-        }
-        .marquee-track { display: inline-flex; gap: 0; animation: marqueeSlide 30s linear infinite; will-change: transform; }
-        .marquee-track span {
-            font-family: 'Anton', sans-serif; font-size: 15px; letter-spacing: 0.14em;
-            color: var(--cream); text-transform: uppercase; padding: 0 14px;
-        }
-        .marquee-track i { color: var(--gold); font-style: normal; padding: 0 2px; }
-        @keyframes marqueeSlide { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        /* ---------- reveal on scroll ---------- */
-        .rv { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .rv.in { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) {
-            .rv { opacity: 1; transform: none; transition: none; }
-            .marquee-track { animation: none; }
-            .title-pulse, .led-pulse, .wire-pulse { animation: none !important; }
-            html { scroll-behavior: auto; }
-        }
-
-        /* ---------- SVG diagram behaviour (unchanged hooks) ---------- */
-        .svg-node { cursor: pointer; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .svg-node:hover, .svg-node-active { filter: drop-shadow(0 0 18px var(--gold)) brightness(1.5); transform: scale(1.05); transform-origin: center; }
-        .svg-wire { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: all 0.3s ease; cursor: pointer; }
-        .svg-wire:hover, .wire-active { stroke-width: 8 !important; filter: drop-shadow(0 0 16px currentColor) !important; opacity: 1 !important; }
-        .wire-dimmed { opacity: 0.15 !important; filter: grayscale(100%); }
-        @keyframes signalPulse { 0% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 0; } }
-        .wire-pulse { stroke-dasharray: 8 6; animation: signalPulse 1.0s linear infinite; }
-
-        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
-        .canvas-scanline {
-            position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-            background: rgba(255, 122, 26, 0.3);
-            box-shadow: 0 0 10px rgba(255, 122, 26, 0.5);
-            animation: scanline 4s linear infinite; pointer-events: none; z-index: 10;
-        }
-
-        .led-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--gold); box-shadow: 0 0 8px var(--gold); transition: all 0.2s; }
-        .led-pulse { animation: ledPulse 1.5s ease-in-out infinite alternate; }
-        @keyframes ledPulse { 0% { opacity: 0.5; box-shadow: 0 0 4px currentColor; } 100% { opacity: 1; box-shadow: 0 0 12px currentColor; } }
-
-        input[type=range].eq-slider {
-            -webkit-appearance: none; appearance: none; writing-mode: bt-lr; -webkit-appearance: slider-vertical;
-            width: 20px; height: 110px; background: var(--panel2); border-radius: 2px; border: 1px solid var(--line-brass); cursor: pointer;
-            box-shadow: inset 0 0 5px rgba(255, 122, 26, 0.12);
-        }
-        input[type=range].eq-slider::-webkit-slider-thumb {
-            -webkit-appearance: none; width: 20px; height: 6px; background: var(--gold); cursor: ns-resize; border-radius: 1px;
-            box-shadow: 0 0 8px rgba(255, 122, 26, 0.8);
-        }
-        input[type=number] { box-shadow: inset 0 0 8px rgba(255,122,26,0.08); }
-        select, input[type=number], input[type=text] { max-width: 100%; }
-
-        .formula-card { position: relative; overflow: hidden;
-            background: rgba(16, 14, 10, 0.85); border: 1px solid var(--line); border-radius: 8px; padding: 20px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .formula-card::before { content: ""; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255, 122, 26, 0.1), transparent); transform: skewX(-20deg); transition: left 0.5s ease; pointer-events: none; }
-        .formula-card:hover::before { left: 150%; }
-        .formula-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); border-color: var(--gold); }
-
-        .checklist-cb {
-            appearance: none; -webkit-appearance: none; width: 16px; height: 16px; border: 1.5px solid var(--line-brass); border-radius: 3px;
-            background: var(--panel2); cursor: pointer; position: relative; display: inline-block;
-            transition: all 0.2s; box-shadow: inset 0 0 5px rgba(255,122,26,0.15);
-        }
-        .checklist-cb:checked { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(255, 122, 26, 0.7); }
-        .checklist-cb:checked::after {
-            content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            color: #180B01; font-size: 12px; font-weight: bold;
-        }
-        .checklist-cb:checked + label { color: var(--gold); text-decoration: line-through; opacity: 0.7; }
-
-        .tooltip {
-            position: absolute; background: rgba(11, 10, 8, 0.97); border: 1.5px solid var(--gold);
-            color: var(--cream); padding: 8px 12px; font-size: 10px; border-radius: 6px;
-            pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 100;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6); white-space: pre-wrap; max-width: 250px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .bom-link { cursor: pointer; color: var(--cream); text-decoration: underline; text-decoration-style: dashed; text-decoration-color: var(--gold); text-underline-offset: 4px; transition: all 0.2s; }
-        .bom-link:hover { color: var(--orange); text-decoration-color: var(--orange); text-shadow: 0 0 8px rgba(255, 176, 46,0.5); }
-
-        .hack-card { cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .hack-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); }
-
-        /* ============================================================
-           TABLES — bench-log data system.
-           Desktop: ruled spec tables. Phone: every table becomes a
-           stack of labelled record cards (JS adds data-label from
-           the header row). No column can ever crush again.
-           ============================================================ */
-        table { font-family: 'JetBrains Mono', monospace; border-collapse: collapse; }
-        table.rt thead th, table.rt tr.rt-head th {
-            background: rgba(255, 122, 26, 0.1); color: var(--gold);
-            text-transform: uppercase; letter-spacing: 0.08em; font-size: 10.5px;
-            border-bottom: 2px solid var(--gold); text-align: left;
-        }
-        table.rt tbody tr { transition: background 0.15s ease; }
-        @media (min-width: 720px) {
-            table.rt tbody tr:hover { background: rgba(255, 122, 26, 0.05); }
-        }
-        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-        .table-wrap table { width: 100%; border-collapse: collapse; }
-        @media (max-width: 719px) {
-            table.rt { display: block; width: 100%; }
-            table.rt thead, table.rt tr.rt-head { position: absolute !important; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-            table.rt tbody { display: block; }
-            table.rt tbody tr {
-                display: block; border: 1.5px solid var(--line); background: #14161B;
-                border-radius: 8px; padding: 10px 14px 12px; margin: 0 0 10px;
-                box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
-            }
-            table.rt tbody td {
-                display: flow-root;
-                padding: 5px 0 !important; border: none !important;
-                white-space: normal !important; text-align: left; width: auto !important;
-            }
-            table.rt tbody td::before {
-                content: attr(data-label); float: left; width: 33%; margin-right: 12px;
-                color: var(--gold); font-weight: 700; text-transform: uppercase;
-                font-size: 9.5px; letter-spacing: 0.09em; padding-top: 2px;
-                overflow-wrap: anywhere;
-            }
-            table.rt tbody td[colspan] { display: block; }
-            table.rt tbody td[colspan]::before { display: block; float: none; width: auto; margin-bottom: 4px; }
-            .table-wrap { overflow-x: visible; }
-        }
-
-        /* ---------- crossover build progress ---------- */
-        .build-progress {
-            margin-top: 16px; border: 1.5px solid var(--line); border-radius: 8px;
-            background: var(--panel2); padding: 12px 14px;
-        }
-        .bp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .bp-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; }
-        .bp-reset {
-            font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
-            background: transparent; color: var(--line-brass); border: 1px solid #3A4048; border-radius: 999px;
-            padding: 4px 10px; cursor: pointer;
-        }
-        .bp-reset:hover { color: var(--orange); border-color: var(--orange); }
-        .bp-track { height: 10px; border-radius: 999px; background: rgba(221, 227, 234, 0.12); overflow: hidden; margin-top: 10px; }
-        .bp-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #B57F14, var(--gold)); box-shadow: 0 0 10px rgba(255, 122, 26, 0.6); transition: width 0.3s ease; }
-        .build-cb { float: left; margin: 2px 10px 8px 0; width: 20px; height: 20px; }
-        #assembly li.step-done { opacity: 0.55; }
-        #assembly li.step-done strong:first-of-type { text-decoration: line-through; }
-
-        /* ---------- AmpMatch additions ---------- */
-        .qf-input {
-            width: 100%; box-sizing: border-box; background: var(--panel2); color: var(--cream);
-            border: 1.5px solid var(--line-brass); border-radius: 8px; padding: 11px 12px; margin: 4px 0 12px 0;
-            font-family: 'JetBrains Mono', monospace; font-size: 13px;
-        }
-        .qf-input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(255, 122, 26, 0.35); }
-        .qf-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
-        .bm-results { display: grid; gap: 8px; margin-top: 12px; }
-        .bm-item {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left;
-            background: var(--panel2); border: 1.5px solid var(--line); border-radius: 8px;
-            padding: 10px 14px; cursor: pointer; color: var(--cream); width: 100%;
-            font-family: 'JetBrains Mono', monospace; transition: border-color 0.2s, transform 0.2s;
-        }
-        .bm-item:hover { border-color: var(--gold); transform: translateX(3px); }
-        .bm-item .bm-name { font-size: 12.5px; font-weight: 700; }
-        .bm-item .bm-meta { font-size: 10.5px; color: var(--line-brass); white-space: nowrap; }
-        .bm-verdict { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; border: 1.5px solid; white-space: nowrap; }
-        .bm-good { color: var(--green); border-color: var(--green); }
-        .bm-bad { color: var(--orange); border-color: var(--orange); }
-        .bm-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--line-brass); margin-top: 10px; line-height: 1.5; }
-
-        /* ---------- signal-chain diagrams: vertical flow on phones ---------- */
-        @media (max-width: 719px) {
-            .chain-flow { flex-direction: column; }
-            .chain-arrow { transform: rotate(90deg); justify-content: center; padding: 2px 0; }
-            .chain-box { width: 100%; }
-        }
-
-        /* ---------- generic mobile tightening ---------- */
-        @media (max-width: 640px) {
-            .cad-btn { padding: 8px 13px; font-size: 10.5px; letter-spacing: 0.06em; min-height: 36px; }
-            header { padding-left: 8px; padding-right: 8px; }
-            .studio-panel, .cad-panel { padding: 16px !important; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
-            .studio-panel:hover, .cad-panel:hover { transform: none; box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45); }
-            main { padding-left: 12px; padding-right: 12px; }
-            #sec-mascot .ascii-art { box-shadow: inset 0 2px 10px rgba(0,0,0,0.9), 0 8px 20px rgba(0,0,0,0.5); padding: 14px 10px; }
-        }
-
-
-        /* ============================================================
-           THE PATCHBAY — console chrome for the content stations.
-           Adapted from the approved concept preview stylesheet.
-           Accent hexes are authored in pre-remap space (the build
-           script maps them to the final Patchbay palette).
-           ============================================================ */
-        :root {
-            --pb-steel: #191c22; --pb-steel2: #22262e; --pb-steel3: #2b3038;
-            --pb-edge: #3a4048; --pb-edge2: #121317;
-            --pb-lcd: #0a0d10; --pb-lcdtx: #d9ecff; --pb-lcdlb: #7d8894;
-            --pb-amb: #FFB02E;
-        }
-
-        /* ---------- patchbay header ---------- */
-        .pb-shell { max-width: 1460px; margin: 0 auto; padding: 10px 10px 0; }
-        .patchbay {
-            position: sticky; top: 10px; z-index: 50;
-            background: linear-gradient(180deg, var(--pb-steel3), var(--pb-steel) 55%, #14161a);
-            border: 1px solid var(--pb-edge); border-bottom-color: var(--pb-edge2); border-radius: 12px;
-            box-shadow: 0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
-            padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
-        }
-        .patchbay .brand { display: flex; flex-direction: column; line-height: 1.05; margin-right: 6px; font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: normal; white-space: normal; }
-        .patchbay .brand b { font-size: 22px; font-weight: 900; letter-spacing: .14em; color: var(--cream); font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .patchbay .brand b em { font-style: normal; color: var(--gold); }
-        .patchbay .brand span { font-size: 10px; letter-spacing: .3em; color: #8b93a0; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
-        .jacks { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: flex-start; }
-        .jack { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; text-decoration: none; background: none; border: none; cursor: pointer; padding: 0; }
-        .jack .sock {
-            width: 34px; height: 34px; border-radius: 50%;
-            background: radial-gradient(circle at 50% 42%, #050506 0 52%, #454b54 70%, #20232a 88%, #0c0d10 100%);
-            box-shadow: inset 0 2px 5px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.08);
-            border: 1px solid #060708; position: relative;
-        }
-        .jack .led { width: 8px; height: 8px; border-radius: 50%; background: #2c2f34; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); }
-        .jack .lb { font-size: 9px; font-weight: 800; letter-spacing: .14em; color: #8b93a0; text-align: center; font-family: 'Space Grotesk', system-ui, sans-serif; }
-        .jack.on .sock { background: radial-gradient(circle at 50% 42%, #1a0e02 0 46%, #8a4a12 68%, #3a2c1c 88%, #0c0d10 100%); box-shadow: inset 0 2px 6px rgba(0,0,0,.85), 0 0 14px rgba(255, 122, 26, .45); }
-        .jack.on .led { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
-        .jack.on .lb { color: var(--cream); }
-        .jack:hover .lb { color: var(--cream); }
-        .jack:focus-visible, .pbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-
-        /* local patch strip: in-page station links under the patchbay */
-        .pb-locals {
-            display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
-            margin-top: 8px; padding: 8px 14px;
-            background: #121317; border: 1px solid var(--pb-edge); border-radius: 10px;
-        }
-        .pb-locals .pl-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .26em; color: #7d8894; text-transform: uppercase; }
-        .pb-locals a {
-            font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
-            letter-spacing: .08em; text-transform: uppercase; color: #8b93a0; text-decoration: none;
-            display: inline-flex; align-items: center; gap: 6px;
-        }
-        .pb-locals a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #2c2f34; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); flex: none; }
-        .pb-locals a:hover { color: var(--cream); }
-        .pb-locals a:hover::before { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
-
-        /* ---------- modules (bench stations on content pages) ---------- */
-        .module {
-            background: linear-gradient(180deg, var(--pb-steel2), var(--pb-steel) 60%, #15171c);
-            border: 1px solid var(--pb-edge); border-bottom-color: var(--pb-edge2); border-radius: 12px;
-            box-shadow: 0 8px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
-            padding: 16px; margin-top: 14px; position: relative;
-        }
-        .mhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .screw { width: 11px; height: 11px; border-radius: 50%; flex: none;
-            background: radial-gradient(circle at 38% 35%, #9aa2ad, #565d66 55%, #26292f);
-            box-shadow: inset 0 -1px 2px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06); position: relative; }
-        .screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 50%; height: 1.6px; background: #17181b; transform: rotate(38deg); }
-        .nameplate { font-size: 15px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--cream); }
-        .nameplate small { display: block; font-size: 9.5px; letter-spacing: .26em; color: #8b93a0; font-weight: 700; margin-top: 2px; }
-        .led { width: 10px; height: 10px; border-radius: 50%; background: #2c2f34; flex: none; box-shadow: inset 0 1px 1px rgba(0,0,0,.7); display: inline-block; }
-        .led.g { background: #37e08b; box-shadow: 0 0 9px rgba(55,224,139,.8); }
-        .led.r { background: #ff4545; box-shadow: 0 0 9px rgba(255,69,69,.8); }
-        .led.a { background: var(--pb-amb); box-shadow: 0 0 9px rgba(255, 176, 46, .8); }
-        .led.o { background: var(--gold); box-shadow: 0 0 9px rgba(255, 122, 26, .85); }
-        .mnote { color: #8b93a0; font-size: 13px; line-height: 1.55; }
-        .pbtn {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: linear-gradient(180deg, #333943, #23262d); border: 1px solid #454c56; border-bottom-color: #101215;
-            border-radius: 8px; padding: 10px 16px; font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase;
-            box-shadow: 0 3px 0 #0c0d10, 0 6px 14px rgba(0,0,0,.4); text-decoration: none; color: var(--cream);
-            font-family: 'Space Grotesk', system-ui, sans-serif; cursor: pointer;
-        }
-        .pbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0c0d10; }
-        .pbtn.hot { background: linear-gradient(180deg, #ffb27a, var(--gold)); border-color: #ffb27a; color: #180b01; }
-        .pbtn[aria-pressed="true"] { background: linear-gradient(180deg, #ffb27a, var(--gold)); border-color: #ffb27a; color: #180b01; }
-        .readout { background: var(--pb-lcd); border: 1px solid #05070a; border-radius: 8px; box-shadow: inset 0 2px 10px rgba(0,0,0,.9), inset 0 0 0 1px #1c2126; padding: 10px 12px; }
-        .readout .rl { display: block; font-size: 9.5px; letter-spacing: .24em; color: var(--pb-lcdlb); font-weight: 700; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
-        .readout .rval { display: block; font-family: 'JetBrains Mono', monospace; color: var(--pb-lcdtx); font-size: 21px; font-weight: 700; margin-top: 3px; text-shadow: 0 0 8px rgba(120,190,255,.35); word-break: break-word; }
-        .readout .rval.big { font-size: 30px; }
-        .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-        .flagrow { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border: 1px solid #333842; border-radius: 8px; background: #14161b; margin-top: 8px; }
-        .flagrow p { font-size: 12.5px; line-height: 1.5; color: var(--cream); }
-        .flagrow p b { letter-spacing: .06em; }
-        .bench-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
-        .bench-grid-2 .module { min-width: 0; }
-
-        /* ---------- honesty states: unpatched jacks & ghost cables ---------- */
-        td.cell-nd { background: #0a0d10 !important; color: #5c636e !important; box-shadow: inset 3px 0 0 var(--pb-amb); }
-        td.cell-approx { background: rgba(125,136,148,.07) !important; opacity: .78; }
-
-        /* ---------- crossover step sequencer: the lit step ---------- */
-        #assembly li.step-lit {
-            background: rgba(255, 122, 26, 0.07); border-radius: 8px;
-            box-shadow: 0 0 0 1.5px var(--gold), 0 0 18px rgba(255, 122, 26, 0.25);
-        }
-
-        /* ---------- job tickets (open work, stated plainly) ---------- */
-        .job-ticket { border-style: dashed !important; border-color: var(--pb-amb) !important; }
-        .ticket-tag {
-            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800;
-            letter-spacing: .22em; text-transform: uppercase; color: var(--pb-amb);
-            border: 1.5px solid var(--pb-amb); border-radius: 6px; padding: 5px 10px; margin-bottom: 12px;
-            background: rgba(255, 176, 46, 0.07); box-shadow: 0 0 12px rgba(255, 176, 46, 0.18);
-        }
-
-        @media (max-width: 860px) {
-            .bench-grid-2 { grid-template-columns: 1fr; }
-            .jack { width: auto; min-width: 54px; padding: 0 2px; }
-            .jack .lb { white-space: nowrap; font-size: 8.5px; letter-spacing: .08em; }
-            .jacks { gap: 10px 8px; }
-            .patchbay .brand b { font-size: 18px; }
-            .patchbay { top: 6px; padding: 10px 12px; }
-            .pb-shell { padding: 6px 6px 0; }
-        }
-
-    
-        /* THE PATCHBAY — glow overrides */
-        .ascii-glow-cyan { color: #6ec3ff; text-shadow: 0 0 14px rgba(110, 195, 255, 0.5); }
-        .ascii-glow-yellow { color: #ffb02e; text-shadow: 0 0 14px rgba(255, 176, 46, 0.55); }
 </style>
 </head>
-<body class="min-h-screen flex flex-col relative">
-
-    <!-- SIMPLE TOP BAR -->
-    <div class="pb-shell">
-    <header class="patchbay" aria-label="Patchbay navigation"><div class="brand"><b>NTLGNT<em>BNG</em></b><span>THE BENCH · PATCHBAY CONSOLE</span></div><nav class="jacks"><a class="jack" href="index.html"><span class="sock"></span><span class="led"></span><span class="lb">BENCH</span></a><a class="jack" href="crossover-builder.html"><span class="sock"></span><span class="led"></span><span class="lb">XOVER LAB</span></a><a class="jack" href="bose-901-eq.html"><span class="sock"></span><span class="led"></span><span class="lb">901 EQ</span></a><span class="jack on" aria-current="page"><span class="sock"></span><span class="led"></span><span class="lb">301 S-V</span></span><a class="jack" href="signal-chains.html"><span class="sock"></span><span class="led"></span><span class="lb">CHAINS</span></a><a class="jack" href="ampmatch.html"><span class="sock"></span><span class="led"></span><span class="lb">AMPMATCH</span></a><a class="jack" href="telemetry.html"><span class="sock"></span><span class="led"></span><span class="lb">TELEMETRY</span></a></nav></header>
+<body>
+<header class="rack">
+  <div class="rack-in">
+    <div class="brand">
+      <span class="name">NTLGNT<b>BNG</b></span>
+      <span class="sub">The Patchbay — bench instrument</span>
+    </div>
+    <nav class="jacks">
+        <a class="jack" href="index.html"><span class="led"></span>Home</a>
+        <a class="jack" href="signal-chains.html"><span class="led"></span>Chains</a>
+        <a class="jack" href="crossover-builder.html"><span class="led"></span>XOver</a>
+        <a class="jack" href="bose-901-eq.html"><span class="led"></span>901 EQ</a>
+        <a class="jack on" href="bose-301.html"><span class="led"></span>301</a>
+        <a class="jack" href="ampmatch.html"><span class="led"></span>Match</a>
+        <a class="jack" href="telemetry.html"><span class="led"></span>Meter</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+<div class="page-head">
+  <div class="kicker">Bay 04 — Bose 301 Series V</div>
+  <h1>The 301 Rebuild — And The Post Upgrade It Is Waiting On</h1>
+  <p class="lede">The rebuild is done and playing: new caps, a new woofer coil, the factory lamp fuse kept, and a
+  root cause found that had nothing to do with parts quality. What remains is the banana-plug conversion —
+  planned, drawn, and deliberately blocked on five measurements.</p>
+  <div class="lamp-row">
+    <span class="lamp green"><i></i>Rebuild: complete, playing</span>
+    <span class="lamp amber"><i></i>Binding-post upgrade: planned — measure first</span>
+  </div>
 </div>
 
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+<section class="bay">
+  <div class="bay-head"><h2>Parts Actually Used</h2><span class="tag">Owner-stated, Oct 26 2026</span></div>
+  <div class="tscroll"><table>
+    <thead><tr><th>Role</th><th>Part</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Role">Rear tweeter cap</td><td data-l="Part" class="n">15 µF Audyn</td></tr>
+      <tr><td data-l="Role">Front tweeter cap</td><td data-l="Part" class="n">4.7 µF Mundorf</td></tr>
+      <tr><td data-l="Role">Woofer inductor</td><td data-l="Part" class="n">0.33 mH Dayton Audio LW18-33 air-core</td></tr>
+      <tr><td data-l="Role">Tweeter protection</td><td data-l="Part" class="n">Factory lamp fuse retained (RT1, OEM halogen lamp)</td></tr>
+      <tr><td data-l="Role">Cabinet fill</td><td data-l="Part">Open-cell foam insulation</td></tr>
+      <tr><td data-l="Role">Internal wiring</td><td data-l="Part" class="n">16 AWG tinned stranded copper, silicone jacket</td></tr>
+      <tr><td data-l="Role">Terminations</td><td data-l="Part">Spade / pigtail connectors</td></tr>
+    </tbody></table></div>
+</section>
 
-        <!-- HERO -->
-        <section id="top" class="studio-panel p-6 sm:p-8 scroll-mt-32">
-            <span class="px-2.5 py-0.5 text-[10px] bg-cadNavyDark text-cadCyan border border-cadCyanDim uppercase tracking-widest rounded-sm inline-block mb-3">Owner build log &middot; Rev L.3 rebuild guide &middot; Cabinets A &amp; B, mirror-image identical builds</span>
-            <h1 class="text-2xl sm:text-4xl font-black text-cadWhite uppercase tracking-widest mb-3">Bose 301 Series V</h1>
-            <p class="text-cadYellow font-bold uppercase tracking-widest text-sm sm:text-base mb-4">My upgrades</p>
-            <p class="text-sm leading-relaxed">Two different jobs live on this page, and they are not in the same state. The <strong>crossover rebuild is done and playing</strong> &mdash; new caps, a new woofer inductor, the factory lamp protection retained, and new internal wiring, finished off with the Oct 27, 2026 root-cause fix that stopped the protection trips. The <strong>banana-plug terminal upgrade is <span class="text-cadYellow">PLANNED / PENDING</span></strong> &mdash; the posts are chosen, but no cabinet gets drilled until my five caliper measurements are taken. Both states are labelled as what they are, everywhere on this page.</p>
-        </section>
+<section class="bay">
+  <div class="bay-head"><h2>The Root Cause</h2><span class="tag">Found Oct 27 2026 — owner's find</span></div>
+  <p>The rebuilt speaker disappointed until the owner found it: <strong>the woofer's +/− terminals were sharing the
+  binding post with the rear tweeter.</strong> Isolating the Audyn cap's leads from the woofer terminals fixed
+  everything at once — louder, clearer, deeper bass. No part was wrong; the landing was.</p>
+  <p class="dim">Worth more than the recap: on a shared-post cabinet, where a lead lands matters as much as what it is.</p>
+</section>
 
-        <!-- PARTS ACTUALLY USED -->
-        <section id="parts" class="cad-panel p-6 sm:p-8 scroll-mt-32">
-            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">The crossover parts I actually used</h2>
-            <p class="text-sm leading-relaxed mb-4"><span class="px-2 py-0.5 text-[10px] bg-cadCyan/20 text-cadCyan border border-cadCyan uppercase tracking-widest font-bold rounded-sm">From the owner&rsquo;s own build notes</span></p>
-            <div style="overflow-x:auto;">
-                <table class="w-full text-sm" style="border-collapse:collapse;">
-                    <thead>
-                        <tr>
-                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Position</th>
-                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Part I used</th>
-                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Bench window (Rev L.3 guide)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Rear tweeter cap (C2)</td>
-                            <td class="border border-cadCyanDim p-3"><strong>15 &micro;F Audyn cap</strong> &mdash; basket-mounted on the woofer frame like OEM, in its insulated sleeve</td>
-                            <td class="border border-cadCyanDim p-3">14.25&ndash;15.75 &micro;F (C, 20 &micro;F range)</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Front tweeter cap (C1)</td>
-                            <td class="border border-cadCyanDim p-3"><strong>4.7 &micro;F Mundorf cap</strong> &mdash; in series after the RT1 lamp, at the eyelet board</td>
-                            <td class="border border-cadCyanDim p-3">4.47&ndash;4.94 &micro;F (C, 20 &micro;F range)</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Woofer inductor (L1)</td>
-                            <td class="border border-cadCyanDim p-3"><strong>0.33 Dayton woofer inductor</strong> &mdash; Dayton LW18-33, 0.33 mH air-core, in series with the woofer</td>
-                            <td class="border border-cadCyanDim p-3">0.31&ndash;0.34 mH (L, 2 mH range)</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Tweeter protection (RT1)</td>
-                            <td class="border border-cadCyanDim p-3"><strong>Factory lamp fuse retained</strong> &mdash; the OEM lamp, ~1.5 &Omega;, in the front-tweeter branch</td>
-                            <td class="border border-cadCyanDim p-3">~1.5 &Omega; (R, 200 &Omega; range)</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Internal wiring</td>
-                            <td class="border border-cadCyanDim p-3"><strong>16 AWG silicone wiring</strong> &mdash; 16 AWG tinned stranded copper with silicone jackets, colour-coded; spade and pigtail-spade connectors used</td>
-                            <td class="border border-cadCyanDim p-3">Fresh jumpers cut per the wiring matrix; 6 mm stripped per end, tinned before final positioning</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Cabinet treatment</td>
-                            <td class="border border-cadCyanDim p-3">Cabinets insulated with <strong>open-cell foam</strong></td>
-                            <td class="border border-cadCyanDim p-3">&mdash;</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="text-sm leading-relaxed mt-4">Reference readings from the same notes: woofer voice coil ~4.1 &Omega;, front and rear tweeter voice coils ~2.7 &Omega; each. One clarification from my own notes: a 0.22 mH inductor I mentioned in October sits in a different (shunt) position in the network &mdash; it is not the 0.33 mH series woofer inductor above, and the two are not interchangeable in this list. The earlier 1.016 mH coil was retired &mdash; the Rev L.3 guide records it as the undersized-midrange fault in this build&rsquo;s history.</p>
-        </section>
+<section class="bay">
+  <div class="bay-head"><h2>The Network, As Documented</h2><span class="tag">Rev L.4 rebuild manual — a custom document, not a Bose publication</span></div>
+  <div class="tscroll"><table>
+    <thead><tr><th>Figure</th><th>Value</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Figure">Rear tweeter high-pass</td><td data-l="Value" class="n">≈ 2.65 kHz</td><td data-l="Status">Computed (manual's maths)</td></tr>
+      <tr><td data-l="Figure">Front tweeter high-pass</td><td data-l="Value" class="n">≈ 8.5 kHz</td><td data-l="Status">Computed</td></tr>
+      <tr><td data-l="Figure">Woofer low-pass</td><td data-l="Value" class="n">≈ 2.2 kHz</td><td data-l="Status">Computed at a measured 4.6 Ω load</td></tr>
+      <tr><td data-l="Figure">Network across the posts</td><td data-l="Value" class="n">4.4–4.8 Ω expected</td><td data-l="Status">Meter check</td></tr>
+      <tr><td data-l="Figure">Woofer voice coil</td><td data-l="Value" class="n">4.1 Ω</td><td data-l="Status">Per the manual</td></tr>
+      <tr><td data-l="Figure">Tweeters</td><td data-l="Value" class="n">2.7 Ω</td><td data-l="Status">Per the manual</td></tr>
+    </tbody></table></div>
+  <p class="small dim">An earlier blueprint's 1.016 mH / ≈721 Hz woofer figure was an error and is not used anywhere on this page.</p>
+  <h3 style="margin:14px 0 4px">Per-post landing plan</h3>
+  <div class="tscroll"><table>
+    <thead><tr><th>Post</th><th>Conductors landed</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Post" class="n">(+) lug — 3 conductors</td><td data-l="Conductors">J1 pink → woofer inductor L1 · W6 white → front-tweeter lamp RT1 · J3 pink → rear-tweeter cap C2</td></tr>
+      <tr><td data-l="Post" class="n">(−) lug — 3 conductors</td><td data-l="Conductors">W3 black → woofer · W5 yellow → front tweeter · W8 orange → rear tweeter</td></tr>
+    </tbody></table></div>
+  <div class="ticket"><div class="meta">Flag · unresolved</div>
+    <h3>Serial number discrepancy</h3>
+    <p>The owner's Dec 4, 2026 photo of the LEFT cabinet reads <strong>029309972120049AP</strong>. The Rev L.4 manual lists
+    Cabinet A as 029309972120049BP (and Cabinet B as 0295099721E00455). The photo is the physical evidence; the
+    discrepancy is flagged here, not silently resolved.</p></div>
+</section>
 
-        <!-- SCHEMATIC -->
-        <section id="schematic" class="cad-panel p-6 sm:p-8 scroll-mt-32">
-            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">The crossover, drawn out</h2>
-            <p class="text-sm leading-relaxed mb-4">Rebuilt from my Rev L.3 / Rev L.5 schematic and wiring map. Three branches off two input nodes &mdash; and the node rule that matters most: <strong>exactly three conductors land on the amp (+) post, and exactly three land on the amp (&minus;) post.</strong></p>
-            <div class="cad-subpanel p-4">
-                <svg viewBox="0 0 760 380" style="width:100%;height:auto;display:block;" role="img" aria-label="Bose 301 Series V crossover schematic: woofer branch with 0.33 millihenry inductor, front tweeter branch with lamp and 4.7 microfarad cap, rear tweeter branch with 15 microfarad cap">
-                    <rect x="2" y="2" width="756" height="376" fill="#0B0C0E" stroke="#7D8894" stroke-width="2"/>
-                    <text x="20" y="38" fill="#DDE3EA" font-size="14" font-weight="bold">INPUT POSTS</text>
-                    <circle cx="50" cy="80" r="7" fill="#cc3333"/>
-                    <text x="65" y="85" fill="#DDE3EA" font-size="12" font-weight="bold">AMP (+) NODE A</text>
-                    <circle cx="50" cy="320" r="7" fill="#DDE3EA"/>
-                    <text x="65" y="325" fill="#DDE3EA" font-size="12" font-weight="bold">AMP (&minus;) NODE B</text>
-                    <line x1="50" y1="80" x2="120" y2="80" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="50" y1="320" x2="680" y2="320" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="120" y1="80" x2="120" y2="220" stroke="#DDE3EA" stroke-width="2"/>
-                    <circle cx="120" cy="80" r="4" fill="#FF7A1A"/><circle cx="120" cy="150" r="4" fill="#FF7A1A"/><circle cx="120" cy="220" r="4" fill="#FF7A1A"/>
-                    <!-- Branch 1 -->
-                    <text x="140" y="62" fill="#FF7A1A" font-size="12" font-weight="bold">BRANCH 1: WOOFER &mdash; 0.33 mH SERIES LOW-PASS</text>
-                    <line x1="120" y1="80" x2="180" y2="80" stroke="#DDE3EA" stroke-width="2"/>
-                    <path d="M 180 80 Q 190 65 200 80 Q 210 65 220 80 Q 230 65 240 80 Q 250 65 260 80" fill="none" stroke="#FFB02E" stroke-width="2.5"/>
-                    <text x="192" y="55" fill="#FFB02E" font-size="12" font-weight="bold">L1 0.33 mH</text>
-                    <line x1="260" y1="80" x2="380" y2="80" stroke="#DDE3EA" stroke-width="2"/>
-                    <rect x="380" y="60" width="90" height="40" fill="#191C22" stroke="#FF7A1A" stroke-width="2"/>
-                    <text x="392" y="84" fill="#DDE3EA" font-size="12" font-weight="bold">WOOFER</text>
-                    <line x1="470" y1="80" x2="520" y2="80" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="520" y1="80" x2="520" y2="320" stroke="#DDE3EA" stroke-width="2"/>
-                    <circle cx="520" cy="320" r="4" fill="#FF7A1A"/>
-                    <!-- Branch 2 -->
-                    <text x="140" y="132" fill="#FF7A1A" font-size="12" font-weight="bold">BRANCH 2: FRONT TWEETER &mdash; LAMP RT1 + 4.7 &micro;F</text>
-                    <line x1="120" y1="150" x2="180" y2="150" stroke="#DDE3EA" stroke-width="2"/>
-                    <rect x="180" y="140" width="44" height="20" rx="10" fill="#0B0C0E" stroke="#FFB02E" stroke-width="2"/>
-                    <line x1="190" y1="143" x2="214" y2="157" stroke="#FFB02E" stroke-width="1.5"/>
-                    <line x1="190" y1="157" x2="214" y2="143" stroke="#FFB02E" stroke-width="1.5"/>
-                    <text x="180" y="132" fill="#FFB02E" font-size="11" font-weight="bold">RT1 LAMP ~1.5 &Omega;</text>
-                    <line x1="224" y1="150" x2="270" y2="150" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="270" y1="135" x2="270" y2="165" stroke="#FF7A1A" stroke-width="3"/>
-                    <line x1="280" y1="135" x2="280" y2="165" stroke="#FF7A1A" stroke-width="3"/>
-                    <text x="252" y="128" fill="#FF7A1A" font-size="11" font-weight="bold">C1 4.7 &micro;F</text>
-                    <line x1="280" y1="150" x2="380" y2="150" stroke="#DDE3EA" stroke-width="2"/>
-                    <rect x="380" y="130" width="90" height="40" fill="#191C22" stroke="#FF7A1A" stroke-width="2"/>
-                    <text x="390" y="154" fill="#DDE3EA" font-size="12" font-weight="bold">FRONT TW</text>
-                    <line x1="470" y1="150" x2="600" y2="150" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="600" y1="150" x2="600" y2="320" stroke="#DDE3EA" stroke-width="2"/>
-                    <circle cx="600" cy="320" r="4" fill="#FF7A1A"/>
-                    <!-- Branch 3 -->
-                    <text x="140" y="202" fill="#FF7A1A" font-size="12" font-weight="bold">BRANCH 3: REAR TWEETER &mdash; 15 &micro;F BASKET-MOUNTED CAP</text>
-                    <line x1="120" y1="220" x2="260" y2="220" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="260" y1="205" x2="260" y2="235" stroke="#FF7A1A" stroke-width="3"/>
-                    <line x1="270" y1="205" x2="270" y2="235" stroke="#FF7A1A" stroke-width="3"/>
-                    <text x="240" y="198" fill="#FF7A1A" font-size="11" font-weight="bold">C2 15 &micro;F AUDYN</text>
-                    <line x1="270" y1="220" x2="380" y2="220" stroke="#DDE3EA" stroke-width="2"/>
-                    <rect x="380" y="200" width="90" height="40" fill="#191C22" stroke="#FF7A1A" stroke-width="2"/>
-                    <text x="392" y="224" fill="#DDE3EA" font-size="12" font-weight="bold">REAR TW</text>
-                    <line x1="470" y1="220" x2="680" y2="220" stroke="#DDE3EA" stroke-width="2"/>
-                    <line x1="680" y1="220" x2="680" y2="320" stroke="#DDE3EA" stroke-width="2"/>
-                    <circle cx="680" cy="320" r="4" fill="#FF7A1A"/>
-                </svg>
-            </div>
-            <div style="overflow-x:auto;" class="mt-4">
-                <table class="w-full text-sm" style="border-collapse:collapse;">
-                    <thead>
-                        <tr>
-                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Branch</th>
-                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Path from amp (+)</th>
-                            <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Return to amp (&minus;)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">1 &mdash; Woofer</td>
-                            <td class="border border-cadCyanDim p-3">Pink jumper #1 &rarr; L1 inner lead &rarr; L1 outer lead &rarr; pink jumper #2 &rarr; red lead &rarr; woofer (+) tab. Only connection on that tab.</td>
-                            <td class="border border-cadCyanDim p-3">Black lead, woofer (&minus;) tab straight to amp (&minus;) post. Direct &mdash; no components, nothing else on these tabs.</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">2 &mdash; Front tweeter</td>
-                            <td class="border border-cadCyanDim p-3">White wire &rarr; Eyelet 1 &rarr; RT1 lamp &rarr; Eyelet 2 &rarr; 4.7 &micro;F Mundorf &rarr; Eyelet 3 &rarr; green wire &rarr; front tweeter (+)</td>
-                            <td class="border border-cadCyanDim p-3">Yellow wire, front tweeter (&minus;) to amp (&minus;) node</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">3 &mdash; Rear tweeter</td>
-                            <td class="border border-cadCyanDim p-3">Pink / OEM jumper &rarr; 15 &micro;F Audyn lead A &rarr; lead B &rarr; brown wire &rarr; rear tweeter (+)</td>
-                            <td class="border border-cadCyanDim p-3">Orange wire, rear tweeter (&minus;) to amp (&minus;) node</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Amp (+) node</td>
-                            <td class="border border-cadCyanDim p-3" colspan="2">Exactly 3 connections: pink #1 (inductor in) &middot; white (lamp feed) &middot; pink / OEM (rear cap feed)</td>
-                        </tr>
-                        <tr>
-                            <td class="border border-cadCyanDim p-3">Amp (&minus;) node</td>
-                            <td class="border border-cadCyanDim p-3" colspan="2">Exactly 3 connections: black (woofer return) &middot; yellow (front tweeter return) &middot; orange (rear tweeter return)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+<section class="bay">
+  <div class="bay-head"><h2>Planned: Banana-Plug Conversion</h2><span class="tag">Status: planned / pending measurements</span></div>
+  <p>QIANRENON panel-mount binding posts — 4 mm banana, gold, about 33 × 26 mm base, a Φ24 mm (15/16″) hole per post,
+  26 mm deep. One red + one black per speaker, four total. Singles only: the post spacing (about 28–35 mm) cannot
+  take a dual-banana plug's 19 mm spacing. The factory block they replace is Bose part 1818651, a spring-clip barrier block.</p>
+  <p>The Rev B approach keeps it reversible: the posts clamp to a 3 mm ABS/HDPE interior plate (Detail A, 118 × 52 mm),
+  and the OEM blocks are kept. The factory block is already out of the left cabinet — the Dec 4 photo shows the oval
+  opening empty, with a chewed spot on its left edge. A spare OEM terminal/crossover pair was ordered Dec 3 as a
+  just-in-case; its delivery is <strong>not</strong> confirmed, so it is not counted as on hand.</p>
+  <h3 style="margin:14px 0 4px">Five measurements still owed — all TBD</h3>
+  <div class="lamp-row">
+    <span class="lamp amber"><i></i>Panel thickness</span>
+    <span class="lamp amber"><i></i>Old opening footprint</span>
+    <span class="lamp amber"><i></i>Post shank length</span>
+    <span class="lamp amber"><i></i>Actual post dimensions on arrival</span>
+    <span class="lamp amber"><i></i>Interior clearance</span>
+  </div>
+  <p class="small">After fitting: a 45 Hz tone seal test before the job is called done.</p>
+</section>
 
-        <!-- BUILD & VERIFY -->
-        <section id="build-verify" class="cad-panel p-6 sm:p-8 scroll-mt-32">
-            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">How the rebuild went together</h2>
-            <ol class="text-sm leading-relaxed list-decimal pl-5 space-y-2">
-                <li><strong>Document first:</strong> photograph every connection from at least two angles before touching a wire; tag each wire with tape labels (colour + where it lands).</li>
-                <li><strong>Strip the network:</strong> disconnect all branch connections at the terminal cup, woofer tabs and tweeter tabs; remove the inductor, both caps and the RT1 lamp; bench-test every component out of circuit against the windows in the parts table above. Anything that fails its window gets replaced before the build, not after.</li>
-                <li><strong>Mount before wiring:</strong> the inductor flat against the cabinet interior, at least 50 mm from the woofer magnet structure, mechanically secured (adhesive alone is not enough); the 15 &micro;F Audyn basket-mounted on the woofer frame in its insulated sleeve, clear of moving parts; the 4.7 &micro;F cap and RT1 lamp at the eyelet board / bracket locations. No solder joint is load-bearing.</li>
-                <li><strong>Wire branch by branch, test between branches:</strong> woofer first (foundation), then the front tweeter, then the rear tweeter &mdash; with a stop-and-test after each one.</li>
-                <li><strong>Soldering rules:</strong> film caps get 2&ndash;3 seconds of iron contact max, with an alligator-clip heatsink on the lead; enamel on magnet wire comes fully off before tinning; a joint that isn&rsquo;t shiny silver gets redone; no liquid electrical tape over fresh joints &mdash; adhesive dual-wall heat shrink instead.</li>
-            </ol>
-            <div class="cad-subpanel p-4 mt-4">
-                <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">Final verification battery (before amp power)</h3>
-                <div style="overflow-x:auto;">
-                    <table class="w-full text-sm" style="border-collapse:collapse;">
-                        <thead>
-                            <tr>
-                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Test</th>
-                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Expected</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td class="border border-cadCyanDim p-3">Woofer voice coil across its tabs</td><td class="border border-cadCyanDim p-3">~4.1 &Omega;</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">Amp (&minus;) post to woofer (&minus;) tab</td><td class="border border-cadCyanDim p-3">&lt; 0.5 &Omega;</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">Woofer branch alone across the posts (after Branch 1)</td><td class="border border-cadCyanDim p-3">~4.6&ndash;4.8 &Omega;</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">Full network across the binding posts</td><td class="border border-cadCyanDim p-3">~4.4&ndash;4.8 &Omega;</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">Inductor, one lead lifted</td><td class="border border-cadCyanDim p-3">0.31&ndash;0.34 mH; and lifting it makes the post reading go open (confirms series, not shunt)</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">Visual node check</td><td class="border border-cadCyanDim p-3">Amp (+) carries exactly 3 (pink, white, rear-cap feed); amp (&minus;) carries exactly 3 (black, yellow, orange); woofer tabs carry nothing but pink #2 (+) and black (&minus;)</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">Listening test</td><td class="border border-cadCyanDim p-3">Low volume first &mdash; all three drivers audible</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
+<section class="bay">
+  <div class="plate">
+    <div class="mascot-sm"><pre>                 ##*#*##* ::
+                 *@:*****#@##* :
+                  #@*:::**@# #@#:
+                  :@#**::*##  #:@*
+                    #@@##::*#*  *##:
+                    :**##:: :## *@##        :::::::::
+                       :*##*  ####:@: :*###############*
+                        :##****##  #@##**:            *#@:
+                          :#@#* ##*#@:*                :#@
+                            *@#**###@::   ::*************@#
+                            #@#@#####*##******:::     :*#*@#
+                            ##**#@@@@#*:        :::***:*###@*:::**:::
+                            #@#@@**@@********#***################@@@@#####*:
+                            #@#@@###@######**#######****###@@@@@@@@@@@@###@@
+                        ::**#@#@@@@##****:  ::*:           :*@@@@@@#**#@@@#:
+                    :*###@@@@@@@@#:::*#####:   ::   ::  :#@@##@#####@@@#*:
+                :*#@@@@@@@@@@@#:    ##*  *#@@#*: *: : *#@#: ::@#@####*
+              :##@@@@@@@@@@@@::::***#**######@@@@#**#@@@######@###
+              @@##@####@@@@@@@###@#@@*#@@@@@#*::#####*@@@@@#*:####
+              :##@@@@@#@@*##**   **#@@##@@@@@#####: #@@@@@@@@*#@@
+                   ::::*@ *#         *##@@@@@@@@@: ::*#@@@@#@###*#:
+                        ##***  **** ::#***######:#*  :*###****:*:*@
+                          :@# :****@@@##***:   : ::***:  :*#@@@:# @
+                       :  :@* ::#:*# @@##*#********#**#*###@@ :**#@
+                       ###@@@  ::# :  #@#*#:##*##**#**#*#*@@  * :@
+                    :#@@#*: @@   :: :  :###*##:**:*#:*#*###  : *@#*
+                  :*###:   *@@@*     **   **##*##**#**#*#*:*: ##*@#@#:
+                 *#@#:      #*@@@#:   **:   *****###*#**: ::#@#:  :*@#*
+                :#@#           #@@@@#* :::   :::****:::  *#@@#**    *@#:
+                *@#@@*:         :#@@@@#####*       :  ::#@@@@#:     :###:
+                :#@@##@#**        *@#@##*:*@@@###*#@###@@@@#@*     :*@@#*
+                *@#  *#*@@#*       *@#@##*: :*#####****#@#@#@:     :###@#
+                @@      :**@#:      *@#@####*:     :*#######@      #@# :@*
+                @@     ::  **@@*     *@###***########**##*#@@     *@*   *@
+                #@*    ::****#@##*    *@#####**:*:::*###:##@#    #@* :   @*
+                *@#*       :*#######*  #@##**########*  ###@:   #@#*#:   *@*
+                 @#*#    :::*###***####:#@##*: :*##*#*#@@##@**:#*@#*  :   #@*
+                 #@##:       #@#*******##@##@@####*:  *#@*  :*###@####*::  *@:
+                  @@#     :**#*#@####***##*::      *:   *#:****#@#####***   @#
+                  #@@@:       *##*@#::              :    #@@##*      :**::  #@
+                  *@*@@:     *#: #* ::              ** ::@#            :    #@:
+                   ##*@@*    :  **                **##*@@#    ::            @#
+                    *  #@@                     :#@@@@@#** :                @@:
+                        *@@#*              :##@@@@@@@@@########********###@@:
+                          *@@@#: :::*###@@@###*:    :***##*#####@@@@@#####*
+                            *#@@##@@@@@#**</pre></div>
+    <div class="who"><p class="dim">The 301s are a finished rebuild with an unfinished terminal plan — and on this
+    bench, "planned" and "done" are different readouts. Measurements first, then the drill.</p></div>
+  </div>
+</section>
 
-        <!-- OCT 27 ROOT CAUSE -->
-        <section id="root-cause" class="cad-panel p-6 sm:p-8 scroll-mt-32">
-            <span class="px-2 py-0.5 text-[10px] bg-cadCyan/20 text-cadCyan border border-cadCyan uppercase tracking-widest font-bold rounded-sm inline-block mb-3">From the owner&rsquo;s own build notes &middot; Oct 27, 2026</span>
-            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">The root-cause fix &mdash; Oct 27, 2026</h2>
-            <p class="text-sm leading-relaxed mb-4">Before this fix, the numbers looked wrong and the amp kept tripping protection even after a full rewire: I measured 0.4 &Omega; across the main +/&minus; terminals and 0.3 &Omega; at the woofer with everything connected.</p>
-            <div class="cad-subpanel p-4">
-                <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">What it actually was, in my words</h3>
-                <p class="text-sm leading-relaxed">&ldquo;The positive and negative terminals of the woofer were sharing the binding post with the rear tweeter, so once I isolated the Audyn cap leads from the woofer terminals, everything started working perfectly. It&rsquo;s much louder and clearer now than stock.&rdquo;</p>
-                <p class="text-sm leading-relaxed mt-2">&ldquo;Much deeper bass and it seems to hit a lot harder than stock.&rdquo;</p>
-            </div>
-            <p class="text-sm leading-relaxed mt-4">That is also why the wiring matrix above is so strict about the woofer tabs: pink #2 on the (+) tab and black on the (&minus;) tab, and <strong>nothing else on those tabs</strong> &mdash; no stray caps, no shared posts, no jumpers. The shared-terminal fault is exactly the failure this rebuild had already lived through once.</p>
-        </section>
-
-        <!-- BANANA PLUG UPGRADE: PLANNED -->
-        <section id="banana-upgrade" class="job-ticket cad-panel p-6 sm:p-8 scroll-mt-32">
-            <span class="ticket-tag">Planned / Pending — Measure First</span>
-            <span class="px-2 py-0.5 text-[10px] bg-cadYellow/20 text-cadYellow border border-cadYellow uppercase tracking-widest font-bold rounded-sm inline-block mb-3">Planned / Pending &mdash; not completed</span>
-            <h2 class="text-xl sm:text-2xl font-black text-cadWhite uppercase tracking-widest border-b border-cadCyanDim pb-3 mb-4">Banana-plug terminal upgrade</h2>
-            <p class="text-sm leading-relaxed mb-4">The plan: replace the factory spring-clip barrier block (Bose part 1818651, &ldquo;CONN, BARRIER GLTN, 2 POS&rdquo;, a snap-in spring-clip block) with <strong>QIANRENON panel-mount binding posts</strong>. No 301 Series V&ndash;specific banana conversion kit exists &mdash; that was established early in this project &mdash; so this is a fitted conversion, not a drop-in.</p>
-            <div class="grid md:grid-cols-2 gap-4 mb-4">
-                <div class="cad-subpanel p-4">
-                    <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">The chosen hardware (as documented for the posts themselves)</h3>
-                    <ul class="text-sm leading-relaxed list-disc pl-5 space-y-1">
-                        <li>QIANRENON panel-mount binding posts, gold-plated, 4 mm banana acceptance.</li>
-                        <li>One pole per post: one red and one black per speaker, four posts total for the pair.</li>
-                        <li>Base plate ~33 &times; 26 mm per post; 26 mm deep.</li>
-                        <li>Each post needs a &Phi;24 mm (15/16&Prime;) round hole. Dual-banana plugs at standard 19 mm spacing are impossible with 24 mm holes &mdash; single plugs only. Posts mount ~28&ndash;35 mm apart.</li>
-                        <li>Each new post still has to land all three conductors for its side (see the node map above) &mdash; not just a single red/black lead.</li>
-                    </ul>
-                </div>
-                <div class="cad-subpanel p-4">
-                    <h3 class="text-cadCyan font-bold uppercase tracking-widest text-sm mb-2">The Rev B drawing approach</h3>
-                    <ul class="text-sm leading-relaxed list-disc pl-5 space-y-1">
-                        <li>Posts clamp to a 3 mm ABS / HDPE interior plate (Detail A, 118 &times; 52 mm) bridging the old terminal opening, on a 371.5 &times; 238.1 mm panel layout.</li>
-                        <li>The conversion stays reversible: the OEM barrier blocks are kept.</li>
-                        <li>A spare OEM pair of factory terminal / crossover assemblies was bought Dec 3, 2026 ($29.97, &ldquo;just in case&rdquo;) so the originals can stay intact.</li>
-                        <li>Current cabinet state (Dec 4, 2026 photo, left cabinet): the factory spring-clip block is already out and the oval terminal opening is empty, with the internal lead visible inside.</li>
-                        <li>Post-install checks already defined: network across the new posts should read ~4.4&ndash;4.8 &Omega;, and the service-manual seal test is a 45 Hz tone &mdash; listen for whooshing around the terminal.</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="cad-subpanel p-4">
-                <h3 class="text-cadYellow font-bold uppercase tracking-widest text-sm mb-2">Why it is still pending &mdash; the five measure-first items</h3>
-                <p class="text-sm leading-relaxed mb-3">Rev B flags five dimensions in red that have to be confirmed with calipers against the physical cabinets, and the drawing checked against them, before any holes are drilled. None of them can be taken from a photo &mdash; there is no scale in frame. Until they are measured, every one of them stays:</p>
-                <div style="overflow-x:auto;">
-                    <table class="w-full text-sm" style="border-collapse:collapse;">
-                        <thead>
-                            <tr>
-                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">#</th>
-                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Measurement needed</th>
-                                <th class="border border-cadCyanDim p-3 text-left text-cadCyan uppercase">Value</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr><td class="border border-cadCyanDim p-3">1</td><td class="border border-cadCyanDim p-3">Panel thickness</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">2</td><td class="border border-cadCyanDim p-3">Old opening footprint (the oval terminal opening)</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">3</td><td class="border border-cadCyanDim p-3">Post shank length (checked against panel thickness; counterbore from inside if needed)</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">4</td><td class="border border-cadCyanDim p-3">Actual post dimensions on arrival (plus confirming the red/black colour pairing)</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
-                            <tr><td class="border border-cadCyanDim p-3">5</td><td class="border border-cadCyanDim p-3">Interior clearance</td><td class="border border-cadCyanDim p-3 text-cadYellow font-bold">TBD &mdash; measurement pending</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="text-sm leading-relaxed mt-3"><strong>First milestone:</strong> measure those five items with calipers on the physical left-channel cabinet and check Rev B against them. Then &mdash; only if the numbers check out &mdash; drill the first cabinet. No deadline has been set for this job.</p>
-            </div>
-            <div class="flex flex-wrap gap-2 mt-4">
-                <a class="cad-btn" href="bose-901-eq.html">Back: Bose 901 EQ</a>
-                <a class="cad-btn" href="index.html">Back to home</a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="border-t border-cadCyanDim p-4 shrink-0">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-            <p class="text-[11px] text-cadCyanDim uppercase tracking-widest">NTLGNTBNG &middot; le-gusta-doppeltron &middot; Bose 301 Series V</p>
-            <p class="text-[11px] text-cadCyanDim uppercase tracking-widest">Crossover rebuild: done &middot; Banana-plug upgrade: planned / pending, awaiting measurements.</p>
-        </div>
-    </footer>
-
-
-
-    <script>
-    /* GUSTA NOIR enhancer — table record-cards on phones + reveal on scroll.
-       Presentation only: reads header text, never alters content or data. */
-    (function () {
-        document.querySelectorAll('table').forEach(function (t) {
-            var headRow = t.querySelector('thead tr') || t.querySelector('tr');
-            if (!headRow) { return; }
-            var labels = Array.prototype.map.call(headRow.children, function (c) {
-                return c.textContent.trim().replace(/\s+/g, ' ');
-            });
-            if (!t.querySelector('thead')) { headRow.classList.add('rt-head'); }
-            t.classList.add('rt');
-            t.querySelectorAll('tr').forEach(function (r) {
-                if (r === headRow) { return; }
-                var idx = 0;
-                Array.prototype.forEach.call(r.children, function (cell) {
-                    if (cell.tagName === 'TD') {
-                        cell.setAttribute('data-label', labels[Math.min(idx, labels.length - 1)] || '');
-                    }
-                    idx += (cell.colSpan || 1);
-                });
-            });
-        });
-        var targets = document.querySelectorAll('main section');
-        if ('IntersectionObserver' in window && targets.length) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-                });
-            }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
-            targets.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
-        }
-    })();
-    </script>
-
+<footer class="site">
+  <span>NTLGNTBNG — THE PATCHBAY</span>
+  <span>Re-authored from the bench notes, Dec 2026</span>
+  <span>Open items stay open. Nothing here is guessed.</span>
+</footer>
+</div>
 </body>
 </html>
