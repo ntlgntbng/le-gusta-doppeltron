@@ -1,194 +1,111 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Signal Chains — The Patchbay</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Chains — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The two verified current systems at ntlgntbng, device by device: Bose 901 Series I and Cerwin-Vega DX-9 signal chains, settings, and open items.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* THE PATCHBAY — fresh stylesheet for the re-authored build.
-   One instrument, seven pages. All presentation code written for this build. */
-:root{
-  --ink:#ece9e0; --ink-dim:#a7a49b; --ink-faint:#6f6c66;
-  --panel:#14161b; --panel-2:#1a1d24; --panel-edge:#2b2f3a; --inset:#060708;
-  --amber:#ffb02e; --green:#3ddc84; --red:#ff5252; --cyan:#5ec8ff; --violet:#c792ff;
-  --readout:#7dffa8;
-  --font-ui:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
-  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0a0b0e;color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.55}
-a{color:var(--cyan)}
-h1,h2,h3{line-height:1.15;margin:0}
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--bench:#1b1712;--lcd:#2ee6c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:14px 14px;color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:var(--teal);font-weight:700}h1,h2,h3{line-height:1.05;margin:0;scroll-margin-top:130px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
-
-/* ---------- top patchbay strip ---------- */
-header.rack{position:sticky;top:0;z-index:50;background:#0d0e12;border-bottom:2px solid #000;box-shadow:0 1px 0 #23262f}
-.rack-in{max-width:1180px;margin:0 auto;padding:10px 18px 12px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.brand{display:flex;flex-direction:column;gap:1px;margin-right:auto}
-.brand .name{font-weight:800;letter-spacing:.14em;font-size:19px;color:var(--ink)}
-.brand .name b{color:var(--amber);font-weight:800}
-.brand .sub{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-dim);text-transform:uppercase}
-nav.jacks{display:flex;flex-wrap:wrap;gap:6px}
-a.jack{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink-dim);
-  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid var(--panel-edge);border-radius:20px;padding:6px 12px 6px 9px;background:var(--panel)}
-a.jack .led{width:8px;height:8px;border-radius:50%;background:#33363f;flex:none}
-a.jack:hover{color:var(--ink);border-color:#454b5c}
-a.jack.on{color:#0b0c0e;background:var(--amber);border-color:var(--amber);font-weight:700}
-a.jack.on .led{background:#0b0c0e}
-a.jack:not(.on) .led.lit{background:var(--green);box-shadow:0 0 6px var(--green)}
-
-/* ---------- page furniture ---------- */
-.page-head{padding:30px 0 6px}
-.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
-.page-head h1{font-size:34px;font-weight:800;letter-spacing:.01em;margin:6px 0 8px}
-.lede{color:var(--ink-dim);max-width:72ch;margin:0}
-section.bay{background:var(--panel);border:1px solid var(--panel-edge);border-radius:10px;
-  padding:20px 20px 22px;margin:22px 0;position:relative}
-section.bay::before,section.bay::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#565b68,#191b20 70%);top:8px}
-section.bay::before{left:8px} section.bay::after{right:8px}
-.bay-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:12px}
-.bay-head h2{font-size:20px;font-weight:750}
-.bay-head .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
-.bay p{margin:8px 0;color:#d8d5cc}
-.bay p.dim,.dim{color:var(--ink-dim)}
-.small{font-size:13.5px}
-
-/* readouts */
-.readout{background:var(--inset);border:1px solid #1d2129;border-radius:6px;color:var(--readout);
-  font-family:var(--font-mono);padding:12px 14px;font-size:14px;line-height:1.6;overflow-x:auto}
-.readout .k{color:#4d7a5c}
-.readout .warn{color:var(--amber)} .readout .bad{color:var(--red)} .readout .info{color:var(--cyan)}
-.ro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.ro-cell{background:var(--inset);border:1px solid #1d2129;border-radius:6px;padding:10px 12px}
-.ro-cell .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
-.ro-cell .val{font-family:var(--font-mono);font-size:19px;color:var(--readout);margin-top:2px}
-.ro-cell .val small{font-size:11px;color:var(--ink-dim)}
-.ro-cell.amber .val{color:var(--amber)} .ro-cell.red .val{color:var(--red)} .ro-cell.cyan .val{color:var(--cyan)}
-
-/* lamps */
-.lamp{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;
-  letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:16px;border:1px solid var(--panel-edge);background:var(--panel-2);color:var(--ink-dim)}
-.lamp i{width:9px;height:9px;border-radius:50%;background:#3a3e48;flex:none;font-style:normal}
-.lamp.amber{color:var(--amber);border-color:#5a4517}.lamp.amber i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.lamp.red{color:var(--red);border-color:#5f2222}.lamp.red i{background:var(--red);box-shadow:0 0 8px var(--red)}
-.lamp.green{color:var(--green);border-color:#1f4d33}.lamp.green i{background:var(--green);box-shadow:0 0 8px var(--green)}
-.lamp-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-
-/* job tickets */
-.ticket{border:1.5px dashed #4a4436;border-radius:8px;padding:14px 16px;margin:12px 0;background:#12100b}
-.ticket h3{font-size:15.5px;color:var(--amber);margin-bottom:4px}
-.ticket p{margin:4px 0}
-.ticket .meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
-
-/* tables — never crushed: scroll shell + labelled cards on phones */
-.tscroll{overflow-x:auto;border:1px solid var(--panel-edge);border-radius:8px;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel-2)}
-th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #23262f}
-th{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:#101216;white-space:nowrap}
-tr:last-child td{border-bottom:none}
-td.n{font-family:var(--font-mono);white-space:nowrap}
-td .flag{color:var(--amber);font-family:var(--font-mono);font-size:11px;letter-spacing:.05em}
-
-/* signal chain diagram */
-.chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:14px 0}
-.node{background:var(--panel-2);border:1px solid var(--panel-edge);border-radius:8px;padding:10px 12px;min-width:118px;flex:1 1 118px}
-.node .t{font-weight:700;font-size:14.5px}
-.node .s{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.04em}
-.link{display:flex;align-items:center;justify-content:center;padding:0 5px;color:var(--amber);font-family:var(--font-mono);font-size:12px;flex:0 0 auto;min-height:34px}
-.link small{display:block;color:var(--ink-faint);font-size:9.5px;text-align:center}
-.src-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-.src{flex:1 1 200px;background:var(--panel-2);border:1px solid var(--panel-edge);border-radius:8px;padding:10px 12px}
-.src .t{font-weight:700;font-size:14.5px}.src .s{font-family:var(--font-mono);font-size:11px;color:var(--ink-dim)}
-
-/* controls */
-label.ctl{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin:12px 0 5px}
-select,input[type=text]{width:100%;background:var(--inset);color:var(--ink);border:1px solid var(--panel-edge);
-  border-radius:6px;padding:10px 11px;font-size:15px;font-family:var(--font-ui)}
-input[type=range]{width:100%;accent-color:var(--amber);height:28px}
-button.btn{background:var(--amber);color:#141414;border:none;border-radius:6px;padding:10px 16px;
-  font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--font-ui)}
-button.btn.ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--panel-edge)}
-button.btn:active{transform:translateY(1px)}
-.ctl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 22px}
-.fader-val{font-family:var(--font-mono);color:var(--readout);font-size:13px}
-
-/* verdict stage */
-.verdict{border-radius:10px;padding:18px;text-align:center;margin:14px 0;border:1.5px solid var(--panel-edge);background:var(--inset)}
-.verdict .word{font-size:30px;font-weight:850;letter-spacing:.06em;font-family:var(--font-mono)}
-.verdict.good{border-color:#1f4d33}.verdict.good .word{color:var(--green);text-shadow:0 0 18px rgba(61,220,132,.35)}
-.verdict.bad{border-color:#5f2222}.verdict.bad .word{color:var(--red);text-shadow:0 0 18px rgba(255,82,82,.3)}
-.verdict.wrong{border-color:#5f2222;background:#170708}.verdict.wrong .word{color:var(--red);text-shadow:0 0 22px rgba(255,82,82,.55)}
-.verdict.nodata{border-color:#5a4517}.verdict.nodata .word{color:var(--amber)}
-.verdict .sub{font-family:var(--font-mono);color:var(--ink-dim);font-size:13px;margin-top:4px}
-ul.reasons{margin:8px 0 8px 18px;padding:0} ul.reasons li{margin:5px 0;color:#d8d5cc}
-
-/* mascot plate */
-.plate{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
-.plate pre{margin:0;font-family:var(--font-mono);color:var(--amber);line-height:1.12;
-  background:var(--inset);border:1px solid #3a3220;border-radius:8px;padding:14px 16px;overflow-x:auto}
-.plate .who{flex:1 1 260px;min-width:240px}
-.mascot-sm pre{font-size:5.2px}
-.mascot-lg pre{font-size:8.5px}
-footer.site{border-top:1px solid #23262f;margin-top:36px;padding:18px 0 8px;color:var(--ink-faint);
-  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:6px 20px}
-canvas.meter{width:100%;height:auto;display:block;background:var(--inset);border:1px solid #1d2129;border-radius:6px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-.checkline{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #20232c}
-.checkline:last-child{border-bottom:none}
-.checkline input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none}
-.checkline.done span{text-decoration:line-through;color:var(--ink-faint)}
-.progress{height:12px;background:var(--inset);border:1px solid #1d2129;border-radius:6px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--green);width:0%}
-.pin-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.pin-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--panel-edge);background:var(--panel-2);
-  color:var(--ink);font-family:var(--font-mono);font-weight:700;cursor:pointer;font-size:15px}
-.pin-btn.on{border-color:var(--amber);color:var(--amber);box-shadow:0 0 10px rgba(255,176,46,.35)}
-
-/* phones: tables become labelled cards, chains stack */
-@media (max-width:719px){
-  .page-head h1{font-size:27px}
-  .chain{flex-direction:column}
-  .link{transform:rotate(90deg);min-height:22px;padding:2px 0}
-  .tscroll{overflow-x:visible;border:none}
-  table,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
-  tr{border:1px solid var(--panel-edge);border-radius:8px;margin-bottom:10px;background:var(--panel-2);padding:6px 4px}
-  td{border-bottom:1px solid #20232c;padding:7px 12px}
-  td:last-child{border-bottom:none}
-  td::before{content:attr(data-l);display:block;font-family:var(--font-mono);font-size:10px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
-  td.n{white-space:normal}
-  .mascot-lg pre{font-size:6.4px}
-  .verdict .word{font-size:23px}
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:5px solid var(--red)}
+.rack-in{max-width:1180px;margin:auto;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.brand{margin-right:auto}.brand .name{font-family:'Archivo Black','Arial Black',sans-serif;font-size:24px;letter-spacing:.02em}.brand .name b{color:var(--yellow)}
+.brand .sub{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.22em;color:var(--orange)}
+nav{display:flex;gap:7px;overflow-x:auto;max-width:100%;padding:4px 2px;scrollbar-width:thin}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--cream);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--cream);padding:7px 10px;background:var(--bench)}
+nav a:hover{background:var(--teal)}nav a.on{background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--red)}
+.page-head{padding:38px 0 10px}.kicker{display:inline-block;background:var(--red);color:#fff;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
+.page-head h1{font-family:'Archivo Black','Arial Black',sans-serif;font-size:clamp(38px,7vw,76px);text-transform:uppercase;margin:18px 0 12px;text-shadow:4px 4px 0 var(--yellow)}
+.lede{font-size:18px;max-width:74ch;background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px 18px}
+section.bay{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:26px 0;position:relative}
+section.bay:nth-of-type(even){box-shadow:6px 6px 0 var(--teal)}
+.bay-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:14px;border-bottom:3px solid var(--ink);padding-bottom:12px}
+.bay-head h2{font-family:'Archivo Black','Arial Black',sans-serif;font-size:clamp(22px,3.5vw,34px);text-transform:uppercase}
+.tag{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--yellow);border:2px solid var(--ink);padding:4px 8px;transform:rotate(-2deg)}
+.bay h3{font-family:'Archivo Black','Arial Black',sans-serif;font-size:19px;margin-top:22px!important;text-transform:uppercase}
+.small{font-size:13.5px}.dim{color:#5a5042}
+.lamp-row{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.lamp{display:inline-flex;gap:8px;align-items:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;line-height:1.4;padding:7px 10px;border:2.5px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.lamp i{width:10px;height:10px;border-radius:50%;background:#999;border:2px solid var(--ink);flex:none}
+.lamp.green i{background:var(--teal)}.lamp.amber{background:var(--yellow);transform:rotate(-1deg)}.lamp.amber i{background:var(--orange)}
+.lamp.red{background:#ffd2cb}.lamp.red i{background:var(--red)}
+.src-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.src{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--orange);padding:14px}
+.src .t{font-family:'Archivo Black','Arial Black',sans-serif}.src .s{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:var(--yellow);margin-top:5px}
+.diagram{background:#fff;border:3px solid var(--ink);box-shadow:inset 0 0 0 4px var(--cream);padding:12px;margin:16px 0;background-image:radial-gradient(#16120c18 1px,transparent 1.2px);background-size:12px 12px}
+.diagram svg{width:100%;height:auto;display:block}.svg-tall{display:none!important}
+.diagram figcaption{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;margin-top:8px}
+.tscroll{overflow-x:auto;border:3px solid var(--ink);margin:12px 0 18px;box-shadow:5px 5px 0 var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:2px solid var(--ink)}
+th{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--yellow)}
+tr:nth-child(even) td{background:#fff3d9}td.n{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700}
+.flag{background:var(--yellow);border:2px solid var(--ink);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;padding:1px 5px;white-space:nowrap}
+.ticket{border:3px solid var(--ink);padding:16px;margin:14px 0;background:#fff;box-shadow:5px 5px 0 var(--red)}
+.ticket:before{content:'';display:block;height:12px;margin:-16px -16px 12px;background:repeating-linear-gradient(45deg,var(--yellow) 0 12px,var(--ink) 12px 24px)}
+.ticket h3{margin-top:0!important}.ticket .meta{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+.plate{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}.plate pre{margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--yellow);line-height:1.1;background:var(--bench);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--teal);padding:14px;overflow-x:auto;max-width:100%}
+.mascot-sm pre{font-size:5.2px}.plate .who{flex:1 1 240px;font-size:20px;font-weight:700}
+footer{border-top:4px solid var(--ink);margin-top:36px;padding:18px 0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;display:flex;flex-wrap:wrap;gap:8px 22px}
+/* telemetry console */
+body.bench section.bay{background:var(--bench);color:var(--cream);box-shadow:6px 6px 0 var(--red)}
+body.bench section.bay:nth-of-type(even){box-shadow:6px 6px 0 var(--teal)}
+body.bench .bay-head{border-color:var(--cream)}body.bench .dim{color:#cbbfa8}body.bench .tag{color:var(--ink)}
+body.bench .ticket{color:var(--ink)}
+.readout{background:#070b0a;border:3px solid #000;outline:2px solid var(--teal);color:var(--lcd);font-family:'JetBrains Mono',ui-monospace,monospace;padding:13px 15px;font-size:14px;margin:14px 0;overflow-wrap:anywhere}
+.readout .k{color:var(--yellow)}.readout .info{color:var(--lcd)}
+.ro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:14px 0}
+.ro-cell{background:#070b0a;border:2px solid var(--teal);padding:11px}.ro-cell .lab{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9db8b2}
+.ro-cell .val{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px;color:var(--yellow);margin-top:4px;overflow-wrap:anywhere}
+label.ctl{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin:13px 0 6px}
+body:not(.bench) label.ctl{color:var(--ink)}
+select,input[type=text]{width:100%;background:#070b0a;color:var(--lcd);border:2px solid var(--teal);padding:11px;font-size:16px;font-family:'JetBrains Mono',ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+button.btn{background:var(--yellow);color:var(--ink);border:3px solid #000;box-shadow:4px 4px 0 var(--red);padding:10px 15px;font-family:'Archivo Black','Arial Black',sans-serif;font-size:13px;cursor:pointer;text-transform:uppercase}
+button.btn.ghost{background:var(--cream);box-shadow:4px 4px 0 var(--teal)}button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.ctl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 22px}
+.fader-val{color:var(--lcd)}canvas.meter{width:100%;height:auto;display:block;background:#060708;border:3px solid #000;outline:2px solid #3a3328}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.split{grid-template-columns:1fr}}
+.checkline{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed #6b5f4c;cursor:pointer}
+.checkline input{width:21px;height:21px;accent-color:var(--yellow);flex:none}.checkline.done span{text-decoration:line-through;opacity:.55}
+.pin-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pin-btn{width:56px;height:56px;border-radius:50%;border:3px solid var(--cream);background:#332b21;color:var(--yellow);font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 5px #171310}
+.pin-btn.on{background:var(--orange);color:var(--ink);border-color:var(--yellow)}
+body.bench table{color:var(--ink)}body.bench .lamp{color:var(--ink)}
+.console-strip{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--bench);color:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--orange);padding:14px;margin:18px 0}
+.console-strip p{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;max-width:55ch}
+@media(max-width:640px){
+ .wrap{padding:0 12px 50px}.rack-in{padding:10px 12px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%}
+ section.bay{padding:16px 13px}.svg-wide{display:none!important}.svg-tall{display:block!important}
+ .tscroll{overflow:visible;border:none;box-shadow:none}table,tbody,tr,td{display:block;width:100%}thead{display:none}
+ tr{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin-bottom:13px;background:#fff}
+ td{border-bottom:1.5px solid #d8c9a8;overflow-wrap:anywhere}td:last-child{border:none}
+ td::before{content:attr(data-l);display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:3px}
+ .mascot-sm pre{font-size:4.3px}.lede{font-size:16px}
 }
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+:focus-visible{outline:4px solid var(--orange);outline-offset:2px}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 </style>
-</head>
-<body>
-<header class="rack">
-  <div class="rack-in">
-    <div class="brand">
-      <span class="name">NTLGNT<b>BNG</b></span>
-      <span class="sub">The Patchbay — bench instrument</span>
-    </div>
-    <nav class="jacks">
-        <a class="jack" href="index.html"><span class="led"></span>Home</a>
-        <a class="jack on" href="signal-chains.html"><span class="led"></span>Chains</a>
-        <a class="jack" href="crossover-builder.html"><span class="led"></span>XOver</a>
-        <a class="jack" href="bose-901-eq.html"><span class="led"></span>901 EQ</a>
-        <a class="jack" href="bose-301.html"><span class="led"></span>301</a>
-        <a class="jack" href="ampmatch.html"><span class="led"></span>Match</a>
-        <a class="jack" href="telemetry.html"><span class="led"></span>Meter</a>
-    </nav>
-  </div>
-</header>
-<div class="wrap">
-<div class="page-head">
-  <div class="kicker">Bay 01 — Signal Chains</div>
+</head><body class="">
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html" aria-current="page">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a></nav></div></header>
+<main class="wrap"><div class="page-head">
+  <div class="kicker">Issue 01 · Signal Chains · Verified bench notes</div>
   <h1>What's Actually Wired Up</h1>
   <p class="lede">Two systems. Both verified against the current bench notes — the living-room 901 rig and the
   bedroom Slam Stack. Earlier versions of this page carried four systems; the two that could not be verified as
@@ -200,28 +117,45 @@ canvas.meter{width:100%;height:auto;display:block;background:var(--inset);border
   </div>
 </div>
 
-<section class="bay" id="sys901">
+<section class="bay"><div class="bay-head"><h2>Pick A Source</h2><span class="tag">Current program</span></div>
+<div class="src-row"><div class="src"><div class="t">CD — PRIMARY</div><div class="s">Sony DVP-CX860D · 301 discs · TOSLINK</div></div>
+<div class="src"><div class="t">VINYL — PRIMARY</div><div class="s">Angel's Horn turntable · phono path still open, flagged below</div></div>
+<div class="src"><div class="t">STREAMING — ON A BREAK</div><div class="s">Spotify is not part of this chain right now. No streaming chain is presented as current.</div></div></div></section><section class="bay" id="sys901">
   <div class="bay-head"><h2>System 1 — Living-Room 901 Rig</h2><span class="tag">Verified current</span></div>
   <div class="src-row">
     <div class="src"><div class="t">Sony DVP-CX860D</div><div class="s">301-disc CD/DVD changer → TOSLINK → ZD3 optical in</div></div>
     <div class="src"><div class="t">Mac mini</div><div class="s">Local files → USB → ZD3 · system volume ~70% fixed · no stacked software EQ</div></div>
     <div class="src"><div class="t">Angel's Horn turntable</div><div class="s">HP-H002BT-BK → ZP3 phono side · AT3600L at 3.5 g</div></div>
   </div>
-  <div class="chain">
-    <div class="node"><div class="t">Fosi ZD3</div><div class="s">DAC · bypass on</div></div>
-    <div class="link">→<small>line</small></div>
-    <div class="node"><div class="t">Fosi ZP3</div><div class="s">Preamp · master volume</div></div>
-    <div class="link">→<small>line</small></div>
-    <div class="node"><div class="t">dbx 1066</div><div class="s">Gate / comp / limiter</div></div>
-    <div class="link">→<small>line</small></div>
-    <div class="node"><div class="t">Aphex 104</div><div class="s">Aural Exciter + Big Bottom</div></div>
-    <div class="link">→<small>line</small></div>
-    <div class="node"><div class="t">Bose 901 Series I EQ</div><div class="s">Active equalizer</div></div>
-    <div class="link">→<small>nothing else in this leg</small></div>
-    <div class="node"><div class="t">Phonic MAX 1500</div><div class="s">Power amp</div></div>
-    <div class="link">→<small>speaker wire</small></div>
-    <div class="node"><div class="t">Bose 901 Series I</div><div class="s">× 1 pair</div></div>
-  </div>
+  <figure class="diagram"><svg class="svg-wide" viewBox="0 0 962 388" role="img" aria-label="SIGNAL FLOW → * direct = nothing else in this leg.  compressor before exciter: dbx 1066 → Aphex 104. Nothing between the 901 EQ and the power amp, by design."><path d="M197 87.0 C 230.0 105.0, 230.0 69.0, 263 87.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M197 87.0 C 230.0 105.0, 230.0 69.0, 263 87.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="263" cy="87.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="230.0" y="79.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M448 87.0 C 481.0 105.0, 481.0 69.0, 514 87.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M448 87.0 C 481.0 105.0, 481.0 69.0, 514 87.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="514" cy="87.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="481.0" y="79.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M699 87.0 C 732.0 105.0, 732.0 69.0, 765 87.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M699 87.0 C 732.0 105.0, 732.0 69.0, 765 87.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="765" cy="87.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="732.0" y="79.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M857.5 162 C 857.5 180, 857.5 208, 857.5 226" fill="none" stroke="#16120c" stroke-width="5"/><path d="M857.5 162 C 857.5 180, 857.5 208, 857.5 226" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="857.5" cy="226" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="857.5" y="186.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M765 301.0 C 732.0 319.0, 732.0 283.0, 699 301.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M765 301.0 C 732.0 319.0, 732.0 283.0, 699 301.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="699" cy="301.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="732.0" y="293.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">direct *</text><path d="M514 301.0 C 481.0 319.0, 481.0 283.0, 448 301.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M514 301.0 C 481.0 319.0, 481.0 283.0, 448 301.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="448" cy="301.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="481.0" y="293.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">spkr wire</text><g><rect x="18" y="18" width="185" height="150" fill="#16120c"/><rect x="12" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="12" y="12" width="185" height="12" fill="#0c7a78"/><circle cx="25" cy="36" r="5" fill="#0c7a78"/> <text x="104.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Fosi ZD3</text>
+<text x="104.5" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">DAC · bypass on</text><circle cx="42" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M42 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="76" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M76 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="110" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M110 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="144" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M144 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="269" y="18" width="185" height="150" fill="#16120c"/><rect x="263" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="263" y="12" width="185" height="12" fill="#ff7a1a"/><circle cx="276" cy="36" r="5" fill="#ff7a1a"/> <text x="355.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Fosi ZP3</text>
+<text x="355.5" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Preamp · master volume</text><circle cx="293" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M293 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="327" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M327 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="361" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M361 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="395" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M395 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="520" y="18" width="185" height="150" fill="#16120c"/><rect x="514" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="514" y="12" width="185" height="12" fill="#e43d2b"/><circle cx="527" cy="36" r="5" fill="#e43d2b"/> <text x="606.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">dbx 1066</text>
+<text x="606.5" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Gate / comp / limiter</text><rect x="532" y="110" width="149" height="34" fill="#ffc928" stroke="#16120c" stroke-width="3"/><path d="M606.5 142 L630.5 116" stroke="#e43d2b" stroke-width="3"/></g><g><rect x="771" y="18" width="185" height="150" fill="#16120c"/><rect x="765" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="765" y="12" width="185" height="12" fill="#ffc928"/><circle cx="778" cy="36" r="5" fill="#ffc928"/> <text x="857.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Aphex 104</text>
+<text x="857.5" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Aural Exciter + Big Bottom</text><circle cx="795" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M795 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="829" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M829 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="863" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M863 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="897" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M897 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="771" y="232" width="185" height="150" fill="#16120c"/><rect x="765" y="226" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="765" y="226" width="185" height="12" fill="#0c7a78"/><circle cx="778" cy="250" r="5" fill="#0c7a78"/> <text x="857.5" y="260" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Bose 901</text><text x="857.5" y="279" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Series I EQ</text>
+<text x="857.5" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Active equalizer</text><circle cx="795" cy="348" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M795 348 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="829" cy="348" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M829 348 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="863" cy="348" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M863 348 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="897" cy="348" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M897 348 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="520" y="232" width="185" height="150" fill="#16120c"/><rect x="514" y="226" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="514" y="226" width="185" height="12" fill="#ff7a1a"/><circle cx="527" cy="250" r="5" fill="#ff7a1a"/> <text x="606.5" y="260" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Phonic</text><text x="606.5" y="279" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">MAX 1500</text>
+<text x="606.5" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Power amp</text><rect x="532" y="324" width="149" height="34" fill="#ffc928" stroke="#16120c" stroke-width="3"/><path d="M606.5 356 L630.5 330" stroke="#e43d2b" stroke-width="3"/></g><g><rect x="269" y="232" width="185" height="150" fill="#16120c"/><rect x="263" y="226" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="263" y="226" width="185" height="12" fill="#e43d2b"/><circle cx="276" cy="250" r="5" fill="#e43d2b"/> <text x="355.5" y="260" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Bose 901</text><text x="355.5" y="279" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Series I</text>
+<text x="355.5" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">× 1 pair</text><circle cx="355.5" cy="342" r="24" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><circle cx="355.5" cy="342" r="10" fill="#e43d2b" stroke="#16120c" stroke-width="3"/></g></svg><svg class="svg-tall" viewBox="0 0 340 1422" role="img" aria-label="SIGNAL FLOW → * direct = nothing else in this leg.  compressor before exciter: dbx 1066 → Aphex 104. Nothing between the 901 EQ and the power amp, by design."><path d="M170 162 C 170.0 180, 170.0 202, 170 220" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 162 C 170.0 180, 170.0 202, 170 220" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="220" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="183.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M170 370 C 170.0 388, 170.0 410, 170 428" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 370 C 170.0 388, 170.0 410, 170 428" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="428" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="391.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M170 578 C 170.0 596, 170.0 618, 170 636" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 578 C 170.0 596, 170.0 618, 170 636" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="636" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="599.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M170 786 C 170.0 804, 170.0 826, 170 844" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 786 C 170.0 804, 170.0 826, 170 844" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="844" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="807.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M170 994 C 170.0 1012, 170.0 1034, 170 1052" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 994 C 170.0 1012, 170.0 1034, 170 1052" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="1052" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="1015.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">direct *</text><path d="M170 1202 C 170.0 1220, 170.0 1242, 170 1260" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 1202 C 170.0 1220, 170.0 1242, 170 1260" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="1260" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="1223.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">spkr wire</text><g><rect x="41" y="18" width="270" height="150" fill="#16120c"/><rect x="35" y="12" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="12" width="270" height="12" fill="#0c7a78"/><circle cx="48" cy="36" r="5" fill="#0c7a78"/> <text x="170.0" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Fosi ZD3</text>
+<text x="170.0" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">DAC · bypass on</text><circle cx="65" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M65 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="99" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M99 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="133" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M133 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="167" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M167 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="41" y="226" width="270" height="150" fill="#16120c"/><rect x="35" y="220" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="220" width="270" height="12" fill="#ff7a1a"/><circle cx="48" cy="244" r="5" fill="#ff7a1a"/> <text x="170.0" y="254" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Fosi ZP3</text>
+<text x="170.0" y="277" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Preamp · master volume</text><circle cx="65" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M65 342 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="99" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M99 342 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="133" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M133 342 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="167" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M167 342 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="41" y="434" width="270" height="150" fill="#16120c"/><rect x="35" y="428" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="428" width="270" height="12" fill="#e43d2b"/><circle cx="48" cy="452" r="5" fill="#e43d2b"/> <text x="170.0" y="462" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">dbx 1066</text>
+<text x="170.0" y="485" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Gate / comp / limiter</text><rect x="53" y="526" width="234" height="34" fill="#ffc928" stroke="#16120c" stroke-width="3"/><path d="M170.0 558 L194.0 532" stroke="#e43d2b" stroke-width="3"/></g><g><rect x="41" y="642" width="270" height="150" fill="#16120c"/><rect x="35" y="636" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="636" width="270" height="12" fill="#ffc928"/><circle cx="48" cy="660" r="5" fill="#ffc928"/> <text x="170.0" y="670" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Aphex 104</text>
+<text x="170.0" y="693" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Aural Exciter + Big Bottom</text><circle cx="65" cy="758" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M65 758 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="99" cy="758" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M99 758 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="133" cy="758" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M133 758 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="167" cy="758" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M167 758 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="41" y="850" width="270" height="150" fill="#16120c"/><rect x="35" y="844" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="844" width="270" height="12" fill="#0c7a78"/><circle cx="48" cy="868" r="5" fill="#0c7a78"/> <text x="170.0" y="878" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Bose 901</text><text x="170.0" y="897" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Series I EQ</text>
+<text x="170.0" y="920" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Active equalizer</text><circle cx="65" cy="966" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M65 966 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="99" cy="966" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M99 966 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="133" cy="966" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M133 966 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="167" cy="966" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M167 966 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="41" y="1058" width="270" height="150" fill="#16120c"/><rect x="35" y="1052" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="1052" width="270" height="12" fill="#ff7a1a"/><circle cx="48" cy="1076" r="5" fill="#ff7a1a"/> <text x="170.0" y="1086" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Phonic</text><text x="170.0" y="1105" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">MAX 1500</text>
+<text x="170.0" y="1128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Power amp</text><rect x="53" y="1150" width="234" height="34" fill="#ffc928" stroke="#16120c" stroke-width="3"/><path d="M170.0 1182 L194.0 1156" stroke="#e43d2b" stroke-width="3"/></g><g><rect x="41" y="1266" width="270" height="150" fill="#16120c"/><rect x="35" y="1260" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="1260" width="270" height="12" fill="#e43d2b"/><circle cx="48" cy="1284" r="5" fill="#e43d2b"/> <text x="170.0" y="1294" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Bose 901</text><text x="170.0" y="1313" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Series I</text>
+<text x="170.0" y="1336" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">× 1 pair</text><circle cx="170.0" cy="1376" r="24" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><circle cx="170.0" cy="1376" r="10" fill="#e43d2b" stroke="#16120c" stroke-width="3"/></g></svg><figcaption>SIGNAL FLOW → * direct = nothing else in this leg.  compressor before exciter: dbx 1066 → Aphex 104. Nothing between the 901 EQ and the power amp, by design.</figcaption></figure>
   <p>The compressor sits <strong>before</strong> the exciter — the order the owner dictated on Dec 8, 2026, and the
   order the Aphex manual assumes. Because the 1066 is upstream of the EQ and the amp, its limiter is
   <em>not</em> the speakers' last line of protection; nothing sits between the 901 EQ and the power amp, by design.</p>
@@ -303,15 +237,23 @@ canvas.meter{width:100%;height:auto;display:block;background:var(--inset);border
 
 <section class="bay" id="sysdx9">
   <div class="bay-head"><h2>System 2 — Bedroom Slam Stack</h2><span class="tag">Verified current</span></div>
-  <div class="chain">
-    <div class="node"><div class="t">Alienware laptop</div><div class="s">Source · USB out</div></div>
-    <div class="link">→<small>USB</small></div>
-    <div class="node"><div class="t">PreSonus AudioBox USB 96</div><div class="s">Interface · master volume</div></div>
-    <div class="link">→<small>line</small></div>
-    <div class="node"><div class="t">Crown Power-Tech 3</div><div class="s">Power amp · stereo</div></div>
-    <div class="link">→<small>speaker wire</small></div>
-    <div class="node"><div class="t">Cerwin-Vega DX-9</div><div class="s">Factory crossovers, for now</div></div>
-  </div>
+  <figure class="diagram"><svg class="svg-wide" viewBox="0 0 962 174" role="img" aria-label="BEDROOM SLAM STACK → factory DX-9 crossovers in service for now; external towers take over when the fuse call is made."><path d="M197 87.0 C 230.0 105.0, 230.0 69.0, 263 87.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M197 87.0 C 230.0 105.0, 230.0 69.0, 263 87.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="263" cy="87.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="230.0" y="79.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">USB</text><path d="M448 87.0 C 481.0 105.0, 481.0 69.0, 514 87.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M448 87.0 C 481.0 105.0, 481.0 69.0, 514 87.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="514" cy="87.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="481.0" y="79.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M699 87.0 C 732.0 105.0, 732.0 69.0, 765 87.0" fill="none" stroke="#16120c" stroke-width="5"/><path d="M699 87.0 C 732.0 105.0, 732.0 69.0, 765 87.0" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="765" cy="87.0" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="732.0" y="79.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">spkr wire</text><g><rect x="18" y="18" width="185" height="150" fill="#16120c"/><rect x="12" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="12" y="12" width="185" height="12" fill="#0c7a78"/><circle cx="25" cy="36" r="5" fill="#0c7a78"/> <text x="104.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Alienware</text><text x="104.5" y="65" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">laptop</text>
+<text x="104.5" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Source · USB out</text><circle cx="42" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M42 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="76" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M76 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="110" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M110 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="144" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M144 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="269" y="18" width="185" height="150" fill="#16120c"/><rect x="263" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="263" y="12" width="185" height="12" fill="#ff7a1a"/><circle cx="276" cy="36" r="5" fill="#ff7a1a"/> <text x="355.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">PreSonus</text><text x="355.5" y="65" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">AudioBox USB 96</text>
+<text x="355.5" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Interface · master volume</text><circle cx="293" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M293 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="327" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M327 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="361" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M361 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="395" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M395 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="520" y="18" width="185" height="150" fill="#16120c"/><rect x="514" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="514" y="12" width="185" height="12" fill="#e43d2b"/><circle cx="527" cy="36" r="5" fill="#e43d2b"/> <text x="606.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Crown</text><text x="606.5" y="65" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Power-Tech 3</text>
+<text x="606.5" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Power amp · stereo</text><rect x="532" y="110" width="149" height="34" fill="#ffc928" stroke="#16120c" stroke-width="3"/><path d="M606.5 142 L630.5 116" stroke="#e43d2b" stroke-width="3"/></g><g><rect x="771" y="18" width="185" height="150" fill="#16120c"/><rect x="765" y="12" width="185" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="765" y="12" width="185" height="12" fill="#ffc928"/><circle cx="778" cy="36" r="5" fill="#ffc928"/> <text x="857.5" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Cerwin-Vega</text><text x="857.5" y="65" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">DX-9</text>
+<text x="857.5" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Factory crossovers, for now</text><circle cx="857.5" cy="128" r="24" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><circle cx="857.5" cy="128" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/></g></svg><svg class="svg-tall" viewBox="0 0 340 798" role="img" aria-label="BEDROOM SLAM STACK → factory DX-9 crossovers in service for now; external towers take over when the fuse call is made."><path d="M170 162 C 170.0 180, 170.0 202, 170 220" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 162 C 170.0 180, 170.0 202, 170 220" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="220" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="183.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">USB</text><path d="M170 370 C 170.0 388, 170.0 410, 170 428" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 370 C 170.0 388, 170.0 410, 170 428" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="428" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="391.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">line</text><path d="M170 578 C 170.0 596, 170.0 618, 170 636" fill="none" stroke="#16120c" stroke-width="5"/><path d="M170 578 C 170.0 596, 170.0 618, 170 636" fill="none" stroke="#e43d2b" stroke-width="2.5"/><circle cx="170" cy="636" r="6" fill="#ffc928" stroke="#16120c" stroke-width="3"/><text x="170.0" y="599.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#16120c" stroke="#fff8e8" stroke-width="3" paint-order="stroke">spkr wire</text><g><rect x="41" y="18" width="270" height="150" fill="#16120c"/><rect x="35" y="12" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="12" width="270" height="12" fill="#0c7a78"/><circle cx="48" cy="36" r="5" fill="#0c7a78"/> <text x="170.0" y="46" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Alienware</text><text x="170.0" y="65" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">laptop</text>
+<text x="170.0" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Source · USB out</text><circle cx="65" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M65 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="99" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M99 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="133" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M133 134 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="167" cy="134" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M167 134 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="41" y="226" width="270" height="150" fill="#16120c"/><rect x="35" y="220" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="220" width="270" height="12" fill="#ff7a1a"/><circle cx="48" cy="244" r="5" fill="#ff7a1a"/> <text x="170.0" y="254" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">PreSonus</text><text x="170.0" y="273" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">AudioBox USB 96</text>
+<text x="170.0" y="296" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Interface · master volume</text><circle cx="65" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M65 342 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="99" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M99 342 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="133" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M133 342 l7 -7" stroke="#16120c" stroke-width="3"/><circle cx="167" cy="342" r="11" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><path d="M167 342 l7 -7" stroke="#16120c" stroke-width="3"/></g><g><rect x="41" y="434" width="270" height="150" fill="#16120c"/><rect x="35" y="428" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="428" width="270" height="12" fill="#e43d2b"/><circle cx="48" cy="452" r="5" fill="#e43d2b"/> <text x="170.0" y="462" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Crown</text><text x="170.0" y="481" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Power-Tech 3</text>
+<text x="170.0" y="504" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Power amp · stereo</text><rect x="53" y="526" width="234" height="34" fill="#ffc928" stroke="#16120c" stroke-width="3"/><path d="M170.0 558 L194.0 532" stroke="#e43d2b" stroke-width="3"/></g><g><rect x="41" y="642" width="270" height="150" fill="#16120c"/><rect x="35" y="636" width="270" height="150" fill="#1b1712" stroke="#16120c" stroke-width="3"/>
+<rect x="35" y="636" width="270" height="12" fill="#ffc928"/><circle cx="48" cy="660" r="5" fill="#ffc928"/> <text x="170.0" y="670" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">Cerwin-Vega</text><text x="170.0" y="689" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="16" fill="#f2e8d5">DX-9</text>
+<text x="170.0" y="712" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#ffc928">Factory crossovers, for now</text><circle cx="170.0" cy="752" r="24" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/><circle cx="170.0" cy="752" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/></g></svg><figcaption>BEDROOM SLAM STACK → factory DX-9 crossovers in service for now; external towers take over when the fuse call is made.</figcaption></figure>
   <div class="tscroll"><table>
     <thead><tr><th>Device</th><th>Setting</th><th>Position</th></tr></thead>
     <tbody>
@@ -400,11 +342,6 @@ canvas.meter{width:100%;height:auto;display:block;background:var(--inset);border
   </div>
 </section>
 
-<footer class="site">
-  <span>NTLGNTBNG — THE PATCHBAY</span>
-  <span>Re-authored from the bench notes, Dec 2026</span>
-  <span>Open items stay open. Nothing here is guessed.</span>
-</footer>
-</div>
-</body>
-</html>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p></footer>
+</main><script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body></html>

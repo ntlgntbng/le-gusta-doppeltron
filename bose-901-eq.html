@@ -1,314 +1,223 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bose 901 Series I EQ — The Patchbay</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bose 901 Series I EQ — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="Bose 901 Series I EQ restoration record by ntlgntbng: restored and playing, with the open tickets still honestly open.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* THE PATCHBAY — fresh stylesheet for the re-authored build.
-   One instrument, seven pages. All presentation code written for this build. */
-:root{
-  --ink:#ece9e0; --ink-dim:#a7a49b; --ink-faint:#6f6c66;
-  --panel:#14161b; --panel-2:#1a1d24; --panel-edge:#2b2f3a; --inset:#060708;
-  --amber:#ffb02e; --green:#3ddc84; --red:#ff5252; --cyan:#5ec8ff; --violet:#c792ff;
-  --readout:#7dffa8;
-  --font-ui:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
-  --font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0a0b0e;color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.55}
-a{color:var(--cyan)}
-h1,h2,h3{line-height:1.15;margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
-
-/* ---------- top patchbay strip ---------- */
-header.rack{position:sticky;top:0;z-index:50;background:#0d0e12;border-bottom:2px solid #000;box-shadow:0 1px 0 #23262f}
-.rack-in{max-width:1180px;margin:0 auto;padding:10px 18px 12px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
-.brand{display:flex;flex-direction:column;gap:1px;margin-right:auto}
-.brand .name{font-weight:800;letter-spacing:.14em;font-size:19px;color:var(--ink)}
-.brand .name b{color:var(--amber);font-weight:800}
-.brand .sub{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-dim);text-transform:uppercase}
-nav.jacks{display:flex;flex-wrap:wrap;gap:6px}
-a.jack{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink-dim);
-  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-  border:1px solid var(--panel-edge);border-radius:20px;padding:6px 12px 6px 9px;background:var(--panel)}
-a.jack .led{width:8px;height:8px;border-radius:50%;background:#33363f;flex:none}
-a.jack:hover{color:var(--ink);border-color:#454b5c}
-a.jack.on{color:#0b0c0e;background:var(--amber);border-color:var(--amber);font-weight:700}
-a.jack.on .led{background:#0b0c0e}
-a.jack:not(.on) .led.lit{background:var(--green);box-shadow:0 0 6px var(--green)}
-
-/* ---------- page furniture ---------- */
-.page-head{padding:30px 0 6px}
-.kicker{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
-.page-head h1{font-size:34px;font-weight:800;letter-spacing:.01em;margin:6px 0 8px}
-.lede{color:var(--ink-dim);max-width:72ch;margin:0}
-section.bay{background:var(--panel);border:1px solid var(--panel-edge);border-radius:10px;
-  padding:20px 20px 22px;margin:22px 0;position:relative}
-section.bay::before,section.bay::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#565b68,#191b20 70%);top:8px}
-section.bay::before{left:8px} section.bay::after{right:8px}
-.bay-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:12px}
-.bay-head h2{font-size:20px;font-weight:750}
-.bay-head .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
-.bay p{margin:8px 0;color:#d8d5cc}
-.bay p.dim,.dim{color:var(--ink-dim)}
-.small{font-size:13.5px}
-
-/* readouts */
-.readout{background:var(--inset);border:1px solid #1d2129;border-radius:6px;color:var(--readout);
-  font-family:var(--font-mono);padding:12px 14px;font-size:14px;line-height:1.6;overflow-x:auto}
-.readout .k{color:#4d7a5c}
-.readout .warn{color:var(--amber)} .readout .bad{color:var(--red)} .readout .info{color:var(--cyan)}
-.ro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.ro-cell{background:var(--inset);border:1px solid #1d2129;border-radius:6px;padding:10px 12px}
-.ro-cell .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
-.ro-cell .val{font-family:var(--font-mono);font-size:19px;color:var(--readout);margin-top:2px}
-.ro-cell .val small{font-size:11px;color:var(--ink-dim)}
-.ro-cell.amber .val{color:var(--amber)} .ro-cell.red .val{color:var(--red)} .ro-cell.cyan .val{color:var(--cyan)}
-
-/* lamps */
-.lamp{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;
-  letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:16px;border:1px solid var(--panel-edge);background:var(--panel-2);color:var(--ink-dim)}
-.lamp i{width:9px;height:9px;border-radius:50%;background:#3a3e48;flex:none;font-style:normal}
-.lamp.amber{color:var(--amber);border-color:#5a4517}.lamp.amber i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-.lamp.red{color:var(--red);border-color:#5f2222}.lamp.red i{background:var(--red);box-shadow:0 0 8px var(--red)}
-.lamp.green{color:var(--green);border-color:#1f4d33}.lamp.green i{background:var(--green);box-shadow:0 0 8px var(--green)}
-.lamp-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-
-/* job tickets */
-.ticket{border:1.5px dashed #4a4436;border-radius:8px;padding:14px 16px;margin:12px 0;background:#12100b}
-.ticket h3{font-size:15.5px;color:var(--amber);margin-bottom:4px}
-.ticket p{margin:4px 0}
-.ticket .meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase}
-
-/* tables — never crushed: scroll shell + labelled cards on phones */
-.tscroll{overflow-x:auto;border:1px solid var(--panel-edge);border-radius:8px;margin:12px 0}
-table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel-2)}
-th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #23262f}
-th{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:#101216;white-space:nowrap}
-tr:last-child td{border-bottom:none}
-td.n{font-family:var(--font-mono);white-space:nowrap}
-td .flag{color:var(--amber);font-family:var(--font-mono);font-size:11px;letter-spacing:.05em}
-
-/* signal chain diagram */
-.chain{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:14px 0}
-.node{background:var(--panel-2);border:1px solid var(--panel-edge);border-radius:8px;padding:10px 12px;min-width:118px;flex:1 1 118px}
-.node .t{font-weight:700;font-size:14.5px}
-.node .s{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-dim);letter-spacing:.04em}
-.link{display:flex;align-items:center;justify-content:center;padding:0 5px;color:var(--amber);font-family:var(--font-mono);font-size:12px;flex:0 0 auto;min-height:34px}
-.link small{display:block;color:var(--ink-faint);font-size:9.5px;text-align:center}
-.src-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-.src{flex:1 1 200px;background:var(--panel-2);border:1px solid var(--panel-edge);border-radius:8px;padding:10px 12px}
-.src .t{font-weight:700;font-size:14.5px}.src .s{font-family:var(--font-mono);font-size:11px;color:var(--ink-dim)}
-
-/* controls */
-label.ctl{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin:12px 0 5px}
-select,input[type=text]{width:100%;background:var(--inset);color:var(--ink);border:1px solid var(--panel-edge);
-  border-radius:6px;padding:10px 11px;font-size:15px;font-family:var(--font-ui)}
-input[type=range]{width:100%;accent-color:var(--amber);height:28px}
-button.btn{background:var(--amber);color:#141414;border:none;border-radius:6px;padding:10px 16px;
-  font-weight:700;font-size:14.5px;cursor:pointer;font-family:var(--font-ui)}
-button.btn.ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--panel-edge)}
-button.btn:active{transform:translateY(1px)}
-.ctl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 22px}
-.fader-val{font-family:var(--font-mono);color:var(--readout);font-size:13px}
-
-/* verdict stage */
-.verdict{border-radius:10px;padding:18px;text-align:center;margin:14px 0;border:1.5px solid var(--panel-edge);background:var(--inset)}
-.verdict .word{font-size:30px;font-weight:850;letter-spacing:.06em;font-family:var(--font-mono)}
-.verdict.good{border-color:#1f4d33}.verdict.good .word{color:var(--green);text-shadow:0 0 18px rgba(61,220,132,.35)}
-.verdict.bad{border-color:#5f2222}.verdict.bad .word{color:var(--red);text-shadow:0 0 18px rgba(255,82,82,.3)}
-.verdict.wrong{border-color:#5f2222;background:#170708}.verdict.wrong .word{color:var(--red);text-shadow:0 0 22px rgba(255,82,82,.55)}
-.verdict.nodata{border-color:#5a4517}.verdict.nodata .word{color:var(--amber)}
-.verdict .sub{font-family:var(--font-mono);color:var(--ink-dim);font-size:13px;margin-top:4px}
-ul.reasons{margin:8px 0 8px 18px;padding:0} ul.reasons li{margin:5px 0;color:#d8d5cc}
-
-/* mascot plate */
-.plate{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
-.plate pre{margin:0;font-family:var(--font-mono);color:var(--amber);line-height:1.12;
-  background:var(--inset);border:1px solid #3a3220;border-radius:8px;padding:14px 16px;overflow-x:auto}
-.plate .who{flex:1 1 260px;min-width:240px}
-.mascot-sm pre{font-size:5.2px}
-.mascot-lg pre{font-size:8.5px}
-footer.site{border-top:1px solid #23262f;margin-top:36px;padding:18px 0 8px;color:var(--ink-faint);
-  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:6px 20px}
-canvas.meter{width:100%;height:auto;display:block;background:var(--inset);border:1px solid #1d2129;border-radius:6px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:860px){.split{grid-template-columns:1fr}}
-.checkline{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #20232c}
-.checkline:last-child{border-bottom:none}
-.checkline input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none}
-.checkline.done span{text-decoration:line-through;color:var(--ink-faint)}
-.progress{height:12px;background:var(--inset);border:1px solid #1d2129;border-radius:6px;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--green);width:0%}
-.pin-grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.pin-btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--panel-edge);background:var(--panel-2);
-  color:var(--ink);font-family:var(--font-mono);font-weight:700;cursor:pointer;font-size:15px}
-.pin-btn.on{border-color:var(--amber);color:var(--amber);box-shadow:0 0 10px rgba(255,176,46,.35)}
-
-/* phones: tables become labelled cards, chains stack */
-@media (max-width:719px){
-  .page-head h1{font-size:27px}
-  .chain{flex-direction:column}
-  .link{transform:rotate(90deg);min-height:22px;padding:2px 0}
-  .tscroll{overflow-x:visible;border:none}
-  table,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
-  tr{border:1px solid var(--panel-edge);border-radius:8px;margin-bottom:10px;background:var(--panel-2);padding:6px 4px}
-  td{border-bottom:1px solid #20232c;padding:7px 12px}
-  td:last-child{border-bottom:none}
-  td::before{content:attr(data-l);display:block;font-family:var(--font-mono);font-size:10px;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:2px}
-  td.n{white-space:normal}
-  .mascot-lg pre{font-size:6.4px}
-  .verdict .word{font-size:23px}
-}
-
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--teal);font-weight:700}img,svg{max-width:100%;height:auto;display:block}
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:4px solid var(--yellow)}
+.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}
+.brand{flex:none;line-height:.9}.brand b{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em;color:var(--yellow);display:block}.brand span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d8cbb2}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);border:2px solid #f2e8d555;border-radius:999px;padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+nav a:hover{border-color:var(--yellow)}nav a.on{background:var(--red);border-color:var(--cream);color:white;box-shadow:3px 3px 0 var(--yellow)}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
+.hero{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:34px;position:relative;overflow:hidden}
+.hero.y{background:var(--yellow)}.hero.t{background:var(--teal);color:var(--paper)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#16120c2b 1.6px,transparent 1.7px);background-size:14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000)}
+.herogrid{position:relative;display:grid;grid-template-columns:1.55fr .7fr;gap:28px;align-items:center}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hero .kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 10px;transform:rotate(-1deg)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7.2vw,82px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:18px 0}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px currentColor}
+.hero.y h1 .outline{-webkit-text-stroke-color:var(--ink)}.hero.t h1 .outline{-webkit-text-stroke-color:var(--paper)}
+.lede{font-size:19px;max-width:64ch;font-weight:500;margin:0}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sticker{display:inline-block;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
+.sticker:nth-child(2){transform:rotate(1.4deg);background:var(--red);color:white}.sticker:nth-child(3){background:var(--orange)}
+.facecard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;transform:rotate(1.5deg);text-align:center}
+.facecard b{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:24px}.facecard p{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;margin:4px 0 0}
+.caution{height:20px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,var(--ink) 16px 32px);margin:26px 0}
+section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;margin:28px 0}
+section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
+h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
+h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
+section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
+p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.card.y{background:var(--yellow)}.card.o{background:#ffe0c7}.card.t{background:#cdeae7}.card.r{background:#ffd6cf}
+.lab{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.big{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:8px 0}.val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fig{border:3px solid var(--ink);background:#fffdf4;color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.fig.darkfig{background:var(--dark)}
+figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;padding-top:10px;border-top:2px dashed #16120c55;margin-top:10px}
+.timeline{display:grid;gap:16px;margin-top:18px}
+.job{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;border:3px solid var(--ink);background:white;padding:18px;box-shadow:5px 5px 0 var(--ink);align-items:start}
+.num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
+.result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
+.ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
+.ticket .lab{color:var(--red)}
+.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
+.switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
+.switch b{font-family:"JetBrains Mono",monospace;font-size:13px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.node{flex:1 1 170px;border:3px solid var(--ink);background:white;color:var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.node.hot{background:var(--red);color:white}.arrow{align-self:center;font-family:"Archivo Black",sans-serif;font-weight:900;font-size:26px}
+.check{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);background:white;color:var(--ink);padding:15px;margin:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}.check.done{background:#cdeae7}.check.done b{text-decoration:line-through}
+.progress{height:22px;border:3px solid var(--ink);background:white;overflow:hidden}.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#0a5f5d 12px 24px);transition:width .25s}
+button{font-family:"JetBrains Mono",monospace;font-weight:700;border:3px solid var(--ink);background:var(--yellow);padding:10px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.speech{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.05;text-transform:uppercase}
+footer{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(max-width:880px){.grid3,.grid4,.switches{grid-template-columns:1fr 1fr}.job{grid-template-columns:58px 1fr}.job .result{grid-column:2}}
+@media(max-width:680px){.wrap{padding:18px 12px 50px}.navin{display:block;padding:10px 12px}nav{margin-top:8px}.hero,section{padding:20px 17px;box-shadow:6px 6px 0 var(--ink)}.herogrid,.grid2,.grid3,.grid4,.switches{grid-template-columns:1fr}h1{font-size:44px}.lede{font-size:17px}.job{grid-template-columns:1fr}.job .result{grid-column:auto}.facecard{max-width:280px}.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 </style>
-</head>
-<body>
-<header class="rack">
-  <div class="rack-in">
-    <div class="brand">
-      <span class="name">NTLGNT<b>BNG</b></span>
-      <span class="sub">The Patchbay — bench instrument</span>
-    </div>
-    <nav class="jacks">
-        <a class="jack" href="index.html"><span class="led"></span>Home</a>
-        <a class="jack" href="signal-chains.html"><span class="led"></span>Chains</a>
-        <a class="jack" href="crossover-builder.html"><span class="led"></span>XOver</a>
-        <a class="jack on" href="bose-901-eq.html"><span class="led"></span>901 EQ</a>
-        <a class="jack" href="bose-301.html"><span class="led"></span>301</a>
-        <a class="jack" href="ampmatch.html"><span class="led"></span>Match</a>
-        <a class="jack" href="telemetry.html"><span class="led"></span>Meter</a>
-    </nav>
-  </div>
-</header>
-<div class="wrap">
-<div class="page-head">
-  <div class="kicker">Bay 03 — Bose 901 Series I Active EQ</div>
-  <h1>The EQ Restoration</h1>
-  <p class="lede">A mint Series I set that arrived with a leaking main power cap, a cracked orange drop and a thin,
-  humming sound. It plays today — left channel confirmed by the owner on Dec 7, 2026. This page is the restoration
-  record as it stands, including the parts of the job that are <em>not</em> finished.</p>
-  <div class="lamp-row">
-    <span class="lamp green"><i></i>Status: restored and playing</span>
-    <span class="lamp amber"><i></i>Five job items still open — bottom of page</span>
-  </div>
+</head><body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html" aria-current="page">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a></nav></div></header><main class="wrap">
+<div class="hero y"><div class="herogrid"><div>
+<span class="kicker">Bay 03 · Bose 901 Series I · Active EQ</span>
+<h1>The EQ is <span class="outline">half</span> the speaker.</h1>
+<p class="lede">A mint Series I set that arrived with a leaking main power cap, a cracked orange drop and a thin, humming sound. It plays today — left channel confirmed by the owner on <strong>Dec 7, 2026</strong>. This is the restoration record as it stands, including the parts of the job that are <em>not</em> finished.</p>
+<div class="stickers"><span class="sticker">● Restored &amp; playing</span><span class="sticker">+18 dB low shelf</span><span class="sticker">5 tickets still open ↓</span></div>
+</div><div class="facecard"><svg viewBox="0 0 260 210" role="img" aria-label="Smug Me Gusta style face">
+<path d="M42 28 Q130 2 205 30 Q238 72 218 128 Q198 196 128 202 Q55 198 38 132 Q20 72 42 28Z" fill="#f2e8d5" stroke="#16120c" stroke-width="5"/>
+<path d="M52 58 Q84 42 112 56 M148 55 Q182 40 208 58" fill="none" stroke="#16120c" stroke-width="5" stroke-linecap="round"/>
+<path d="M60 78 Q84 92 108 76 M154 76 Q180 92 202 76" fill="none" stroke="#16120c" stroke-width="5" stroke-linecap="round"/>
+<circle cx="84" cy="78" r="5" fill="#16120c"/><circle cx="179" cy="78" r="5" fill="#16120c"/>
+<path d="M132 78 Q120 108 136 112 Q148 114 142 104" fill="none" stroke="#16120c" stroke-width="4" stroke-linecap="round"/>
+<path d="M48 126 Q130 158 216 120 Q204 184 130 188 Q62 184 48 126Z" fill="white" stroke="#16120c" stroke-width="5"/>
+<path d="M78 140 V178 M112 148 V186 M148 147 V184 M182 136 V170 M52 152 Q130 176 210 146" stroke="#16120c" stroke-width="3" fill="none"/>
+</svg><b>ME GUSTA.</b><p>When the left channel comes back</p></div></div></div>
+<div class="caution" aria-hidden="true"></div>
+
+<section><div class="kicker">Direct / reflecting · why the wall is on the payroll</div><h2>Eight bounce.<br>One talks straight.</h2>
+<p style="max-width:72ch">The Series I idea, drawn plainly: most of the drivers fire backwards and let the room do the talking, while a single front driver keeps the direct arrival honest. The matching Active EQ is not an accessory to that trick — it is part of the speaker.</p>
+<div class="grid2" style="margin-top:18px">
+<figure class="fig" style="margin:0"><svg viewBox="0 0 460 390" role="img" aria-label="Schematic count: eight rear drivers and one front driver">
+<rect width="460" height="390" fill="#ffc928"/><g fill="#16120c" opacity=".14"><circle cx="15" cy="15" r="3"/><circle cx="15" cy="43" r="3"/><circle cx="15" cy="71" r="3"/><circle cx="15" cy="99" r="3"/><circle cx="15" cy="127" r="3"/><circle cx="15" cy="155" r="3"/><circle cx="15" cy="183" r="3"/><circle cx="15" cy="211" r="3"/><circle cx="15" cy="239" r="3"/><circle cx="15" cy="267" r="3"/><circle cx="15" cy="295" r="3"/><circle cx="15" cy="323" r="3"/><circle cx="15" cy="351" r="3"/><circle cx="15" cy="379" r="3"/><circle cx="43" cy="15" r="3"/><circle cx="43" cy="43" r="3"/><circle cx="43" cy="71" r="3"/><circle cx="43" cy="99" r="3"/><circle cx="43" cy="127" r="3"/><circle cx="43" cy="155" r="3"/><circle cx="43" cy="183" r="3"/><circle cx="43" cy="211" r="3"/><circle cx="43" cy="239" r="3"/><circle cx="43" cy="267" r="3"/><circle cx="43" cy="295" r="3"/><circle cx="43" cy="323" r="3"/><circle cx="43" cy="351" r="3"/><circle cx="43" cy="379" r="3"/><circle cx="71" cy="15" r="3"/><circle cx="71" cy="43" r="3"/><circle cx="71" cy="71" r="3"/><circle cx="71" cy="99" r="3"/><circle cx="71" cy="127" r="3"/><circle cx="71" cy="155" r="3"/><circle cx="71" cy="183" r="3"/><circle cx="71" cy="211" r="3"/><circle cx="71" cy="239" r="3"/><circle cx="71" cy="267" r="3"/><circle cx="71" cy="295" r="3"/><circle cx="71" cy="323" r="3"/><circle cx="71" cy="351" r="3"/><circle cx="71" cy="379" r="3"/><circle cx="99" cy="15" r="3"/><circle cx="99" cy="43" r="3"/><circle cx="99" cy="71" r="3"/><circle cx="99" cy="99" r="3"/><circle cx="99" cy="127" r="3"/><circle cx="99" cy="155" r="3"/><circle cx="99" cy="183" r="3"/><circle cx="99" cy="211" r="3"/><circle cx="99" cy="239" r="3"/><circle cx="99" cy="267" r="3"/><circle cx="99" cy="295" r="3"/><circle cx="99" cy="323" r="3"/><circle cx="99" cy="351" r="3"/><circle cx="99" cy="379" r="3"/><circle cx="127" cy="15" r="3"/><circle cx="127" cy="43" r="3"/><circle cx="127" cy="71" r="3"/><circle cx="127" cy="99" r="3"/><circle cx="127" cy="127" r="3"/><circle cx="127" cy="155" r="3"/><circle cx="127" cy="183" r="3"/><circle cx="127" cy="211" r="3"/><circle cx="127" cy="239" r="3"/><circle cx="127" cy="267" r="3"/><circle cx="127" cy="295" r="3"/><circle cx="127" cy="323" r="3"/><circle cx="127" cy="351" r="3"/><circle cx="127" cy="379" r="3"/><circle cx="155" cy="15" r="3"/><circle cx="155" cy="43" r="3"/><circle cx="155" cy="71" r="3"/><circle cx="155" cy="99" r="3"/><circle cx="155" cy="127" r="3"/><circle cx="155" cy="155" r="3"/><circle cx="155" cy="183" r="3"/><circle cx="155" cy="211" r="3"/><circle cx="155" cy="239" r="3"/><circle cx="155" cy="267" r="3"/><circle cx="155" cy="295" r="3"/><circle cx="155" cy="323" r="3"/><circle cx="155" cy="351" r="3"/><circle cx="155" cy="379" r="3"/><circle cx="183" cy="15" r="3"/><circle cx="183" cy="43" r="3"/><circle cx="183" cy="71" r="3"/><circle cx="183" cy="99" r="3"/><circle cx="183" cy="127" r="3"/><circle cx="183" cy="155" r="3"/><circle cx="183" cy="183" r="3"/><circle cx="183" cy="211" r="3"/><circle cx="183" cy="239" r="3"/><circle cx="183" cy="267" r="3"/><circle cx="183" cy="295" r="3"/><circle cx="183" cy="323" r="3"/><circle cx="183" cy="351" r="3"/><circle cx="183" cy="379" r="3"/><circle cx="211" cy="15" r="3"/><circle cx="211" cy="43" r="3"/><circle cx="211" cy="71" r="3"/><circle cx="211" cy="99" r="3"/><circle cx="211" cy="127" r="3"/><circle cx="211" cy="155" r="3"/><circle cx="211" cy="183" r="3"/><circle cx="211" cy="211" r="3"/><circle cx="211" cy="239" r="3"/><circle cx="211" cy="267" r="3"/><circle cx="211" cy="295" r="3"/><circle cx="211" cy="323" r="3"/><circle cx="211" cy="351" r="3"/><circle cx="211" cy="379" r="3"/><circle cx="239" cy="15" r="3"/><circle cx="239" cy="43" r="3"/><circle cx="239" cy="71" r="3"/><circle cx="239" cy="99" r="3"/><circle cx="239" cy="127" r="3"/><circle cx="239" cy="155" r="3"/><circle cx="239" cy="183" r="3"/><circle cx="239" cy="211" r="3"/><circle cx="239" cy="239" r="3"/><circle cx="239" cy="267" r="3"/><circle cx="239" cy="295" r="3"/><circle cx="239" cy="323" r="3"/><circle cx="239" cy="351" r="3"/><circle cx="239" cy="379" r="3"/><circle cx="267" cy="15" r="3"/><circle cx="267" cy="43" r="3"/><circle cx="267" cy="71" r="3"/><circle cx="267" cy="99" r="3"/><circle cx="267" cy="127" r="3"/><circle cx="267" cy="155" r="3"/><circle cx="267" cy="183" r="3"/><circle cx="267" cy="211" r="3"/><circle cx="267" cy="239" r="3"/><circle cx="267" cy="267" r="3"/><circle cx="267" cy="295" r="3"/><circle cx="267" cy="323" r="3"/><circle cx="267" cy="351" r="3"/><circle cx="267" cy="379" r="3"/><circle cx="295" cy="15" r="3"/><circle cx="295" cy="43" r="3"/><circle cx="295" cy="71" r="3"/><circle cx="295" cy="99" r="3"/><circle cx="295" cy="127" r="3"/><circle cx="295" cy="155" r="3"/><circle cx="295" cy="183" r="3"/><circle cx="295" cy="211" r="3"/><circle cx="295" cy="239" r="3"/><circle cx="295" cy="267" r="3"/><circle cx="295" cy="295" r="3"/><circle cx="295" cy="323" r="3"/><circle cx="295" cy="351" r="3"/><circle cx="295" cy="379" r="3"/><circle cx="323" cy="15" r="3"/><circle cx="323" cy="43" r="3"/><circle cx="323" cy="71" r="3"/><circle cx="323" cy="99" r="3"/><circle cx="323" cy="127" r="3"/><circle cx="323" cy="155" r="3"/><circle cx="323" cy="183" r="3"/><circle cx="323" cy="211" r="3"/><circle cx="323" cy="239" r="3"/><circle cx="323" cy="267" r="3"/><circle cx="323" cy="295" r="3"/><circle cx="323" cy="323" r="3"/><circle cx="323" cy="351" r="3"/><circle cx="323" cy="379" r="3"/><circle cx="351" cy="15" r="3"/><circle cx="351" cy="43" r="3"/><circle cx="351" cy="71" r="3"/><circle cx="351" cy="99" r="3"/><circle cx="351" cy="127" r="3"/><circle cx="351" cy="155" r="3"/><circle cx="351" cy="183" r="3"/><circle cx="351" cy="211" r="3"/><circle cx="351" cy="239" r="3"/><circle cx="351" cy="267" r="3"/><circle cx="351" cy="295" r="3"/><circle cx="351" cy="323" r="3"/><circle cx="351" cy="351" r="3"/><circle cx="351" cy="379" r="3"/><circle cx="379" cy="15" r="3"/><circle cx="379" cy="43" r="3"/><circle cx="379" cy="71" r="3"/><circle cx="379" cy="99" r="3"/><circle cx="379" cy="127" r="3"/><circle cx="379" cy="155" r="3"/><circle cx="379" cy="183" r="3"/><circle cx="379" cy="211" r="3"/><circle cx="379" cy="239" r="3"/><circle cx="379" cy="267" r="3"/><circle cx="379" cy="295" r="3"/><circle cx="379" cy="323" r="3"/><circle cx="379" cy="351" r="3"/><circle cx="379" cy="379" r="3"/><circle cx="407" cy="15" r="3"/><circle cx="407" cy="43" r="3"/><circle cx="407" cy="71" r="3"/><circle cx="407" cy="99" r="3"/><circle cx="407" cy="127" r="3"/><circle cx="407" cy="155" r="3"/><circle cx="407" cy="183" r="3"/><circle cx="407" cy="211" r="3"/><circle cx="407" cy="239" r="3"/><circle cx="407" cy="267" r="3"/><circle cx="407" cy="295" r="3"/><circle cx="407" cy="323" r="3"/><circle cx="407" cy="351" r="3"/><circle cx="407" cy="379" r="3"/><circle cx="435" cy="15" r="3"/><circle cx="435" cy="43" r="3"/><circle cx="435" cy="71" r="3"/><circle cx="435" cy="99" r="3"/><circle cx="435" cy="127" r="3"/><circle cx="435" cy="155" r="3"/><circle cx="435" cy="183" r="3"/><circle cx="435" cy="211" r="3"/><circle cx="435" cy="239" r="3"/><circle cx="435" cy="267" r="3"/><circle cx="435" cy="295" r="3"/><circle cx="435" cy="323" r="3"/><circle cx="435" cy="351" r="3"/><circle cx="435" cy="379" r="3"/></g>
+<text x="24" y="38" font-family="Archivo Black, sans-serif" font-weight="900" font-size="24" fill="#16120c">THE COUNT</text>
+<path d="M55 92 L245 70 L270 285 L78 315Z" fill="#7a4a24" stroke="#16120c" stroke-width="5"/>
+<path d="M75 105 L230 88 L248 270 L94 294Z" fill="#1b1712"/>
+<circle cx="102" cy="127" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="102" cy="127" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="102" cy="127" r="2.5" fill="#16120c"/><circle cx="144" cy="127" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="144" cy="127" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="144" cy="127" r="2.5" fill="#16120c"/><circle cx="186" cy="127" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="186" cy="127" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="186" cy="127" r="2.5" fill="#16120c"/><circle cx="228" cy="127" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="228" cy="127" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="228" cy="127" r="2.5" fill="#16120c"/><circle cx="102" cy="207" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="102" cy="207" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="102" cy="207" r="2.5" fill="#16120c"/><circle cx="144" cy="207" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="144" cy="207" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="144" cy="207" r="2.5" fill="#16120c"/><circle cx="186" cy="207" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="186" cy="207" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="186" cy="207" r="2.5" fill="#16120c"/><circle cx="228" cy="207" r="19" fill="#3a3128" stroke="#f2e8d5" stroke-width="3"/><circle cx="228" cy="207" r="10" fill="#ffc928" stroke="#16120c" stroke-width="3"/><circle cx="228" cy="207" r="2.5" fill="#16120c"/>
+<text x="62" y="355" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17">8 × REAR-FACING</text>
+<path d="M300 118 L408 100 L420 278 L315 292Z" fill="#9a6132" stroke="#16120c" stroke-width="5"/>
+<circle cx="362" cy="195" r="42" fill="#16120c"/><circle cx="362" cy="195" r="24" fill="#e43d2b" stroke="#16120c" stroke-width="4"/><circle cx="362" cy="195" r="7" fill="#ffc928"/>
+<text x="300" y="355" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17">1 × FRONT</text>
+<path d="M258 180 h34 m-12-10 14 10-14 10" fill="none" stroke="#e43d2b" stroke-width="6"/>
+</svg><figcaption><strong>SCHEMATIC COUNT, NOT A CABINET DRAWING.</strong> Eight rear-facing drivers, one front driver. Cabinet proportions are stylised for legibility.</figcaption></figure>
+<figure class="fig" style="margin:0"><svg viewBox="0 0 460 390" role="img" aria-label="Top view schematic of reflected and direct sound">
+<rect width="460" height="390" fill="#d9efec"/>
+<rect x="18" y="25" width="34" height="340" fill="#16120c"/><g stroke="#f2e8d5" stroke-width="3"><path d="M18 65 h34"/><path d="M18 105 h34"/><path d="M18 145 h34"/><path d="M18 185 h34"/><path d="M18 225 h34"/><path d="M18 265 h34"/><path d="M18 305 h34"/><path d="M18 345 h34"/></g>
+<text x="35" y="195" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" transform="rotate(-90 35 195)" fill="#ffc928">WALL</text>
+<path d="M112 145 L178 170 L178 225 L112 252 L92 198Z" fill="#7a4a24" stroke="#16120c" stroke-width="5"/>
+<circle cx="170" cy="198" r="13" fill="#e43d2b" stroke="#16120c" stroke-width="4"/>
+<g fill="none" stroke-linecap="round">
+<path d="M105 160 L54 82 L372 150" stroke="#0c7a78" stroke-width="5"/>
+<path d="M96 190 L54 160 L372 182" stroke="#ff7a1a" stroke-width="5"/>
+<path d="M96 215 L54 245 L372 215" stroke="#0c7a78" stroke-width="5"/>
+<path d="M108 242 L54 322 L372 248" stroke="#ff7a1a" stroke-width="5"/>
+<path d="M184 198 L365 198" stroke="#e43d2b" stroke-width="7" stroke-dasharray="3 10"/>
+</g>
+<circle cx="398" cy="198" r="30" fill="#ffc928" stroke="#16120c" stroke-width="5"/>
+<path d="M382 190 q8 8 16 0 M404 190 q8 8 14 0 M382 212 q18 14 38-2" fill="none" stroke="#16120c" stroke-width="4" stroke-linecap="round"/>
+<text x="398" y="260" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14">LISTENER</text>
+<rect x="72" y="28" width="176" height="34" fill="#0c7a78" stroke="#16120c" stroke-width="3"/><text x="86" y="51" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="white">REFLECTED ×8</text>
+<rect x="190" y="330" width="150" height="34" fill="#e43d2b" stroke="#16120c" stroke-width="3"/><text x="205" y="353" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="white">DIRECT ×1</text>
+</svg><figcaption><strong>TOP VIEW, NOT TO SCALE.</strong> Teal/orange = reflected energy off the wall behind the cabinet. Red dashes = the single direct path to the listener.</figcaption></figure>
+</div></section>
+
+<section class="dark"><div class="kicker">The curve · documented values only</div><h2>One number.<br>No invented graph.</h2>
+<figure class="fig darkfig" style="margin:16px 0"><svg viewBox="0 0 820 400" role="img" aria-label="Schematic EQ graph showing only the documented plus 18 decibel low shelf">
+<rect width="820" height="400" fill="#1b1712"/>
+<g stroke="#f2e8d533" stroke-width="1"><path d="M90 45 V335"/><path d="M159 45 V335"/><path d="M228 45 V335"/><path d="M297 45 V335"/><path d="M366 45 V335"/><path d="M435 45 V335"/><path d="M504 45 V335"/><path d="M573 45 V335"/><path d="M642 45 V335"/><path d="M711 45 V335"/><path d="M780 45 V335"/><path d="M80 45 H780"/><path d="M80 93 H780"/><path d="M80 141 H780"/><path d="M80 189 H780"/><path d="M80 237 H780"/><path d="M80 285 H780"/><path d="M80 333 H780"/></g>
+<path d="M80 45 V335 H780" fill="none" stroke="#f2e8d5" stroke-width="4"/>
+<path d="M80 255 H780" stroke="#f2e8d5" stroke-width="2" stroke-dasharray="7 7"/>
+<text x="28" y="82" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" fill="#ffc928">+18</text>
+<text x="42" y="262" font-family="JetBrains Mono, monospace" font-size="17" fill="#f2e8d5">0</text>
+<text x="18" y="38" font-family="JetBrains Mono, monospace" font-size="13" fill="#f2e8d5">dB</text>
+<path d="M84 78 C180 78 225 92 285 155 C335 208 380 242 455 252" fill="none" stroke="#ffc928" stroke-width="9" stroke-linecap="round"/>
+<path d="M455 252 C560 258 680 252 776 248" fill="none" stroke="#f2e8d588" stroke-width="5" stroke-dasharray="10 12" stroke-linecap="round"/>
+<circle cx="130" cy="78" r="11" fill="#e43d2b" stroke="#f2e8d5" stroke-width="4"/>
+<rect x="105" y="105" width="300" height="58" fill="#e43d2b" stroke="#f2e8d5" stroke-width="3"/>
+<text x="122" y="130" font-family="Archivo Black, sans-serif" font-weight="900" font-size="28" fill="white">+18 dB LOW SHELF</text>
+<text x="122" y="153" font-family="JetBrains Mono, monospace" font-size="13" fill="white">THE ONE FIGURE THE PAGE DOCUMENTS</text>
+<rect x="500" y="92" width="255" height="72" fill="#f2e8d5" stroke="#16120c" stroke-width="3"/>
+<text x="518" y="121" font-family="JetBrains Mono, monospace" font-weight="700" font-size="18" fill="#16120c">DASHED = NOT QUANTIFIED</text>
+<text x="518" y="145" font-family="JetBrains Mono, monospace" font-size="13" fill="#16120c">ON THE SOURCE PAGE</text>
+<text x="518" y="163" font-family="JetBrains Mono, monospace" font-size="13" fill="#16120c" dy="-6"></text>
+<text x="82" y="372" font-family="JetBrains Mono, monospace" font-size="15" fill="#f2e8d5">LOW  →</text>
+<text x="690" y="372" font-family="JetBrains Mono, monospace" font-size="15" fill="#f2e8d5">→  HIGH</text>
+<text x="330" y="372" font-family="JetBrains Mono, monospace" font-size="13" fill="#ffc928">SCHEMATIC — NOT A MEASUREMENT</text>
+</svg><figcaption style="color:#f2e8d5;border-color:#f2e8d555">The source page documents exactly one curve figure: the <strong>+18 dB low shelf</strong>, part of the Series I design. It gives no measured sweep, corner frequency or treble figure — so the rest of this line stays dashed and unlabelled. Shape is schematic.</figcaption></figure>
+<p>The +18 dB low shelf is why the pairing rules treat the EQ as <strong>mandatory</strong>. See <a href="ampmatch.html" style="color:var(--yellow)">AmpMatch</a>.</p>
+<h3 style="margin:24px 0 12px">Controls in service — as the rig runs it</h3>
+<div class="switches">
+<div class="switch"><div class="lab">Power</div><div class="dot"></div><b>ON</b></div><div class="switch"><div class="lab">Tape monitor</div><div class="dot"></div><b>SOURCE</b></div><div class="switch"><div class="lab">Below-40 switch</div><div class="dot"></div><b>NORMAL</b></div><div class="switch"><div class="lab">Treble contour</div><div class="dot"></div><b>NORMAL</b></div><div class="switch"><div class="lab">Rotary control</div><div class="dot"></div><b>CENTRE DOT</b></div>
+</div></section>
+
+<section><div class="kicker">Starting condition</div><h2>Faults as found</h2>
+<div class="grid3">
+<div class="card r"><div class="lab">Main power cap</div><div class="big">LEAKING</div><p class="small">Fault №1, front and centre.</p></div>
+<div class="card r"><div class="lab">Orange drop cap</div><div class="big">CRACKED</div><p class="small">Not “aged.” Cracked.</p></div>
+<div class="card y"><div class="lab">Sound</div><div class="big">THIN<br>+ HUM</div><p class="small">Exactly what that board deserved to sound like.</p></div>
 </div>
+<p style="margin-top:18px"><strong>Handle with suspicion:</strong> the board is an early hand-laid-trace fibre board — pads lift if you look at them wrong, which matters for two of the repairs below.</p></section>
 
-<section class="bay">
-  <div class="bay-head"><h2>Faults As Found</h2><span class="tag">Starting condition</span></div>
-  <div class="ro-grid">
-    <div class="ro-cell red"><div class="lab">Main power cap</div><div class="val">LEAKING</div></div>
-    <div class="ro-cell red"><div class="lab">Orange drop cap</div><div class="val">CRACKED</div></div>
-    <div class="ro-cell amber"><div class="lab">Sound</div><div class="val">THIN + HUM</div></div>
-  </div>
-  <p>The board is an early hand-laid-trace fibre board — pads lift if you look at them wrong, which matters for
-  two of the repairs below.</p>
-</section>
+<section class="tealp"><div class="kicker">Work done · in order</div><h2>The bench log</h2>
+<div class="timeline">
+<article class="job"><div class="num">1</div><div><h3>Recap</h3><p>Main pair: 680 µF / 80 V. Four silver 4.7 µF / 100 V caps. Brand per the owner's own record: Catalina.</p></div><div class="result">DONE</div></article><article class="job"><div class="num">2</div><div><h3>Orange drops</h3><p>Every orange drop capacitor replaced (complete by Nov 22, 2026).</p></div><div class="result">DONE</div></article><article class="job"><div class="num">3</div><div><h3>Faint volume — Nov 23</h3><p>Traced to a lifted pad. Fixed by wicking and reflowing all joints and traces. Jumper wires were proposed in the thread — they were not the fix here.</p></div><div class="result">DONE</div></article><article class="job"><div class="num">4</div><div><h3>Power switch wire — Dec 7</h3><p>Black wire found off the S5 POWER switch. The service manual's Fig. 9 settles the lugs: black goes to the <strong>TOP</strong> lug, shared with the upper brown transformer wire; white is the middle lug; the bottom lug is the lower brown wire and was left alone. Resoldered.</p></div><div class="result">METER: 1.04 (kΩ) ON / OL OFF</div></article><article class="job"><div class="num">5</div><div><h3>Left channel dead — Dec 7, evening</h3><p>Owner's history on this channel: replacement-cap leads had been cut too short and landed in the wrong holes on an earlier redo, a pad lifted, and a repair trace was hand-laid. The fix: the output-jack wire snipped, fluxed and resoldered, two jumper wires installed — then, after the white and black switch wires were pulled loose by accident, the silicone scraped back and both resoldered.</p></div><div class="result">POWER LIGHT ON · SOUND BACK · LEFT CHANNEL RESTORED — CONFIRMED PLAYING</div></article>
+</div></section>
 
-<section class="bay">
-  <div class="bay-head"><h2>Work Done</h2><span class="tag">In order</span></div>
-  <div class="tscroll"><table>
-    <thead><tr><th>Job</th><th>What was done</th><th>Result</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Job">Recap</td><td data-l="What was done">Main pair: 680 µF / 80 V. Four silver 4.7 µF / 100 V caps. Brand per the owner's own record: Catalina.</td><td data-l="Result">Done</td></tr>
-      <tr><td data-l="Job">Orange drops</td><td data-l="What was done">Every orange drop capacitor replaced (complete by Nov 22, 2026).</td><td data-l="Result">Done</td></tr>
-      <tr><td data-l="Job">Faint volume (Nov 23)</td><td data-l="What was done">Traced to a lifted pad. Fixed by wicking and reflowing all joints and traces. Jumper wires were proposed in the thread — they were not the fix here.</td><td data-l="Result">Done</td></tr>
-      <tr><td data-l="Job">Power switch wire (Dec 7)</td><td data-l="What was done">Black wire found off the S5 POWER switch. The service manual's Fig. 9 settles the lugs: black goes to the TOP lug, shared with the upper brown transformer wire; white is the middle lug; the bottom lug is the lower brown wire and was left alone. Resoldered.</td><td data-l="Result">Meter: 1.04 (kΩ) ON / OL OFF</td></tr>
-      <tr><td data-l="Job">Left channel dead (Dec 7, evening)</td><td data-l="What was done">Owner's history on this channel: replacement-cap leads had been cut too short and landed in the wrong holes on an earlier redo, a pad lifted, and a repair trace was hand-laid. The fix: the output-jack wire snipped, fluxed and resoldered, two jumper wires installed — then, after the white and black switch wires were pulled loose by accident, the silicone scraped back and both resoldered.</td><td data-l="Result">Power light on, sound back, left channel restored — confirmed playing</td></tr>
-    </tbody></table></div>
-</section>
-
-<section class="bay">
-  <div class="bay-head"><h2>Controls In Service</h2><span class="tag">As the rig runs it</span></div>
-  <div class="tscroll"><table>
-    <thead><tr><th>Control</th><th>Position</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Control">Power</td><td data-l="Position" class="n">ON</td></tr>
-      <tr><td data-l="Control">Tape monitor</td><td data-l="Position" class="n">SOURCE</td></tr>
-      <tr><td data-l="Control">Below-40 switch</td><td data-l="Position" class="n">NORMAL</td></tr>
-      <tr><td data-l="Control">Treble contour</td><td data-l="Position" class="n">NORMAL</td></tr>
-      <tr><td data-l="Control">Rotary control</td><td data-l="Position" class="n">Centre dot</td></tr>
-      <tr><td data-l="Control">The curve</td><td data-l="Position">The +18 dB low shelf is part of the Series I design — the EQ is half the speaker, which is why the pairing rules treat it as mandatory. See <a href="ampmatch.html">AmpMatch</a>.</td></tr>
-    </tbody></table></div>
-</section>
-
-<section class="bay">
-  <div class="bay-head"><h2>Not Finished</h2><span class="tag">The five open tickets</span></div>
-  <div class="ticket"><div class="meta">Open · parts</div><h3>Replacement diodes — not fitted</h3>
-    <p>On order / still awaited through the whole thread record. The EQ plays without them; they are not in the unit.</p></div>
-  <div class="ticket"><div class="meta">Open · planned only</div><h3>Metal clamps + clear heat shrink over the main caps</h3>
-    <p>Planned, not done. The caps are in and working; the finishing hardware is not.</p></div>
-  <div class="ticket"><div class="meta">Open · advised, not done</div><h3>Metal-film resistor swap</h3>
-    <p>Two thread posters advised it. It has never been done, and this page will not list it as part of the build.</p></div>
-  <div class="ticket"><div class="meta">Open · mock-up only</div><h3>Fuse-holder work</h3>
-    <p>A Dec 2, 2026 mock-up exists — no size chosen, nothing installed, no result. Not a modification.</p></div>
-  <div class="ticket"><div class="meta">Open · unrevealed</div><h3>One teased mod</h3>
-    <p>Mentioned and never revealed in the record. Until it is documented, it does not exist as far as this site is concerned.</p></div>
-</section>
-
-<section class="bay">
-  <div class="plate">
-    <div class="mascot-sm"><pre>                 ##*#*##* ::
-                 *@:*****#@##* :
-                  #@*:::**@# #@#:
-                  :@#**::*##  #:@*
-                    #@@##::*#*  *##:
-                    :**##:: :## *@##        :::::::::
-                       :*##*  ####:@: :*###############*
-                        :##****##  #@##**:            *#@:
-                          :#@#* ##*#@:*                :#@
-                            *@#**###@::   ::*************@#
-                            #@#@#####*##******:::     :*#*@#
-                            ##**#@@@@#*:        :::***:*###@*:::**:::
-                            #@#@@**@@********#***################@@@@#####*:
-                            #@#@@###@######**#######****###@@@@@@@@@@@@###@@
-                        ::**#@#@@@@##****:  ::*:           :*@@@@@@#**#@@@#:
-                    :*###@@@@@@@@#:::*#####:   ::   ::  :#@@##@#####@@@#*:
-                :*#@@@@@@@@@@@#:    ##*  *#@@#*: *: : *#@#: ::@#@####*
-              :##@@@@@@@@@@@@::::***#**######@@@@#**#@@@######@###
-              @@##@####@@@@@@@###@#@@*#@@@@@#*::#####*@@@@@#*:####
-              :##@@@@@#@@*##**   **#@@##@@@@@#####: #@@@@@@@@*#@@
-                   ::::*@ *#         *##@@@@@@@@@: ::*#@@@@#@###*#:
-                        ##***  **** ::#***######:#*  :*###****:*:*@
-                          :@# :****@@@##***:   : ::***:  :*#@@@:# @
-                       :  :@* ::#:*# @@##*#********#**#*###@@ :**#@
-                       ###@@@  ::# :  #@#*#:##*##**#**#*#*@@  * :@
-                    :#@@#*: @@   :: :  :###*##:**:*#:*#*###  : *@#*
-                  :*###:   *@@@*     **   **##*##**#**#*#*:*: ##*@#@#:
-                 *#@#:      #*@@@#:   **:   *****###*#**: ::#@#:  :*@#*
-                :#@#           #@@@@#* :::   :::****:::  *#@@#**    *@#:
-                *@#@@*:         :#@@@@#####*       :  ::#@@@@#:     :###:
-                :#@@##@#**        *@#@##*:*@@@###*#@###@@@@#@*     :*@@#*
-                *@#  *#*@@#*       *@#@##*: :*#####****#@#@#@:     :###@#
-                @@      :**@#:      *@#@####*:     :*#######@      #@# :@*
-                @@     ::  **@@*     *@###***########**##*#@@     *@*   *@
-                #@*    ::****#@##*    *@#####**:*:::*###:##@#    #@* :   @*
-                *@#*       :*#######*  #@##**########*  ###@:   #@#*#:   *@*
-                 @#*#    :::*###***####:#@##*: :*##*#*#@@##@**:#*@#*  :   #@*
-                 #@##:       #@#*******##@##@@####*:  *#@*  :*###@####*::  *@:
-                  @@#     :**#*#@####***##*::      *:   *#:****#@#####***   @#
-                  #@@@:       *##*@#::              :    #@@##*      :**::  #@
-                  *@*@@:     *#: #* ::              ** ::@#            :    #@:
-                   ##*@@*    :  **                **##*@@#    ::            @#
-                    *  #@@                     :#@@@@@#** :                @@:
-                        *@@#*              :##@@@@@@@@@########********###@@:
-                          *@@@#: :::*###@@@###*:    :***##*#####@@@@@#####*
-                            *#@@##@@@@@#**</pre></div>
-    <div class="who"><p class="dim">The EQ sits between the Aphex 104 and the Phonic MAX 1500 in System 1 —
-    with nothing else in that leg, ever. Full chain on the <a href="signal-chains.html">Chains page</a>.</p></div>
-  </div>
-</section>
-
-<footer class="site">
-  <span>NTLGNTBNG — THE PATCHBAY</span>
-  <span>Re-authored from the bench notes, Dec 2026</span>
-  <span>Open items stay open. Nothing here is guessed.</span>
-</footer>
+<section class="red"><div class="kicker">Comic panel · parts-bin warning</div><h2>Series VI drivers?<br>Will. Not. Fit.</h2>
+<div class="grid2">
+<div class="card"><div class="lab">This set</div><div class="big">SERIES I</div><p>Matching Active EQ. <strong>Cloth surrounds — they do not rot</strong>, so the job is replace only a dead driver, not re-foam a set out of habit.</p><p><strong>Correct replacements: used Series I / II takeouts only.</strong></p></div>
+<div class="card y"><div class="lab">The tempting wrong answer</div><div class="big">SERIES VI ✕</div><p>Different screw mount (4-screw vs 3-screw), sealed vs ported cabinet, and different EQ voicing.</p><p class="speech" style="font-size:22px">Same badge.<br>Different speaker.</p></div>
 </div>
-</body>
-</html>
+<p class="small mono" style="margin-top:16px">NO FORCING IT. NO “CLOSE ENOUGH.” THE EQ WAS VOICED FOR THIS CABINET AND THESE DRIVERS.</p></section>
+
+<section><div class="kicker">Placement · principle, not pretend precision</div><h2>Give the rear drivers a wall</h2>
+<figure class="fig" style="margin:16px 0"><svg viewBox="0 0 820 360" role="img" aria-label="Schematic placement top view with no claimed dimensions">
+<rect width="820" height="360" fill="#fff3cf"/>
+<rect x="35" y="28" width="750" height="28" fill="#16120c"/><text x="410" y="48" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="#ffc928">REFLECTING WALL BEHIND THE CABINETS</text>
+<g>
+<path d="M150 105 h150 l-24 58 h-102Z" fill="#7a4a24" stroke="#16120c" stroke-width="5"/><circle cx="225" cy="158" r="14" fill="#e43d2b" stroke="#16120c" stroke-width="4"/>
+<path d="M520 105 h150 l-24 58 h-102Z" fill="#7a4a24" stroke="#16120c" stroke-width="5"/><circle cx="595" cy="158" r="14" fill="#e43d2b" stroke="#16120c" stroke-width="4"/>
+</g>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M180 108 L130 58 L385 292" stroke="#0c7a78"/><path d="M270 108 L330 58 L400 292" stroke="#ff7a1a"/>
+<path d="M550 108 L490 58 L425 292" stroke="#ff7a1a"/><path d="M640 108 L700 58 L440 292" stroke="#0c7a78"/>
+<path d="M225 174 L395 292 M595 174 L430 292" stroke="#e43d2b" stroke-dasharray="3 10"/>
+</g>
+<circle cx="412" cy="312" r="28" fill="#ffc928" stroke="#16120c" stroke-width="5"/>
+<path d="M396 305 q8 8 15 0 M417 305 q8 8 14 0 M396 326 q17 12 36-2" fill="none" stroke="#16120c" stroke-width="4" stroke-linecap="round"/>
+<rect x="42" y="292" width="230" height="42" fill="white" stroke="#16120c" stroke-width="3"/><text x="58" y="319" font-family="JetBrains Mono, monospace" font-weight="700" font-size="19">REAR DRIVERS → WALL</text>
+<rect x="560" y="292" width="218" height="42" fill="white" stroke="#16120c" stroke-width="3"/><text x="576" y="319" font-family="JetBrains Mono, monospace" font-weight="700" font-size="19">FRONT DRIVER → YOU</text>
+</svg><figcaption><strong>SCHEMATIC TOP VIEW — NO DIMENSIONS CLAIMED.</strong> The source bench page records no distances, toe-in angle or room measurements for this rig, so none are printed here. What the diagram does claim is only the operating principle: clear reflecting surface behind, direct driver toward the listener.</figcaption></figure>
+<div class="grid3">
+<div class="card t"><h3>1 · Wall behind</h3><p>The eight rear drivers need something to bounce off. Burying that path defeats the design.</p></div>
+<div class="card o"><h3>2 · Symmetry first</h3><p>Keep the two reflected paths as even as the room allows before chasing smaller tweaks.</p></div>
+<div class="card y"><h3>3 · EQ always in</h3><p>Placement cannot substitute for the matching Active EQ. It is half the speaker.</p></div>
+</div></section>
+
+<section><div class="kicker">Where it lives</div><h2>Nothing else in that leg. Ever.</h2>
+<div class="chain"><div class="node"><div class="lab">System 1</div><h3>Aphex 104</h3></div><div class="arrow">→</div><div class="node hot"><div class="lab">Mandatory</div><h3>901 Series I Active EQ</h3></div><div class="arrow">→</div><div class="node"><div class="lab">Power</div><h3>Phonic MAX 1500</h3></div></div>
+<p>The EQ sits between the Aphex 104 and the Phonic MAX 1500 in System 1 — with nothing else in that leg, ever. Full chain on the <a href="signal-chains.html">Signal Chains page</a>.</p></section>
+
+<section><div class="kicker">Not finished · the five open tickets</div><h2>Playing ≠ done</h2>
+<p class="dim">Five items, still open, in plain sight. A restoration page that hides its loose ends is just advertising.</p>
+<div class="grid2" style="margin-top:18px">
+<article class="ticket"><div class="lab">Open · parts</div><h3 style="margin-top:8px">Replacement diodes — not fitted</h3><p>On order / still awaited through the whole thread record. The EQ plays without them; they are not in the unit.</p></article><article class="ticket"><div class="lab">Open · planned only</div><h3 style="margin-top:8px">Metal clamps + clear heat shrink over the main caps</h3><p>Planned, not done. The caps are in and working; the finishing hardware is not.</p></article><article class="ticket"><div class="lab">Open · advised, not done</div><h3 style="margin-top:8px">Metal-film resistor swap</h3><p>Two thread posters advised it. It has never been done, and this page will not list it as part of the build.</p></article><article class="ticket"><div class="lab">Open · mock-up only</div><h3 style="margin-top:8px">Fuse-holder work</h3><p>A Dec 2, 2026 mock-up exists — no size chosen, nothing installed, no result. Not a modification.</p></article><article class="ticket"><div class="lab">Open · unrevealed</div><h3 style="margin-top:8px">One teased mod</h3><p>Mentioned and never revealed in the record. Until it is documented, it does not exist as far as this site is concerned.</p></article>
+<article class="card y"><div class="lab">Bench rule</div><p class="speech">Open items stay open.</p><p>Nothing above gets promoted to “done” without a documented result.</p></article>
+</div></section>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p></footer></main><script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body></html>
