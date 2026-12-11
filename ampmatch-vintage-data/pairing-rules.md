@@ -112,13 +112,20 @@ These override or cap the verdict no matter how good Steps 1–3 look:
    and must check the amp side too: a receiver/amp **without** a tape loop
    or pre-out/main-in can't host the EQ properly → **Bad** (workaround:
    between source and amp input, at fixed level — mention it). The EQ's
-   boost also eats headroom: Series I EQ applies **+18 dB at 35 Hz**
-   (Bose-published; ~+14 dB treble measured by Hirsch, 1968) — roughly a
-   63× power multiplier at the lowest notes, so ~1 W of midband average
-   can demand ~100 W on a bass peak. Apply this as a headroom tax in
+   boost also eats headroom: the Bose 901 I & II service manual (©1998, Specifications p.4) specifies the Active Equalizer at **Maximum Gain: 18 dB @ 35 Hz** — a factory spec point, re-verified Dec 11, 2026 against the manual text after a challenge that the 35 Hz was unsourced; it is sourced, but no surviving EQ in this project has been measured against it (the manual test procedure allows 18 dB Series I / 19 dB Series II, ±3 dB)
+   (Bose-published; the ~+14 dB treble figure attributed to Hirsch, 1968
+   in earlier notes is unsourced in the owner's files — no Hirsch source
+   text is held here, so no gate relies on that treble figure) — roughly a
+   63× power multiplier at the lowest notes (10^(18/10) ≈ 63.1), so 1 W of
+   35 Hz demand before the EQ becomes ~63 W after it, before any crest
+   factor above that 1 W level is counted. Apply this as a headroom tax in
    Step 3 for all 901s: an amp that merely "passes" on paper can still
    clip on bass. Bose's own Series I window is 25 W minimum / 270 W max
-   RMS; Hirsch's period advice was ≥ 60 W/ch if volume is ever turned up.
+   RMS. The ≥ 60 W/ch floor used here is **attributed to Hirsch in the
+   owner's earlier notes but unsourced** — no Hirsch source text is held in
+   the owner's files (searched Dec 11, 2026), so it is kept only as the
+   owner's conservative engine floor against that EQ tax, not presented as
+   verified Hirsch period advice or a Bose figure.
 2. **Infinity Kappa 9** — published impedance dips near 1 Ω in Extended
    mode. Only genuinely high-current amps pass Step 1; most receivers are
    **Just Plain Wrong** here. The overview must name the dip.
@@ -177,8 +184,10 @@ that file before inclusion):
    (memory/2026-12-07.md, own-amps pairing findings)
 3. **Marantz 2230 (30 W/ch) on Bose 901s — too small.** Period and owner
    consensus in the research: the 2230 is considered too small for 901s;
-   its 30 W sits barely above Bose's 25 W floor and far below Hirsch's
-   ≥ 60 W/ch guidance once the EQ boost is accounted for. The bigger
+   its 30 W sits barely above Bose's 25 W floor and far below the
+   ≥ 60 W/ch owner-rules floor (attributed to Hirsch in earlier notes,
+   unsourced in the owner's files — see Step 4) once the EQ boost is
+   accounted for. The bigger
    Marantz 2270 (70 W) also shows documented strain on 901s — owners
    reported lights dimming / running out of breath when pushed.
    → 2230 + 901 = Bad; 2270 + 901 = Bad at high volume, Good at moderate.
@@ -220,7 +229,7 @@ blueprint files):
   2× over-power trip (450 < 540).
 - Headroom: Bose never published a Series I sensitivity, so Step 3 cannot
   be computed honestly — the overview must say so, then apply the EQ tax
-  qualitatively: the mandatory Active EQ's +18 dB boost at 35 Hz means
+  qualitatively: the mandatory Active EQ's 18 dB maximum gain at 35 Hz (service-manual spec point) means
   bass peaks demand ~63× the midband power, which is exactly what the
   450 W/ch is for. This is the owner's actual living-room rig and it works —
   with the documented caveat from his own testing that distortion at
@@ -229,3 +238,70 @@ blueprint files):
 - **Verdict: Good** — with the mandatory-EQ callout front and centre, and
   the note that one EQ can feed both pairs via a line-level split into
   two amp channels if he ever separates them.
+
+---
+
+## Corrections, Dec 11, 2026 (site audit — these supersede the text above where they conflict)
+
+1. **Documented pairings are pair-count specific.** The engine's overrides
+   previously ignored quantity entirely: two DX-9 pairs in parallel (2 Ω)
+   stamped GOOD on the 4 Ω-minimum Denon DRA-685, and two 901 pairs stamped
+   GOOD at 50 W per pair, under the 60 W floor, because the documented
+   single-pair case outranked every gate. Now a documented GOOD applies only
+   at the documented pair count; a documented "not enough power" BAD carries
+   to two pairs (each pair gets no more than the documented case); and no
+   override crosses a hard load failure except the one case that IS that
+   load — the owner-documented GFA-5500 running two DX-9 pairs per channel,
+   now labelled owner-documented, not factory-blessed (Adcom published no
+   2 Ω rating), fan and all.
+2. **901 series are not interchangeable.** Series I/II share Bose's published
+   specifications, so the +18 dB / ≈63× spec point and the 60 W owner-rules floor
+   (attributed to Hirsch, unsourced — see Step 4) are applied to
+   that pair and labelled. The ported Series VI (own 10–450 W window, own EQ;
+   its drivers do not fit a Series I cabinet) no longer inherits the Series I
+   numbers or the Series I/II documented pairings. It keeps a 60 W per pair
+   floor explicitly labelled as extrapolation, because Bose's 10 W
+   compatibility floor plus no published sensitivity would otherwise stamp a
+   17 W amp GOOD. Every 901 callout now names the series-matched EQ.
+3. **ESL-63 is gated at 40 V peak, not 55 V.** Both figures were already in
+   `speakers.json`: 40 V peak maximum signal input (Audio, June 1985 — exactly
+   Quad's 100 W into 8 Ω) and 55 V peak absolute maximum (Hi-Fi News
+   manufacturer specification). The engine gated on the absolute maximum
+   alone, and also ran the 105 dB wattage gate on it, which demanded ≈715 W
+   into a 40 V speaker and failed every amp. Electrostatics are now judged on
+   voltage only, with the protection-shorts-the-output warning printed.
+4. **No published minimum load + a load under 4 Ω caps at BAD.** Five amps
+   with no published minimum previously stamped GOOD on a 0.8 Ω Kappa 9.
+   Kappa 9, one pair, is now 94 JUST PLAIN WRONG and 7 BAD of 101.
+5. **Crown PT-3 minimum load is 4 Ω in this catalogue.** Its own entry said
+   4–8 Ω stereo, 8–16 Ω bridge-mono, 2–4 Ω parallel-mono, while the field
+   carried 2. AmpMatch models stereo. The TFM-45 entry also now carries the
+   service-manual trace: no speaker relay, no DC disconnect, no rail fuses.
+6. **Sensitivity distance corrections had both signs reversed.** A 3-foot
+   figure reads high and corrects down (Magnepan MG-I 82 → ≈81.2 dB); a
+   4-foot figure corrects up (Altec Model 14 95 → ≈96.7, Model 19 99 →
+   ≈100.7 dB at 1 W/1 m). Unknown-basis sensitivities now carry a provisional
+   warning instead of being run silently.
+7. **Tube/autoformer taps, A+B restrictions, bridged mono.** The ten amps
+   whose entries name output taps now get a callout naming the tap the
+   verdict assumes (the page previously claimed this warning existed when it
+   did not). Two-pair verdicts warn that the catalogue holds one minimum-load
+   figure, not an A+B restriction. Amps with a bridged mode state that the
+   stamp is stereo only.
+8. **Manual calculator peak SPL.** SPL at full rated power is the peak
+   ceiling; the calculator used to add 20 dB on top of it (a hundred times
+   the rated power — 129.4 dB on the default faders instead of 109.4 dB).
+   It now reports the clean average level under a 20 dB crest.
+
+Still unverified / not modelled, named rather than hidden: several sub-4 Ω
+minimum-load fields rest on dynamic, clipping or lab figures rather than
+continuous factory ratings (NAD 3020/2200PE/2600 IHF dynamic, Hafler
+DH-200/DH-500 lab tests, Carver TFM-35 where the 2 Ω figure is from later
+TFM-35x sheets, XL-600 1 Ω clipping rating) — the notes say so on each entry,
+but the gate treats the field as a rating. The Denon POA-2200 carries a 6 Ω
+minimum and a DIN 4 Ω wattage; the Yamaha CR-2020's 105 W is a 1 kHz figure
+against a 100 W full-band rating. Headroom is one speaker at 3 m, no room
+gain, no second-speaker addition, and delivered watts at unrated loads use
+the nearest published rating per Step 2 — all conservative or stated, none
+measured. Amplifier stability into capacitive loads, EQ-loop presence and
+common-ground topology remain warnings, not gates.

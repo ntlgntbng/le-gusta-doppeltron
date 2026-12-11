@@ -441,8 +441,10 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     <div id="panelMan" hidden>
       <p style="margin-top:2px;max-width:68ch"><strong>Not in the catalogue?</strong> The original AmpMatch
       calculator, faders and all: how loud, at what distance, on how many watts. Same inputs, same
-      defaults, same arithmetic as the app — SPL at the ear is sensitivity + 10·log₁₀(power) −
-      20·log₁₀(distance), peaks ride a 20&nbsp;dB crest factor.</p>
+      defaults — SPL at the ear is sensitivity + 10·log₁₀(power) −
+      20·log₁₀(distance). SPL at full rated power is the peak ceiling; a 20&nbsp;dB crest factor
+      comes off the top of it to give the average level whose peaks still fit. (It used to add the
+      20&nbsp;dB on top, which assumes a hundred times your amp's rated power. Caught and fixed.)</p>
       <div class="faders">
         <div><label class="ctl" for="mPower">Amp power <span class="fader-val" id="mPowerV"></span></label><input type="range" id="mPower" min="1" max="1000" step="1" value="125"></div>
         <div><label class="ctl" for="mSens">Sensitivity <span class="fader-val" id="mSensV"></span></label><input type="range" id="mSens" min="70" max="115" step="0.5" value="98"></div>
@@ -460,8 +462,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
         </div>
       </div>
       <div class="ro-grid">
-        <div class="ro-cell"><div class="lab">SPL at full power</div><div class="val" id="cFull">—</div></div>
-        <div class="ro-cell"><div class="lab">Peak SPL (+20 dB crest)</div><div class="val" id="cPeak">—</div></div>
+        <div class="ro-cell"><div class="lab">Peak SPL at full power</div><div class="val" id="cFull">—</div></div>
+        <div class="ro-cell"><div class="lab">Clean average (20 dB crest)</div><div class="val" id="cPeak">—</div></div>
         <div class="ro-cell"><div class="lab">Watts for target</div><div class="val" id="cPT">—</div></div>
         <div class="ro-cell"><div class="lab">Watts for target peaks</div><div class="val" id="cPP">—</div></div>
         <div class="ro-cell"><div class="lab">RMS voltage</div><div class="val" id="cV">—</div></div>
@@ -523,7 +525,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   <div class="sec-head">
     <h2>How The Verdict Works</h2><span class="tag">Four gates, in order</span>
     <p>No vibes, no brand loyalty, no “my cousin ran one for years.” The same gates, in the same order,
-    for all 20,200 pairings — and the documented real-world pairings outrank the generic maths.</p>
+    for all 20,200 pairings — and the documented real-world pairings outrank the generic maths, at the
+    pair count they were documented at.</p>
   </div>
   <div class="gates">
     <div class="gate-card"><span class="big" aria-hidden="true">0</span>
@@ -536,9 +539,10 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       <h3>The load gate</h3>
       <p>Effective load — using the speaker's published minimum where one exists — below the amp maker's
       rated minimum is <strong>JUST PLAIN WRONG</strong>. This is the gate the Infinity Kappa 9 fails
-      against 94 of the 101 amps in the catalogue: it dips to about 0.8&nbsp;Ω. The seven it doesn't fail
-      are the seven whose makers publish no minimum load at all — the console warns you instead of
-      inventing a rating, and “no published minimum” is not the same as “can drive a Kappa 9.”</p>
+      against 94 of the 101 amps in the catalogue: it dips to about 0.8&nbsp;Ω. The other seven are the
+      ones whose makers publish no minimum load at all — and an unverifiable load under 4&nbsp;Ω is capped
+      at <strong>BAD</strong>, never stamped GOOD, because “no published minimum” is not the same as
+      “can drive a Kappa 9.” (It used to stamp five of them GOOD. Caught in the Dec&nbsp;11 audit.)</p>
       <div class="verdict-line">→ FAIL IT AND NOTHING ELSE MATTERS</div></div>
     <div class="gate-card"><span class="big" aria-hidden="true">2</span>
       <h3>The power window</h3>
@@ -556,14 +560,22 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       <div class="verdict-line">→ “IT GETS LOUD” AND “IT GETS LOUD CLEAN” ARE DIFFERENT SENTENCES</div></div>
     <div class="gate-card"><span class="big" aria-hidden="true">4</span>
       <h3>Special cases &amp; the famous ones</h3>
-      <p>Bose 901s are judged on their own rules — the EQ is mandatory, the +18&nbsp;dB shelf is a ≈63× bass
-      power tax, 60&nbsp;W/ch is the floor. The Quad electrostatics are voltage-rated, judged on peak swing
-      against their 33&nbsp;V / 55&nbsp;V ceilings, not watts: a big solid-state amp can be JUST PLAIN WRONG
-      for an ESL-57 precisely <em>because</em> it's powerful. And documented pairings from the owner's files
-      supersede the generic gates — the Denon DRA-685 runs both the 901 and the DX-9 well; the Adcom GFA-5500
-      is verified good on both and runs hot doing it; the GFA-7400 left a 901 owner saying the speakers
-      “still required more power”; the Marantz 2230 and 2270 are documented BAD on 901s, the 2270 fine at
-      moderate volume and strained when pushed. They're all one click away in the console.</p>
+      <p>Bose 901s are judged on their own rules, series by series — the series-matched EQ is mandatory
+      everywhere; the service-manual spec point (18&nbsp;dB maximum gain @ 35&nbsp;Hz — a factory maximum, not a corner frequency, and no surviving EQ here measured), its 63.1× bass power tax at that frequency and the 60&nbsp;W/ch floor belong to the
+      Series I/II speaker (one shared set of Bose specifications) and are not pasted onto the ported
+      Series VI, which gets its own 10–450&nbsp;W window and a 60&nbsp;W floor labelled as extrapolation,
+      not as a Bose figure. Series VI drivers don't even fit a Series I
+      cabinet, so the engine doesn't pretend the numbers swap either. The Quad electrostatics are
+      voltage-rated, judged on peak swing against 33&nbsp;V peak (ESL-57) and 40&nbsp;V peak maximum
+      input (ESL-63, with 55&nbsp;V as the absolute maximum, not the gate), not watts: a big solid-state
+      amp can be JUST PLAIN WRONG for an ESL-57 precisely <em>because</em> it's powerful. And documented
+      pairings from the owner's files supersede the generic gates <em>for the pair count actually
+      documented</em> — the Denon DRA-685 runs one pair of 901s and one pair of DX-9s well, which says
+      nothing good about two DX-9 pairs in parallel at 2&nbsp;Ω; the Adcom GFA-5500 is verified good on
+      both, is the one owner-documented two-pair DX-9 exception, and runs hot doing it; the GFA-7400 left
+      a 901 owner saying the speakers “still required more power”; the Marantz 2230 and 2270 are
+      documented BAD on Series I/II 901s, the 2270 fine at moderate volume and strained when pushed.
+      They're all one click away in the console.</p>
       <div class="verdict-line">→ REALITY OUTRANKS THE SPREADSHEET</div></div>
   </div>
 </section>
@@ -576,9 +588,13 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     <div class="ticket">
       <div class="meta">Printed, not automated</div>
       <h3>Three rules stay callouts</h3>
-      <p>The catalogue has no field for an amp's EQ-loop connections, its grounding topology, or its tube
-      output taps — so the 901's EQ-host requirement, the Polk SDA common-ground requirement, and the tube
-      tap rule appear as warnings on the affected pairings instead of fake precision in the verdict.</p>
+      <p>The catalogue has no field for an amp's EQ-loop connections or its grounding topology — so the
+      901's EQ-host requirement and the Polk SDA common-ground requirement appear as warnings on the
+      affected pairings instead of fake precision in the verdict. Output taps are the exception: the ten
+      tube and autoformer amps whose catalogue entries name their taps get a callout saying which tap the
+      verdict assumes, and when the load is below the lowest tap fitted. (This page used to claim that
+      warning existed before it did. It does now.) Bridged mono is not modelled at all — every stamp here
+      is a stereo stamp, and amps with a bridged mode say so on the pairing.</p>
       <p>Two speakers in the catalogue have no verified nominal impedance at all. Pick one and AmpMatch
       refuses a verdict outright. No verdict is better than a guessed one.</p>
     </div>
@@ -1268,7 +1284,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   "maker": "Carver",
   "min_load_ohms": 4,
   "model": "TFM-45",
-  "notes": "Manual recommends loads 4-16 ohms; sustained loads much below 4 ohms trip protection/blow fuse. 2-ohm figure (560 W) is dynamic only. Bridged 1000 W into 8 ohms.",
+  "notes": "Manual recommends loads 4-16 ohms. 2-ohm figure (560 W) is dynamic only. Bridged 1000 W into 8 ohms. Service-manual trace (owner's bench files, Dec 2026): NO speaker relay, NO DC disconnect and NO rail fuses - protection mutes the input and pulls the rails down, so a hard-shorted output device can put rail voltage (up to about 118 V) straight on the speaker terminals. The only fuse is the AC line fuse.",
   "source": "Carver TFM-42/45 owner's manual specs quoted in Polk Forum; Carver 1991 catalog table",
   "type": "power",
   "verified": true,
@@ -1458,9 +1474,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
  },
  {
   "maker": "Crown",
-  "min_load_ohms": 2,
+  "min_load_ohms": 4,
   "model": "Power-Tech 3 (PT-3)",
-  "notes": "Stereo mode (both channels driven, 1kHz minimums): 540 W into 8 ohms, 760 W into 4 ohms. Rated loads: 4-8 ohms stereo, 8-16 ohms bridge-mono, 2-4 ohms parallel-mono (1530 W into 2 ohms parallel-mono). ODEP protection.",
+  "notes": "Stereo mode (both channels driven, 1kHz minimums): 540 W into 8 ohms, 760 W into 4 ohms. Rated loads: 4-8 ohms stereo, 8-16 ohms bridge-mono, 2-4 ohms parallel-mono (1530 W into 2 ohms parallel-mono). ODEP protection. AmpMatch models stereo operation, so the minimum load here is the 4-ohm stereo rating - the 2-ohm figure is parallel-mono only (corrected Dec 11, 2026; the entry previously carried 2 ohms).",
   "source": "Crown Power-Tech Reference Manual (2000), Power-Tech 3 power specifications",
   "type": "power",
   "verified": true,
@@ -3363,8 +3379,27 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   function is901(sp) { return sp.maker === 'Bose' && /^901/.test(sp.model); }
   function isDX9(sp) { return sp.maker === 'Cerwin-Vega' && sp.model === 'DX-9'; }
   function isMXR130(a) { return a.maker === 'Carver' && a.model === 'MXR-130'; }
-  function isESL57(sp) { return (sp.special_requirements || '').indexOf('33V peak') >= 0; }
-  function isESL63(sp) { return (sp.special_requirements || '').indexOf('55V peak') >= 0; }
+  function isESL57(sp) { return sp.maker === 'Quad' && sp.model === 'ESL-57'; }
+  function isESL63(sp) { return sp.maker === 'Quad' && sp.model === 'ESL-63'; }
+  /* 901 series are different speakers. Series I and II share the same
+     published specifications in Bose's service manual (sealed cabinet,
+     25-270 W window), so the Series I EQ tax and the 60 W owner-rules floor (attributed to
+     Hirsch in earlier notes, unsourced in the owner's files) are applied
+     to that pair and labelled as such. Series VI is a later, ported design
+     with its own 10-450 W window and its own EQ - its drivers do not even
+     fit a Series I cabinet - so none of the Series I numbers transfer. */
+  function is901Early(sp) { return sp.maker === 'Bose' && (sp.model === '901 Series I' || sp.model === '901 Series II'); }
+  function is901VI(sp) { return sp.maker === 'Bose' && sp.model === '901 Series VI'; }
+
+  /* Output taps, taken from each amp's catalogue notes/source (the data has
+     no taps field). Tube output transformers and McIntosh autoformers only;
+     an amp not listed here gets no tap claim either way. */
+  var TAPS = {
+    'McIntosh MC275': [4, 8, 16], 'Harman/Kardon Citation II': [4, 8, 16],
+    'Dynaco ST-70': [4, 8, 16], 'Fisher 500-C': [4, 8, 16], 'Fisher 800-C': [4, 8, 16],
+    'Scott 299': [4, 8, 16], 'Scott 340B': [4, 8, 16],
+    'McIntosh MC2105': [4, 8, 16], 'McIntosh MC2505': [4, 8, 16], 'McIntosh MC2205': [1, 2, 4, 8]
+  };
 
   /* Normalise a published sensitivity to 1 W / 1 m. Returns null when the
      figure cannot honestly be used (missing, or a non-standard basis). */
@@ -3373,8 +3408,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     var b = (sp.sensitivity_basis || '').toLowerCase();
     if (b.indexOf('1v/1m') === 0) return null; /* narrow-band 1 V measure */
     var db = sp.sensitivity_db;
-    if (b.indexOf('3 feet') >= 0 || b.indexOf('3 ft') >= 0) db += 20 * Math.log10(1 / 0.9144);
-    if (b.indexOf('4ft') >= 0 || b.indexOf('4 ft') >= 0) db += 20 * Math.log10(1 / 1.2192);
+    /* Distance bases: SPL falls 20*log10(r2/r1). A figure measured closer
+       than 1 m (3 ft) reads HIGH, so it is corrected DOWN; one measured
+       farther away (4 ft, 2 m) is corrected UP. (Both signs were reversed
+       here until Dec 11, 2026 - Magnepan MG-I, Altec Model 14/19.) */
+    if (b.indexOf('3 feet') >= 0 || b.indexOf('3 ft') >= 0) db -= 20 * Math.log10(1 / 0.9144);
+    if (b.indexOf('4ft') >= 0 || b.indexOf('4 ft') >= 0) db += 20 * Math.log10(1.2192);
     if (b.indexOf('at 2m') >= 0) db += 20 * Math.log10(2);
     if (b.indexOf('4.8w') >= 0) db -= 10 * Math.log10(4.8);
     if (b.indexOf('2.83v') === 0) db -= 10 * Math.log10(8 / sp.impedance_ohms);
@@ -3433,7 +3472,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       wrong = true;
       out.reasons.push('Effective load ' + gateLoad + ' Ω is below the maker\'s rated minimum of ' + amp.min_load_ohms + ' Ω. The amp was never built to drive this — protection trips, overheating, or worse.');
     }
-    if (amp.min_load_ohms == null) out.warnings.push('The maker publishes no minimum load for this amp; the load gate can only be checked against the speaker\'s nominal figure.');
+    if (amp.min_load_ohms == null) {
+      out.warnings.push('The maker publishes no minimum load for this amp, so the load gate cannot be checked at all - \'no published minimum\' is not a blessing.');
+      /* An unverifiable load below 4 ohms must never stamp GOOD. This is a
+         cap, not a proven failure: the catalogue simply cannot show the amp
+         was built for it. (Before Dec 11, 2026 this let a 0.8 ohm Kappa 9
+         read GOOD on five amps with no published minimum.) */
+      if (gateLoad < 4) { bad = true; out.reasons.push('Effective load ' + gateLoad + ' Ω with no published minimum load to check it against. Capped at BAD: not a proven failure, but nothing in the catalogue shows this amp was built to drive a load this low.'); }
+    }
 
     /* Step 4 voltage ceilings (electrostatics) */
     if (isESL57(sp)) {
@@ -3441,24 +3487,58 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       else if (out.vSwing > 33) { bad = true; out.reasons.push('Peak swing about ' + out.vSwing.toFixed(0) + ' V exceeds the ESL-57\'s 33 V peak ceiling.'); }
       else out.reasons.push('Peak swing about ' + out.vSwing.toFixed(0) + ' V peak stays under the ESL-57\'s 33 V ceiling — this speaker is voltage-rated, not watt-rated.');
     }
-    if (isESL63(sp) && out.vSwing > 55) { bad = true; out.reasons.push('Peak swing about ' + out.vSwing.toFixed(0) + ' V exceeds the ESL-63\'s 55 V peak absolute maximum — its protection will trip and short the amp output.'); }
+    /* ESL-63: both figures are sourced in the catalogue entry and they are
+       different limits - 40 V peak maximum signal input (Audio, June 1985;
+       exactly Quad's 100 W into 8 ohms), 55 V peak absolute maximum
+       (Hi-Fi News manufacturer specification). The gate is the 40 V input
+       maximum; 55 V is where it stops being a volume-knob question. The
+       engine previously gated on 55 V alone. */
+    if (isESL63(sp)) {
+      if (out.vSwing > 55) { bad = true; out.reasons.push('Peak swing about ' + out.vSwing.toFixed(0) + ' V exceeds even the ESL-63\'s 55 V peak absolute maximum (its rated maximum input is 40 V peak) — its protection will trip and short the amp output.'); }
+      else if (out.vSwing > 40) { bad = true; out.reasons.push('Peak swing about ' + out.vSwing.toFixed(0) + ' V exceeds the ESL-63\'s 40 V peak maximum signal input (55 V peak is the absolute maximum, not a target). Usable only with real discipline on the volume knob; the panel protection shorts the amp output when it trips.'); }
+      else if (Math.abs(out.vSwing - 40) < 1e-9) out.reasons.push('Peak swing ' + out.vSwing.toFixed(2) + ' V peak lands exactly AT the ESL-63\'s 40 V peak maximum input, not under it — zero margin on paper (100 W into 8 ohms is exactly 40.00 V peak), so the volume knob is still part of the protection. This speaker is voltage-rated, not watt-rated.');
+      else out.reasons.push('Peak swing about ' + out.vSwing.toFixed(0) + ' V peak stays under the ESL-63\'s 40 V peak maximum input — this speaker is voltage-rated, not watt-rated.');
+      out.warnings.push('ESL-63 protection short-circuits the amplifier output when it trips or when the speaker is unplugged from AC mains (catalogue entry) — the amp must be short-circuit protected and the speakers left powered. Passing the voltage gate also does not mean loud: no amp makes an ESL-63 do 105 dB peaks at 3 m inside its input limit.');
+    }
+    if (pairs === 2 && (isESL57(sp) || isESL63(sp))) out.warnings.push('Two electrostatic pairs in parallel halve an already capacitive load' + (isESL57(sp) ? ' — the ESL-57\'s roughly 1.8 Ω 20 kHz dip becomes roughly 0.9 Ω, which the nominal-impedance gate does not capture' : '') + '. The verdict does not model amplifier stability into that capacitance; verify it before wiring this up.');
 
     /* Step 2 — the speaker's own power window */
     if (sp.power_min_w != null && out.perPair < sp.power_min_w) { bad = true; out.reasons.push('Delivered ' + out.perPair + ' W per pair is below the speaker maker\'s published minimum of ' + sp.power_min_w + ' W.'); }
     if (sp.power_max_w != null && out.perPair > 2 * sp.power_max_w) out.warnings.push('Delivered power is more than double the speaker\'s ' + sp.power_max_w + ' W maximum rating — the verdict stands, but the volume knob becomes the fuse. Watch it.');
 
-    /* Bose 901 — the EQ is half the speaker */
+    /* Bose 901 — the EQ is half the speaker, and the series matters */
     if (is901(sp)) {
-      out.warnings.push('A 901 only works with its dedicated Active EQ in the chain — tape-monitor loop or between preamp and power amp. No loop, no EQ, no bass: that is a bad install before it is a bad amp.');
-      if (out.perPair < 60) { bad = true; out.reasons.push('The Series I EQ\'s +18 dB low shelf multiplies bass power demand roughly 63×. Hirsch\'s floor for these speakers is 60 W/ch if the volume ever goes up; ' + out.perPair + ' W per pair runs out of road and clips.'); }
+      out.warnings.push('A 901 only works with its dedicated, series-matched Active EQ in the chain — the ' + sp.model + ' equalizer, in a tape-monitor loop or between preamp and power amp. No loop, no EQ, no bass: that is a bad install before it is a bad amp. The series are not a shared parts bin either: Series VI drivers do not fit Series I cabinets (different mount, ported vs sealed cabinet), and an EQ from another series is not the correct curve.');
+      out.warnings.push('Bose published no sensitivity for this speaker, so the 105 dB headroom gate could not be run — the verdict rests on the load gate, Bose\'s own power window' + (is901Early(sp) ? ' and the Series I/II floor below' : '') + ', not on a computed peak level.');
+      if (is901Early(sp) && out.perPair < 60) { bad = true; out.reasons.push('The Series I/II EQ is specified at 18 dB maximum gain at 35 Hz in Bose\'s service manual — a spec point, not a measurement of any surviving EQ — which multiplies bass power demand roughly 63× there (Series I and II share Bose\'s published speaker specifications and 25–270 W window, so the floor is applied to both and said out loud). The 60 W/ch floor applied here is attributed to Hirsch in the owner\'s earlier notes but unsourced — no Hirsch source text is held in the owner\'s files — so it stands only as a conservative owner-rules floor against that EQ tax, not verified Hirsch advice or a Bose figure; ' + out.perPair + ' W per pair runs out of road and clips.'); }
+      if (is901VI(sp)) {
+        /* No Series I numbers are claimed for this speaker. But Bose's
+           10 W window floor plus no published sensitivity would stamp a
+           17 W amp GOOD on an EQ'd 901, and the owner's pairing rules apply
+           the EQ headroom tax to all 901s - so 60 W stays as an explicitly
+           extrapolated engine floor, not a Bose figure or a sourced Hirsch one. */
+        if (out.perPair < 60) { bad = true; out.reasons.push('Series VI, judged on its own Bose 10–450 W window — but that 10 W floor is a compatibility claim, not a headroom one, and Bose published no sensitivity to compute the EQ\'s bass tax from. AmpMatch keeps a conservative 60 W per pair floor here, extrapolated from the Series I/II evidence and labelled as extrapolation: it is not a Bose figure or a sourced Hirsch one, and the Series I +18 dB / 63× numbers were never measured on this ported speaker. ' + out.perPair + ' W per pair is under it.'); }
+        else out.warnings.push('Series VI is judged on its own numbers — Bose\'s 10–450 W window and its own EQ — not the Series I/II service-manual spec point (18 dB maximum gain @ 35 Hz), which was never measured on this speaker. The 60 W floor it clears here is an extrapolated engine floor, not a Bose figure; with no published sensitivity the EQ tax itself cannot be computed.');
+      }
     }
 
     /* Step 3 — headroom: 85 dB average + 20 dB crest = 105 dB peaks at 3 m */
     var adj = adjSens(sp);
-    if (adj != null && !is901(sp)) {
+    /* Electrostatics are judged on voltage, not watts (Gate 4). Running the
+       105 dB gate on an ESL-63 demanded roughly 715 W into a speaker whose
+       maximum input is 40 V peak - every amp failed, and the "fix" it
+       implied would trip the panel protection. */
+    if (adj != null && !is901(sp) && !isESL63(sp)) {
       out.neededW = Math.pow(10, (PEAK_DB - adj + DIST_LOSS) / 10);
       out.peakDb = adj + 10 * Math.log10(out.perPair) - DIST_LOSS;
-      if (out.peakDb < PEAK_DB) { bad = true; out.reasons.push('Peaks reach about ' + out.peakDb.toFixed(1) + ' dB at 3 m; clean 105 dB peaks need about ' + out.neededW.toFixed(0) + ' W per pair into this speaker. It will play — it will not play loud and clean.'); }
+      if ((sp.sensitivity_basis || '').toLowerCase() === 'unknown') out.warnings.push('The catalogue sensitivity for this speaker carries no published basis (1 W vs 2.83 V vs distance unknown), so it is run as printed and the headroom figure is provisional.');
+      if (out.peakDb < PEAK_DB) {
+        bad = true;
+        out.reasons.push('Peaks reach about ' + out.peakDb.toFixed(1) + ' dB at 3 m; clean 105 dB peaks would need about ' + out.neededW.toFixed(0) + ' W per pair into this speaker.' +
+          (sp.power_max_w != null && out.neededW > sp.power_max_w
+            ? ' That is past the speaker\'s own ' + sp.power_max_w + ' W maximum rating — 105 dB peaks at 3 m are simply not on this speaker\'s menu, and a bigger amp is not the answer. Failing this gate means "not a high-volume pairing", not "buy more watts".'
+            : ' It will play — it will not play loud and clean.'));
+      }
       else out.reasons.push('Headroom checks out: about ' + out.peakDb.toFixed(1) + ' dB peaks available at 3 m against a 105 dB target.');
     }
     if (adj == null && !is901(sp) && !isESL57(sp)) out.warnings.push('No usable published sensitivity for this speaker — the headroom gate could not be run, so the verdict rests on the load and window gates.');
@@ -3472,24 +3552,54 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       if (isDX9(sp) && out.perPair < 325) out.warnings.push('Context: across 25 documented DX-9 setups the median amp makes about 325 W/ch into 4 Ω.');
     }
 
+    /* Output taps (tube transformers / autoformers): the verdict assumes
+       the correct tap, so say which one that is. Nearest tap on a log scale
+       to the nominal load the amp actually sees. */
+    var taps = TAPS[amp.maker + ' ' + amp.model];
+    if (taps) {
+      var best = taps[0];
+      taps.forEach(function (t) { if (Math.abs(Math.log(t / out.loadNom)) < Math.abs(Math.log(best / out.loadNom))) best = t; });
+      out.warnings.push('This amp has output taps (' + taps.join(' / ') + ' Ω, per its catalogue entry) and the verdict assumes the right one: use the ' + best + ' Ω tap for the ' + out.loadNom + ' Ω nominal load here.' +
+        (out.loadNom < taps[0] ? ' That load is below the lowest tap fitted — there is no correct tap for it on this amp.' : ' A speaker on the wrong tap loses power and gains distortion; move the leads, do not just turn it up.'));
+    }
+    if (pairs === 2 && !series) out.warnings.push('Two pairs: check the back panel before trusting this. Many receivers and amps rate a lower minimum for one pair than for A+B together (the catalogue holds one minimum-load figure, not the A+B restriction), and this verdict can only check the combined load against that one figure.');
+    if (/bridg/i.test(amp.notes || '')) out.warnings.push('Stereo verdict. Bridged mono is not modelled here: bridging makes each channel see half the speaker\'s impedance, so the minimum load in bridged mode is typically double the stereo figure — read the manual\'s bridged rating, do not reuse this stamp.');
+    if (amp.maker === 'Carver' && amp.model === 'TFM-45') out.warnings.push('No speaker protection disconnect: a service-manual trace found no speaker relay, no DC disconnect and no rail fuses in the TFM-45 — its protection mutes the input and pulls the rails down, so a hard-shorted output device can put rail voltage (up to about 118 V) straight on the speaker terminals.' + (isESL63(sp) ? ' Pair that with an ESL-63, whose protection shorts the amp output when it trips, and neither side is protecting the other.' : ' Think hard before putting irreplaceable speakers on one that has not been bench-checked.'));
+
     out.verdict = wrong ? 'JUST PLAIN WRONG' : (bad ? 'BAD' : 'GOOD');
 
-    /* Documented pairings from the owner's files supersede the generic gates */
-    var doc = documented(amp, sp);
-    if (doc) { out.verdict = doc.v; out.reasons.unshift(doc.note); if (doc.warn) out.warnings.push(doc.warn); }
+    /* Documented pairings from the owner's files supersede the generic
+       gates - but only for the pair count and speaker series actually
+       documented, and never over a hard load failure unless the documented
+       case IS that load. (Before Dec 11, 2026 the overrides ignored pair
+       count entirely: two DX-9 pairs in parallel, a 2 ohm load, stamped
+       GOOD on a receiver rated to 4 ohms.) */
+    var doc = documented(amp, sp, pairs);
+    if (doc && !(wrong && !doc.loadException)) {
+      if (doc.loadException) out.reasons = out.reasons.filter(function (x) { return x.indexOf('Effective load ') !== 0; });
+      out.verdict = doc.v; out.reasons.unshift(doc.note); if (doc.warn) out.warnings.push(doc.warn);
+    }
     return out;
   }
 
-  function documented(amp, sp) {
+  function documented(amp, sp, pairs) {
     var a = amp.maker + ' ' + amp.model;
-    if (a === 'Denon DRA-685' && is901(sp)) return { v: 'GOOD', note: 'Documented pairing: this receiver is on Bose\'s own 901-compatible list with a proper EQ loop, and owners run it on 901s — verified in the owner\'s files.' };
-    if (a === 'Denon DRA-685' && isDX9(sp)) return { v: 'GOOD', note: 'Documented pairing: this receiver is a verified good match for the DX-9 in the owner\'s files.' };
-    if (a === 'Adcom GFA-7400' && is901(sp)) return { v: 'BAD', note: 'Documented pairing: a GFA-7400 owner reported the 901s "still required more power" at 100 W/ch — the EQ\'s bass tax eats this amp\'s headroom at volume.' };
-    if (a === 'Marantz 2230' && is901(sp)) return { v: 'BAD', note: 'Documented pairing: 30 W/ch into an EQ that demands 63× power at 35 Hz is a clipping machine at any real volume.' };
-    if (a === 'Marantz 2270' && is901(sp)) return { v: 'BAD', note: 'Documented pairing: fine at moderate volume, strained when pushed — owners report the 2270 running out of road on 901s at high volume.', warn: 'At moderate levels this pairing is reported to work; the BAD is a high-volume verdict.' };
-    if (a === 'Adcom GFA-5500' && isDX9(sp)) return { v: 'GOOD', note: 'Documented pairing: verified good on the DX-9, even running two pairs — in the owner\'s files.', warn: 'Documented caveat: this amp runs hot doing it. Give it air.' };
-    if (a === 'Adcom GFA-5500' && is901(sp)) return { v: 'GOOD', note: 'Documented pairing: verified good on the 901 in the owner\'s files.' };
-    if ((a === 'Quad 303' || a === 'Quad 405') && isESL57(sp)) return { v: 'GOOD', note: 'Documented pairing: the Quad amps were designed alongside this speaker — the classic correct answer.' };
+    /* A documented GOOD is evidence about ONE pair unless the file says
+       otherwise - doubling the pairs halves the load and the watts, which
+       is a different pairing. A documented "not enough power" BAD does
+       carry to two pairs, because each pair then gets no more than it did
+       in the documented case. 901 evidence in the owner's files is the
+       Series I/II speaker (shared Bose specifications); none of it is
+       transferred to the Series VI. */
+    if (pairs === 1 && a === 'Denon DRA-685' && is901Early(sp)) return { v: 'GOOD', note: 'Documented pairing, one pair: owners run this receiver on Series I/II 901s with the EQ hosted properly — verified in the owner\'s files. Two pairs is not the documented case and is judged by the gates.' };
+    if (pairs === 1 && a === 'Denon DRA-685' && isDX9(sp)) return { v: 'GOOD', note: 'Documented pairing, one pair: this receiver is a verified good match for one pair of DX-9s in the owner\'s files. Two pairs in parallel is a 2 Ω load on a 4 Ω-minimum receiver — not documented, and the load gate says so.' };
+    if (a === 'Adcom GFA-7400' && is901Early(sp)) return { v: 'BAD', note: 'Documented pairing: a GFA-7400 owner reported the 901s "still required more power" at 100 W/ch on one pair — the EQ\'s bass tax eats this amp\'s headroom at volume.' + (pairs === 2 ? ' Two pairs gives each pair less than the documented case, so the BAD carries.' : '') };
+    if (a === 'Marantz 2230' && is901Early(sp)) return { v: 'BAD', note: 'Documented pairing: 30 W/ch into a Series I/II EQ specified at 18 dB maximum gain at 35 Hz (Bose service manual spec point, roughly 63× the power there; no individual EQ here has been measured) is a clipping machine at any real volume.' + (pairs === 2 ? ' Two pairs splits that further.' : '') };
+    if (a === 'Marantz 2270' && is901Early(sp)) return { v: 'BAD', note: 'Documented pairing: fine at moderate volume, strained when pushed — owners report the 2270 running out of road on Series I/II 901s at high volume.' + (pairs === 2 ? ' Two pairs gives each pair half the channel, so it does not get better.' : ''), warn: 'At moderate levels this pairing is reported to work; the BAD is a high-volume verdict.' };
+    if (a === 'Adcom GFA-5500' && isDX9(sp) && pairs === 2) return { v: 'GOOD', loadException: true, note: 'Documented pairing, and the one deliberate load-gate exception in the engine: an owner in the files runs two pairs of DX-9s per channel on a GFA-5500 — a 2 Ω nominal load Adcom never rated this amp for (4 Ω published minimum, no 2 Ω rating). Owner-documented is not factory-blessed; the stamp follows the evidence, the risk stays yours.', warn: 'Documented caveat: this amp runs hot doing it and the owner uses a fan. Give it air, and do not read this as a general 2 Ω rating.' };
+    if (pairs === 1 && a === 'Adcom GFA-5500' && isDX9(sp)) return { v: 'GOOD', note: 'Documented pairing: verified good on the DX-9 in the owner\'s files.', warn: 'Documented caveat: this amp runs hot on DX-9s. Give it air.' };
+    if (pairs === 1 && a === 'Adcom GFA-5500' && is901Early(sp)) return { v: 'GOOD', note: 'Documented pairing, one pair: verified good on the Series I/II 901 in the owner\'s files.' };
+    if (pairs === 1 && (a === 'Quad 303' || a === 'Quad 405') && isESL57(sp)) return { v: 'GOOD', note: 'Documented pairing, one pair: the Quad amps were designed alongside this speaker — the classic correct answer.' + (a === 'Quad 405' ? ' The paper swing figure in the gates below still applies at full volume: a 405 can be turned up past the panel ceiling, so the knob is part of the protection.' : '') };
     return null;
   }
 
@@ -3499,9 +3609,15 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
      peaks ride a 20 dB crest factor. */
   function calc(st) {
     function spl(p) { return st.sens + 10 * Math.log10(p) - 20 * Math.log10(st.dist); }
-    var full = spl(st.power), peak = full + 20;
+    /* SPL at full rated power IS the peak capability. This used to report
+       full + 20 dB as "peak SPL", which quietly assumes a hundred times
+       the amp's rated power (129 dB on the default faders). The 20 dB
+       crest comes off the top instead: it is the average level whose peaks
+       still fit. Fixed Dec 11, 2026. */
+    var full = spl(st.power), peak = full;
     var pT = Math.pow(10, (st.target - st.sens + 20 * Math.log10(st.dist)) / 10);
     var res = { full: full, peak: peak, pTarget: pT, pPeaks: pT * 100,
+                avgClean: full - 20,
                 volts: Math.sqrt(st.power * st.ohms), amps: Math.sqrt(st.power / st.ohms) };
     if (st.power < pT) res.verdict = 'UNDERPOWERED';
     else if (st.power > 2 * st.handling) res.verdict = 'WATCH THE KNOB';
@@ -3633,8 +3749,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   }
   function renderBars(amp, sp, r) {
     var out = [];
-    var is57 = (sp.special_requirements || '').indexOf('33V peak') >= 0;
-    var is63 = (sp.special_requirements || '').indexOf('55V peak') >= 0;
+    var is57 = sp.maker === 'Quad' && sp.model === 'ESL-57';
+    var is63 = sp.maker === 'Quad' && sp.model === 'ESL-63';
 
     /* Gate 1 — load (display mirrors the engine: ESL-57 gated on nominal) */
     if (r.loadNom == null) {
@@ -3652,7 +3768,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
           : r.loadMin !== r.loadNom ? ' at the dip (' + num(r.loadNom) + ' Ω nominal)' : '') +
         (amp.min_load_ohms != null ? ' · MAKER MINIMUM ' + amp.min_load_ohms + ' Ω' : ' · NO PUBLISHED MINIMUM'),
         fail ? 'Below the line. Protection trips, overheating, or worse — this gate alone ends the fight.'
-             : amp.min_load_ohms == null ? 'No line to cross because the maker never drew one. That is a warning, not a blessing.'
+             : amp.min_load_ohms == null ? (gateLoad < 4 ? 'No published minimum and a load this low: capped at BAD. Unverifiable is not GOOD.' : 'No line to cross because the maker never drew one. That is a warning, not a blessing.')
              : 'At or above the maker’s minimum. The amp was built for this.'));
     }
 
@@ -3683,9 +3799,13 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     /* Gate 3 — headroom */
     if (r.peakDb == null) {
       var is901 = sp.maker === 'Bose' && /^901/.test(sp.model);
+      var early901 = sp.model === '901 Series I' || sp.model === '901 Series II';
       out.push(bar('Gate 3', 'Headroom @ 3 m', '<div class="fill none"></div>', ['80 dB', '125 dB'],
-        is901 ? 'JUDGED ON 901 RULES INSTEAD' : 'NOT RUN — no usable sensitivity',
-        is901 ? 'Bose never gave the 901 an honest sensitivity figure to run this gate on, so it gets its own: mandatory EQ, a ≈63× bass power tax, 60 W/ch floor.'
+        is901 ? 'JUDGED ON 901 RULES INSTEAD' : is63 ? 'JUDGED ON VOLTAGE INSTEAD' : 'NOT RUN — no usable sensitivity',
+        is901 ? (early901
+                  ? 'Bose never published a sensitivity for the Series I/II, so it gets its own gate: series-matched EQ, a ≈63× bass power tax, 60 W/ch floor.'
+                  : 'Bose never published a Series VI sensitivity either — and the Series I numbers do not transfer to a different, ported speaker. Judged on Bose\'s own 10–450 W window plus a 60 W floor labelled as extrapolation, with the uncomputable EQ tax said out loud.')
+              : is63 ? 'An ESL-63 cannot do 105 dB peaks at 3 m inside its 40 V peak input limit, so demanding the watts would be an instruction to trip its protection. Gate 4 is this speaker\'s fight.'
               : 'No usable published sensitivity, so the verdict rests on the load and window gates. Said out loud, not papered over.'));
     } else {
       var short = r.peakDb < 105;
@@ -3702,15 +3822,16 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     if (r.vSwing == null) {
       out.push(bar('Gate 4', 'Peak voltage swing', '<div class="fill none"></div>', ['0 V', '90 V'], 'NOT RUN', ''));
     } else {
-      var ceil = is57 ? 33 : is63 ? 55 : null;
+      var ceil = is57 ? 33 : is63 ? 40 : null; /* ESL-63: 40 V peak max input; 55 V is the absolute maximum */
       var bust = ceil != null && r.vSwing > ceil;
       var inner4 = '<div class="fill' + (bust ? (is57 && r.vSwing > 66 ? ' fail' : ' warn') : '') +
         '" style="width:' + pct(r.vSwing, 0, 90) + '%"></div>';
       if (ceil != null) inner4 += '<div class="mark" data-l="CEILING ' + ceil + 'V" style="left:' + pct(ceil, 0, 90) + '%"></div>';
       out.push(bar('Gate 4', 'Peak voltage swing', inner4, ['0 V', '90 V peak'],
-        '≈' + r.vSwing.toFixed(0) + ' V PEAK' + (ceil != null ? ' · PANEL CEILING ' + ceil + ' V' : ''),
+        '≈' + r.vSwing.toFixed(0) + ' V PEAK' + (ceil != null ? ' · PANEL CEILING ' + ceil + ' V' + (is63 ? ' (55 V ABSOLUTE MAX)' : '') : ''),
         ceil == null ? 'Box speakers are judged in watts. Electrostatics are judged right here — pick a Quad and watch this bar become the whole fight.'
           : bust ? 'Over the ceiling. For an electrostatic, a bigger amp is a worse amp.'
+          : Math.abs(r.vSwing - ceil) < 1e-9 ? 'Exactly AT the ceiling (' + r.vSwing.toFixed(2) + ' V peak), not under it — zero margin on paper. This speaker is voltage-rated, not watt-rated.'
                  : 'Under the ceiling. This speaker is voltage-rated, not watt-rated — and this amp respects it.'));
     }
     $('bars').innerHTML = out.join('');
@@ -3946,7 +4067,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     $('mTargetV').textContent = st.target + ' dB';
     var r = E.calc(st);
     $('cFull').textContent = r.full.toFixed(1) + ' dB';
-    $('cPeak').textContent = r.peak.toFixed(1) + ' dB';
+    $('cPeak').textContent = r.avgClean.toFixed(1) + ' dB';
     $('cPT').textContent = r.pTarget.toFixed(1) + ' W';
     $('cPP').textContent = r.pPeaks.toFixed(1) + ' W';
     $('cV').textContent = r.volts.toFixed(1) + ' V';

@@ -30,7 +30,7 @@ section.dark{background:var(--dark);color:var(--cream)}section.teal{background:#
 .head h2{font-size:clamp(27px,4vw,44px)}.tag{font-family:'JetBrains Mono';font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--orange);color:var(--ink);border:2px solid var(--ink);padding:4px 8px}
 .num{font-family:'Archivo Black';font-size:52px;color:transparent;-webkit-text-stroke:2px var(--red);line-height:.8}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0}
-.card{border:3px solid var(--ink);background:#fff;padding:15px;box-shadow:6px 6px 0 var(--ink)}
+.card{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:15px;box-shadow:6px 6px 0 var(--ink)}
 .card:nth-child(2){background:#ffe0d2}.card:nth-child(3){background:#d9efec}.card:nth-child(4){background:#ffe9a8}
 .lab{font-family:'JetBrains Mono';font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .val{font-family:'Archivo Black';font-size:27px;margin-top:5px;line-height:1}.val small{font-family:'JetBrains Mono';font-size:11.5px;line-height:1.4;display:block;margin-top:6px}
@@ -49,24 +49,24 @@ select,input[type=text]{width:100%;background:#fff;color:var(--ink);border:3px s
 #designNote{border-left:8px solid var(--red);padding:8px 12px;background:#fff}
 .readout{background:var(--ink);color:#8ff5bd;font-family:'JetBrains Mono';padding:16px;white-space:pre-wrap;border:3px solid var(--ink)}
 .tscroll{overflow-x:auto;border:3px solid var(--ink);margin:14px 0;box-shadow:6px 6px 0 var(--ink)}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+table{border-collapse:collapse;width:100%;background:#fff;color:var(--ink);font-size:14.5px}
 th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:2px solid var(--ink)}
 th{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--yellow)}
 tbody tr:nth-child(even){background:#f7ecd2}td.n{font-family:'JetBrains Mono';font-weight:700}
 tbody tr td:first-child{font-family:'Archivo Black';font-size:20px;color:var(--red)}
-.ticket{background:#fff;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--red);padding:20px}.ticket h3{font-size:28px;margin:6px 0}
+.ticket{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--red);padding:20px}.ticket h3{font-size:28px;margin:6px 0}
 .meta{font-family:'JetBrains Mono';font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .progress{height:24px;background:#fff;border:3px solid var(--ink);overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
 .progress i{display:block;height:100%;width:0%;background:repeating-linear-gradient(-45deg,var(--teal) 0 14px,#0a5f5d 14px 28px);transition:width .3s}
 .btn{background:var(--yellow);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;padding:6px 12px;cursor:pointer;font-family:'JetBrains Mono'}
 #stepList{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;counter-reset:s}
-.checkline{display:grid;grid-template-columns:44px 28px 1fr;gap:10px;align-items:start;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px;cursor:pointer}
+.checkline{display:grid;grid-template-columns:44px 28px 1fr;gap:10px;align-items:start;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:14px;cursor:pointer}
 .checkline:nth-child(4n+2){background:#dff0ec}.checkline:nth-child(4n+3){background:#ffe9a8}.checkline:nth-child(4n){background:#ffe0d2}
 .stepno{font-family:'Archivo Black';font-size:30px;color:transparent;-webkit-text-stroke:2px var(--ink);line-height:1}
 .checkline input{width:24px;height:24px;accent-color:var(--teal);margin-top:2px}
 .checkline.done{background:var(--ink);color:var(--cream)}.checkline.done span{text-decoration:line-through;opacity:.75}.checkline.done .stepno{-webkit-text-stroke-color:var(--yellow)}
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.part{border:3px solid var(--ink);background:#fff;padding:16px;box-shadow:6px 6px 0 var(--ink);position:relative}
+.part{border:3px solid var(--ink);background:#fff;color:var(--ink);padding:16px;box-shadow:6px 6px 0 var(--ink);position:relative}
 .part:nth-child(odd){transform:rotate(-.7deg)}.part:nth-child(even){transform:rotate(.7deg);background:#ffe9a8}
 .part b{font-family:'Archivo Black';text-transform:uppercase;display:block;line-height:1.05}.part span{font-family:'JetBrains Mono';font-size:12px}
 .part i{display:block;font-style:normal;font-family:'Archivo Black';font-size:30px;color:var(--red)}
@@ -193,8 +193,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <text x="36" y="918" class="xs">BL100 0.22 mH shunt → B5</text><text x="36" y="942" class="xs">Pin 8 white → B6 · INVERTED</text></g>
 </svg>
 <p class="mono small"><strong>Twist:</strong> Pins 3/4 at 0.5 TPI · Pins 5/6 and 7/8 at 1.5 TPI · Fuse type OPEN — see flags</p>
-<p class="small dim">Pin scheme is Rev O scheme A (1 amp+ black · 2 amp− brown · 3 woofer+ red · 4 woofer− · 5 mid− green · 6 mid+ yellow · 7 tweeter− blue · 8 tweeter+ white). It stays provisional until the Phase 0 DMM continuity map exists — a second source puts the woofer on Pins 4–5, and the meter, not this page, settles it.</p>
-<div class="legend"><div><b>⚠ Bank</b><p class="small">38.56 vs 68.56 µF — census owed, build to neither.</p></div><div><b>⚠ Fuse</b><p class="small">Rating/type call still open — see §06.</p></div><div><b>⚠ WS28</b><p class="small">Scheme A provisional; second source: woofer Pins 4–5.</p></div></div></section>
+<p class="small dim">Pin scheme is Rev O scheme A (1 amp+ black · 2 amp− brown · 3 woofer+ red · 4 woofer− · 5 mid− green · 6 mid+ yellow · 7 tweeter− blue · 8 tweeter+ white). It stays provisional until the Phase 0 DMM continuity map exists — four mutually incompatible schemes are on record (one puts the woofer on Pins 4–5, another on 7–8), and the meter, not this page, settles it. Nothing gets powered until the as-built map is measured.</p>
+<div class="legend"><div><b>⚠ Bank</b><p class="small">38.56 vs 68.56 µF — census owed, build to neither.</p></div><div><b>⚠ Fuse</b><p class="small">Rating/type call still open — see §06.</p></div><div><b>⚠ WS28</b><p class="small">Scheme A provisional; four incompatible schemes on record.</p></div></div></section>
 
 <section id="wires"><div class="head"><span class="num">05</span><h2>Wire By Wire</h2><span class="tag">20 runs · umbilical + hub landings</span></div>
 <p class="small dim">Tower umbilical + hub landings, per the schematic spec. On a phone every run is its own labelled card — no crushed columns, ever again.</p>
@@ -220,12 +220,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       <tr><td data-l="Run" class="n">17</td><td data-l="From">Turret Tweet-1</td><td data-l="To">Vishay 1.00 Ω 1% → Pin 7</td><td data-l="Notes">RER75F1R00R series resistor. Blue. Pins 7/8 twisted pair, 1.5 TPI.</td></tr>
       <tr><td data-l="Run" class="n">18</td><td data-l="From">Mundorf BL100 0.22 mH</td><td data-l="To">Turret Tweet-1 → Bus B5</td><td data-l="Notes">Tweeter shunt coil.</td></tr>
       <tr><td data-l="Run" class="n">19</td><td data-l="From">WS28 Pin 8</td><td data-l="To">Bus B6</td><td data-l="Notes">White, tweeter + return. Cabinet side: Pin 7 → fuse holder → HF7 −; Pin 8 → HF7 +. Tweeter lands inverted.</td></tr>
-      <tr><td data-l="Run" class="n">20</td><td data-l="From">Klixon MS26574-5</td><td data-l="To">Mid leg, cabinet side</td><td data-l="Notes">= Sensata 7274-2, 5 A thermal, must-trip 115–150%. It never sees the mid bank's ≈8.8 A circulating current — that loop is upstream of it.</td></tr>
+      <tr><td data-l="Run" class="n">20</td><td data-l="From">Klixon MS26574-5</td><td data-l="To">Mid leg, cabinet side</td><td data-l="Notes">= Sensata 7274-2, 5 A thermal, must-trip 115–150%. It never sees the mid bank feed/circulating current (≈8.81 A at 410 Hz in the older Re 5.75 Ω, 143 W simulation; not yet re-run at Re 4.8 Ω) — that loop is upstream of it.</td></tr>
     </tbody></table></div></section>
 
 <section id="fuse"><div class="caution"></div><div class="head"><span class="num">06</span><h2>The Fuse Question</h2><span class="tag">Open — owner's call</span></div>
 <div class="ticket"><div class="meta">Open item · do not build past this</div><h3>1.25 A — but which 1.25 A?</h3>
-<p>The documents say "ABC-1.25-R slow-blow." Eaton's ABC family is <strong>fast-acting</strong> — no ABC slow-blow exists. The true slow-blow ceramic equivalent is the MDA-1-1/4-R. That is the recommendation on record; the call is the owner's. A fifth variant exists in an unverified Revision 4.0: a 3 A fast-blow BK/ABC-3-R on the tweeter — it disagrees with Rev O on rating and type, and it is labelled unverified wherever it appears. For scale: the factory plate protection works out to about 12.5 W into the 8 Ω HF7.</p></div>
+<p>The documents say "ABC-1.25-R slow-blow." Eaton's ABC family is <strong>fast-acting</strong> — no ABC slow-blow exists. The true slow-blow ceramic equivalent is the MDA-1-1/4-R. That is the recommendation on record; the call is the owner's. A fifth variant exists in an unverified Revision 4.0: a 3 A fast-blow BK/ABC-3-R on the tweeter — it disagrees with Rev O on rating and type, and it is labelled unverified wherever it appears. For scale, recomputed (P = I²R): <strong>12.5 W is the Rev O 1.25 A fuse into 8 Ω</strong> (10.6 W into the HF7's ≈6.8 Ω DCR) — not a factory figure, and not a safe operating point, just the rating point. The factory plate is marked 2.5 A slow-blow; 2.5² × 8 = 50 W <em>if</em> that fuse sat in an 8 Ω tweeter leg, but the stock plate fuse's leg is not established in the bench files (the factory also had self-resetting tweeter protection), so the two numbers are not directly comparable.</p></div>
 <div class="caution"></div>
 
 <svg viewBox="0 0 760 330" role="img" aria-label="Annotated simulation sketch, documented points only">
@@ -236,15 +236,15 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <path d="M70 115 H250 C330 115 350 190 430 270" fill="none" stroke="#e43d2b" stroke-width="6"/>
 <path d="M170 275 C240 180 270 82 360 78 C450 82 480 130 560 270" fill="none" stroke="#ff7a1a" stroke-width="6"/>
 <path d="M400 275 C470 170 520 65 600 72 H720" fill="none" stroke="#0c7a78" stroke-width="6"/>
-<text x="78" y="98" fill="#e43d2b">WOOFER</text><text x="315" y="60">MID +2.5 dB @ ≈650 Hz</text>
-<text x="545" y="48">HF7 +2.0–4.2 dB</text>
-<text x="205" y="305">≈410 Hz</text><text x="455" y="305">≈2.5 kHz</text><text x="70" y="24">SIMULATION SKETCH — not measured</text>
+<text x="78" y="98" fill="#e43d2b">WOOFER</text><text x="285" y="60">MID +2.1 dB @ ≈705 Hz</text>
+<text x="530" y="48">HF7 +5.0 dB @ 3.64 kHz</text>
+<text x="195" y="305">361–413 / 460 Hz</text><text x="455" y="305">≈2.27 kHz</text><text x="70" y="24">SIMULATION SKETCH — not measured</text>
 </svg>
 <div class="grid">
-<div class="card"><div class="lab">Simulated corners</div><div class="val">≈410 Hz<small>/ ≈2.5 kHz · verified loaded ≈361–413 Hz / ≈427 Hz / ≈2.27–2.48 kHz</small></div></div>
-<div class="card"><div class="lab">Mid peak</div><div class="val">+2.5 dB<small>@ ≈650 Hz · minimum system load 2.63 Ω @ 627 Hz</small></div></div>
-<div class="card"><div class="lab">Tweeter peak</div><div class="val">+2.0–4.2 dB</div></div>
-<div class="card"><div class="lab">Slopes (verified)</div><div class="val">≈12 dB/oct<small>the documents' "3rd-order" labels do not survive simulation</small></div></div></div></section>
+<div class="card"><div class="lab">Simulated corners</div><div class="val">460 Hz<small>mid HP, corrected Re 4.8 Ω, 68.56 µF bank (700 Hz at 38.56 µF) · woofer loaded 361–413 Hz resistive (419–444 Hz in the voice-coil-inductance sensitivity runs) · HF7 ≈2.27 kHz at Re 6.8 Ω (2.48 kHz at the documents' Re). The older 427 Hz mid figure likewise used the documents' Re 5.75 Ω and is superseded by the corrected-Re run.</small></div></div>
+<div class="card"><div class="lab">Mid peak</div><div class="val">+2.13 dB<small>@ ≈705 Hz (Re 4.8 Ω) · minimum system load 2.63 Ω @ 627 Hz — that combined-load run used the then-recorded measured-Re set (3.4/5.75/4.2 Ω; the mid and tweeter values were later corrected to 4.8/6.8 Ω) and has not been re-run at corrected values</small></div></div>
+<div class="card"><div class="lab">Tweeter peak</div><div class="val">+5.0 dB<small>@ ≈3.64 kHz at Re 6.8 Ω (+6.16 dB into 8 Ω flat); resistive-load simulation — real voice-coil inductance would soften, not remove, the peak</small></div></div>
+<div class="card"><div class="lab">Slopes (simulated)</div><div class="val">≈12 dB/oct<small>the documents' "3rd-order" labels do not survive simulation</small></div></div></div></section>
 
 <section id="build" class="sun"><div class="head"><span class="num">07</span><h2>Assembly Sequence</h2><span class="tag">Rev O · saves on this device</span></div>
 <div class="progress"><i id="stepBar"></i></div>
@@ -255,14 +255,15 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <div class="tscroll"><table>
     <thead><tr><th>Check</th><th>Window</th></tr></thead>
     <tbody>
-      <tr><td data-l="Check">Woofer network DCR</td><td data-l="Window" class="n">3.1–3.8 Ω</td></tr>
-      <tr><td data-l="Check">Mid network DCR</td><td data-l="Window" class="n">3.5–6.5 Ω</td></tr>
-      <tr><td data-l="Check">Tweeter network DCR</td><td data-l="Window" class="n">6.8–6.9 Ω reads a genuine HF7</td></tr>
-      <tr><td data-l="Check">Mid bank capacitance (68.56 config)</td><td data-l="Window" class="n">65–72 µF</td></tr>
-      <tr><td data-l="Check">Protection-leg continuity</td><td data-l="Window" class="n">0.00 Ω</td></tr>
-      <tr><td data-l="Check">Isolation between networks</td><td data-l="Window" class="n">&gt; 20 MΩ (Rev O governs)</td></tr>
-      <tr><td data-l="Check">Pulse test @ 1.5 V</td><td data-l="Window" class="n">Woofer OUT · mid IN · tweeter IN</td></tr>
-      <tr><td data-l="Check">WS28 per-pin rating / true max draw</td><td data-l="Window" class="n">25 A per pin · system ≈15.0–15.1 A RMS</td></tr>
+      <tr><td data-l="Check">Woofer DRIVER DCR (driver alone, disconnected)</td><td data-l="Window" class="n">3.1–3.8 Ω</td></tr>
+      <tr><td data-l="Check">Mid DRIVER DCR (driver alone)</td><td data-l="Window" class="n">3.5–6.5 Ω window on record; corrected reference ≈4.8 Ω — the owner's pair still to be metered</td></tr>
+      <tr><td data-l="Check">Tweeter DRIVER DCR (driver alone)</td><td data-l="Window" class="n">6.8–6.9 Ω reads a genuine HF7 (documents' 3.8–6.8 Ω window rests on the wrong driver data)</td></tr>
+      <tr><td data-l="Check">Assembled mid / tweeter network, DC at the input</td><td data-l="Window" class="n">Open / charging reading — series cap banks block DC, so no driver-DCR number can appear here. A steady low resistance is a fault, not a pass.</td></tr>
+      <tr><td data-l="Check">Mid bank capacitance — census first</td><td data-l="Window" class="n">Census owed before any window applies: establish whether the Solen 30 µF is fitted. Only if the 68.56 µF configuration is confirmed does 65–72 µF apply; the 38.56 µF base must not be failed against that window.</td></tr>
+      <tr><td data-l="Check">Protection-leg continuity (through Klixon / fuse)</td><td data-l="Window" class="n">≈0 Ω after nulling the meter leads (Rev O prints 0.00 Ω)</td></tr>
+      <tr><td data-l="Check">Pin-to-shell / pin-to-chassis isolation, unplugged</td><td data-l="Window" class="n">&gt; 20 MΩ (Rev O governs; Bible &gt;100 MΩ unreconciled). NOT "between networks" — the networks share the R1 jumpers and bus returns by design, so that test can never read open.</td></tr>
+      <tr><td data-l="Check">Pulse test @ 1.5 V, per the Rev O procedure</td><td data-l="Window" class="n">Woofer OUT · mid IN · tweeter IN — through the series caps the mid/tweeter give a transient kick only, never a steady DC deflection</td></tr>
+      <tr><td data-l="Check">WS28 per-pin rating / simulated draw</td><td data-l="Window" class="n">25 A per pin · ≈15.0–15.1 A RMS total in the simulation at 760 W into the woofer's measured Re 3.4 Ω, 60–100 Hz</td></tr>
     </tbody></table></div>
 <p class="small">Designs 5 and 6 (LR4, lowered tweeter) are gated on an HF7 resonance measurement that has never been taken. Until it exists, they are studies, not build candidates.</p></section>
 
@@ -280,16 +281,16 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       note:'The factory used smaller coils than the textbook because they designed against real driver impedance, not the nominal number. The calculator shows textbook values at the same points — the gap is the lesson.' },
     { id:'revo', name:'2 · Rev O Tower — As Built (GOVERNS)', type:'bw2', fLow:410, fHigh:2500,
       doc:'Documented as built: woofer Jantzen C-Coil 2.2 mH + Bevenbi 100 µF shunt · mid bank (38.56 base / 68.56 with Solen 30 — census open) + Jantzen 1065 2.2 mH shunt + Mundorf CFC16 0.68 mH series · tweeter 10.5 µF bank + BL100 0.22 mH shunt + Vishay 1 Ω series.',
-      note:'Already built. Verified loaded corners ≈361–413 Hz / ≈427 Hz / ≈2.27–2.48 kHz; minimum system load 2.63 Ω @ 627 Hz. The textbook numbers below are at the towers\' neighbourhood frequencies for comparison only — they are NOT the tower values.' },
+      note:'Already built. Corrected-resistance simulation: woofer 361–413 Hz resistive (419–444 Hz with Le), mid HP 460 Hz at 68.56 µF (700 Hz at 38.56 µF), HF7 ≈2.27 kHz at Re 6.8 Ω (2.48 kHz at the documents\' Re) with a +5.0 dB peak @ 3.64 kHz; minimum system load 2.63 Ω @ 627 Hz is from the then-recorded measured-Re set (3.4/5.75/4.2 Ω), not yet re-run at corrected values. The textbook numbers below are at the towers\' neighbourhood frequencies for comparison only — they are NOT the tower values.' },
     { id:'bw2text', name:'3 · Textbook Butterworth-2', type:'bw2', fLow:250, fHigh:5000,
       doc:'Computed in the design study: woofer LP 3.60 mH + 112 µF · mid HP 56 µF / 7.2 mH, mid LP 0.36 mH / 2.8 µF · tweeter HP 2.8 µF / 0.36 mH.',
-      note:'The honest reference build — the live calculator below reproduces these numbers exactly at 250 / 5,000 Hz.' },
+      note:'The honest reference build — the live calculator below reproduces these numbers at 250 / 5,000 Hz (112.5 µF where the study rounds to 112).' },
     { id:'firstorder', name:'4 · First-Order Minimalist', type:'bw1', fLow:300, fHigh:4000,
       doc:'Documented: woofer LP 2.12 mH (one coil, nothing else) · mid 66 µF series HP + 0.32 mH series LP · tweeter HP 5.0 µF (one cap, nothing else).',
       note:'Fewest parts in the path. Shallow slopes mean the HF7 still sees serious energy an octave below its crossover — sane levels only.' },
     { id:'lr4', name:'5 · Linkwitz-Riley 4th Order', type:'lr4', fLow:350, fHigh:3000,
-      doc:'Documented per section: woofer LP 2.57 mH / 80 µF ×2 sections · tweeter HP 4.7 µF / 0.60 mH ×2 sections · mid bandpass LR4 at both ends.',
-      note:'Parts count and cost roughly double. Gated on an HF7 resonance measurement that has never been taken.' },
+      doc:'Study document prints Butterworth-2 sections ×2 (woofer 2.57 mH / 80 µF · tweeter 4.7 µF / 0.60 mH) — that cascade is only LR4 when the sections are buffered/active. Unbuffered passive sections load each other, so the calculator below instead gives the true 4-element passive LR4 ladder, synthesised for a resistive load.',
+      note:'Parts count and cost roughly double, and the mid needs a ladder at each end (sections computed independently — a real bandpass needs simulation against measured impedance). LR4 sums flat with the drivers in the SAME polarity, unlike 2nd-order. Gated on an HF7 resonance measurement that has never been taken.' },
     { id:'lowered', name:'6 · The Lowered Tweeter (BW2)', type:'bw2', fLow:400, fHigh:2800,
       doc:'Documented: woofer LP 2.25 mH / 70 µF · mid HP 35 µF / 4.5 mH, mid LP 0.64 mH / 5.0 µF · tweeter HP 5.0 µF / 0.64 mH.',
       note:'Community opinion is genuinely split and no published HF7 resonance data exists. Measure first, or don\'t build this one.' },
@@ -301,7 +302,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       note:'The Zobel cap waits on measuring the woofer\'s inductance — not yet taken. The Zobel belongs to this design only; the Rev O towers fit none. Presented in the study as the best learning build.' },
     { id:'hybrid', name:'9 · Hybrid — Passive Top, Active Bottom', type:'hybrid', fLow:300, fHigh:5000,
       doc:'Documented: passive top = Design 1\'s top end (BW2 at 5,000 Hz). The big woofer coil is removed entirely — an active crossover at ≈300 Hz does that work.',
-      note:'Needs one active crossover unit in the rack and disciplined gain staging. The calculator shows the passive mid/tweeter section only; the low split is active — there is no coil to compute.' },
+      note:'Needs one active crossover unit in the rack and disciplined gain staging. The calculator shows only the passive top — mid LP and tweeter HP at the high point. The low split is active on BOTH sides, so there is no passive woofer coil and no passive mid high-pass either.' },
     { id:'active', name:'10 · Full Active Tri-Amp', type:'active', fLow:300, fHigh:3500,
       doc:'Documented: no passive network. Three amp channels per side, active LR4 at ≈300 / ≈3,500 Hz. Only passive part: a ≈20 µF series safety capacitor on the tweeter.',
       note:'The safety cap is not optional — a DC fault or wrong preset must never put full-range energy into the HF7. Sequencing: tweeters last on, first off.' }
@@ -312,47 +313,101 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   function bw2(R, f) { return { L: SQ2 * R / (TAU * f) * 1000, C: 1 / (SQ2 * TAU * f * R) * 1e6 }; }
   function bw1(R, f) { return { L: R / (TAU * f) * 1000, C: 1 / (TAU * f * R) * 1e6 }; }
   function fL(v) { return v.toFixed(2) + ' mH'; }
-  function fC(v) { return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + ' µF'; }
+  function fC(v) { return (v >= 100 ? v.toFixed(1) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + ' µF'; }
+
+  /* True passive LR4 ladder (unbuffered), resistive load, normalised g-values
+     synthesised from (s^2+sqrt2 s+1)^2: LP series L1, shunt C2, series L3, shunt C4.
+     HP is the exact dual (series C = 1/gL, shunt L = 1/gC). */
+  var LR4G = [1.8856180832, 1.5909902577, 0.9428090416, 0.3535533906];
+  function lr4lp(R, f) { var w = TAU * f;
+    return { series: 'L1 ' + fL(LR4G[0] * R / w * 1000) + ' · L3 ' + fL(LR4G[2] * R / w * 1000),
+             shunt: 'C2 ' + fC(LR4G[1] / (R * w) * 1e6) + ' · C4 ' + fC(LR4G[3] / (R * w) * 1e6) }; }
+  function lr4hp(R, f) { var w = TAU * f;
+    return { series: 'C1 ' + fC(1 / (LR4G[0] * R * w) * 1e6) + ' · C3 ' + fC(1 / (LR4G[2] * R * w) * 1e6),
+             shunt: 'L2 ' + fL(R / (LR4G[1] * w) * 1000) + ' · L4 ' + fL(R / (LR4G[3] * w) * 1000) }; }
 
   function sections(d, fLow, fHigh) {
     if (d.type === 'active') return null;
+    if (d.type === 'lr4') {
+      var mk = function (name, v) { return { name: name, series: v.series, shunt: v.shunt, per: ' · 4-element ladder, in signal order' }; };
+      return [mk('Woofer LP LR4 · 4 Ω @ ' + fLow + ' Hz', lr4lp(4, fLow)),
+              mk('Mid HP LR4 · 8 Ω @ ' + fLow + ' Hz', lr4hp(8, fLow)),
+              mk('Mid LP LR4 · 8 Ω @ ' + fHigh + ' Hz', lr4lp(8, fHigh)),
+              mk('Tweeter HP LR4 · 8 Ω @ ' + fHigh + ' Hz', lr4hp(8, fHigh))];
+    }
     var pair = d.type === 'bw1' || d.type === 'series1' ? bw1 : bw2;
-    var per = d.type === 'lr4' ? ' ×2 sections' : '';
+    var per = '';
     var w = pair(4, fLow), mh = pair(8, fLow), ml = pair(8, fHigh), t = pair(8, fHigh);
     var first = d.type === 'bw1' || d.type === 'series1';
     var secs = [];
-    if (d.type !== 'hybrid') secs.push({ name: 'Woofer LP · 4 Ω @ ' + fLow + ' Hz', series: 'L ' + fL(w.L), shunt: first ? null : 'C ' + fC(w.C), per: per });
-    secs.push({ name: 'Mid HP · 8 Ω @ ' + fLow + ' Hz', series: 'C ' + fC(mh.C), shunt: first ? null : 'L ' + fL(mh.L), per: per });
+    if (d.type !== 'hybrid') {
+      secs.push({ name: 'Woofer LP · 4 Ω @ ' + fLow + ' Hz', series: 'L ' + fL(w.L), shunt: first ? null : 'C ' + fC(w.C), per: per });
+      secs.push({ name: 'Mid HP · 8 Ω @ ' + fLow + ' Hz', series: 'C ' + fC(mh.C), shunt: first ? null : 'L ' + fL(mh.L), per: per });
+    } /* hybrid: the low split is active on both sides — no passive mid HP */
     secs.push({ name: 'Mid LP · 8 Ω @ ' + fHigh + ' Hz', series: 'L ' + fL(ml.L), shunt: first ? null : 'C ' + fC(ml.C), per: per });
     secs.push({ name: 'Tweeter HP · 8 Ω @ ' + fHigh + ' Hz', series: 'C ' + fC(t.C), shunt: first ? null : 'L ' + fL(t.L), per: per });
     return secs;
   }
 
   function schematic(s) {
-    var shunt = s.shunt ? '<line x1="170" y1="34" x2="170" y2="66" stroke="#16120c" stroke-width="1.6"/><rect x="146" y="66" width="48" height="20" fill="#ffc928" stroke="#16120c"/><text x="170" y="80" text-anchor="middle" font-size="10.5">' + s.shunt + '</text><line x1="170" y1="86" x2="170" y2="100" stroke="#16120c" stroke-width="1.6"/><line x1="156" y1="100" x2="184" y2="100" stroke="#16120c" stroke-width="1.6"/><line x1="161" y1="105" x2="179" y2="105" stroke="#16120c" stroke-width="1.6"/><line x1="166" y1="110" x2="174" y2="110" stroke="#16120c" stroke-width="1.6"/>' : '';
-    return '<svg viewBox="0 0 300 118" width="100%" style="max-width:300px;background:#fff8e8;border:1px solid #16120c;border-radius:6px" role="img" aria-label="' + s.name + ' schematic">' +
-      '<style>text{font-family:monospace;fill:#16120c}.bt{fill:#16120c}</style>' +
-      '<text x="10" y="16" font-size="11" class="bt">' + s.name + s.per + '</text>' +
-      '<circle cx="18" cy="34" r="3.5" fill="#e43d2b"/><line x1="22" y1="34" x2="86" y2="34" stroke="#16120c" stroke-width="1.6"/>' +
-      '<rect x="86" y="24" width="66" height="20" fill="#ffc928" stroke="#16120c"/><text x="119" y="38" text-anchor="middle" font-size="10.5">' + s.series + '</text>' +
-      '<line x1="152" y1="34" x2="282" y2="34" stroke="#16120c" stroke-width="1.6"/><circle cx="282" cy="34" r="3.5" fill="#0c7a78"/>' + shunt + '</svg>';
+    if (s.series.indexOf('·') > -1) { /* 4-element ladder: draw all four, in signal order */
+      var se = s.series.split(' · '), sh = s.shunt.split(' · ');
+      var box = function (x, y, t, fill) { return '<rect x="' + x + '" y="' + y + '" width="104" height="22" fill="' + fill + '" stroke="#16120c"/><text x="' + (x + 52) + '" y="' + (y + 15) + '" text-anchor="middle" font-size="10.5">' + t + '</text>'; };
+      return '<svg viewBox="0 0 340 132" width="100%" style="max-width:340px;background:#fff8e8;border:1px solid #16120c;border-radius:6px" role="img" aria-label="' + s.name + ' ladder">' +
+        '<style>text{font-family:monospace;fill:#16120c}</style><text x="8" y="15" font-size="10.5">' + s.name + '</text>' +
+        '<circle cx="12" cy="36" r="3.5" fill="#e43d2b"/><line x1="16" y1="36" x2="328" y2="36" stroke="#16120c" stroke-width="1.6"/><circle cx="328" cy="36" r="3.5" fill="#0c7a78"/>' +
+        box(24, 25, se[0], '#ffc928') + box(196, 25, se[1], '#ffc928') +
+        '<line x1="162" y1="36" x2="162" y2="72" stroke="#16120c" stroke-width="1.6"/><line x1="316" y1="36" x2="316" y2="72" stroke="#16120c" stroke-width="1.6"/>' +
+        box(110, 72, sh[0], '#dff0ec') + box(228, 72, sh[1], '#dff0ec') +
+        '<text x="8" y="122" font-size="10">shunts to return · load at right</text></svg>';
+    }
+    var shunt = s.shunt ? '<line x1="225" y1="36" x2="225" y2="68" stroke="#16120c" stroke-width="1.6"/><rect x="170" y="68" width="110" height="22" fill="#ffc928" stroke="#16120c"/><text x="225" y="83" text-anchor="middle" font-size="11">' + s.shunt + '</text><line x1="225" y1="90" x2="225" y2="102" stroke="#16120c" stroke-width="1.6"/><line x1="210" y1="102" x2="240" y2="102" stroke="#16120c" stroke-width="1.6"/><line x1="216" y1="107" x2="234" y2="107" stroke="#16120c" stroke-width="1.6"/><line x1="221" y1="112" x2="229" y2="112" stroke="#16120c" stroke-width="1.6"/>' : '';
+    return '<svg viewBox="0 0 340 120" width="100%" style="max-width:340px;background:#fff8e8;border:1px solid #16120c;border-radius:6px" role="img" aria-label="' + s.name + ' schematic">' +
+      '<style>text{font-family:monospace;fill:#16120c}</style>' +
+      '<text x="8" y="15" font-size="10.5">' + s.name + s.per + '</text>' +
+      '<circle cx="12" cy="36" r="3.5" fill="#e43d2b"/><line x1="16" y1="36" x2="328" y2="36" stroke="#16120c" stroke-width="1.6"/>' +
+      '<rect x="40" y="25" width="120" height="22" fill="#ffc928" stroke="#16120c"/><text x="100" y="40" text-anchor="middle" font-size="11">' + s.series + '</text>' +
+      '<circle cx="328" cy="36" r="3.5" fill="#0c7a78"/>' + shunt + '</svg>';
+  }
+
+  /* Polarity is scoped to the alignment this calculator actually computed.
+     Butterworth-2 is not Linkwitz-Riley-2: BW2 sections are -3.01 dB at fc
+     and 180 degrees apart, so same polarity notches and inverted polarity
+     sums +3.01 dB at fc - not flat either way. LR2 sections are -6.02 dB
+     at fc and do sum flat inverted. In a 3-way each hand-off is judged
+     against its neighbour, so the tweeter is relative to the mid, not
+     simply 'relative to the woofer'. */
+  function polarityNote(d) {
+    if (d.type === 'lr4') return 'Polarity for this design: ideal LR4 sections (each \u22126.02 dB at the crossover, 360\u00b0 apart) sum flat with the drivers in the SAME polarity at each hand-off. Real driver phase and acoustic centres still have to be measured.';
+    if (d.type === 'bw1') return 'Polarity for this design: ideal complementary first-order sections sum flat in the SAME polarity \u2014 no inversion. Real driver phase and acoustic centres still have to be measured.';
+    if (d.type === 'series1') return 'Polarity: no claim is made from these parallel-topology equivalents \u2014 the series topology and real driver phase need their own analysis.';
+    if (d.type === 'hybrid') return 'Polarity for this design: the passive top is Butterworth-2, not LR2. At the high hand-off the tweeter is inverted relative to the MID to avoid the ideal same-polarity notch, but two \u22123.01 dB BW2 sections then sum +3.01 dB at the crossover, so BW2 is not flat in either polarity (inverted LR2, with \u22126.02 dB sections, is). The low split depends on the active alignment chosen, which this calculator does not specify.';
+    var note = 'Polarity for this design: these are Butterworth-2 sections, not LR2. Judged hand-off by hand-off, the mid is inverted relative to the woofer at the low crossover and the tweeter is inverted relative to the MID at the high crossover \u2014 not simply both relative to the woofer. That avoids the ideal same-polarity notch, but two \u22123.01 dB BW2 sections then sum +3.01 dB at each crossover, so BW2 is not flat in either polarity (inverted LR2, with \u22126.02 dB sections, is). Real driver phase, bandpass interaction and acoustic centres can move the result.';
+    if (d.id === 'revo') note += ' This textbook comparison does NOT override the documented Rev O as-built polarity and pulse test on this page (woofer OUT \u00b7 mid IN \u00b7 tweeter IN) \u2014 the as-built towers govern that build.';
+    return note;
   }
 
   function render() {
     var d = DESIGNS[+picker.value];
-    var fLow = parseFloat(fLowEl.value) || d.fLow, fHigh = parseFloat(fHighEl.value) || d.fHigh;
+    var fLow = parseFloat(fLowEl.value), fHigh = parseFloat(fHighEl.value);
+    if (!(fLow > 0)) fLow = d.fLow; if (!(fHigh > 0)) fHigh = d.fHigh;
     document.getElementById('designDoc').textContent = d.doc;
     document.getElementById('designNote').textContent = d.note;
+    if (fHigh <= fLow) {
+      document.getElementById('netOut').innerHTML = '<div class="readout" role="alert">\u26a0 HIGH CROSSOVER MUST BE ABOVE THE LOW ONE — ' + fHigh + ' Hz is not above ' + fLow + ' Hz, so there is no midrange band to compute. No network is shown rather than a nonsense one.</div>';
+      document.getElementById('schemOut').innerHTML = ''; return;
+    }
     var secs = sections(d, fLow, fHigh);
     var out = document.getElementById('netOut'), sch = document.getElementById('schemOut');
     if (!secs) {
-      out.innerHTML = '<div class="readout">NO PASSIVE NETWORK — active LR4 ≈300 / ≈3,500 Hz, three amp channels per side.\nMandatory: ≈20 µF series safety cap on the tweeter.</div>';
+      out.innerHTML = '<div class="readout">NO PASSIVE NETWORK — active LR4 ≈300 / ≈3,500 Hz, three amp channels per side.\nMandatory: ≈20 µF series safety cap on the tweeter (≈1.0 kHz first-order corner into 8 Ω — account for its phase/level at the 3.5 kHz hand-off, it is not acoustically invisible).</div>';
       sch.innerHTML = ''; return;
     }
     var rows = secs.map(function (s) { return '<tr><td data-l="Section">' + s.name + s.per + '</td><td data-l="Series" class="n">' + s.series + '</td><td data-l="Shunt" class="n">' + (s.shunt || '—') + '</td></tr>'; }).join('');
     out.innerHTML = '<div class="tscroll"><table><thead><tr><th>Section</th><th>Series</th><th>Shunt</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       (d.type === 'series1' ? '<p class="small dim">Parallel-topology equivalents, for scale — see the design note.</p>' : '') +
-      (d.type === 'hybrid' ? '<p class="small dim">Low split is active at ≈300 Hz — no passive woofer section.</p>' : '');
+      '<p class="small dim">Textbook maths into flat nominal resistance; mid HP and LP are computed independently and interact in a real bandpass, especially if the points are moved close together. ' + polarityNote(d) + '</p>' +
+      (d.type === 'hybrid' ? '<p class="small dim">Low split is active (both sides) — no passive woofer section and no passive mid high-pass. Set the active unit low point separately; only the high point drives the values above.</p>' : '');
     sch.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:10px">' + secs.map(schematic).join('') + '</div>';
   }
   picker.addEventListener('change', function () { var d = DESIGNS[+picker.value]; fLowEl.value = d.fLow; fHighEl.value = d.fHigh; render(); });
@@ -374,8 +429,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     'Plate: mount the WS28; ring terminals under the stud screws with heat-shrink markers (as-built)',
     'Cabinet side: Klixon in the mid leg (Pin 5 → Klixon → mid −); fuse holder in the Pin 7 leg',
     'Polarity: mid and tweeter land inverted — check against the drawing twice before soldering',
-    'QA: DCR per network inside its window (woofer 3.1–3.8 Ω · mid 3.5–6.5 Ω · tweeter 6.8–6.9 Ω)',
-    'QA: isolation between networks > 20 MΩ; protection-leg continuity 0.00 Ω',
+    'QA: DRIVER DCR, drivers disconnected, inside window (woofer 3.1–3.8 Ω · mid 3.5–6.5 Ω, ref ≈4.8 · HF7 6.8–6.9 Ω) — assembled mid/tweeter networks block DC at their series caps',
+    'QA: pin-to-shell/chassis isolation > 20 MΩ unplugged (networks share hub jumpers by design); protection-leg continuity ≈0 Ω leads-nulled',
     'Pulse test at 1.5 V: woofer OUT, mid IN, tweeter IN — then, and only then, music'
   ];
   var KEY = 'pb-xover-steps-v1', list = document.getElementById('stepList');

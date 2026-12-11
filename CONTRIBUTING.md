@@ -4,17 +4,16 @@ Thank you for your interest in contributing to this project\! We welcome contrib
 
 ## **Table of Contents**
 
-* [Code of Conduct](#bookmark=id.illyvhy3nal7)  
-* [How Can I Contribute?](#bookmark=id.p61l8m8wv46o)  
-  * [Reporting Bugs](#bookmark=id.iijn3mn9iwuj)  
-  * [Suggesting Enhancements](#bookmark=id.n77xc78lk5d0)  
-  * [Pull Request Process](#bookmark=id.llkzmuid7vpe)  
-* [Commit Message Guidelines](#bookmark=id.g6i96tc00t3c)  
-* [Development & Technical Standards](#bookmark=id.v5cgnvuzaclt)
+* [Code of Conduct](#code-of-conduct)  
+* [How Can I Contribute?](#how-can-i-contribute)
+  * [Reporting Bugs](#reporting-bugs)
+  * [Suggesting Enhancements](#suggesting-enhancements)
+  * [Pull Request Process](#pull-request-process)
+* [Commit Message Conventions](#commit-message-conventions)
 
 ## **Code of Conduct**
 
-This project and everyone participating in it is governed by our [Code of Conduct](http://docs.google.com/CODE_OF_CONDUCT.md). By contributing, you are expected to uphold these standards. Please report unacceptable behavior to the project maintainer.
+This project and everyone participating in it is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). By contributing, you are expected to uphold these standards. Please report unacceptable behavior to the project maintainer.
 
 ## **How Can I Contribute?**
 

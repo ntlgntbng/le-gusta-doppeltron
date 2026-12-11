@@ -108,7 +108,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   <div class="kicker">Issue 06 · Telemetry Bench · No fake live data</div>
   <h1>Instruments</h1>
   <p class="lede">Working bench instruments, rebuilt for this site: a signal generator with scope and RTA, the
-  documented 901 EQ contour, a Linkwitz-Riley summation plot, a filter maths lab, a room-mode calculator, the
+  one sourced 901 EQ spec point, a Linkwitz-Riley summation plot, a filter maths lab, a room-mode calculator, the
   DMM pre-power audit from the repair notes, and the WS28 pinout explorer. The device cards at the bottom cover
   only the gear in the two current systems.</p>
   <div class="readout"><span class="k">BENCH CLOCK</span> <span id="clock">--:--:--</span> · <span class="info">CALCULATORS COMPUTE · STATICS LABELED</span></div>
@@ -117,7 +117,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   <div class="bay-head"><h2>Signal Generator · Oscilloscope · RTA</h2><span class="tag">WebAudio — one graph</span></div>
   <div class="ctl-grid">
     <div><label class="ctl" for="tFreq">Frequency <span class="fader-val" id="tFreqV">440 Hz</span></label>
-      <input type="range" id="tFreq" min="0" max="1000" value="430"></div>
+      <input type="range" id="tFreq" min="0" max="1000" value="447"></div>
     <div><label class="ctl" for="tGain">Level <span class="fader-val" id="tGainV">−12 dB</span></label>
       <input type="range" id="tGain" min="-40" max="0" value="-12"></div>
   </div>
@@ -127,6 +127,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     <button class="btn ghost" id="tStop">Halt</button>
     <span class="lamp" id="tLamp"><i></i>Idle</span>
   </div>
+  <p class="small dim"><strong>Level warning:</strong> 0 dB here is a full-scale sine. Into a power amp and real tweeters that is a driver-killing level at high frequency — start at −30 dB or lower, and never sweep full level into the HF7s.</p>
   <div class="split">
     <div><label class="ctl">Oscilloscope</label><canvas class="meter" id="scope" width="520" height="150"></canvas></div>
     <div><label class="ctl">RTA — 31 bands</label><canvas class="meter" id="rta" width="520" height="150"></canvas></div>
@@ -134,13 +135,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </section>
 
 <section class="bay">
-  <div class="bay-head"><h2>Curves</h2><span class="tag">Documented shapes — not measurements</span></div>
+  <div class="bay-head"><h2>Curves</h2><span class="tag">Sourced points + maths — not measurements</span></div>
   <div class="split">
     <div>
-      <label class="ctl">Bose 901 Series I EQ — documented contour</label>
+      <label class="ctl">Bose 901 Series I EQ — the one sourced spec point</label>
       <canvas class="meter" id="eqCurve" width="520" height="190"></canvas>
-      <p class="small dim">The published shape of the Series I curve: a +18 dB low shelf at 35 Hz and a rising
-      treble lift. Drawn from the documented figures — nobody has swept this restored unit, and this plot does not pretend otherwise.</p>
+      <p class="small dim">One point, because one point is what is sourced: the Bose 901 I &amp; II service manual specifies the Active Equalizer at <strong>maximum gain: 18 dB @ 35 Hz</strong> — a factory spec point, not a corner frequency and not proof of a flat shelf (the manual test procedure allows 18 dB Series I / 19 dB Series II, ±3 dB). 18 dB = <strong>63.1× the power</strong> at that frequency. Nobody has swept this restored unit, the contour controls change the response, and the manual's response charts are not transcribed here — so no curve, and no treble figure, is drawn. A formula-shaped contour used to sit here; it was removed Dec 11, 2026 because its shape was invented.</p>
     </div>
     <div>
       <label class="ctl">Linkwitz-Riley summation — woofer/mid hand-off</label>
@@ -150,8 +150,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
           <input type="range" id="lrFc" min="150" max="900" step="5" value="410"></div>
       </div>
       <div class="lamp-row"><button class="btn ghost" id="lrFlip">Flip mid polarity</button>
-      <span class="lamp amber" id="lrState"><i></i>Mid inverted — as the towers are wired</span></div>
-      <p class="small dim">LR4 sections summed as complex responses. Polarity is not a detail: flip it and watch the hole open at the crossover.</p>
+      <span class="lamp green" id="lrState"><i></i>Same polarity — correct for LR4</span></div>
+      <p class="small dim">LR4 sections summed as complex responses. <strong>LR4 (24 dB/oct) sums flat with both drivers in the same polarity</strong> — the two sections are 360° apart at the crossover. Invert one and a deep notch opens exactly at the hand-off. That is the opposite of the Rev O towers: their networks simulate at ≈12 dB/oct (2nd-order class; a simulation, not a bench measurement), which is why the towers' mid and tweeter land inverted. Do not copy tower polarity into an LR4 build, or vice versa.</p>
     </div>
   </div>
 </section>
@@ -200,26 +200,27 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   <div class="lamp-row"><span class="lamp amber"><i></i>Provisional until the Phase 0 DMM continuity map exists</span></div>
   <div class="pin-grid" id="pinGrid"></div>
   <div class="readout" id="pinOut">Select a pin.</div>
-  <p class="small dim">A second source puts the woofer on Pins 4–5 (scheme C). Scheme A is what Rev O and the Bible
+  <p class="small dim">Four mutually incompatible schemes are on record — one puts the woofer on Pins 4–5, another on 7–8, a fourth moves the protection onto the main feed. Scheme A is what Rev O and the Bible
   agree on; the meter settles it, and until then every pin assignment on this site carries this flag.</p>
 </section>
 
 <section class="bay">
   <div class="bay-head"><h2>Device Cards — Current Systems Only</h2><span class="tag">Settings per the master blueprint</span></div>
+  <p class="small dim">Source trail, said plainly: factory figures below are the manual figures recorded in the bench master blueprint (core-device manuals read in full Dec 5, 2026 — Fosi ZD3/ZP3, Phonic Plus V1.2, Crown Reference Manual ©2000 doc 125351-4, PreSonus official manual, Sony Operating Instructions, Aphex 104 data sheet Feb 1998); the manuals themselves are not on this site and were not re-read for this table. Switch and knob positions are blueprint or photo records, <strong>not a live panel readout</strong>, and anything the files leave open is flagged in its row instead of being stated flat.</p>
   <div class="tscroll"><table>
     <thead><tr><th>Device</th><th>Role</th><th>Key settings / facts</th></tr></thead>
     <tbody>
-      <tr><td data-l="Device">Sony DVP-CX860D</td><td data-l="Role">CD source</td><td data-l="Key settings / facts">301-disc changer · TOSLINK preferred · DTS-CD warning: use analogue outs for DTS discs</td></tr>
-      <tr><td data-l="Device">Mac mini</td><td data-l="Role">Digital source</td><td data-l="Key settings / facts">Output = ZD3 (not BlackHole) · system volume ≈70% fixed · no stacked software EQ</td></tr>
-      <tr><td data-l="Device">Angel's Horn HP-H002BT-BK</td><td data-l="Role">Turntable</td><td data-l="Key settings / facts">AT3600L stock at 3.5 g · AT-VM95E swap (2.0 g) still open · phono path open</td></tr>
-      <tr><td data-l="Device">Fosi ZD3</td><td data-l="Role">DAC</td><td data-l="Key settings / facts">Bypass ON, fixed 0 dB · USB / optical · no filter menu exists · XLR 5 Vrms + RCA 2.5 Vrms live</td></tr>
-      <tr><td data-l="Device">Fosi ZP3</td><td data-l="Role">Preamp</td><td data-l="Key settings / facts">RCA 1 = ZD3 · RCA 2 = turntable · Tone Bypass engaged · HPF dead in Bypass · master volume</td></tr>
+      <tr><td data-l="Device">Sony DVP-CX860D</td><td data-l="Role">CD source</td><td data-l="Key settings / facts">301-disc changer (300 carousel + Easy Play) · TOSLINK per the blueprint diagram — physical cable optical-vs-coaxial not re-verified · <strong>DTS CDs: the manual warns the analogue stereo jacks output loud noise and can damage ears/speakers — do not play DTS discs through the analogue outs without a DTS decoder</strong> (this row previously said the opposite; corrected Dec 11, 2026)</td></tr>
+      <tr><td data-l="Device">Mac mini</td><td data-l="Role">Digital source</td><td data-l="Key settings / facts">Blueprint doctrine, not a live check: output = ZD3 (not BlackHole) · system volume ≈70% fixed · no stacked software EQ · model/year unrecorded in the bench files</td></tr>
+      <tr><td data-l="Device">Angel's Horn HP-H002 (exact suffix unconfirmed)</td><td data-l="Role">Turntable</td><td data-l="Key settings / facts">Which cartridge is fitted is unconfirmed, so no tracking force is stated as set: AT3600L stock is 3.0–4.0 g (3.5 g standard, cartridge manual) vs AT-VM95E swap at 2.0 g — the figures must not be mixed · phono/RIAA path open · no turntable manual found in the bench database</td></tr>
+      <tr><td data-l="Device">Fosi ZD3</td><td data-l="Role">DAC</td><td data-l="Key settings / facts">Bypass ON, fixed 0 dB · USB / optical · no filter menu exists (Fosi support; the seven-filter claim in an older rig doc is wrong) · XLR 5 Vrms + RCA 2.5 Vrms, both live at once (ZD3 manual, Specifications, as recorded in the blueprint)</td></tr>
+      <tr><td data-l="Device">Fosi ZP3</td><td data-l="Role">Preamp</td><td data-l="Key settings / facts">ZD3 link UNRESOLVED — blueprint wires RCA 1, a bench note records XLR in use · RCA 2 = turntable · Tone Bypass engaged · HPF dead in Bypass (Fosi support — the ZP3 manual omits this) · master volume</td></tr>
       <tr><td data-l="Device">dbx 1066</td><td data-l="Role">Gate / comp</td><td data-l="Key settings / facts">Before the Aphex in this chain · current positions on the Chains page · Config A/B are reference configs, unpicked</td></tr>
-      <tr><td data-l="Device">Aphex 104</td><td data-l="Role">Exciter + Big Bottom</td><td data-l="Key settings / facts">Rear −10 dBV · Harmonics Normal · Big Bottom spans 20–120 Hz · current positions on the Chains page</td></tr>
-      <tr><td data-l="Device">Bose 901 Series I EQ</td><td data-l="Role">Active EQ</td><td data-l="Key settings / facts">Tape SOURCE · Below-40 NORMAL · treble NORMAL · +18 dB @ 35 Hz shelf · nothing between EQ and amp</td></tr>
-      <tr><td data-l="Device">Phonic MAX 1500</td><td data-l="Role">Power amp, 901 rig</td><td data-l="Key settings / facts">STEREO · 1.23 V sensitivity · 280 W @ 8 Ω / 450 W @ 4 Ω · Plus variant unconfirmed — rear label settles it</td></tr>
-      <tr><td data-l="Device">PreSonus AudioBox USB 96</td><td data-l="Role">Interface, Slam Stack</td><td data-l="Key settings / facts">Mixer fully to Playback · Main is master · phantom OFF · 44.1 kHz CD / 48 kHz else</td></tr>
-      <tr><td data-l="Device">Crown Power-Tech 3</td><td data-l="Role">Power amp, Slam Stack</td><td data-l="Key settings / facts">STEREO · 0.775 V sensitivity · 540 W @ 8 Ω / 760 W @ 4 Ω · ODEP + DC + thermal · no clean-signal cap</td></tr>
+      <tr><td data-l="Device">Aphex 104</td><td data-l="Role">Exciter + Big Bottom</td><td data-l="Key settings / facts">Rear −10 dBV is the blueprint starting setup · Harmonics Normal/High switch <strong>not readable in the bench photos — unresolved</strong>, straight-on close-up still owed · Big Bottom 20–120 Hz per the Aphex data sheet (a ManualsLib-derived 50–200 Hz figure in older notes is unresolved; the data sheet wins) · knob positions are approximate photo reads on the Chains page</td></tr>
+      <tr><td data-l="Device">Bose 901 Series I EQ</td><td data-l="Role">Active EQ</td><td data-l="Key settings / facts">Blueprint reference settings, not re-verified on the panel today: Tape SOURCE · Below-40 NORMAL · treble NORMAL · rotary centre dot · 18 dB max gain @ 35 Hz (Bose I/II service-manual spec point, 63.1× power; this EQ unmeasured) · nothing between EQ and amp</td></tr>
+      <tr><td data-l="Device">Phonic MAX 1500</td><td data-l="Role">Power amp, 901 rig</td><td data-l="Key settings / facts">STEREO · 1.23 V (+4 dBu) sensitivity · 280 W/ch @ 8 Ω / 450 W/ch @ 4 Ω (EIA 1 kHz, 0.1% THD) — <strong>all three are MAX 1500 Plus V1.2 manual figures; this unit is recorded only as "MAX 1500", so they are provisional for this chassis until the rear label settles Plus vs non-Plus</strong> · that manual also contradicts itself on the bridge minimum load (8 Ω p.2 vs 4 Ω p.5) — moot in stereo, never bridge on one page</td></tr>
+      <tr><td data-l="Device">PreSonus AudioBox USB 96</td><td data-l="Role">Interface, Slam Stack</td><td data-l="Key settings / facts">Mixer fully to Playback (manual tip for playback-only) · Main is master (−80 to +10 dB) · phantom OFF · 44.1 kHz CD / 48 kHz else is blueprint doctrine — pick one and leave it, not a device limit (44.1/48/88.2/96 available)</td></tr>
+      <tr><td data-l="Device">Crown Power-Tech 3</td><td data-l="Role">Power amp, Slam Stack</td><td data-l="Key settings / facts">STEREO · <strong>sensitivity switch position NOT verified</strong> — 0.775 V is the domestic factory setting (1.4 V international / 26 dB options on the internal switch), but the bench Bible records 1.4 V for this amp and nobody has read the switch on the unit; do not build gain staging on either figure · 540 W/ch @ 8 Ω / 760 W/ch @ 4 Ω (Crown manual §4, guaranteed 1 kHz minimums; 4–8 Ω stereo, the 2 Ω figure is parallel-mono only) · ODEP + drive/DC + transformer-thermal + IOC, no clip limiter · no clean-signal cap</td></tr>
     </tbody></table></div>
 </section>
 
@@ -311,8 +312,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   });
   document.getElementById('tPink').addEventListener('click', function () {
     ensure(); halt();
-    var len = 2 * ctx.sampleRate, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0), last = 0;
-    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+    var len = 2 * ctx.sampleRate, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0; /* Paul Kellet pink filter — a leaky integrator makes brown noise, not pink */
+    for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1;
+      b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759; b2 = 0.96900*b2 + w*0.1538520;
+      b3 = 0.86650*b3 + w*0.3104856; b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+      d[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.11; b6 = w*0.115926; }
     noise = ctx.createBufferSource(); noise.buffer = buf; noise.loop = true; noise.connect(gain); noise.start();
     lamp.className = 'lamp green'; lamp.innerHTML = '<i></i>Pink noise live';
   });
@@ -337,8 +342,10 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     analyser.getByteFrequencyData(fd);
     var bw = W / BANDS.length;
     BANDS.forEach(function (fc, i) {
-      var bin = Math.max(1, Math.round(fc / (ctx.sampleRate / 2) * fd.length));
-      var v = fd[bin] / 255, h = v * (H - 18);
+      var hz = ctx.sampleRate / 2 / fd.length;
+      var lo = Math.max(1, Math.floor(fc / Math.pow(2, 1/6) / hz)), hi = Math.min(fd.length - 1, Math.ceil(fc * Math.pow(2, 1/6) / hz));
+      var pk = 0; for (var b = lo; b <= hi; b++) if (fd[b] > pk) pk = fd[b]; /* peak across the whole 1/3-octave band, not one FFT bin */
+      var v = pk / 255, h = v * (H - 18);
       rta.fillStyle = v > 0.85 ? '#ff6a55' : v > 0.6 ? '#ffc928' : '#2ee6c8';
       rta.fillRect(i * bw + 1, H - h, bw - 2, h);
       if (i % 5 === 0) { rta.fillStyle = '#6f6c66'; rta.font = '9px monospace'; rta.fillText(fc >= 1000 ? (fc / 1000) + 'k' : fc, i * bw + 1, H - 4); }
@@ -346,28 +353,47 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   }
   requestAnimationFrame(drawMeters);
 
-  /* ---- documented 901 EQ contour ---- */
+  /* ---- 901 EQ: the one sourced spec point, no invented curve ----
+     Bose 901 I & II Service Manual, Specifications: Active Equalizer
+     "Maximum Gain: 18 dB @ 35 Hz". A factory maximum at a stated
+     frequency - not a corner frequency, not a flat shelf, and this
+     restored EQ has never been swept (manual test allows 18 dB Series I /
+     19 dB Series II, +/-3 dB). The previous version of this plot drew a
+     formula-shaped low shelf easing to 0 by ~250 Hz plus a treble lift;
+     that shape was invented, so it is gone (Dec 11, 2026). Axes are real:
+     log frequency 20 Hz-20 kHz, gain -6 to +24 dB. */
   (function () {
     var c = document.getElementById('eqCurve').getContext('2d'), W = 520, H = 190;
-    function db(f) { /* documented shape: +18 dB shelf at 35 Hz, easing to 0 by ~250 Hz; treble lift rising to ~+14 dB at 16 kHz */
-      var low = 18 / (1 + Math.pow(f / 90, 1.6));
-      var high = f < 1200 ? 0 : 14 * Math.min(1, Math.log10(f / 1200) / Math.log10(16000 / 1200));
-      return low + high;
-    }
+    var L = 38, R = W - 12, T = 14, B = H - 26;
+    function X(f) { return L + Math.log10(f / 20) / 3 * (R - L); }
+    function Y(db) { return B - (db + 6) / 30 * (B - T); }
     c.fillStyle = '#060708'; c.fillRect(0, 0, W, H);
+    c.font = '11px monospace';
     c.strokeStyle = '#1d2129'; c.beginPath();
-    [0.25, 0.5, 0.75].forEach(function (p) { c.moveTo(W * p, 0); c.lineTo(W * p, H); }); c.stroke();
-    c.strokeStyle = '#2b2f3a'; c.beginPath(); c.moveTo(0, H * 0.62); c.lineTo(W, H * 0.62); c.stroke();
-    c.strokeStyle = '#ffc928'; c.lineWidth = 2; c.beginPath();
-    for (var i = 0; i <= 100; i++) { var f = 20 * Math.pow(1000, i / 100), x = i / 100 * W, y = H * 0.62 - db(f) / 22 * H * 0.55;
-      i === 0 ? c.moveTo(x, y) : c.lineTo(x, y); }
-    c.stroke(); c.lineWidth = 1; c.fillStyle = '#a7a49b'; c.font = '11px monospace';
-    c.fillText('+18 dB @ 35 Hz (documented)', 12, 20); c.fillText('treble lift ≈ +14 dB (measured, published)', 250, 34);
-    c.fillText('20 Hz', 8, H - 8); c.fillText('20 kHz', W - 48, H - 8);
+    [100, 1000, 10000].forEach(function (f) { c.moveTo(X(f), T); c.lineTo(X(f), B); });
+    [6, 12, 24].forEach(function (d) { c.moveTo(L, Y(d)); c.lineTo(R, Y(d)); });
+    c.stroke();
+    c.strokeStyle = '#3a3f4d'; c.beginPath(); c.moveTo(L, Y(0)); c.lineTo(R, Y(0)); c.stroke();
+    c.fillStyle = '#a7a49b';
+    c.fillText('0 dB', 4, Y(0) + 4); c.fillText('+24', 8, Y(24) + 4);
+    c.fillText('20 Hz', L, H - 8); c.fillText('1 kHz', X(1000) - 14, H - 8); c.fillText('20 kHz', R - 42, H - 8);
+    /* dashed drop lines to the axes, then the point itself */
+    c.strokeStyle = '#ffc928'; c.setLineDash([5, 5]); c.beginPath();
+    c.moveTo(X(35), Y(18)); c.lineTo(X(35), B); c.moveTo(L, Y(18)); c.lineTo(X(35), Y(18)); c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = '#e43d2b'; c.beginPath(); c.arc(X(35), Y(18), 6, 0, 2 * Math.PI); c.fill();
+    c.strokeStyle = '#f2e8d5'; c.lineWidth = 2; c.stroke(); c.lineWidth = 1;
+    c.fillStyle = '#ffc928'; c.font = 'bold 13px monospace';
+    c.fillText('18 dB MAX @ 35 Hz', X(35) + 14, Y(18) - 6);
+    c.fillStyle = '#a7a49b'; c.font = '11px monospace';
+    c.fillText('Bose I/II service-manual spec point', X(35) + 14, Y(18) + 10);
+    c.fillText('63.1x power there - this EQ unmeasured', X(35) + 14, Y(18) + 25);
+    c.fillText('NO CURVE PLOTTED', X(1000) + 30, Y(18) - 6);
+    c.fillText('35 Hz', X(35) + 8, H - 8); /* right of the drop line: centred, it collided with the 20 Hz tick */
   })();
 
   /* ---- LR summation ---- */
-  var lrInverted = true;
+  var lrInverted = false; /* LR4: same polarity sums flat */
   function bw2hp(x) { var re = 1 - x * x, im = Math.SQRT2 * x, den = re * re + im * im;
     /* HP = (jx)^2 / ((jx)^2 + sqrt2 jx + 1) = -x^2 / (1-x^2 + j sqrt2 x) */
     return { re: -x * x * re / den, im: x * x * im / den }; }
@@ -390,14 +416,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       return 20 * Math.log10(Math.max(1e-4, Math.hypot(a.re + s * b.re, a.im + s * b.im))); }, '#2ee6c8', 2);
     c.fillStyle = '#a7a49b'; c.font = '11px monospace';
     c.fillText('LR4 sections + summed response @ ' + fc + ' Hz', 12, 18);
-    c.fillText(lrInverted ? 'mid inverted — flat through the hand-off' : 'mid NOT inverted — the hole is real', 12, H - 10);
+    c.fillText(lrInverted ? 'mid inverted — WRONG for LR4, the notch is real' : 'same polarity — flat through the hand-off', 12, H - 10);
   }
   document.getElementById('lrFc').addEventListener('input', drawLR);
   document.getElementById('lrFlip').addEventListener('click', function () {
     lrInverted = !lrInverted;
     var st = document.getElementById('lrState');
-    st.className = 'lamp ' + (lrInverted ? 'amber' : 'red');
-    st.innerHTML = '<i></i>' + (lrInverted ? 'Mid inverted — as the towers are wired' : 'Mid NOT inverted — listen for the hole');
+    st.className = 'lamp ' + (lrInverted ? 'red' : 'green');
+    st.innerHTML = '<i></i>' + (lrInverted ? 'Mid inverted — wrong for LR4, notch at the hand-off' : 'Same polarity — correct for LR4');
     drawLR();
   });
   drawLR();
@@ -424,11 +450,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     var c = document.getElementById('roomPlot').getContext('2d'), W = 1040, H = 170;
     c.fillStyle = '#060708'; c.fillRect(0, 0, W, H);
     var modes = [];
-    dims.forEach(function (d) { if (d[1] > 0) for (var n = 1; n <= 6; n++) { var f = 343 * n / (2 * d[1]); if (f < 300) modes.push({ f: f, dim: d[0], n: n }); } });
+    dims.forEach(function (d) { if (d[1] > 0) for (var n = 1; 343 * n / (2 * d[1]) < 300; n++) { var f = 343 * n / (2 * d[1]); if (f < 300) modes.push({ f: f, dim: d[0], n: n }); } });
     modes.sort(function (a, b) { return a.f - b.f; });
     var colors = { Length: '#35c4c0', Width: '#ffc928', Height: '#2ee6c8' };
-    modes.forEach(function (m) { var x = m.f / 300 * W; c.strokeStyle = colors[m.dim]; c.beginPath(); c.moveTo(x, 18); c.lineTo(x, H - 22); c.stroke();
-      c.fillStyle = colors[m.dim]; c.font = '10px monospace'; c.fillText(m.f.toFixed(0), x - 8, 12); });
+    var labelEnds = [-99, -99, -99];
+    modes.forEach(function (m) { var x = m.f / 300 * W; c.strokeStyle = colors[m.dim]; c.beginPath(); c.moveTo(x, 42); c.lineTo(x, H - 22); c.stroke();
+      c.fillStyle = colors[m.dim]; c.font = '10px monospace';
+      var row = labelEnds.findIndex(function (end) { return x - 10 > end; });
+      if (row > -1) { c.fillText(m.f.toFixed(0), Math.min(W - 24, Math.max(0, x - 8)), 12 + row * 12); labelEnds[row] = x + 16; } });
     c.fillStyle = '#a7a49b'; c.font = '11px monospace'; c.fillText('Axial modes to 300 Hz — length (blue) · width (amber) · height (green)', 10, H - 6);
     document.getElementById('roomList').textContent = modes.length ?
       'Lowest modes: ' + modes.slice(0, 8).map(function (m) { return m.f.toFixed(1) + ' Hz (' + m.dim.toLowerCase() + ' ×' + m.n + ')'; }).join(' · ') : 'Enter room dimensions.';
@@ -439,13 +468,13 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   /* ---- DMM audit ---- */
   var CHECKS = [
     'MXR-130 rails at the regulator: expect ≈ ±16 V (the stock unit read +16.0 / −15.9 V)',
-    'MXR-130 +5 V at C271 on PLF-511: expect 4.8–5.2 V',
-    'PLL-511 melted cluster: beep it against each neighbouring joint — any beep is a bridge to rebuild',
-    'NRS-511 pin pair: beep between the two pins under the shiny blob — a beep means wick it',
-    'DX-9 woofer network DCR: 3.1–3.8 Ω',
-    'DX-9 mid network DCR: 3.5–6.5 Ω',
-    'DX-9 tweeter network DCR: 6.8–6.9 Ω for a genuine HF7',
-    'Isolation between tower networks: > 20 MΩ'
+    'MXR-130 display supply at C271 on PLF-511: the schematic flags that node 4.8 V (the +5 V rail after R297 47 Ω) — a reading well under ≈4.8 V, or heavy ripple, points at C271 / the rail. This +5 V reading has NEVER been taken — it is still the governing open measurement',
+    'PLL-511 melted/carbonized cluster (board out, unpowered): beep the merged mass against each adjacent discrete joint AND compare the stock unit corner — legitimate connections beep too, so only a connection the stock unit does not have counts as a bridge. Order on record: beep vs the stock corner, then desolder/clean to bare board and remake each joint discrete (the carbon makes this a rework item regardless of the beep outcome), then measure the +5 V and ±16 V rails',
+    'NRS-511 merged blob (upgraded unit): beep the two pins AND compare the same spot on the stock unit — same fillet there means factory, absent there means a bridge to wick. A beep alone settles nothing',
+    'DX-9 woofer DRIVER DCR, disconnected: 3.1–3.8 Ω',
+    'DX-9 mid DRIVER DCR, disconnected: 3.5–6.5 Ω window, corrected reference ≈4.8 Ω. Assembled mid network reads open/charging at DC — its series cap bank blocks the meter',
+    'DX-9 HF7 DRIVER DCR, disconnected: 6.8–6.9 Ω for a genuine HF7. Assembled tweeter network likewise blocks DC at its series bank',
+    'WS28 pin-to-shell / pin-to-chassis isolation, unplugged: > 20 MΩ (Rev O). Never "between networks" — they share the hub jumpers and bus returns by design'
   ];
   var dmm = document.getElementById('dmmList');
   CHECKS.forEach(function (txt) {
