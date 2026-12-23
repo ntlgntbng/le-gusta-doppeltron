@@ -109,7 +109,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <span class="kicker">Bay 02 · Cerwin-Vega DX-9 · External Towers</span>
 <h1>Ten designs.<br><em>One governing</em><br>build.</h1>
 <p class="lede">The DX-9's drivers, ten documented crossover designs, and a live textbook calculator. The <strong>Rev O tower build governs the real speakers</strong>; everything else here is a design study, labelled as such. Rev 3 values are used nowhere on this page — that design is quarantined.</p>
-<div class="flags"><span class="flag red">✕ Rev 3 — quarantined, do not build</span><span class="flag">⚠ Tweeter fuse type — owner's call, still open</span><span class="flag">⚠ WS28 pinout provisional — DMM map owed</span><span class="flag">⚠ Cap-bank census owed</span></div>
+<div class="flags"><span class="flag red">✕ Rev 3 — quarantined, do not build</span><span class="flag">⚠ Tweeter fuse type — my call, still open</span><span class="flag">⚠ WS28 pinout provisional — DMM map owed</span><span class="flag">⚠ Cap-bank census owed</span></div>
 <p class="mono small"><strong>BUILD TO NEITHER</strong> mid-bank number until the census exists: <strong>38.56 µF base / 68.56 µF with the Solen 30 µF</strong> — the disagreement is printed, not averaged away.</p>
 </div><div class="towerbox"><div class="sticker">LE<br>GUSTA!</div>
 <svg viewBox="0 0 560 700" role="img" aria-label="Rev O external crossover tower: Tier 1 woofer, Tier 2 mid and tweeter, star hub and WS28 umbilical">
@@ -224,9 +224,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       <tr><td data-l="Run" class="n">20</td><td data-l="From">Klixon MS26574-5</td><td data-l="To">Mid leg, cabinet side</td><td data-l="Notes">= Sensata 7274-2, 5 A thermal, must-trip 115–150%. It never sees the mid bank feed/circulating current (≈8.81 A at 410 Hz in the older Re 5.75 Ω, 143 W simulation; not yet re-run at Re 4.8 Ω) — that loop is upstream of it.</td></tr>
     </tbody></table></div></section>
 
-<section id="fuse"><div class="caution"></div><div class="head"><span class="num">06</span><h2>The Fuse Question</h2><span class="tag">Open — owner's call</span></div>
+<section id="fuse"><div class="caution"></div><div class="head"><span class="num">06</span><h2>The Fuse Question</h2><span class="tag">Open — my call</span></div>
 <div class="ticket"><div class="meta">Open item · do not build past this</div><h3>1.25 A — but which 1.25 A?</h3>
-<p>The documents say "ABC-1.25-R slow-blow." Eaton's ABC family is <strong>fast-acting</strong> — no ABC slow-blow exists. The true slow-blow ceramic equivalent is the MDA-1-1/4-R. That is the recommendation on record; the call is the owner's. A fifth variant exists in an unverified Revision 4.0: a 3 A fast-blow BK/ABC-3-R on the tweeter — it disagrees with Rev O on rating and type, and it is labelled unverified wherever it appears. For scale, recomputed (P = I²R): <strong>12.5 W is the Rev O 1.25 A fuse into 8 Ω</strong> (10.6 W into the HF7's ≈6.8 Ω DCR) — not a factory figure, and not a safe operating point, just the rating point. The factory plate is marked 2.5 A slow-blow; 2.5² × 8 = 50 W <em>if</em> that fuse sat in an 8 Ω tweeter leg, but the stock plate fuse's leg is not established in the bench files (the factory also had self-resetting tweeter protection), so the two numbers are not directly comparable.</p></div>
+<p>The documents say "ABC-1.25-R slow-blow." Eaton's ABC family is <strong>fast-acting</strong> — no ABC slow-blow exists. The true slow-blow ceramic equivalent is the MDA-1-1/4-R. That is the recommendation on record; the call is mine. A fifth variant exists in an unverified Revision 4.0: a 3 A fast-blow BK/ABC-3-R on the tweeter — it disagrees with Rev O on rating and type, and it is labelled unverified wherever it appears. For scale, recomputed (P = I²R): <strong>12.5 W is the Rev O 1.25 A fuse into 8 Ω</strong> (10.6 W into the HF7's ≈6.8 Ω DCR) — not a factory figure, and not a safe operating point, just the rating point. The factory plate is marked 2.5 A slow-blow; 2.5² × 8 = 50 W <em>if</em> that fuse sat in an 8 Ω tweeter leg, but the stock plate fuse's leg is not established in the bench files (the factory also had self-resetting tweeter protection), so the two numbers are not directly comparable.</p></div>
 <div class="caution"></div>
 
 <svg viewBox="0 0 760 330" role="img" aria-label="Annotated simulation sketch, documented points only">
@@ -257,7 +257,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     <thead><tr><th>Check</th><th>Window</th></tr></thead>
     <tbody>
       <tr><td data-l="Check">Woofer DRIVER DCR (driver alone, disconnected)</td><td data-l="Window" class="n">3.1–3.8 Ω</td></tr>
-      <tr><td data-l="Check">Mid DRIVER DCR (driver alone)</td><td data-l="Window" class="n">3.5–6.5 Ω window on record; corrected reference ≈4.8 Ω — the owner's pair still to be metered</td></tr>
+      <tr><td data-l="Check">Mid DRIVER DCR (driver alone)</td><td data-l="Window" class="n">3.5–6.5 Ω window on record; corrected reference ≈4.8 Ω — my pair still to be metered</td></tr>
       <tr><td data-l="Check">Tweeter DRIVER DCR (driver alone)</td><td data-l="Window" class="n">6.8–6.9 Ω reads a genuine HF7 (documents' 3.8–6.8 Ω window rests on the wrong driver data)</td></tr>
       <tr><td data-l="Check">Assembled mid / tweeter network, DC at the input</td><td data-l="Window" class="n">Open / charging reading — series cap banks block DC, so no driver-DCR number can appear here. A steady low resistance is a fault, not a pass.</td></tr>
       <tr><td data-l="Check">Mid bank capacitance — census first</td><td data-l="Window" class="n">Census owed before any window applies: establish whether the Solen 30 µF is fitted. Only if the 68.56 µF configuration is confirmed does 65–72 µF apply; the 38.56 µF base must not be failed against that window.</td></tr>

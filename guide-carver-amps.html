@@ -95,8 +95,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a></nav></div></header><main class="wrap"><div class="page-head">
 <div class="kicker">Projects · Repair guide · Carver</div>
 <h1>Carver Amps Repair Guide</h1>
-<p class="lede">Three Carver units, one guide: the TFM-45 power amp and both MXR-130 receivers — stock K41002220 and upgraded A40703812 — with the full issue lists, ordered steps, and consolidated parts, exactly as the bench guide carries them.</p>
-<p class="small dim">Ported in full from the bench repair guide built for this unit — every step, every part named with its details inline. Where the source leaves a value illegible or in conflict, the guide says so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+<p class="lede">Three Carver units, one guide: the TFM-45 power amp and both MXR-130 receivers — stock K41002220 and upgraded A40703812 — with the full issue lists, ordered steps, and consolidated parts.</p>
+<p class="small dim">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
 </div>
 <div class="guide">
 <h2>Unit: Carver TFM-45 Power Amplifier</h2>
@@ -116,12 +116,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>A cold-test pass is NOT power-up clearance. Cap leakage (including the trimmer-side suspect), the driver chain, the ±11.4 V supply, and triac pumping are all untested by cold checks.</li>
 <li>Meter discipline, every probe, every time: dial on V⎓ (DC volts), red lead physically in the VΩ jack, black in COM. The spark incident is what the current jack or a resistance range does across a live output. Start on autoranging or a range above the rail voltage; step down only if the first reading is in millivolts.</li>
 </ol>
-<h3>Issues (8) — in source order</h3>
+<h3>Issues (8)</h3>
 <h4>Issue 1 — [t1] PSU control-loop capacitor beside RP1 — the “EVS” cap</h4>
 <ul>
 <li><strong>Board:</strong> Power Supply board 602-00574-01</li>
 <li><strong>Symptom:</strong> Both channels unstable at once; top rail can drift and the supply “pumps” — the documented failure mode for this exact position.</li>
-<li><strong>Evidence:</strong> RP1 (5 K trimmer) sets all secondary rail voltages inside the feedback loop (U1 → optocoupler → triac firing angle). A documented case for this supply: a leaky capacitor beside trimmer RP1 made the top rail drift despite measuring full capacitance — caught only by a leakage check. Your cap sits in that exact spot; its sleeve reads only “EVS −40+85 °C” in all 43 photos — value and voltage illegible, top flat. Electrolytic leakage is not photographable, so the photos cannot clear it. Suspect #1.</li>
+<li><strong>Evidence:</strong> RP1 (5 K trimmer) sets all secondary rail voltages inside the feedback loop (U1 → optocoupler → triac firing angle). A documented case for this supply: a leaky capacitor beside trimmer RP1 made the top rail drift despite measuring full capacitance — caught only by a leakage check. My cap sits in that exact spot; its sleeve reads only “EVS −40+85 °C” in all 43 photos — value and voltage illegible, top flat. Electrolytic leakage is not photographable, so the photos cannot clear it. Suspect #1.</li>
 <li><strong>Steps (5), in order:</strong></li>
 <li><strong>[t1-s1] SAFETY</strong> — Clear the safety gate above in full: discharge all six main caps individually (1 kΩ 25 W assembly), verify &lt;1 V on each, wait, re-verify for rebound.<ul>
 <li><em>Part IDs (see consolidated parts list below):</em> A1</li>
@@ -134,17 +134,17 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 <li><strong>[t1-s4] REPLACE</strong> — If leakage or value is off: replace with the same value/voltage read off the fitted part in step 2. Do not order from a guessed value — the sources do not state it.<ul>
-<li><em>Expect:</em> Part detail: PSU control-loop capacitor beside RP1 (the “EVS” cap), qty 1 — its value and voltage are NOT stated in the manual digest or any photo (the sleeve reads only “EVS −40+85 °C”), so the exact value/voltage to order is the one you read off the fitted part in step 2. Buy only on a failed leakage test.</li>
+<li><em>Expect:</em> Part detail: PSU control-loop capacitor beside RP1 (the “EVS” cap), qty 1 — its value and voltage are NOT stated in the manual digest or any photo (the sleeve reads only “EVS −40+85 °C”), so the exact value/voltage to order is the one I read off the fitted part in step 2. Buy only on a failed leakage test.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B1</li>
 </ul>
 </li>
-<li><strong>[t1-s5] CHECK</strong> — Record the fitted value, voltage, brand, and the leakage result in your bench notes. This closes the audit's open item on this part's identity.</li>
+<li><strong>[t1-s5] CHECK</strong> — Record the fitted value, voltage, brand, and the leakage result in my bench notes. This closes the audit's open item on this part's identity.</li>
 </ul>
 <h4>Issue 2 — [t2] Primary drive chain — regulator board + triac</h4>
 <ul>
 <li><strong>Board:</strong> Regulator board 602-00580-00 + chassis triac</li>
 <li><strong>Symptom:</strong> Loud mechanical hum — the character of a transformer driven asymmetrically by a misfiring triac.</li>
-<li><strong>Evidence:</strong> Manual Fault 9, item 5: “Triac misfiring causes excessive noise.” Fault 1 names this board's CNY17-2 optocoupler and Q2/Q3 steering transistors for supply misbehaviour, and the model's ECO history is a trail of triac-firing fixes (ECO 888 R68 20 K across the bridge, ECO 1151 triac uprated 25 A → 35 A “to reduce triac failures”, ECO 1347-2 R11). Your regulator board shows heat-tinted laminate around the selector / Q1–Q3 area. The optocoupler reads CNY17-2 ISOCOM — the correct part. The triac itself is not visible in any photo, so the chain is indicted as a system, not a part.</li>
+<li><strong>Evidence:</strong> Manual Fault 9, item 5: “Triac misfiring causes excessive noise.” Fault 1 names this board's CNY17-2 optocoupler and Q2/Q3 steering transistors for supply misbehaviour, and the model's ECO history is a trail of triac-firing fixes (ECO 888 R68 20 K across the bridge, ECO 1151 triac uprated 25 A → 35 A “to reduce triac failures”, ECO 1347-2 R11). My regulator board shows heat-tinted laminate around the selector / Q1–Q3 area. The optocoupler reads CNY17-2 ISOCOM — the correct part. The triac itself is not visible in any photo, so the chain is indicted as a system, not a part.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>[t2-s1] SAFETY</strong> — Discharge and verify &lt;1 V per the gate before touching this board. The primary area is mains-referenced.</li>
 <li><strong>[t2-s2] TEST</strong> — Cold diode/Ω checks, board-to-board comparison where possible: steering transistors Q1/Q3 (MPSA06) and Q2/Q4 (MPSA56), diodes D1–D6 (1N4004), and phase-shift resistor R8 (Fault 1 names an open R8 as a no-fire cause).<ul>
@@ -176,7 +176,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <ul>
 <li><strong>Board:</strong> Chassis cans (final assembly)</li>
 <li><strong>Symptom:</strong> Both-channel hum and meter swing — a leaky top-rail can injects ripple into every downstream rail.</li>
-<li><strong>Evidence:</strong> Specification (final-assembly parts list, P/N 205-00081-00): 9000 µF, 125 V. Your cans show amber/brown droplet deposits at one can's terminal area and amber residue on lugs — the only deposit anomaly in the unit — while both sleeves are entirely illegible, so value, rating, and date are unverified. Deposits are consistent with electrolyte weepage or with aged flux/glue; photos cannot distinguish, and leakage is unmeasurable from a photo.</li>
+<li><strong>Evidence:</strong> Specification (final-assembly parts list, P/N 205-00081-00): 9000 µF, 125 V. My cans show amber/brown droplet deposits at one can's terminal area and amber residue on lugs — the only deposit anomaly in the unit — while both sleeves are entirely illegible, so value, rating, and date are unverified. Deposits are consistent with electrolyte weepage or with aged flux/glue; photos cannot distinguish, and leakage is unmeasurable from a photo.</li>
 <li><strong>Steps (5), in order:</strong></li>
 <li><strong>[t3-s1] SAFETY</strong> — These are the highest-energy parts in the chassis (~60–70 J each when charged, per the bench research estimate). Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
 <li><strong>[t3-s2] DO</strong> — In hand, read and record each can's value, voltage, brand, and date code from the sleeve. Compare against the 9000 µF / 125 V specification.</li>
@@ -196,7 +196,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <ul>
 <li><strong>Board:</strong> PSU board bank, under C14–C21 silkscreen</li>
 <li><strong>Symptom:</strong> The ±31 V rails feed the ±11.4 V regulators — and the manual states any +11.4 V supply fault causes DC offset at the outputs.</li>
-<li><strong>Evidence:</strong> Parts list specifies C14/C15 = 3300 µF 35 V (205-00079-00). Your fitted pair reads 3900 µF “TYPE LP” with voltage and brand illegible — a value deviation (prior replacement or undocumented variant) of unknown rating and health. The companion pair reads Sprague 2200 µF: the TFM schematic reads C20/C21 as 2200 µF 80 V while the parts list says 200 µF 80 V — the manual contradicts itself there, so no deviation is charged on that pair; read the fitted parts. Fault 3's both-channels lists include C14–C17, D14–D17, D22/D23 on this board.</li>
+<li><strong>Evidence:</strong> Parts list specifies C14/C15 = 3300 µF 35 V (205-00079-00). My fitted pair reads 3900 µF “TYPE LP” with voltage and brand illegible — a value deviation (prior replacement or undocumented variant) of unknown rating and health. The companion pair reads Sprague 2200 µF: the TFM schematic reads C20/C21 as 2200 µF 80 V while the parts list says 200 µF 80 V — the manual contradicts itself there, so no deviation is charged on that pair; read the fitted parts. Fault 3's both-channels lists include C14–C17, D14–D17, D22/D23 on this board.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>[t4-s1] SAFETY</strong> — Discharge the ±31 V bank individually and verify &lt;1 V per cap before testing (the bank holds charge independently of the big cans).</li>
 <li><strong>[t4-s2] DO</strong> — Read the fitted 3900 µF pair's voltage rating and brand in hand. A 3900 µF part is only acceptable here if its voltage rating meets the ±31 V rail with margin — the photos could not verify that.</li>
@@ -211,7 +211,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 <li><strong>[t4-s5] REPLACE</strong> — Replace indicted parts only. If the 3900 µF pair fails or its rating can't be verified, fit the specified C14/C15 value: 3300 µF 35 V (205-00079-00).<ul>
-<li><em>Expect:</em> Part details: C14/C15 = 3300 µF 35 V, Carver P/N 205-00079-00, qty 2 (pair) · mid-tier C20/C21 if indicted = match the fitted part you remove (the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; your fitted pair reads Sprague 2200 µF; Carver P/N 205-00080-00) · ±11.4 V parts as indicted: Q9 = 2SC3423, Q10 = 2SA1360, D22/D23 = 1N4742 (12 V zener), C16/C17 as indicted.</li>
+<li><em>Expect:</em> Part details: C14/C15 = 3300 µF 35 V, Carver P/N 205-00079-00, qty 2 (pair) · mid-tier C20/C21 if indicted = match the fitted part I remove (the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; my fitted pair reads Sprague 2200 µF; Carver P/N 205-00080-00) · ±11.4 V parts as indicted: Q9 = 2SC3423, Q10 = 2SA1360, D22/D23 = 1N4742 (12 V zener), C16/C17 as indicted.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B3, B4, B9</li>
 </ul>
 </li>
@@ -233,13 +233,13 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Expect:</em> Dead continuity (&lt;1 Ω) on every reworked joint; no solder bridges to adjacent traces.</li>
 </ul>
 </li>
-<li><strong>[t5-s5] CHECK</strong> — If the blackened joint's pad or trace is eaten through, repair the trace with a wire jumper on the foil side and record the net in your notes — do not leave a pressure-only connection.</li>
+<li><strong>[t5-s5] CHECK</strong> — If the blackened joint's pad or trace is eaten through, repair the trace with a wire jumper on the foil side and record the net in my notes — do not leave a pressure-only connection.</li>
 </ul>
 <h4>Issue 6 — [t6] Transformer end-winding insulation damage</h4>
 <ul>
 <li><strong>Board:</strong> Power transformer 617-10032-00</li>
 <li><strong>Symptom:</strong> The component that is audibly humming has torn/frayed end-winding wrap at the bottom edge of one end winding, varnish streaking, and a rust ring on one mounting-foot bolt hole.</li>
-<li><strong>Evidence:</strong> A genuine physical defect regardless of causality — the photos cannot order cause and effect: a mechanically compromised transformer hums, and a transformer pumped by a faulting supply also hums and runs hot. The model's history is buzz-sensitive (ECO 851 mounting/weatherstripping, ECO 900-1, ECO 1643 / Bulletin TFM-45-5 transformer shield — no shield is identifiable in your photos).</li>
+<li><strong>Evidence:</strong> A genuine physical defect regardless of causality — the photos cannot order cause and effect: a mechanically compromised transformer hums, and a transformer pumped by a faulting supply also hums and runs hot. The model's history is buzz-sensitive (ECO 851 mounting/weatherstripping, ECO 900-1, ECO 1643 / Bulletin TFM-45-5 transformer shield — no shield is identifiable in my photos).</li>
 <li><strong>Steps (5), in order:</strong></li>
 <li><strong>[t6-s1] SAFETY</strong> — Unit unplugged and all banks discharged/verified before hands near the transformer.</li>
 <li><strong>[t6-s2] DO</strong> — Inspect the torn wrap closely: confirm no bare copper is exposed or touching the core/frame, and that the damage is wrap-only, not conductor damage. Photograph it.</li>
@@ -251,13 +251,13 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Part IDs (see consolidated parts list below):</em> A9</li>
 </ul>
 </li>
-<li><strong>[t6-s5] CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in your notes. Causality (victim vs cause) is settled only by the Issue T8 power-up measurements.</li>
+<li><strong>[t6-s5] CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in my notes. Causality (victim vs cause) is settled only by the Issue T8 power-up measurements.</li>
 </ul>
 <h4>Issue 7 — [t7] Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</h4>
 <ul>
 <li><strong>Board:</strong> Amplifier boards 602-00582-00 (both channels)</li>
 <li><strong>Symptom:</strong> Not the presenting fault — under Fault 3's logic a one-board defect faults one channel. Recorded because the boards are not configured alike and someone has hunted a fault here before.</li>
-<li><strong>Evidence:</strong> The manual builds both channel boards identically: RP1 = 1 K (idle), RP2 = 500 Ω after ECO 1517 / Bulletin TFM-45-4 (2.0 K before). Your boards carry differently-marked trimmers (1K on one, 2K on the other — position not established by photos) and each carries one red-X'd PACCOM 5 W 0.05 Ω emitter resistor (the R94/R95 current-limiter sense parts). Cleared by the audit: outputs are genuine Toshiba 2SC3281/2SA1302, full 5+5 per board; only Q20/Q22 are true outputs (the rest are drivers/commutators); the empty Q5/Q6/Q7 outlines are correct for a TFM-45; the meter board's foil-side resistor is the factory R453 modification (Bulletin TFM-45-1), not hack work.</li>
+<li><strong>Evidence:</strong> The manual builds both channel boards identically: RP1 = 1 K (idle), RP2 = 500 Ω after ECO 1517 / Bulletin TFM-45-4 (2.0 K before). My boards carry differently-marked trimmers (1K on one, 2K on the other — position not established by photos) and each carries one red-X'd PACCOM 5 W 0.05 Ω emitter resistor (the R94/R95 current-limiter sense parts). Cleared by the audit: outputs are genuine Toshiba 2SC3281/2SA1302, full 5+5 per board; only Q20/Q22 are true outputs (the rest are drivers/commutators); the empty Q5/Q6/Q7 outlines are correct for a TFM-45; the meter board's foil-side resistor is the factory R453 modification (Bulletin TFM-45-1), not hack work.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>[t7-s1] SAFETY</strong> — Discharge every bank and the amp-board 470 µF caps, verify &lt;1 V each, before any device test. Ω/diode tests are only valid on a discharged unit.</li>
 <li><strong>[t7-s2] TEST</strong> — Cold diode-test every power device on both boards, comparing the same designator board-to-board: 5× 2SC3281 + 5× 2SA1302 per board. Remember only Q20/Q22 are outputs — the rest are drivers/commutators, so compare like-for-like designators.<ul>
@@ -274,7 +274,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 <li><strong>[t7-s5] DO</strong> — Identify which trimmer position (RP1 vs RP2) each board's photographed pot occupies, and record both values. If a 2K pot is in the RP2 position it is the pre-ECO 1517 value; if it is in the RP1 position it deviates from the 1 K specification outright.<ul>
-<li><em>Expect:</em> Bulletin TFM-45-4 (RP2 → 500 Ω + R9 750 Ω) is serial-gated (header S/N 02760) and your serial is unrecorded — read the rear plate first. Part detail if the update applies: RP2 = 500 Ω pot, Carver P/N 259-30001-00, plus R9 = 750 Ω ¼ W, Carver P/N 251-00067-00 — 2 sets (one per amp board).</li>
+<li><em>Expect:</em> Bulletin TFM-45-4 (RP2 → 500 Ω + R9 750 Ω) is serial-gated (header S/N 02760) and my serial is unrecorded — read the rear plate first. Part detail if the update applies: RP2 = 500 Ω pot, Carver P/N 259-30001-00, plus R9 = 750 Ω ¼ W, Carver P/N 251-00067-00 — 2 sets (one per amp board).</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B12</li>
 </ul>
 </li>
@@ -320,7 +320,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Expect:</em> Do NOT follow the manual's Step 6E note about temporarily fitting a 15 A fuse for full-power tests — this guide does not authorise full-power testing, and no fuse in any unit is ever upsized.</li>
 </ul>
 </li>
-<li><strong>[t8-s9] SAFETY</strong> — After any power-off to work on the unit: discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer — if you don't have one, the unit goes to a bench that does before it returns to service.</li>
+<li><strong>[t8-s9] SAFETY</strong> — After any power-off to work on the unit: discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer — if I don't have one, the unit goes to a bench that does before it returns to service.</li>
 </ul>
 <h2>Unit: Carver MXR-130 Receiver — Stock</h2>
 <ul>
@@ -338,7 +338,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Unplug and let the main filters (10,000 µF 63 V + 8,200 µF 42 V) settle before board work; verify rails are down with the meter before hands in. Never upsize the rear-panel fuse (FU601, 7 A).</li>
 <li>The Dec 5 front-panel swap left the current panel↔chassis pairing unrecorded, and PA-509 travels with the panel. If a PA-509 test result doesn't make sense, check which panel is fitted before condemning a board.</li>
 </ol>
-<h3>Issues (6) — in source order</h3>
+<h3>Issues (6)</h3>
 <h4>Issue 1 — [s1] Dead AM/FM — TIM-510A common path (IC151 / muting, or the board's local supplies)</h4>
 <ul>
 <li><strong>Board:</strong> TIM-510A tuner board</li>
@@ -468,12 +468,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Expect:</em> SVR603: 61.0 ± 0.1 V at D626 cathode · Idle: 5.0 ± 1.0 mV per channel (the manual page prints “V”; the sister scan and extraction settle it as mV — a misprint).</li>
 </ul>
 </li>
-<li><strong>[s6-s4] CHECK</strong> — Watch items to close out in your notes: the two pink/orange heat-shrink splices at a PLL-511 connector (non-factory wiring on a board whose functions all work — document what they join if you open that area; they are not a suspect for F1 or F2). Leave the A+B speaker wiring alone — it is series-wired by design, not a fault.</li>
+<li><strong>[s6-s4] CHECK</strong> — Watch items to close out in my notes: the two pink/orange heat-shrink splices at a PLL-511 connector (non-factory wiring on a board whose functions all work — document what they join if I open that area; they are not a suspect for F1 or F2). Leave the A+B speaker wiring alone — it is series-wired by design, not a fault.</li>
 </ul>
 <h2>Unit: Carver MXR-130 Receiver — Upgraded</h2>
 <ul>
 <li><strong>ID:</strong> <code>mxr-upg</code> · <strong>Short:</strong> MXR-130 · Upgraded</li>
-<li><strong>Serial:</strong> Serial A40703812 (prefix 407). Bulletin #2 is gated to prefix 406 and lower — by its own terms it does not apply to this unit. Prior-owner work: C&amp;C capacitor kit (12,000 µF 63 V + 10,000 µF 50 V) and the C&amp;C regulator board documented below. Dec 10–11 reflow (PMT-508, MSW-508, CNR-527B, T251 site) was on THIS unit only.</li>
+<li><strong>Serial:</strong> Serial A40703812 (prefix 407). Bulletin #2 is gated to prefix 406 and lower — by its own terms it does not apply to this unit. Work done before this unit reached my bench: C&amp;C capacitor kit (12,000 µF 63 V + 10,000 µF 50 V) and the C&amp;C regulator board documented below. Dec 10–11 reflow (PMT-508, MSW-508, CNR-527B, T251 site) was on THIS unit only.</li>
 <li><strong>Status:</strong> Dead display + dead function keys — do not power until the pre-power gate clears</li>
 <li><strong>Fault summary:</strong> Two symptoms in two different supply domains — the audit's central finding is that they must not be merged. Dead keys live in the ±15 V domain: keys → CSF-511 (photographed clean, eliminated) → IC802, which runs on the rails the C&amp;C regulator board generates through a bent-pin interface whose output has never been measured. Dead display lives in the +5 V domain: IC253 pin 18 fed from the “4.8” node via R297, decoupled by C271 — a documented model-specific failure — and the manual never identifies where the +5 V rail is generated. The T251 burn does NOT explain the display: verified against the fold-out, T251 is AM scan-stop sense only.</li>
 </ul>
@@ -487,7 +487,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Rail points on THIS unit: C622/C623 pads on MA-508A carry the C&amp;C board's output — expect ≈ ±15 V, NOT ±16 V. The C622/C623, ZD606/ZD607 and R655–R658 footprints are EMPTY by design (the C&amp;C board replaced the factory network wholesale). Never probe the C&amp;C board's ±40 V input feed live. IC802 cross-check: pins 2/24 (+), pin 12 (−), pin 5 = GROUND.</li>
 <li>Exact input names only: PHONO, VIDEO/DAD, AUX. Function keys SW252–SW256 drive IC802 directly via C77–C81 → E77–E81 → IC802 pins 19–23; CSF-511 carries no ICs.</li>
 </ol>
-<h3>Issues (7) — in source order</h3>
+<h3>Issues (7)</h3>
 <h4>Issue 1 — [u1] Dead keys — the ±15 V domain: C&amp;C regulator board interface (prime suspect)</h4>
 <ul>
 <li><strong>Board:</strong> C&amp;C 41008 Rev E regulator + MA-508A regulator corner</li>
@@ -660,11 +660,11 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 <li><strong>[u7-s4] TEST</strong> — Full function sweep with the exact names: PHONO, VIDEO/DAD, AUX, FM, AM — keys respond, LD251–LD255 track, display lit, AM scan-stop works (after Issue U3), FM receives. Then a listening test through the unit's own amp with the jumpers fitted.<ul>
-<li><em>Expect:</em> Any domain that fails sends you back to its issue card — not to a board swap.</li>
+<li><em>Expect:</em> Any domain that fails sends me back to its issue card — not to a board swap.</li>
 </ul>
 </li>
 </ul>
-<h2>Consolidated Parts List (<code>parts.ts</code> PARTS — every line, exactly as written)</h2>
+<h2>Consolidated Parts List</h2>
 <div class="tscroll"><table>
 <thead>
 <tr>
@@ -799,7 +799,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>2 (pair)</td>
 <td>TFM-45</td>
 <td>T3</td>
-<td>Buy only on a failed capacitance/ESR/leakage test. Your cans' sleeves are illegible — record the fitted values in T3 step 2 either way.</td>
+<td>Buy only on a failed capacitance/ESR/leakage test. My cans' sleeves are illegible — record the fitted values in T3 step 2 either way.</td>
 </tr>
 <tr>
 <td>B3</td>
@@ -810,18 +810,18 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>2 (pair)</td>
 <td>TFM-45</td>
 <td>T4</td>
-<td>Your fitted pair reads 3900 µF with rating illegible. Buy if the fitted pair fails test OR its voltage rating cannot be verified in hand.</td>
+<td>My fitted pair reads 3900 µF with rating illegible. Buy if the fitted pair fails test OR its voltage rating cannot be verified in hand.</td>
 </tr>
 <tr>
 <td>B4</td>
 <td>B</td>
 <td>Mid-tier caps C20 / C21</td>
-<td>VERIFY FROM THE PHYSICAL PART / MANUAL — the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; your fitted pair reads Sprague 2200 µF</td>
+<td>VERIFY FROM THE PHYSICAL PART / MANUAL — the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; my fitted pair reads Sprague 2200 µF</td>
 <td>205-00080-00</td>
 <td>2 (pair)</td>
 <td>TFM-45</td>
 <td>T4</td>
-<td>Buy only on a failed test, and match the fitted part you remove — do not order from either manual reading alone.</td>
+<td>Buy only on a failed test, and match the fitted part I remove — do not order from either manual reading alone.</td>
 </tr>
 <tr>
 <td>B5</td>
@@ -860,7 +860,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>B8</td>
 <td>B</td>
 <td>PSU op-amps U1 / U2</td>
-<td>U1 = 4558 · U2 = TL072 (parts list; your U2's full marking is unread in photos — verify from the physical part)</td>
+<td>U1 = 4558 · U2 = TL072 (parts list; my U2's full marking is unread in photos — verify from the physical part)</td>
 <td>—</td>
 <td>1 each</td>
 <td>TFM-45</td>
@@ -887,7 +887,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>As indicted</td>
 <td>TFM-45</td>
 <td>T7</td>
-<td>Buy only for a device the T7 cold tests isolate as shorted. Your fitted devices are all genuine Toshiba and none is visibly damaged.</td>
+<td>Buy only for a device the T7 cold tests isolate as shorted. My fitted devices are all genuine Toshiba and none is visibly damaged.</td>
 </tr>
 <tr>
 <td>B11</td>
@@ -909,7 +909,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>2 sets</td>
 <td>TFM-45</td>
 <td>T7</td>
-<td>Serial-gated (bulletin header S/N 02760) and your serial is unrecorded — read the rear plate first. Only relevant if a 2K pot proves to sit in the RP2 position.</td>
+<td>Serial-gated (bulletin header S/N 02760) and my serial is unrecorded — read the rear plate first. Only relevant if a 2K pot proves to sit in the RP2 position.</td>
 </tr>
 <tr>
 <td>B13</td>
@@ -1096,7 +1096,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>1</td>
 <td>MXR-130 upgraded</td>
 <td>U2</td>
-<td>Your X251 photographs present and untouched — listed only so the spec is on record. Do NOT transplant a donor board's 7.200 MHz crystal as a spec part.</td>
+<td>My X251 photographs present and untouched — listed only so the spec is on record. Do NOT transplant a donor board's 7.200 MHz crystal as a spec part.</td>
 </tr>
 <tr>
 <td>C6</td>
@@ -1107,14 +1107,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>1</td>
 <td>Either MXR-130 (if tuning faults appear)</td>
 <td>—</td>
-<td>Wolff treats TC251 as a known failure item and supplies it in his refurb kit (Circuits &amp; Concepts). Not a presenting fault on either of your units — source later, only if mistuned/dead tuning appears.</td>
+<td>Wolff treats TC251 as a known failure item and supplies it in his refurb kit (Circuits &amp; Concepts). Not a presenting fault on either of my units — source later, only if mistuned/dead tuning appears.</td>
 </tr>
 </tbody>
 </table></div>
-<h3>DONOR_WARNING (parts.ts, verbatim)</h3>
+<h3>Donor warning</h3>
 <p>Donor-board caution (from the Dec 14–16 research): the eBay “Display / Tuner / Function Board for Carver MXR130 / MXR150” (item 358252726940, seller rhythmgonerogue) is NOT an MXR-130 board — its IC201 / X201 / D7507CU fingerprint matches the PLL-763 assembly of the Carver Receiver 6250. It is incompatible as an assembly (different connectors and architecture); its only value would have been chip-level (TC9147BP / TD6104P). That purchase was cancelled Dec 16, 2026 — the board is not coming. Do not re-order that listing type expecting a plug-in MXR-130 board.</p>
-<h2>Source-internal contradictions / unverified flags — Carver guide</h2>
-<p>Collected verbatim-mention scan (see issue evidence/step text above for full context):
+<h2>Manual-internal contradictions / unverified flags</h2>
+<p>Collected from the issue evidence and step text above:
 - TFM-45 serial: "Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read." (Unit serial field, T1–T8 gate context)
 - T1 EVS cap: value/voltage illegible — sleeve reads only “EVS −40+85 °C”; do not order from a guessed value.
 - T3 C26/C27: sleeves entirely illegible; deposits cannot be distinguished photo-only as weepage vs flux/glue.

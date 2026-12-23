@@ -96,17 +96,15 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <div class="kicker">Projects · Repair guide · MXR-2000</div>
 <h1>Carver MXR-2000 Repair Guide</h1>
 <p class="lede">The Receiver 2000 arrives by Dec 29, 2026 — this is the guide it will be worked through: ten cards, seventy steps, from arrival inspection to the function-sweep close-out, with everything the records could not verify listed as unverified, in the open.</p>
-<p class="small dim">Ported in full from the bench repair guide built for this unit — every step, every part named with its details inline. Where the source leaves a value illegible or in conflict, the guide says so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+<p class="small dim">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
 </div>
 <div class="guide">
-<p><strong>Source:</strong> <code>the bench guide source — carver-mxr-2000-repair-guide/client/src/guide-data.ts</code> (85,667 bytes) — <code>PARTS</code>, <code>CARDS</code>, <code>BOARDS</code>, <code>SIGNAL_CHAIN</code>, <code>GATE_ITEMS</code>, <code>UNVERIFIED</code>, <code>PHOTOS</code>.</p>
 <blockquote>
-<p>Source law (file header, verbatim): "every value here is traced to the genuine Receiver 2000 service manual (SM, with printed page) or owner's manual (OM) as extracted in the verified research pack, OR labeled COMMUNITY with its source, OR labeled ANECDOTE (single source), OR marked UNVERIFIED. Manual-internal discrepancies are carried, not merged. No part prices and no retailer links."</p>
+<p>My law for this guide: every value here is traced to the genuine Receiver 2000 service manual (SM, with printed page) or manufacturer manual (OM), OR labeled COMMUNITY with its source, OR labeled ANECDOTE (single source), OR marked UNVERIFIED. Manual-internal discrepancies are carried, not merged. No part prices and no retailer links.</p>
 </blockquote>
-<p><strong>Counts in source:</strong> Cards: 10 · Steps total: 70 (export <code>TOTAL_STEPS</code>; sum of card steps = 70) · Parts: 11 (export <code>TOTAL_PARTS</code>; PARTS array = 11) · Boards: 23 · Gate items: 8 · Unverified items: 14</p>
-<h2>Signal chain (verbatim)</h2>
+<h2>Signal chain</h2>
 <p>TIM-612B (tuner) → PLL-613A (TC9147BP control) → CSF-613A (source select keys) → FEQ-614 (phono + function switching + Sonic Holography network) → TON-616A (tone) → VR-616A (volume) → MA-615A (power amp) → SP-615A / SPS-615A (speaker terminals / selector). CNR-527D is the Sonic Holography noise-reduction board.</p>
-<h2>Safety / Arrival Gate — GATE_ITEMS (verbatim, in order)</h2>
+<h2>Safety / Arrival Gate</h2>
 <ol>
 <li>Serial photographed and recorded (Card 1, Step 2)</li>
 <li>FU801 fitted rating read and recorded — expect AGC 10 A; the parts-list “1 A” is a misprint (Step 10)</li>
@@ -117,7 +115,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>NO speakers connected</li>
 <li>First power only via the Card 5 procedure — variac ramp (COMMUNITY), manual setup conditions (volume minimum, 8 Ω dummy load, no signal — SM p.4)</li>
 </ol>
-<h2>Parts (PARTS — every part, exactly as written)</h2>
+<h2>Parts</h2>
 <h3>[part-knob] Tier A — Flat selector knob, reproduction (Circuits &amp; Concepts) — Qty: ×1</h3>
 <ul>
 <li><strong>Spec:</strong> Flat pointer knob for the Speaker Select / Tape Select / Tape Monitor selectors. The seller's listing names the Receiver 2000 (MXR-2000) and the Tape Monitor function explicitly.</li>
@@ -146,7 +144,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <ul>
 <li><strong>Spec:</strong> 2000-specific kit: 2 output relays + 1 Sonic Holography relay + install manual. This is the correct kit for this model.</li>
 <li><strong>Ref:</strong> Card 6 · SP-615A (the kit's holography relay is Card 9's RY501 on FEQ-614)</li>
-<li><strong>Note:</strong> NOT interchangeable with the MXR-130/150/900 bulletin kit (relays + trim cap + R635 resistor) — that kit does NOT apply to the 2000; C&amp;C explicitly redirects 2000 owners to this 2000-specific kit.</li>
+<li><strong>Note:</strong> NOT interchangeable with the MXR-130/150/900 bulletin kit (relays + trim cap + R635 resistor) — that kit does NOT apply to the 2000; C&amp;C explicitly redirects the 2000 to this 2000-specific kit.</li>
 </ul>
 <h3>[part-capset] Tier B — PSU filter capacitor set C849–C852, pin-for-pin (Circuits &amp; Concepts) — Qty: 1 set of 4</h3>
 <ul>
@@ -182,7 +180,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <ul>
 <li><strong>Spec:</strong> Factory flat pointer knobs for Speaker Select / Tape Select / Tape Monitor.</li>
 <li><strong>Ref:</strong> Card 4</li>
-<li><strong>Note:</strong> Unobtainable new — the plastic collar/spline failure is a documented pattern on this model (two owner reports plus this unit). The Tier A reproduction is the working path; keep any original, even cracked, as a reference sample.</li>
+<li><strong>Note:</strong> Unobtainable new — the plastic collar/spline failure is a documented pattern on this model (two documented reports plus this unit). The Tier A reproduction is the working path; keep any original, even cracked, as a reference sample.</li>
 </ul>
 <h2>Cards / Issues — in order, every step in order</h2>
 <h3>Card 1 — [c1] Arrival inspection — unbox, document, external  (Arrival bench check)</h3>
@@ -193,21 +191,21 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Serial NOT on record — the serial sticker was not readable in any seller photo. Photographing the rear plate is step 2 of this card, before covers come off.</li>
 <li>PRE OUT / MAIN IN jumpers were present in the seller's rear photo — confirm they are still seated; a missing jumper makes the power amp silent on every input and would poison every later test.</li>
 <li>The manual contradicts itself on the unit's only fuse (FU801): schematic (SM p.44) prints “FU801 10A” and the Voltage Conversion sheet (SM p.41) calls the US fuse AGC10 — but the parts list (SM p.38) prints “Fuse 250V 1A,” treated by the manual extractors as a misprint. Rule: read the fitted fuse and record it; never fit a 1 A fuse on the parts-list line, and never uprate.</li>
-<li><strong>Photo needed:</strong> Your own unit's photos on arrival — shipping box, serial plate close-up, front / rear / top / both wood sides / bottom — become this card's record. No photo of your unit exists yet. Note: NO underside photos of any MXR-2000 were found in any listing searched, so your bottom shot also closes a gap in the reference pack.</li>
-<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
-<li><em>Reference MXR-2000 rear panel with factory PRE OUT / MAIN IN jumper bars in place</em> — Caption: Full rear panel with the factory PRE OUT / MAIN IN jumper bars in place — the layout your unit's rear photo should match. · Source: US Audio Mart listing 649518550</li>
+<li><strong>Photos still owed:</strong> No photo of my unit exists yet — on arrival I shoot the shipping box, the serial plate close-up, front / rear / top / both wood sides / bottom; those shots become this card's record. Note: NO underside photos of any MXR-2000 were found in any listing searched, so my bottom shot also closes a gap in the reference pack.</li>
+<li><strong>Reference photos (another unit, not mine):</strong></li>
+<li><em>Reference MXR-2000 rear panel with factory PRE OUT / MAIN IN jumper bars in place</em> — Caption: Full rear panel with the factory PRE OUT / MAIN IN jumper bars in place — the layout my unit's rear photo should match. · Source: US Audio Mart listing 649518550</li>
 <li><em>Reference MXR-2000 rear badge block close-up showing AGC10 fuse cap and MADE IN JAPAN</em> — Caption: Highest-resolution rear detail in the pack: the “THE CARVER RECEIVER 2000” badge block, Bob Carver patent lines, fuse warning text, UNSWITCHED outlet, FUSE TYPE AGC10 cap, MADE IN JAPAN. · Source: NTC Tech storefront, MXR-2000 “Fair Condition” unit · FLAG: The serial sticker visible in this photo belongs to that listing's unit only.</li>
 <li><em>Reference MXR-2000 rear panel left half: antenna section and RCA bank</em> — Caption: Left-half close-up: FM 75 Ω coax / 300 Ω / GND / AM terminals, MC/MM phono switch, GROUND post, and the full RCA bank — PHONO, CD, VIDEO, AUX, TAPE 1 IN/OUT, TAPE 2 IN/OUT. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
-<li><em>Reference MXR-2000 rear panel right half: speaker posts, badge, fuse holder</em> — Caption: Right-half close-up: SPEAKER A / B binding posts, PRE OUT / MAIN IN, the badge block, UNSWITCHED outlet, FUSE TYPE AGC10 holder, power cord entry. · Source: US Audio Mart / Canuck Audio Mart listing 650056433 · FLAG: The serial sticker visible in this photo belongs to that listing's unit only — it is not your unit's serial.</li>
+<li><em>Reference MXR-2000 rear panel right half: speaker posts, badge, fuse holder</em> — Caption: Right-half close-up: SPEAKER A / B binding posts, PRE OUT / MAIN IN, the badge block, UNSWITCHED outlet, FUSE TYPE AGC10 holder, power cord entry. · Source: US Audio Mart / Canuck Audio Mart listing 650056433 · FLAG: The serial sticker visible in this photo belongs to that listing's unit only — it is not my unit's serial.</li>
 <li><em>Reference MXR-2000 closed top cover with vent slots and wood side panels</em> — Caption: Closed unit from above: black vented top cover (vent slots over the rear half), wood side panels, front edge with knobs and handles. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
 <li><strong>Steps (12), in order:</strong></li>
-<li><strong>Step 1: DO — Photograph the shipping chain</strong> — Photograph the shipping box on all sides before opening, then each layer of packing as you remove it. Keep all packing until the close-out (Card 10) is signed off.<ul>
+<li><strong>Step 1: DO — Photograph the shipping chain</strong> — Photograph the shipping box on all sides before opening, then each layer of packing as I remove it. Keep all packing until the close-out (Card 10) is signed off.<ul>
 <li><em>Expect:</em> A complete photo chain from sealed box to bare unit. If the box shows crush/water damage, stop and photograph in detail before going further — that is a shipping-claim record, not a repair step.</li>
 </ul>
 </li>
 <li><strong>Step 2: DO — Serial plate FIRST</strong> — Before any other handling, find the serial sticker/plate on the rear panel and photograph it close-up, legible. Transcribe the serial number character-for-character into the log.<ul>
 <li><em>Expect:</em> A legible serial transcription in the log. The seller photos never showed it readable, so this is the first time this unit's identity is actually recorded. It gates nothing in this procedure, but it must be captured now, before covers come off and labels get handled.</li>
-<li><em>Photo needed:</em> Serial plate close-up of YOUR unit — none exists yet; the serial is not on record.</li>
+<li><em>Photo still owed:</em> Serial plate close-up of my unit — none exists yet; the serial is not on record.</li>
 </ul>
 </li>
 <li><strong>Step 3: CHECK — As-received condition vs the seller description</strong> — Photograph the unit as-received: front, rear, top, both wood side panels, bottom. Compare against the seller-photo description (faceplate presentable, side panels scuffed, top dusty).<ul>
@@ -224,7 +222,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </li>
 <li><strong>Step 6: DO — Photograph and mark the shaft position</strong> — Photograph the bare shaft straight-on, close enough to show the flat/spline orientation and any index mark. Place a strip of painter's tape on the panel beside the shaft and mark the shaft's current rotational position on the tape with a fine marker line aligned to the shaft flat. Behind this knob is a chassis rotary switch — SWC402 or SWC403 (SM: SWC402 = SW-2X36135, SWC403 = SW-2X36136). The manual never maps this knob to SWC402 vs SWC403 by name — record the position, not a guessed switch identity. (Do not confuse these with SW402/SW403, the slide switches on FEQ-614 — different parts.)<ul>
 <li><em>Expect:</em> Photo + tape mark agree, and the position is in the log.</li>
-<li><em>Photo needed:</em> Straight-on close-up of YOUR unit's bare Tape Monitor shaft — this photo is the orientation evidence for Card 4.</li>
+<li><em>Photo still owed:</em> Straight-on close-up of my unit's bare Tape Monitor shaft — this photo is the orientation evidence for Card 4.</li>
 </ul>
 </li>
 <li><strong>Step 7: CHECK — Name the as-received Tape Monitor position</strong> — From the photo, determine which panel legend position the shaft flat points to (SOURCE vs TAPE 1 vs TAPE 2) and write it in the log as “as-received Tape Monitor position.”<ul>
@@ -259,12 +257,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>ANECDOTE (single documented case): a CarverSite case measured ±99 V on the ±69 V rails (triac regulator loop driven to 100% duty) — overvoltage rails risk venting the main PSU caps. A pre-vented big can on this unit would mean it may already have seen that fault.</li>
 <li>Bad solder joints on the main board are this model's stated known fault (Classic Receivers; the specific R715 joint is an ANECDOTE worked case) — the MA-615A solder side gets a magnified pass here, not later.</li>
 <li>The manual lists relay ALTERNATES, not what any given unit was built with — no relay is ever ordered from the book alone.</li>
-<li><strong>Photo needed:</strong> Your own unit's internals, board by board, as you work this card. Only 2 internal reference photos exist in the pack (internals are genuinely rare in listings) — your photos become the unit's own record.</li>
-<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><strong>Photos still owed:</strong> My unit's internals, board by board, as I work this card. Only 2 internal reference photos exist in the pack (internals are genuinely rare in listings) — my photos become the unit's own record.</li>
+<li><strong>Reference photos (another unit, not mine):</strong></li>
 <li><em>Reference MXR-2000 interior, top-down with cover off</em> — Caption: Full top-down interior, cover off: shielded tuner box (top left), power-supply/amp board with the large filter capacitors (center), tall finned heatsink (center right), large main board (right), front-panel boards and harnesses (bottom). The key internal reference. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
 <li><em>Reference MXR-2000 interior center close-up: PSU/amp board, filter caps, heatsink</em> — Caption: Portrait close-up of the chassis center: PSU/amplifier board, large filter capacitors, output-device board at top, finned heatsink at right. A different unit from the full interior shot. · Source: US Audio Mart listing 649518550</li>
 <li><strong>Steps (8), in order:</strong></li>
-<li><strong>Step 13: SAFETY — Hands out until discharge is proven</strong> — Remove the top cover. Before any hand goes inside: the unit has been unplugged since arrival and was last powered by the seller, so treat C849–C852 as charged. Discharge and meter-verify per Step 21's method now if you will touch anything in this card beyond looking; for a purely visual pass, keep hands and tools out of the chassis.<ul>
+<li><strong>Step 13: SAFETY — Hands out until discharge is proven</strong> — Remove the top cover. Before any hand goes inside: the unit has been unplugged since arrival and was last powered by the seller, so treat C849–C852 as charged. Discharge and meter-verify per Step 21's method now before touching anything in this card beyond looking; for a purely visual pass, keep hands and tools out of the chassis.<ul>
 <li><em>Expect:</em> No contact with board surfaces during the visual pass unless Step 21 discharge has been done and verified &lt;1 V.</li>
 </ul>
 </li>
@@ -288,7 +286,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Expect:</em> Jack joints solid, no leakage. Cracked RCA joints are a log-and-reflow finding — they present later as “dead input,” so they must be separated from electronic faults before the sweep.</li>
 </ul>
 </li>
-<li><strong>Step 19: CHECK — Relay bodies — READ AND RECORD before any ordering</strong> — Three relay locations, plus a fourth while you are there. RY802, RY803 on SP-615A (speaker A / speaker B output relays, driven by protection IC703) — manual alternates (SM p.33): AJR39040 or FBR623D024 or VB24MBU-UL. RY501 on FEQ-614 (Sonic Holography in/out relay, bottom edge of the board) — manual alternates: AG2333 or KX2-12K. RY801 on PS-615A (power relay) — parts list AG23339 vs schematic AG2333 or KX2-12K, another manual-internal conflict. For each relay: photograph the case top and transcribe the actual part number printed on the fitted relay.<ul>
+<li><strong>Step 19: CHECK — Relay bodies — READ AND RECORD before any ordering</strong> — Three relay locations, plus a fourth while I'm there. RY802, RY803 on SP-615A (speaker A / speaker B output relays, driven by protection IC703) — manual alternates (SM p.33): AJR39040 or FBR623D024 or VB24MBU-UL. RY501 on FEQ-614 (Sonic Holography in/out relay, bottom edge of the board) — manual alternates: AG2333 or KX2-12K. RY801 on PS-615A (power relay) — parts list AG23339 vs schematic AG2333 or KX2-12K, another manual-internal conflict. For each relay: photograph the case top and transcribe the actual part number printed on the fitted relay.<ul>
 <li><em>Expect:</em> Three (four with RY801) transcribed as-fitted part numbers in the log. The manual lists alternates, not what this unit was built with — no relay is ordered from the book alone. Cracked cases, heat discoloration, or signs of a prior poor-quality substitute (a documented finding on another Receiver 2000) get flagged here.</li>
 </ul>
 </li>
@@ -334,7 +332,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Part ID(s):</em> part-f5</li>
 </ul>
 </li>
-<li><strong>Step 28: DO — Rotary selector switches — D5</strong> — Apply D5 to the contact decks of: the Tape Monitor / Tape Select rotary switches SWC402 and SWC403 (chassis rotary switches behind the front tape knobs — the knobless shaft from Card 1 is one of these; the manual does not say which), and the Speaker selector SW252 (SPS-615A). Work each switch through all detents repeatedly. When you rotate the Tape Monitor shaft now, keep the Step 6 tape mark as your reference and return the shaft to its marked as-received position afterward until Card 10 deliberately sets it.<ul>
+<li><strong>Step 28: DO — Rotary selector switches — D5</strong> — Apply D5 to the contact decks of: the Tape Monitor / Tape Select rotary switches SWC402 and SWC403 (chassis rotary switches behind the front tape knobs — the knobless shaft from Card 1 is one of these; the manual does not say which), and the Speaker selector SW252 (SPS-615A). Work each switch through all detents repeatedly. Rotating the Tape Monitor shaft now, I keep the Step 6 tape mark as my reference and return the shaft to its marked as-received position afterward, until Card 10 deliberately sets it.<ul>
 <li><em>Expect:</em> Detents feel positive, no gritty dead spots. A switch that stays intermittent after two D5 applications is a mechanical-wear finding for the close-out, not a reason for a third flood.</li>
 <li><em>Part ID(s):</em> part-d5</li>
 </ul>
@@ -356,11 +354,11 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <ul>
 <li><strong>Symptom:</strong> Known fault 1 on this unit: the Tape Monitor knob is broken off, included loose, its inner splines cracked. The manual's Appearance Parts list does not map any knob part number to the Tape Monitor function — so fit is proven against the shaft and the cracked original, not against a book number.</li>
 <li><strong>Evidence:</strong></li>
-<li>CONSENSUS fault: the plastic flat selector knobs (Speaker Select, Tape Select, Tape Monitor) break on this model — two owner reports plus this unit. Originals are unobtainable; reproductions exist (Tier A).</li>
+<li>CONSENSUS fault: the plastic flat selector knobs (Speaker Select, Tape Select, Tape Monitor) break on this model — two documented reports plus this unit. Originals are unobtainable; reproductions exist (Tier A).</li>
 <li>Knob identity was confirmed before purchase by panel position against other MXR-2000s: the lower-left row runs SPEAKERS, BASS, MIDRANGE, TREBLE, TAPE DUBBING, then TAPE MONITOR at the far right — the missing knob's position.</li>
 <li>The switch behind the knob is SWC402 (SW-2X36135) or SWC403 (SW-2X36136) — the manual never maps which knob function belongs to which switch. Card 10 resolves it empirically.</li>
-<li><strong>Photo needed:</strong> Your unit's knobless shaft (Card 1, Step 6 photo) and the fitted replacement, straight-on — the before/after pair for this card.</li>
-<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><strong>Photos still owed:</strong> My unit's knobless shaft (Card 1, Step 6 photo) and the fitted replacement, straight-on — the before/after pair for this card.</li>
+<li><strong>Reference photos (another unit, not mine):</strong></li>
 <li><em>Reference MXR-2000 front panel left half close-up, LED meters lit</em> — Caption: Left half close-up, powered on: “Magnetic Field Power Amplifier” LED meter strip, PHONES jack, SPEAKERS selector, BASS / MIDRANGE / TREBLE / TAPE knobs. · Source: Reverb listing 65499734</li>
 <li><strong>Steps (4), in order:</strong></li>
 <li><strong>Step 32: DO — Bench-fit the repro against the cracked original first</strong> — Side by side: compare hub bore, spline count/profile, overall diameter, skirt depth, and pointer/indicator line position relative to the spline keying.<ul>
@@ -453,7 +451,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>CONSENSUS fault #2: Classic Receivers states bad solder joints on the main board as this model's known fault. (Research flag: that wording was quoted from indexed text — the site's direct fetch was firewall-blocked.)</li>
 <li>ANECDOTE — one fully documented unit (the “Baar” unit): a cold joint at R715 was part of its fault set, alongside IC701 NJM072DE thermal-intermittent (→ LF353N) and C309. The R715 designator is a documented example, not a certainty for this unit.</li>
 <li>A cold-joint differential diagnosis appears in the worked cases: joints separate from components as suspects before parts are condemned.</li>
-<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><strong>Reference photos (another unit, not mine):</strong></li>
 <li><em>Reference MXR-2000 interior center close-up: PSU/amp board, filter caps, heatsink</em> — Caption: Portrait close-up of the chassis center: PSU/amplifier board, large filter capacitors, output-device board at top, finned heatsink at right. A different unit from the full interior shot. · Source: US Audio Mart listing 649518550</li>
 <li><strong>Steps (3), in order:</strong></li>
 <li><strong>CHECK — Magnified inspection, solder side</strong> — Discharge per Step 21. Under magnification and strong light, work the MA-615A solder side systematically: output-device pins, R767–R770 emitter-resistor leads, connector headers, and the R715 area (documented example). Look for grainy, dull, ringed, or cracked joints.<ul>
@@ -476,7 +474,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>CONSENSUS fault #3: PSU electrolytics aged out — 60 Hz/idle hum, pops, dead after storage. Circuits &amp; Concepts sells the exact 2000 filter set with the C849–C852 designators confirmed against the manual.</li>
 <li>Values (SM schematic p.43): C849/C850 = 8200 µF / 50 V; C851/C852 = 12,000 µF / 71 V — all four physically on MA-615A. COMMUNITY CORRECTION, carried as a correction: the widely sold replacement set is described as 80 V for C851/C852; the manual's schematic says 71 V. An 80 V replacement is a safe uprate; 71 V is the fitted spec.</li>
 <li>The high-rail pair C851/C852 alone stores ≈57 J at the 69 V rail; all four main cans together ≈67–78 J (computed from the manual's cap values) — the discharge step below is repeated here deliberately.</li>
-<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><strong>Reference photos (another unit, not mine):</strong></li>
 <li><em>Reference MXR-2000 interior, top-down with cover off</em> — Caption: Full top-down interior, cover off: shielded tuner box (top left), power-supply/amp board with the large filter capacitors (center), tall finned heatsink (center right), large main board (right), front-panel boards and harnesses (bottom). The key internal reference. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
 <li><strong>Steps (4), in order:</strong></li>
 <li><strong>SAFETY — Discharge before touching — again</strong> — Repeat Step 21 in full on all four cans: resistor discharge on insulated leads, meter-verify &lt;1 V, re-check after a pause for dielectric rebound. This card puts hands directly on the bank; no shortcuts from having done it in an earlier card.<ul>
@@ -527,9 +525,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Routing note — tuner/display/control faults: IC301 = TC9147BP on PLL-613A (confirmed SM p.29; X301 = 7.200 MHz crystal). Documented symptoms for a bad TC9147BP (Circuits &amp; Concepts, listing names the MXR-2000): incorrect displays, non-functional controls, no tuning. The IC is Tier C — out of stock at the Dec 20, 2026 check.</li>
 <li>Display: FL301 = FG710E1 fluorescent tube on PLF-613A (driver ICs IC304 TC9158P + IC305 LB1423 on PLF-613A; IC303 TC9150P sits on PLL-613A; −24 V display rail, ZD303 23.5 V). The meter is an LED bar-graph strip (PLD-615A LEDs driven by PMD-615A, LB1423), NOT analog VU meters — photo-verified across reference units.</li>
 <li>Tuner alignment (SM p.4) exists as full AM/FM tables — alignment is a later-stage procedure, NOT part of this arrival sweep. The same applies to the CNR-527D noise-reduction adjustments (SM p.5).</li>
-<li>Front-panel layout note: the left-to-right panel map is provisional from the owner's-manual diagram until locked from your own unit's photo on arrival (Card 1).</li>
+<li>Front-panel layout note: the left-to-right panel map is provisional from the manufacturer-manual diagram until locked from my own unit's photo on arrival (Card 1).</li>
 <li>Steps 44–56 in this card complete the 56-step arrival bench check (Cards 1, 2, 3, 4, 5 and 10 together hold numbered steps 1–56); the unnumbered routing step at the end of this card bridges from the arrival check to the repair cards (Cards 6–9).</li>
-<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><strong>Reference photos (another unit, not mine):</strong></li>
 <li><em>Reference MXR-2000 front panel, powered on, display reading FM 93.70 MHz</em> — Caption: Full front panel, powered on — the cleanest full-face reference in the pack. The power meter is an LED bar-graph strip at the left, not analog VU meters. · Source: Reverb listing 103279961</li>
 <li><em>Reference MXR-2000 tuner and right front panel section, display reading FM 88.90 MHz</em> — Caption: Tuner/right section close-up: CARVER display, SIGNAL / STEREO / LOCKED indicators, presets 1–6, FUNCTION keys (PHONO / CD / VIDEO / AUX / TUNER), SONIC HOLOGRAM, VOLUME and BALANCE. · Source: US Audio Mart listing 650069308</li>
 <li><em>Reference MXR-2000 front panel left half close-up, LED meters lit</em> — Caption: Left half close-up, powered on: “Magnetic Field Power Amplifier” LED meter strip, PHONES jack, SPEAKERS selector, BASS / MIDRANGE / TREBLE / TAPE knobs. · Source: Reverb listing 65499734</li>
@@ -594,7 +592,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 </ul>
-<h2>Boards (BOARDS — 23 rows, verbatim)</h2>
+<h2>Boards</h2>
 <ul>
 <li><strong>TIM-612B — Tuner:</strong> FM front end FE001 (FE407-A12 packaged front end), FM IF IC001 LA1222, detector IC002 LA1235 + T002 coil, MPX IC051 LA3401, AM IC101 LA1247. Switchable WIDE/NARROW IF via T051/T052 selected by IC201 (MN4066B/TC4066B). · Note: Parts list §21 prints 612A — manual discrepancy, carried not merged.</li>
 <li><strong>PLL-613A — PLL / Front Controller:</strong> IC301 = TC9147BP (confirmed SM p.29) + X301 7.200 MHz crystal. Reads the function keys, drives tuning and display.</li>
@@ -620,9 +618,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><strong>RMC-611 — Remote Handset:</strong> The remote control handset itself (not fitted inside the unit). This unit's listing included no remote.</li>
 <li><strong>SLD-613A — Shield:</strong> Shield assembly — its parts list is just 2 terminal pins; no foil drawing exists in the manual.</li>
 </ul>
-<h2>UNVERIFIED (source's own list, verbatim, in order)</h2>
+<h2>Unverified — my own list, in order</h2>
 <ol>
-<li>The user's unit itself: everything about it is seller-described until it arrives (expected Dec 29, 2026); serial not on record.</li>
+<li>My unit itself: everything about it is seller-described until it arrives (expected Dec 29, 2026); serial not on record.</li>
 <li>FU801: manual self-contradiction (AGC 10 A vs parts-list 1 A) — resolved as “read the fitted fuse,” working value 10 A.</li>
 <li>C851/C852 voltage: schematic 71 V governs; community/C&amp;C 80 V is the replacement's rating, not the fitted spec.</li>
 <li>Relay identity at RY802/RY803: manual FBR623D024 vs C&amp;C FBR621D024 vs a fitted Matsushita in one worked unit — read the fitted bodies.</li>
@@ -632,14 +630,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Pot resistance values (VR601–605): not printed in the manual — measure to replace.</li>
 <li>Knob-to-switch mapping (SWC402 vs SWC403): not in the manual — resolved empirically in the function sweep (Step 49).</li>
 <li>Manual-internal discrepancies carried, not merged: CNR-527D vs CNR-572D; AMS-612A vs 612B; TIM-612A vs 612B; 615A vs 615B assembly-list suffixes; MSW-614 parts entry truncated in the scan; IC501–509 vs schematic “501~510”; RY801 AG23339 vs AG2333; Q801–Q808 transistor split (parts list vs schematic — check the physical board before ordering); R804 conversion step printed “270K to 270K.”</li>
-<li>Front-panel left-to-right layout: provisional from the owner's-manual diagram until locked from the user's own unit photo.</li>
-<li>Classic Receivers' “known fault” wording was quoted from indexed text (direct fetch was firewall-blocked) — flagged in the research notes.</li>
-<li>NO factory service bulletins or ECOs exist for the Receiver 2000 / MXR-180 in any source searched. The bulletin kit for MXR-130/150/900 (relays + trim cap + R635 resistor) does NOT apply to this unit.</li>
+<li>Front-panel left-to-right layout: provisional from the manufacturer-manual diagram until locked from my own unit's photo.</li>
+<li>Classic Receivers' “known fault” wording was quoted from indexed text (direct fetch was firewall-blocked) — flagged in my notes.</li>
+<li>NO factory service bulletins or ECOs exist for the Receiver 2000 / MXR-180 in any source I searched. The bulletin kit for MXR-130/150/900 (relays + trim cap + R635 resistor) does NOT apply to this unit.</li>
 <li>Naming trap: the famous Stereo Review (Apr 1984) and Audio (Jun 1984) lab tests are of the 130 W MXR-130 predecessor, NOT this receiver — their measurements are not quoted anywhere in this guide.</li>
 </ol>
-<h2>Other source-internal contradictions flagged in cards/parts (in place above)</h2>
+<h2>Other manual-internal contradictions flagged in the cards and parts above</h2>
 <ul>
-<li>FU801 fuse: schematic SM p.44 "FU801 10A" / Voltage Conversion SM p.41 AGC10 vs parts list SM p.38 "Fuse 250V 1A" — treated in source as a misprint; rule in Card 1: read the fitted fuse, never fit 1 A, never uprate.</li>
+<li>FU801 fuse: schematic SM p.44 "FU801 10A" / Voltage Conversion SM p.41 AGC10 vs parts list SM p.38 "Fuse 250V 1A" — treated as a misprint; rule in Card 1: read the fitted fuse, never fit 1 A, never uprate.</li>
 <li>Relays RY802/RY803: manual FBR623D024 vs Circuits &amp; Concepts FBR621D024 vs a fitted Matsushita in one worked unit.</li>
 <li>C851/C852: manual schematic 12,000 µF / 71 V vs widely sold replacement described as 80 V (safe uprate, not fitted spec).</li>
 <li>TC9147BP combo listing: "never names the 2000: AMBIGUOUS — ask Les Wolff"; IC-only listing was OUT OF STOCK at Dec 20, 2026 check.</li>
