@@ -70,7 +70,7 @@ Count Couillon: smug Me Gusta face, arms crossed, pimp hat with feather, Cartier
                                         ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
 ```
 
-> **"Started with two stock DX-9s and a Phonic amp. Now it's two verified systems, a crossover-tower build, and a bench full of Carver iron. ME GUSTA."**
+> **"Started with two stock DX-9s and a Phonic amp. Now it's one verified system, a crossover-tower build, and a bench full of Carver iron. ME GUSTA."**
 
 ---
 
@@ -86,15 +86,17 @@ An earlier version of this README described a "10-hop" living-room processing ra
 
 ---
 
-### **The seven pages**
+### **The eleven pages**
 
-* **Home** — the two systems, a live AmpMatch module running the same engine and data as the full console, a WebAudio tone / pink-noise generator, the DX-9 open flags, and the current bench tickets (Carver TFM-45 off and charged; two MXR-130s under repair; Bose 301 binding-post plan).
-* **[Signal Chains](https://ntlgntbng.com/signal-chains.html)** — the two systems verified current against the Dec 8, 2026 bench notes, knob by knob, with photo-read dial positions labelled approximate and unresolved items (turntable RIAA path, cartridge, ZD3→ZP3 link, Crown sensitivity) flagged, not guessed.
+* **Home** — the one system, a live AmpMatch module running the same engine and data as the full console, a WebAudio tone / pink-noise generator, the DX-9 open flags, and the current bench tickets (Carver TFM-45 off and charged; two MXR-130s under repair; Bose 301 binding-post plan).
+* **[Signal Chains](https://ntlgntbng.com/signal-chains.html)** — the one system verified current Dec 23, 2026 (chain order per the Dec 8, 2026 bench notes), knob by knob, with photo-read dial positions labelled approximate and unresolved items (turntable RIAA path, cartridge, ZD3→ZP3 link, Crown sensitivity) flagged, not guessed.
 * **[Crossover Builder](https://ntlgntbng.com/crossover-builder.html)** — ten documented DX-9 crossover designs, a live textbook calculator, the governing Rev O tower wiring wire by wire, and the build tracker. Unresolved items (tweeter fuse choice, WS28 pinout, mid cap bank) are flagged on-page; the Rev 3 design is quarantined.
 * **[Bose 901 Series I Active EQ](https://ntlgntbng.com/bose-901-eq.html)** — the recap and repairs exactly as done, including the S5 switch wiring and the hand-laid trace fix.
 * **[Bose 301 Series V](https://ntlgntbng.com/bose-301.html)** — the crossover parts actually used and the Oct 26, 2026 root-cause fix. The banana-plug terminal upgrade is **planned, not finished** — five measurements are still owed.
 * **[AmpMatch](https://ntlgntbng.com/ampmatch.html)** — 101 amplifiers × 100 speakers, pairing verdicts from load gate, power window and headroom rules plus documented special cases, a manual calculator and a best-match sweep.
 * **[Telemetry](https://ntlgntbng.com/telemetry.html)** — bench instruments: signal generator, oscilloscope, RTA, filter maths, room modes, DMM pre-power audit checklist, WS28 pinout explorer. These are browser instruments and checklists, not measurements of the real hardware.
+* **[Projects](https://ntlgntbng.com/projects.html)** — every job on the bench and off it: the Carver repair guides in full (TFM-45 + both MXR-130s, the MXR-2000, the MXR-130 walkthrough/blueprint), the DX-9 tower build, the UNI-SYNC PMS-1 recap in progress, and the completed work — each stated exactly as far as it got.
+* **Repair guides** — [Carver Amps (TFM-45 + MXR-130 ×2)](https://ntlgntbng.com/guide-carver-amps.html) · [MXR-130 Walkthrough & Blueprint](https://ntlgntbng.com/guide-mxr-130.html) · [Carver MXR-2000](https://ntlgntbng.com/guide-mxr-2000.html), ported in full from the bench guides, part details inline.
 
 No build step and no JavaScript dependencies. It is not quite "zero-dependency": the pages load fonts from Google Fonts, and fall back to system fonts without them.
 
@@ -116,22 +118,18 @@ python3 -m http.server 8000
 
 ---
 
-### **Signal Flow — as documented Dec 8, 2026**
+### **Signal Flow — the one system, declared current Dec 23, 2026**
 
-Living-room 901 rig (CD and vinyl primary; streaming is on a break and is **not** part of this chain):
+Living room (CD and vinyl primary; Spotify off the Mac mini is back in the chain):
 
 ```
 Sony DVP-CX860D (301-disc capacity) ──TOSLINK──┐
-Mac mini (local files) ──USB──────────────────┴─> Fosi ZD3 ─> Fosi ZP3 ─> dbx 1066 ─> Aphex 104 ─> Bose 901 Series I Active EQ ─> Phonic MAX 1500 ─> Bose 901 Series I
+Mac mini (local files + Spotify) ──USB─────────┴─> Fosi ZD3 ─> Fosi ZP3 ─> dbx 1066 ─> Aphex 104 ─> Crown Power-Tech 3 ─> Cerwin-Vega DX-9 + MartinLogan Dynamo (2004)
 Turntable ──> ZP3 line input   (RIAA gain path UNCONFIRMED — the ZP3 has no phono stage)
 ```
 
-Bedroom Slam Stack:
+Speaker wire: custom-built by hand — 10-gauge SKAR Audio, terminated with Nakamichi banana plugs. The DX-9s run their factory crossovers (250 Hz / 5,000 Hz, 12 dB/oct), freshly recapped across the board with new fuses; the stock rear jack plates were upgraded to banana-plug / binding-post terminals. The external Rev O towers are built but **not yet in service**.
 
-```
-Laptop ──USB──> PreSonus AudioBox USB 96 ─> Crown Power-Tech 3 ─> Cerwin-Vega DX-9 (factory crossovers in service; external Rev O towers built, not yet in service)
-```
-
-The seasonal Christmas / Bose 10.2 rig and the Spotify streaming variant are **not** current systems and are not documented as live chains anywhere on the site; the Signal Chains page names them as pulled, and why.
+Dec 23, 2026 consolidation: the bedroom setup was scrapped entirely — there is one system now. The Bose 901 rig is no longer presented as a current system anywhere on the site; the 901 EQ page stands as a restoration record. The seasonal Christmas / Bose 10.2 rig is **not** a current system and is not documented as a live chain anywhere on the site; the Signal Chains page names what was pulled, and why.
 
 The rage-comic "le me" theme runs through every page of the site — always has, always will.

@@ -103,14 +103,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 @media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 </style>
 </head><body class="bench">
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html" aria-current="page">Telemetry</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html" aria-current="page">Telemetry</a><a href="projects.html">Projects</a></nav></div></header>
 <main class="wrap"><div class="page-head">
   <div class="kicker">Issue 06 · Telemetry Bench · No fake live data</div>
   <h1>Instruments</h1>
   <p class="lede">Working bench instruments, rebuilt for this site: a signal generator with scope and RTA, the
   one sourced 901 EQ spec point, a Linkwitz-Riley summation plot, a filter maths lab, a room-mode calculator, the
   DMM pre-power audit from the repair notes, and the WS28 pinout explorer. The device cards at the bottom cover
-  only the gear in the two current systems.</p>
+  only the gear in the one current system.</p>
   <div class="readout"><span class="k">BENCH CLOCK</span> <span id="clock">--:--:--</span> · <span class="info">CALCULATORS COMPUTE · STATICS LABELED</span></div>
 </div><div class="console-strip"><svg width="190" height="105" viewBox="0 0 190 105" role="img" aria-label="Decorative VU meter at rest"><rect x="3" y="3" width="184" height="99" fill="#ffc928" stroke="#000" stroke-width="4"/><path d="M25 72 A78 78 0 0 1 165 72" fill="none" stroke="#16120c" stroke-width="3"/><path d="M132 38 A78 78 0 0 1 165 72" fill="none" stroke="#e43d2b" stroke-width="7"/><text x="95" y="62" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="20">VU</text><path d="M95 92 L35 55" stroke="#16120c" stroke-width="3"/><circle cx="95" cy="92" r="7" fill="#16120c"/></svg>
 <p><strong style="color:#ffc928">CONSOLE FACEPLATE — STATIC, AT REST.</strong><br>This needle is artwork, not a measurement. The generator, scope, RTA, curves and calculators below actually compute from your inputs; documented curves say so, and nothing invents a live reading.</p></div><section class="bay">
@@ -206,7 +206,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 
 <section class="bay">
   <div class="bay-head"><h2>Device Cards — Current Systems Only</h2><span class="tag">Settings per the master blueprint</span></div>
-  <p class="small dim">Source trail, said plainly: factory figures below are the manual figures recorded in the bench master blueprint (core-device manuals read in full Dec 5, 2026 — Fosi ZD3/ZP3, Phonic Plus V1.2, Crown Reference Manual ©2000 doc 125351-4, PreSonus official manual, Sony Operating Instructions, Aphex 104 data sheet Feb 1998); the manuals themselves are not on this site and were not re-read for this table. Switch and knob positions are blueprint or photo records, <strong>not a live panel readout</strong>, and anything the files leave open is flagged in its row instead of being stated flat.</p>
+  <p class="small dim">Source trail, said plainly: factory figures below are the manual figures recorded in the bench master blueprint (core-device manuals read in full Dec 5, 2026 — Fosi ZD3/ZP3, Crown Reference Manual ©2000 doc 125351-4, Sony Operating Instructions, Aphex 104 data sheet Feb 1998); the manuals themselves are not on this site and were not re-read for this table. Switch and knob positions are blueprint or photo records, <strong>not a live panel readout</strong>, and anything the files leave open is flagged in its row instead of being stated flat.</p>
   <div class="tscroll"><table>
     <thead><tr><th>Device</th><th>Role</th><th>Key settings / facts</th></tr></thead>
     <tbody>
@@ -217,10 +217,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       <tr><td data-l="Device">Fosi ZP3</td><td data-l="Role">Preamp</td><td data-l="Key settings / facts">ZD3 link UNRESOLVED — blueprint wires RCA 1, a bench note records XLR in use · RCA 2 = turntable · Tone Bypass engaged · HPF dead in Bypass (Fosi support — the ZP3 manual omits this) · master volume</td></tr>
       <tr><td data-l="Device">dbx 1066</td><td data-l="Role">Gate / comp</td><td data-l="Key settings / facts">Before the Aphex in this chain · current positions on the Chains page · Config A/B are reference configs, unpicked</td></tr>
       <tr><td data-l="Device">Aphex 104</td><td data-l="Role">Exciter + Big Bottom</td><td data-l="Key settings / facts">Rear −10 dBV is the blueprint starting setup · Harmonics Normal/High switch <strong>not readable in the bench photos — unresolved</strong>, straight-on close-up still owed · Big Bottom 20–120 Hz per the Aphex data sheet (a ManualsLib-derived 50–200 Hz figure in older notes is unresolved; the data sheet wins) · knob positions are approximate photo reads on the Chains page</td></tr>
-      <tr><td data-l="Device">Bose 901 Series I EQ</td><td data-l="Role">Active EQ</td><td data-l="Key settings / facts">Blueprint reference settings, not re-verified on the panel today: Tape SOURCE · Below-40 NORMAL · treble NORMAL · rotary centre dot · 18 dB max gain @ 35 Hz (Bose I/II service-manual spec point, 63.1× power; this EQ unmeasured) · nothing between EQ and amp</td></tr>
-      <tr><td data-l="Device">Phonic MAX 1500</td><td data-l="Role">Power amp, 901 rig</td><td data-l="Key settings / facts">STEREO · 1.23 V (+4 dBu) sensitivity · 280 W/ch @ 8 Ω / 450 W/ch @ 4 Ω (EIA 1 kHz, 0.1% THD) — <strong>all three are MAX 1500 Plus V1.2 manual figures; this unit is recorded only as "MAX 1500", so they are provisional for this chassis until the rear label settles Plus vs non-Plus</strong> · that manual also contradicts itself on the bridge minimum load (8 Ω p.2 vs 4 Ω p.5) — moot in stereo, never bridge on one page</td></tr>
-      <tr><td data-l="Device">PreSonus AudioBox USB 96</td><td data-l="Role">Interface, Slam Stack</td><td data-l="Key settings / facts">Mixer fully to Playback (manual tip for playback-only) · Main is master (−80 to +10 dB) · phantom OFF · 44.1 kHz CD / 48 kHz else is blueprint doctrine — pick one and leave it, not a device limit (44.1/48/88.2/96 available)</td></tr>
-      <tr><td data-l="Device">Crown Power-Tech 3</td><td data-l="Role">Power amp, Slam Stack</td><td data-l="Key settings / facts">STEREO · <strong>sensitivity switch position NOT verified</strong> — 0.775 V is the domestic factory setting (1.4 V international / 26 dB options on the internal switch), but the bench Bible records 1.4 V for this amp and nobody has read the switch on the unit; do not build gain staging on either figure · 540 W/ch @ 8 Ω / 760 W/ch @ 4 Ω (Crown manual §4, guaranteed 1 kHz minimums; 4–8 Ω stereo, the 2 Ω figure is parallel-mono only) · ODEP + drive/DC + transformer-thermal + IOC, no clip limiter · no clean-signal cap</td></tr>
+      
+      
+      
+      <tr><td data-l="Device">Crown Power-Tech 3</td><td data-l="Role">Power amp, living-room system</td><td data-l="Key settings / facts">STEREO · <strong>sensitivity switch position NOT verified</strong> — 0.775 V is the domestic factory setting (1.4 V international / 26 dB options on the internal switch), but the bench Bible records 1.4 V for this amp and nobody has read the switch on the unit; do not build gain staging on either figure · 540 W/ch @ 8 Ω / 760 W/ch @ 4 Ω (Crown manual §4, guaranteed 1 kHz minimums; 4–8 Ω stereo, the 2 Ω figure is parallel-mono only) · ODEP + drive/DC + transformer-thermal + IOC, no clip limiter · no clean-signal cap</td></tr>
+    <tr><td data-l="Device">Cerwin-Vega DX-9</td><td data-l="Role">Speakers, living-room system</td><td data-l="Key settings / facts">Factory crossovers in service — 250 Hz / 5,000 Hz, 12 dB/oct · freshly recapped across the board · new fuses · stock rear jack plates upgraded to banana-plug / binding-post terminals · wire: custom-built 10-gauge SKAR Audio, Nakamichi banana plugs · external Rev O towers built, NOT yet in service</td></tr>
+      <tr><td data-l="Device">MartinLogan Dynamo</td><td data-l="Role">Subwoofer, living-room system</td><td data-l="Key settings / facts">2004 original · 10&#8243; aluminum cone · 200 W RMS · 25–120 Hz ±3 dB · sealed · paired with the DX-9s, filling in underneath</td></tr>
     </tbody></table></div>
 </section>
 
@@ -278,7 +280,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </section>
 
 
-<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p></footer>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
 </main><script>
 (function () {
   'use strict';

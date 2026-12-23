@@ -231,8 +231,9 @@ blueprint files):
   be computed honestly — the overview must say so, then apply the EQ tax
   qualitatively: the mandatory Active EQ's 18 dB maximum gain at 35 Hz (service-manual spec point) means
   bass peaks demand ~63× the midband power, which is exactly what the
-  450 W/ch is for. This is the owner's actual living-room rig and it works —
-  with the documented caveat from his own testing that distortion at
+  450 W/ch is for. This pairing documents the owner's earlier 901 rig as recorded in the
+  bench notes — it is not the current living-room system (consolidated to the DX-9 chain on
+  Dec 23, 2026; see the Signal Chains page) — with the documented caveat from his own testing that distortion at
   volume traced to EQ boost eating headroom plus hot gain staging, not
   the amp running out of rating.
 - **Verdict: Good** — with the mandatory-EQ callout front and centre, and

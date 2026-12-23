@@ -1,0 +1,1128 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carver Amps Repair Guide — TFM-45 + MXR-130 ×2 — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The complete Carver amps repair guide: TFM-45 (off, safety-gated) and both MXR-130 receivers — every issue, step and part, ported in full.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--teal);font-weight:700}img,svg{max-width:100%;height:auto;display:block}
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:4px solid var(--yellow)}
+.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}
+.brand{flex:none;line-height:.9}.brand b{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em;color:var(--yellow);display:block}.brand span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d8cbb2}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);border:2px solid #f2e8d555;border-radius:999px;padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+nav a:hover{border-color:var(--yellow)}nav a.on{background:var(--red);border-color:var(--cream);color:white;box-shadow:3px 3px 0 var(--yellow)}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
+.hero{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:34px;position:relative;overflow:hidden}
+.hero.y{background:var(--yellow)}.hero.t{background:var(--teal);color:var(--paper)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#16120c2b 1.6px,transparent 1.7px);background-size:14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000)}
+.herogrid{position:relative;display:grid;grid-template-columns:1.55fr .7fr;gap:28px;align-items:center}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hero .kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 10px;transform:rotate(-1deg)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7.2vw,82px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:18px 0}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px currentColor}
+.hero.y h1 .outline{-webkit-text-stroke-color:var(--ink)}.hero.t h1 .outline{-webkit-text-stroke-color:var(--paper)}
+.lede{font-size:19px;max-width:64ch;font-weight:500;margin:0}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sticker{display:inline-block;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
+.sticker:nth-child(2){transform:rotate(1.4deg);background:var(--red);color:white}.sticker:nth-child(3){background:var(--orange)}
+.facecard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;transform:rotate(1.5deg);text-align:center}
+.facecard b{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:24px}.facecard p{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;margin:4px 0 0}
+.caution{height:20px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,var(--ink) 16px 32px);margin:26px 0}
+section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;margin:28px 0}
+section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
+h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
+h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
+section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
+p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.card.y{background:var(--yellow)}.card.o{background:#ffe0c7}.card.t{background:#cdeae7}.card.r{background:#ffd6cf}
+.lab{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.big{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:8px 0}.val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fig{border:3px solid var(--ink);background:#fffdf4;color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.fig.darkfig{background:var(--dark)}
+figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;padding-top:10px;border-top:2px dashed #16120c55;margin-top:10px}
+.timeline{display:grid;gap:16px;margin-top:18px}
+.job{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;border:3px solid var(--ink);background:white;padding:18px;box-shadow:5px 5px 0 var(--ink);align-items:start}
+.num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
+.result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
+.ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
+.ticket .lab{color:var(--red)}
+.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
+.switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
+.switch b{font-family:"JetBrains Mono",monospace;font-size:13px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.node{flex:1 1 170px;border:3px solid var(--ink);background:white;color:var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.node.hot{background:var(--red);color:white}.arrow{align-self:center;font-family:"Archivo Black",sans-serif;font-weight:900;font-size:26px}
+.check{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);background:white;color:var(--ink);padding:15px;margin:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}.check.done{background:#cdeae7}.check.done b{text-decoration:line-through}
+.progress{height:22px;border:3px solid var(--ink);background:white;overflow:hidden}.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#0a5f5d 12px 24px);transition:width .25s}
+button{font-family:"JetBrains Mono",monospace;font-weight:700;border:3px solid var(--ink);background:var(--yellow);padding:10px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.speech{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.05;text-transform:uppercase}
+footer{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(max-width:880px){.grid3,.grid4,.switches{grid-template-columns:1fr 1fr}.job{grid-template-columns:58px 1fr}.job .result{grid-column:2}}
+@media(max-width:680px){.wrap{padding:18px 12px 50px}.navin{display:block;padding:10px 12px}nav{margin-top:8px}.hero,section{padding:20px 17px;box-shadow:6px 6px 0 var(--ink)}.herogrid,.grid2,.grid3,.grid4,.switches{grid-template-columns:1fr}h1{font-size:44px}.lede{font-size:17px}.job{grid-template-columns:1fr}.job .result{grid-column:auto}.facecard{max-width:280px}.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+</style>
+<style>
+.guide{max-width:860px}.guide h2{margin-top:44px}.guide h3{margin-top:30px;font-size:22px}.guide h4{font-family:"Archivo Black",sans-serif;font-size:16px;text-transform:uppercase;margin:22px 0 6px}
+.guide p,.guide li{line-height:1.55}.guide table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.guide th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#16120c;color:#f2e8d5;text-align:left}
+.guide th,.guide td{border:2px solid #16120c;padding:7px 9px;display:table-cell}
+.guide blockquote{border-left:5px solid #e43d2b;background:#fff8e8;padding:10px 16px;margin:16px 0}
+.guide code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:#fff8e8;padding:0 3px}
+.guide .tscroll{overflow-x:auto}
+</style></head><body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a></nav></div></header><main class="wrap"><div class="page-head">
+<div class="kicker">Projects · Repair guide · Carver</div>
+<h1>Carver Amps Repair Guide</h1>
+<p class="lede">Three Carver units, one guide: the TFM-45 power amp and both MXR-130 receivers — stock K41002220 and upgraded A40703812 — with the full issue lists, ordered steps, and consolidated parts, exactly as the bench guide carries them.</p>
+<p class="small dim">Ported in full from the bench repair guide built for this unit — every step, every part named with its details inline. Where the source leaves a value illegible or in conflict, the guide says so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+</div>
+<div class="guide">
+<h2>Unit: Carver TFM-45 Power Amplifier</h2>
+<ul>
+<li><strong>ID:</strong> <code>tfm45</code> · <strong>Short:</strong> TFM-45</li>
+<li><strong>Serial:</strong> Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read.</li>
+<li><strong>Status:</strong> OFF — do not power</li>
+<li><strong>Fault summary:</strong> Confirmed first-hand Dec 5, 2026: on power-on both meters swing left-to-right and vibrate rapidly, loud mechanical hum like a fridge compressor, and probing the speaker terminals shot sparks through the meter. Off since. By the manual's own Fault 3 note, a both-channels fault points at the shared power supply and its control loop — not at either amp board. Issues are in the audit's ranked order.</li>
+</ul>
+<h3>Safety gate — TFM-45 safety gate — clear every line before hands go in</h3>
+<ol>
+<li>Unit stays OFF. No speakers connected, nothing on the outputs, no input cables, no live probing — until all cold work is done and the manual's own Test Procedure (Issue T8) is followed step by step.</li>
+<li>The supply caps hold charge for WEEKS. Discharge each of the six main caps individually with a 1 kΩ 25 W wirewound resistor assembly on insulated leads — never a plain wire, clip lead, or screwdriver short.</li>
+<li>Meter-verify under 1 V across every cap, wait 1–2 minutes, and re-check for voltage rebound (dielectric absorption). A parked discharge lead means the complete resistor assembly across one single cap — pull it before any Ω / diode test.</li>
+<li>NO dim-bulb tester on this amp, ever. The triac supply self-regulates against a sagging line and the bulb's behaviour is misleading. A variac is used only as the manual's Test Procedure prescribes — it does not proportionally lower the rails.</li>
+<li>This amp has NO speaker relay, NO DC disconnect, and NO rail fuses. A shorted output device can park up to ~118 V on the speaker terminals. Only protection is the MDA 12 A slo-blo line fuse — never upsize it.</li>
+<li>A cold-test pass is NOT power-up clearance. Cap leakage (including the trimmer-side suspect), the driver chain, the ±11.4 V supply, and triac pumping are all untested by cold checks.</li>
+<li>Meter discipline, every probe, every time: dial on V⎓ (DC volts), red lead physically in the VΩ jack, black in COM. The spark incident is what the current jack or a resistance range does across a live output. Start on autoranging or a range above the rail voltage; step down only if the first reading is in millivolts.</li>
+</ol>
+<h3>Issues (8) — in source order</h3>
+<h4>Issue 1 — [t1] PSU control-loop capacitor beside RP1 — the “EVS” cap</h4>
+<ul>
+<li><strong>Board:</strong> Power Supply board 602-00574-01</li>
+<li><strong>Symptom:</strong> Both channels unstable at once; top rail can drift and the supply “pumps” — the documented failure mode for this exact position.</li>
+<li><strong>Evidence:</strong> RP1 (5 K trimmer) sets all secondary rail voltages inside the feedback loop (U1 → optocoupler → triac firing angle). A documented case for this supply: a leaky capacitor beside trimmer RP1 made the top rail drift despite measuring full capacitance — caught only by a leakage check. Your cap sits in that exact spot; its sleeve reads only “EVS −40+85 °C” in all 43 photos — value and voltage illegible, top flat. Electrolytic leakage is not photographable, so the photos cannot clear it. Suspect #1.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[t1-s1] SAFETY</strong> — Clear the safety gate above in full: discharge all six main caps individually (1 kΩ 25 W assembly), verify &lt;1 V on each, wait, re-verify for rebound.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A1</li>
+</ul>
+</li>
+<li><strong>[t1-s2] DO</strong> — Read the value and voltage off the fitted capacitor beside the 5 K trimmer RP1 on the PSU board, in hand, under good light. Photograph the sleeve.</li>
+<li><strong>[t1-s3] TEST</strong> — Lift one leg and test the cap out of circuit for capacitance AND leakage at its rated voltage. Capacitance alone does not clear this part — the documented failure passed a capacitance check.<ul>
+<li><em>Expect:</em> Leakage at rated voltage is the deciding reading; any significant leakage = failed.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B1</li>
+</ul>
+</li>
+<li><strong>[t1-s4] REPLACE</strong> — If leakage or value is off: replace with the same value/voltage read off the fitted part in step 2. Do not order from a guessed value — the sources do not state it.<ul>
+<li><em>Expect:</em> Part detail: PSU control-loop capacitor beside RP1 (the “EVS” cap), qty 1 — its value and voltage are NOT stated in the manual digest or any photo (the sleeve reads only “EVS −40+85 °C”), so the exact value/voltage to order is the one you read off the fitted part in step 2. Buy only on a failed leakage test.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B1</li>
+</ul>
+</li>
+<li><strong>[t1-s5] CHECK</strong> — Record the fitted value, voltage, brand, and the leakage result in your bench notes. This closes the audit's open item on this part's identity.</li>
+</ul>
+<h4>Issue 2 — [t2] Primary drive chain — regulator board + triac</h4>
+<ul>
+<li><strong>Board:</strong> Regulator board 602-00580-00 + chassis triac</li>
+<li><strong>Symptom:</strong> Loud mechanical hum — the character of a transformer driven asymmetrically by a misfiring triac.</li>
+<li><strong>Evidence:</strong> Manual Fault 9, item 5: “Triac misfiring causes excessive noise.” Fault 1 names this board's CNY17-2 optocoupler and Q2/Q3 steering transistors for supply misbehaviour, and the model's ECO history is a trail of triac-firing fixes (ECO 888 R68 20 K across the bridge, ECO 1151 triac uprated 25 A → 35 A “to reduce triac failures”, ECO 1347-2 R11). Your regulator board shows heat-tinted laminate around the selector / Q1–Q3 area. The optocoupler reads CNY17-2 ISOCOM — the correct part. The triac itself is not visible in any photo, so the chain is indicted as a system, not a part.</li>
+<li><strong>Steps (6), in order:</strong></li>
+<li><strong>[t2-s1] SAFETY</strong> — Discharge and verify &lt;1 V per the gate before touching this board. The primary area is mains-referenced.</li>
+<li><strong>[t2-s2] TEST</strong> — Cold diode/Ω checks, board-to-board comparison where possible: steering transistors Q1/Q3 (MPSA06) and Q2/Q4 (MPSA56), diodes D1–D6 (1N4004), and phase-shift resistor R8 (Fault 1 names an open R8 as a no-fire cause).<ul>
+<li><em>Expect:</em> No shorted junction, no open R8. Any device reading near-zero both ways = isolate and retest out of circuit.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B7</li>
+</ul>
+</li>
+<li><strong>[t2-s3] TEST</strong> — Test the CNY17-2 optocoupler (Carver P/N 330-40002-00): LED side diode drop, phototransistor side response. A defective CNY17-2 is Fault 1's named cause of all supplies staying low.<ul>
+<li><em>Expect:</em> LED ≈ normal diode drop; output side switches with LED drive.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B6</li>
+</ul>
+</li>
+<li><strong>[t2-s4] TEST</strong> — Locate the triac (Q3 on the PSU schematic; Q13 in the wiring diagram) — it was not visible in the photo set. Identify which rating is fitted: current part 319-00063-00 is 35 A 600 V TO-3; the superseded part is 25 A 600 V. Cold-test it for shorts.<ul>
+<li><em>Expect:</em> No MT1–MT2 short. Note: the manual prints NO generic triac part number — a Q6040K7 alternistor is not a substitute (100 mA gate, wrong class for this sensitive-gate drive).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B5</li>
+</ul>
+</li>
+<li><strong>[t2-s5] REPLACE</strong> — Replace only what a test indicts: failed steering transistor(s), failed optocoupler, or a shorted triac with Carver P/N 319-00063-00 (35 A 600 V TO-3).<ul>
+<li><em>Expect:</em> Part details: triac = 35 A 600 V TO-3, Carver P/N 319-00063-00 (supersedes the 25 A 318-00077-00 per ECO 1151; the manual prints no generic substitute) · optocoupler = CNY17-2, Carver P/N 330-40002-00 · steering transistors Q1/Q3 = MPSA06, Q2/Q4 = MPSA56, diodes D1–D6 = 1N4004 if indicted. Qty: 1 each, as indicted.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B5, B6, B7</li>
+</ul>
+</li>
+<li><strong>[t2-s6] CHECK</strong> — Confirm the across-the-bridge resistor is present at CR1: a blue-bodied resistor hand-soldered across the chassis bridge beside the big cans is the documented R68 20 K (ECO 888 / Bulletin M-4.0t-1A) modification. Read its bands in hand — photos could not confirm the value.<ul>
+<li><em>Expect:</em> 20 K 1 W across the bridge AC terminals.</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 3 — [t3] Main ±118 V filter cans C26 / C27</h4>
+<ul>
+<li><strong>Board:</strong> Chassis cans (final assembly)</li>
+<li><strong>Symptom:</strong> Both-channel hum and meter swing — a leaky top-rail can injects ripple into every downstream rail.</li>
+<li><strong>Evidence:</strong> Specification (final-assembly parts list, P/N 205-00081-00): 9000 µF, 125 V. Your cans show amber/brown droplet deposits at one can's terminal area and amber residue on lugs — the only deposit anomaly in the unit — while both sleeves are entirely illegible, so value, rating, and date are unverified. Deposits are consistent with electrolyte weepage or with aged flux/glue; photos cannot distinguish, and leakage is unmeasurable from a photo.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[t3-s1] SAFETY</strong> — These are the highest-energy parts in the chassis (~60–70 J each when charged, per the bench research estimate). Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
+<li><strong>[t3-s2] DO</strong> — In hand, read and record each can's value, voltage, brand, and date code from the sleeve. Compare against the 9000 µF / 125 V specification.</li>
+<li><strong>[t3-s3] TEST</strong> — Test each can out of circuit (or one leg lifted) for capacitance, ESR, and leakage at rated voltage.<ul>
+<li><em>Expect:</em> Any leakage, low capacitance, or high ESR = failed. One can failing = replace the pair.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B2</li>
+</ul>
+</li>
+<li><strong>[t3-s4] REPLACE</strong> — If indicted: replace C26/C27 as a pair, 9000 µF 125 V (Carver P/N 205-00081-00). Match or exceed the voltage rating; never fit a lower-voltage part on the top rail.<ul>
+<li><em>Expect:</em> Part detail: main filter cans C26/C27 = 9000 µF 125 V, Carver P/N 205-00081-00, qty 2 (replace as a pair). Buy only on a failed capacitance/ESR/leakage test.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B2</li>
+</ul>
+</li>
+<li><strong>[t3-s5] CHECK</strong> — Inspect the terminal lugs and the bare buss link between the cans while they are out; clean the amber residue and note whether it was under a terminal (weepage) or on the surface (flux/glue).</li>
+</ul>
+<h4>Issue 4 — [t4] ±31 V tier pair — 3900 µF fitted vs 3300 µF specified (C14 / C15)</h4>
+<ul>
+<li><strong>Board:</strong> PSU board bank, under C14–C21 silkscreen</li>
+<li><strong>Symptom:</strong> The ±31 V rails feed the ±11.4 V regulators — and the manual states any +11.4 V supply fault causes DC offset at the outputs.</li>
+<li><strong>Evidence:</strong> Parts list specifies C14/C15 = 3300 µF 35 V (205-00079-00). Your fitted pair reads 3900 µF “TYPE LP” with voltage and brand illegible — a value deviation (prior replacement or undocumented variant) of unknown rating and health. The companion pair reads Sprague 2200 µF: the TFM schematic reads C20/C21 as 2200 µF 80 V while the parts list says 200 µF 80 V — the manual contradicts itself there, so no deviation is charged on that pair; read the fitted parts. Fault 3's both-channels lists include C14–C17, D14–D17, D22/D23 on this board.</li>
+<li><strong>Steps (6), in order:</strong></li>
+<li><strong>[t4-s1] SAFETY</strong> — Discharge the ±31 V bank individually and verify &lt;1 V per cap before testing (the bank holds charge independently of the big cans).</li>
+<li><strong>[t4-s2] DO</strong> — Read the fitted 3900 µF pair's voltage rating and brand in hand. A 3900 µF part is only acceptable here if its voltage rating meets the ±31 V rail with margin — the photos could not verify that.</li>
+<li><strong>[t4-s3] TEST</strong> — Test C14/C15 for capacitance, ESR, and leakage. In the same session, cold-test the Fault 3 both-channels parts on the PSU board: C16, C17, D14, D15, D16, D17, and zeners D22/D23 (1N4742, 12 V).<ul>
+<li><em>Expect:</em> No shorted diode or zener; no leaky cap. A short here maps directly to the manual's offset lists (positive offset: D23, C17, D14/D15, C14; negative: D22, C16, D16/D17, C15).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B3, B9</li>
+</ul>
+</li>
+<li><strong>[t4-s4] TEST</strong> — Cold-test the ±11.4 V regulators Q9 (2SC3423) and Q10 (2SA1360) for shorted junctions.<ul>
+<li><em>Expect:</em> No C–E near-zero reading. Near-zero = stop and isolate that device.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B9</li>
+</ul>
+</li>
+<li><strong>[t4-s5] REPLACE</strong> — Replace indicted parts only. If the 3900 µF pair fails or its rating can't be verified, fit the specified C14/C15 value: 3300 µF 35 V (205-00079-00).<ul>
+<li><em>Expect:</em> Part details: C14/C15 = 3300 µF 35 V, Carver P/N 205-00079-00, qty 2 (pair) · mid-tier C20/C21 if indicted = match the fitted part you remove (the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; your fitted pair reads Sprague 2200 µF; Carver P/N 205-00080-00) · ±11.4 V parts as indicted: Q9 = 2SC3423, Q10 = 2SA1360, D22/D23 = 1N4742 (12 V zener), C16/C17 as indicted.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B3, B4, B9</li>
+</ul>
+</li>
+<li><strong>[t4-s6] CHECK</strong> — Note the two hand-soldered-looking blue resistors at the R49 position (±11.4 V network: R44, R46, R49, R54) — origin undetermined in the audit. Read their value in hand and record it; replace only if off-value or heat-damaged.</li>
+</ul>
+<h4>Issue 5 — [t5] PSU solder-side joint condition</h4>
+<ul>
+<li><strong>Board:</strong> PSU board 602-00574-01, foil side</li>
+<li><strong>Symptom:</strong> Global, both-channel instability — a resistive or intermittent joint in the common supply produces exactly this class of fault.</li>
+<li><strong>Evidence:</strong> The photo inspection found one blackened joint near the centre of the PSU solder side and a population of dull/granular joints, among mostly bright joints. The blackened joint's circuit identity cannot be determined from photos — that takes the board in hand and trace identification.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[t5-s1] SAFETY</strong> — Discharge and verify &lt;1 V across every bank before the board comes out (Phase 6 rule: this applies after every power application, forever).</li>
+<li><strong>[t5-s2] DO</strong> — With the board in hand, identify the blackened joint's net against the schematic (sheets for 605-00574-XX) and record which circuit it belongs to before reflowing anything.</li>
+<li><strong>[t5-s3] DO</strong> — Reflow the blackened joint and every dull/granular joint on the PSU solder side with fresh solder; inspect for a lifted or eaten pad underneath the blackened joint.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A9</li>
+</ul>
+</li>
+<li><strong>[t5-s4] TEST</strong> — Continuity-check each reflowed joint to its nearest via/pad on both sides of the board.<ul>
+<li><em>Expect:</em> Dead continuity (&lt;1 Ω) on every reworked joint; no solder bridges to adjacent traces.</li>
+</ul>
+</li>
+<li><strong>[t5-s5] CHECK</strong> — If the blackened joint's pad or trace is eaten through, repair the trace with a wire jumper on the foil side and record the net in your notes — do not leave a pressure-only connection.</li>
+</ul>
+<h4>Issue 6 — [t6] Transformer end-winding insulation damage</h4>
+<ul>
+<li><strong>Board:</strong> Power transformer 617-10032-00</li>
+<li><strong>Symptom:</strong> The component that is audibly humming has torn/frayed end-winding wrap at the bottom edge of one end winding, varnish streaking, and a rust ring on one mounting-foot bolt hole.</li>
+<li><strong>Evidence:</strong> A genuine physical defect regardless of causality — the photos cannot order cause and effect: a mechanically compromised transformer hums, and a transformer pumped by a faulting supply also hums and runs hot. The model's history is buzz-sensitive (ECO 851 mounting/weatherstripping, ECO 900-1, ECO 1643 / Bulletin TFM-45-5 transformer shield — no shield is identifiable in your photos).</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[t6-s1] SAFETY</strong> — Unit unplugged and all banks discharged/verified before hands near the transformer.</li>
+<li><strong>[t6-s2] DO</strong> — Inspect the torn wrap closely: confirm no bare copper is exposed or touching the core/frame, and that the damage is wrap-only, not conductor damage. Photograph it.</li>
+<li><strong>[t6-s3] TEST</strong> — Cold-test the transformer: primary continuity, each secondary winding continuity, and winding-to-core/frame resistance on every winding.<ul>
+<li><em>Expect:</em> No winding open, no winding shorted to core/frame. Any winding-to-frame leakage = the transformer is a replacement item, not a repair item.</li>
+</ul>
+</li>
+<li><strong>[t6-s4] DO</strong> — If the windings test clean: re-insulate the torn wrap area with high-temperature electrical tape / insulating varnish rated for transformer use, and clean the rust ring at the foot bolt so the mounting is solid. Do not power the amp to “test the hum” at this stage.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A9</li>
+</ul>
+</li>
+<li><strong>[t6-s5] CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in your notes. Causality (victim vs cause) is settled only by the Issue T8 power-up measurements.</li>
+</ul>
+<h4>Issue 7 — [t7] Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</h4>
+<ul>
+<li><strong>Board:</strong> Amplifier boards 602-00582-00 (both channels)</li>
+<li><strong>Symptom:</strong> Not the presenting fault — under Fault 3's logic a one-board defect faults one channel. Recorded because the boards are not configured alike and someone has hunted a fault here before.</li>
+<li><strong>Evidence:</strong> The manual builds both channel boards identically: RP1 = 1 K (idle), RP2 = 500 Ω after ECO 1517 / Bulletin TFM-45-4 (2.0 K before). Your boards carry differently-marked trimmers (1K on one, 2K on the other — position not established by photos) and each carries one red-X'd PACCOM 5 W 0.05 Ω emitter resistor (the R94/R95 current-limiter sense parts). Cleared by the audit: outputs are genuine Toshiba 2SC3281/2SA1302, full 5+5 per board; only Q20/Q22 are true outputs (the rest are drivers/commutators); the empty Q5/Q6/Q7 outlines are correct for a TFM-45; the meter board's foil-side resistor is the factory R453 modification (Bulletin TFM-45-1), not hack work.</li>
+<li><strong>Steps (6), in order:</strong></li>
+<li><strong>[t7-s1] SAFETY</strong> — Discharge every bank and the amp-board 470 µF caps, verify &lt;1 V each, before any device test. Ω/diode tests are only valid on a discharged unit.</li>
+<li><strong>[t7-s2] TEST</strong> — Cold diode-test every power device on both boards, comparing the same designator board-to-board: 5× 2SC3281 + 5× 2SA1302 per board. Remember only Q20/Q22 are outputs — the rest are drivers/commutators, so compare like-for-like designators.<ul>
+<li><em>Expect:</em> Matched readings board-to-board. A near-zero C–E reading is stop-and-isolate, not proof that device is shorted.</li>
+</ul>
+</li>
+<li><strong>[t7-s3] TEST</strong> — Measure collector/tab-to-heatsink resistance on every power device, both boards. This outranks several other checks: a bad insulator is a manual-named offset cause (Fault 3 names a defective or missing insulator).<ul>
+<li><em>Expect:</em> High resistance (open) tab-to-heatsink on every device. A low reading is a hard stop — find that device's insulator before anything else.</li>
+</ul>
+</li>
+<li><strong>[t7-s4] TEST</strong> — Measure both red-X'd emitter resistors in circuit (lift one leg if the reading is ambiguous): R94/R95 class, 0.05 Ω 5 W.<ul>
+<li><em>Expect:</em> ≈0.05 Ω each. An open or drifted sense resistor also breaks the idle-current setting in Issue T8.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B11</li>
+</ul>
+</li>
+<li><strong>[t7-s5] DO</strong> — Identify which trimmer position (RP1 vs RP2) each board's photographed pot occupies, and record both values. If a 2K pot is in the RP2 position it is the pre-ECO 1517 value; if it is in the RP1 position it deviates from the 1 K specification outright.<ul>
+<li><em>Expect:</em> Bulletin TFM-45-4 (RP2 → 500 Ω + R9 750 Ω) is serial-gated (header S/N 02760) and your serial is unrecorded — read the rear plate first. Part detail if the update applies: RP2 = 500 Ω pot, Carver P/N 259-30001-00, plus R9 = 750 Ω ¼ W, Carver P/N 251-00067-00 — 2 sets (one per amp board).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B12</li>
+</ul>
+</li>
+<li><strong>[t7-s6] REPLACE</strong> — Replace only what a test indicts: a shorted device (genuine Toshiba 2SC3281/2SA1302 or verified equivalent), a failed insulator, or an open/drifted emitter resistor (0.05 Ω 5 W).<ul>
+<li><em>Expect:</em> Part details: power devices = 2SC3281 (NPN) / 2SA1302 (PNP), genuine Toshiba or verified equivalent, qty as indicted — only Q20/Q22 are outputs, the rest are drivers/commutators · emitter resistors R94/R95 = 0.05 Ω 5 W (PACCOM-type cement), qty 2 per affected board. Buy only for a part the cold tests isolate.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B10, B11</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 8 — [t8] First power-up — the manual's own Test Procedure, exactly</h4>
+<ul>
+<li><strong>Board:</strong> Whole unit — only after T1–T7 cold work is complete</li>
+<li><strong>Symptom:</strong> This is the gate, not a repair. Every value below is the service manual's Test Procedure (Section 5) as transcribed in the digest — reproduced exactly, under its specified presets and loads.</li>
+<li><strong>Evidence:</strong> Required equipment per the manual: variac (20–30 A), AC line current monitor, AC line voltage monitor, digital voltmeter, two 8 Ω 500 W load resistors, distortion analyzer / signal source, oscilloscope (an isolated scope for any primary waveform). No speakers at any point in this procedure. A cold-test pass was not clearance — this procedure is.</li>
+<li><strong>Steps (9), in order:</strong></li>
+<li><strong>[t8-s1] SAFETY</strong> — Presets, exactly as printed: input cable to each channel from the signal source set to 2 kHz; variac at minimum; RP1 on the Power Supply Board set for minimum VDC (fully counter-clockwise); RP1 on both Amplifier Boards set for minimum idle current (fully clockwise); audio generator at minimum. Verify the fitted line fuse is MDA 12 A slo-blo — read the unit's own panel marking; never upsize.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A4</li>
+</ul>
+</li>
+<li><strong>[t8-s2] TEST</strong> — Step 1 — bring the variac up slowly to approximately 60 VAC line.<ul>
+<li><em>Expect:</em> Line current &lt; 0.25 A · startup voltages ≈ 20 Vdc on the 118 V supplies and ≈ 2–3 Vdc on the 11.4 V supplies · both channel outputs DC offset &lt; 100 mV. ABORT on any miss: power off, discharge, verify &lt;1 V, stop.</li>
+</ul>
+</li>
+<li><strong>[t8-s3] TEST</strong> — Step 2 — bring the variac to approximately 85 VAC line. The triac fires (momentary surge). Increase audio input for a 1 Vrms 2 kHz signal at the outputs (into the dummy loads); check triac firing symmetry on the isolated scope.<ul>
+<li><em>Expect:</em> Line current &lt; 0.5 A · rails: 118 V supplies ≈ 92 VDC · 67 V ≈ 51 VDC · 31 V ≈ 23 VDC · 11.4 V ≈ 11.4 VDC · 13 V ≈ 8–9 VDC · amplifier offset &lt; 30 mV. Watch each rail for minutes, not seconds — the documented pumping fault drifts slowly. ABORT if any rail is missing, asymmetric, drifting, collapsing, or the hum/vibration returns.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B8</li>
+</ul>
+</li>
+<li><strong>[t8-s4] TEST</strong> — Step 3 — increase the variac to 120 VAC line.<ul>
+<li><em>Expect:</em> Line current &lt; 1.0 A · 118 V supply ≈ 97 Vdc (this is before the Step 4 adjustment, RP1 still at preset).</li>
+</ul>
+</li>
+<li><strong>[t8-s5] DO</strong> — Step 4 — adjust RP1 on the Power Supply Board to obtain a top rail voltage of 118 Vdc.</li>
+<li><strong>[t8-s6] TEST</strong> — Step 5 — idle current, only after the unit has been on at least two minutes at idle, input signal off, no loads on the outputs: adjust RP1 on the left Amplifier Board, then repeat for the right.<ul>
+<li><em>Expect:</em> 2.5 mV across both 0.05 Ω 5 W emitter resistors R94 and R95 (in series) per channel.</li>
+</ul>
+</li>
+<li><strong>[t8-s7] TEST</strong> — Step 6A1 — damping (TFM-45): connect an 8 Ω load to each channel output, set the generator for −29 dBV (35.5 mV rms) at 2 kHz, adjust RP2 on each amp board.<ul>
+<li><em>Expect:</em> 0 dBV (1 Vrms) output into the 8 Ω load, each channel.</li>
+</ul>
+</li>
+<li><strong>[t8-s8] TEST</strong> — Meter calibration (TFM-45): no input — both meters read zero. Set 54.8 Vrms output from the left channel into 8 Ω (375 W), adjust VR401 on the meter driver board for a 375 W meter reading; repeat right channel with VR402. Check both meter lamps and the dimmer.<ul>
+<li><em>Expect:</em> Do NOT follow the manual's Step 6E note about temporarily fitting a 15 A fuse for full-power tests — this guide does not authorise full-power testing, and no fuse in any unit is ever upsized.</li>
+</ul>
+</li>
+<li><strong>[t8-s9] SAFETY</strong> — After any power-off to work on the unit: discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer — if you don't have one, the unit goes to a bench that does before it returns to service.</li>
+</ul>
+<h2>Unit: Carver MXR-130 Receiver — Stock</h2>
+<ul>
+<li><strong>ID:</strong> <code>mxr-stock</code> · <strong>Short:</strong> MXR-130 · Stock</li>
+<li><strong>Serial:</strong> Serial K41002220 (prefix 410). Bulletins #2 and #3 are gated to serial prefix 406 and lower — they cannot apply to this unit. Bulletins #1, #4, #5, #6 are All Units and can.</li>
+<li><strong>Status:</strong> Working in the 901 rig — two faults</li>
+<li><strong>Fault summary:</strong> The working reference receiver (AUX ← Fosi ZP3, VIDEO/DAD ← Sony changer, 901 EQ in TAPE 1 loop, PRE OUT → DH-500). Fault F1: with MONO out, one channel is missing in stereo; with MONO in, both channels play the mono composite. Fault F2: no AM/FM reception at all — controls, selector and scan operate, FM mode comes on, the scan never stops, and a manually tuned known station (94.5 The Buzz) plays nothing. ±16 V rails measured in spec Dec 6, 2026 (+16.0 / −15.9 at the C622/C623 network). Only modification: a used eBay speaker-output terminal carrying upgraded relays soldered in, replacing the original speaker board.</li>
+</ul>
+<h3>Safety gate — Stock MXR-130 bench gate</h3>
+<ol>
+<li>This unit works — don't make it worse. Photograph every connector before unplugging it, and work one board at a time.</li>
+<li>Rail measurement points, exactly: C622 (+) / C623 (−) pads on MA-508A with black lead on chassis ground, or IC802 pins 2 and 24 (+16 V) and pin 12 (−16 V). Pin 5 is GROUND — the old “pins 2/5” reading is retired; probing it as a rail reads a good board as dead.</li>
+<li>Expected on this unit: ≈ +16 V / −16 V (measured +16.0 / −15.9 on Dec 6). This is the factory regulator network — there is no C&amp;C board in this chassis.</li>
+<li>Use the exact input names: PHONO, VIDEO/DAD, AUX — function switching is IC802 (TC9152P) driven directly by the CSF-511 keys. There is no LC7822 in this receiver; that sighting is retired.</li>
+<li>Unplug and let the main filters (10,000 µF 63 V + 8,200 µF 42 V) settle before board work; verify rails are down with the meter before hands in. Never upsize the rear-panel fuse (FU601, 7 A).</li>
+<li>The Dec 5 front-panel swap left the current panel↔chassis pairing unrecorded, and PA-509 travels with the panel. If a PA-509 test result doesn't make sense, check which panel is fitted before condemning a board.</li>
+</ol>
+<h3>Issues (6) — in source order</h3>
+<h4>Issue 1 — [s1] Dead AM/FM — TIM-510A common path (IC151 / muting, or the board's local supplies)</h4>
+<ul>
+<li><strong>Board:</strong> TIM-510A tuner board</li>
+<li><strong>Symptom:</strong> Both bands silent; scan never stops on either band; a manually parked known station is silent. Display, tuning keys, selector and scan all work.</li>
+<li><strong>Evidence:</strong> Both bands converge only at IC151 (LA6458D dual op-amp) and the Q210/Q211/Q212 muting stage — the last audio elements both bands share; tuner audio leaves at T43 (L) / T44 (R). The board's local supplies are Q201/ZD201 (ZD50-062, 6.2 V; output node flagged “5.7”) and Q231/ZD204 (ZD50-117, 11.7 V, front-end B+). A dead board supply kills both bands while the separately powered PLL/display keep working — which matches the symptom split exactly. Manual-tune silence rules out a pure stop-circuit fault: with no IF output there is nothing for either stop circuit to stop on. Base rate from the gold-standard unit: this symptom on this model was aged electrolytics/semiconductors on the tuner board, cured by a full service.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[s1-s1] TEST</strong> — Measure TIM-510A's local supplies first: the Q201/ZD201 regulator output at its “5.7” flagged node, and the Q231/ZD204 front-end B+.<ul>
+<li><em>Expect:</em> ≈5.7 V at the Q201 node (6.2 V zener less the emitter-follower drop); front-end B+ present at ≈11.7 V reference. A dead or collapsed rail here is the fault — go to step 4.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B14</li>
+</ul>
+</li>
+<li><strong>[s1-s2] TEST</strong> — With rails good, check the muting stage state: Q210/Q211/Q212 — confirm the muting transistors are not being held on (stuck mute = both bands silent with healthy RF/IF). Follow the mute line back to its drive source if they are on with no mute commanded.<ul>
+<li><em>Expect:</em> Muting transistors off in normal FM/AM play mode.</li>
+</ul>
+</li>
+<li><strong>[s1-s3] TEST</strong> — Signal-trace the shared exit: inject or follow audio through IC151 (LA6458D) to T43/T44. Check both halves of the dual op-amp.<ul>
+<li><em>Expect:</em> Audio present at IC151 inputs but absent at T43/T44 = IC151 or its muting stage. Audio absent at IC151 inputs = the fault is upstream in the IF chains — work Issue S4 next, then re-test.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B13</li>
+</ul>
+</li>
+<li><strong>[s1-s4] REPLACE</strong> — Replace only what the tests indict: IC151 (LA6458D), a failed muting transistor (Q210–Q212 — their type is not stated in the manual digest, so read it off the fitted part before ordering), or the failed local-regulator part (Q201/Q231 = 2SC3242A-E,F; ZD201 = ZD50-062 6.2 V; ZD204 = ZD50-117 11.7 V).<ul>
+<li><em>Expect:</em> Part details: IC151 = LA6458D dual op-amp, qty 1 · muting transistors Q210/Q211/Q212 = type read off the fitted parts (not stated in the digest), qty as indicted · local regulators Q201/Q231 = 2SC3242A-E,F, ZD201 = ZD50-062 (6.2 V), ZD204 = ZD50-117 (11.7 V), qty as indicted. Buy only when the trace indicts the stage.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B13, B14</li>
+</ul>
+</li>
+<li><strong>[s1-s5] CHECK</strong> — After any TIM-510A repair, re-verify both bands end-to-end: scan stops on real stations on AM and FM, and a parked known station plays. Then run the tuner alignment checks in Issue S6 only if reception is weak or the stop point is off.</li>
+</ul>
+<h4>Issue 2 — [s2] Missing channel in stereo — S402-A contacts (PA-509)</h4>
+<ul>
+<li><strong>Board:</strong> PA-509 flat-amp / switch board</li>
+<li><strong>Symptom:</strong> MONO out (stereo): one channel missing. MONO in: mono composite on both channels.</li>
+<li><strong>Evidence:</strong> The chain order decides this one (manual block diagram): function switch → loudness → IC401 → S402-A MONO summing → tone amp → VR451 BALANCE → IC803 buffer → VR452 VOLUME → PRE OUT. Mono summing sits UPSTREAM of both pots, so a dead pot gang cannot be healed by pressing MONO — the Oct 29 volume-sweep episode happened, but the volume-pot diagnosis is refuted as the sole cause. The break is in one channel between IC802's output and S402-A's output, inclusive. Prime suspect: S402-A's stereo-path contact for the dead channel — a factory-age switch whose planned DeoxIT D5 treatment was never recorded as done. Note: which channel drops was never recorded — establish that first.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[s2-s1] DO</strong> — Establish and write down which channel drops in stereo (left or right), using a known stereo source on AUX. Every later step is per-channel.</li>
+<li><strong>[s2-s2] DO</strong> — Treat the switch: DeoxIT D5 (red) into S402 on PA-509, working the MONO·ST and MUTING toggles through their full travel repeatedly. This is the never-performed test — do it before any part is condemned.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A2</li>
+</ul>
+</li>
+<li><strong>[s2-s3] DO</strong> — In the same session: DeoxIT F5 (green) in the volume (VR452) and balance (VR451) pots — for general scratchiness and to remove them as confounds, not because they explain F1.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A3</li>
+</ul>
+</li>
+<li><strong>[s2-s4] TEST</strong> — Retest: stereo source, MONO out. Accept only true stereo — both channels present, even, and audibly different programme content left vs right; then MONO in gives the composite on both.<ul>
+<li><em>Expect:</em> If D5 restores true stereo and it holds through repeated S402 toggling, F1 is closed. If the channel is still missing, go to Issue S3 — the fault is a cap or the interconnect, not the contact.</li>
+</ul>
+</li>
+<li><strong>[s2-s5] REPLACE</strong> — Only if the contact treatment fails AND Issue S3 clears the caps and plugs: replace S402 itself (SW-1200132, MONO·ST / MUTING switch).<ul>
+<li><em>Expect:</em> Part detail: S402 MONO·ST / MUTING switch = SW-1200132 (PA-509), qty 1. Last resort — only after the D5 treatment fails AND Issue S3 clears the caps and plugs.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B17</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 3 — [s3] F1 alternate — PA-509 coupling caps (C401/C402, C407/C408) or the B-plug feed</h4>
+<ul>
+<li><strong>Board:</strong> PA-509 + its interconnects</li>
+<li><strong>Symptom:</strong> Same F1 window as Issue S2: the only parts in it besides the switch are the two 4.7 µF 25 V low-leak pairs and the board plugs.</li>
+<li><strong>Evidence:</strong> IC401 (NJM4560DX or M5218PR) is the per-channel flat amp: input coupling C401/C402 (4.7 µF 25 V low-leak), output coupling C407/C408 (same part), then S402-A. Board interconnects are micro-plugs B27/B34/B36/B37 and B147/B148. These electrolytics are 40 years old. The Dec 5 panel swap (pairing unrecorded) promotes the interconnect: if the fitted panel is the other unit's, weight shifts to the chassis-side B-plug end of the same window. The manual gives no test points or voltages for this board — signal tracing is the method.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[s3-s1] TEST</strong> — Signal-trace the dead channel through PA-509 with a scope or signal injector: board input (B-plug) → IC401 input → IC401 output → C407/C408 → S402-A output. Compare against the working channel at each point.<ul>
+<li><em>Expect:</em> The stage where the signal disappears names the part: absent at board input = B-plug feed; present in, absent out of IC401 = IC401 half or C401/C402; present at IC401 output, absent after C407/C408 = that cap.</li>
+</ul>
+</li>
+<li><strong>[s3-s2] DO</strong> — Reseat and inspect the B-plugs for the dead channel (B27/B34/B36/B37, B147/B148): oxidation, backed-out pins, cracked solder at the board headers. Clean with DeoxIT D5 and reseat.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A2</li>
+</ul>
+</li>
+<li><strong>[s3-s3] TEST</strong> — Test the indicted channel's C401/C402 and C407/C408 out of circuit (capacitance + leakage). Low-leak electrolytics of this age can photograph perfectly and leak electrically.<ul>
+<li><em>Expect:</em> Any leakage or low capacitance = failed.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B23</li>
+</ul>
+</li>
+<li><strong>[s3-s4] REPLACE</strong> — Replace failed coupling caps with 4.7 µF 25 V low-leak electrolytics (LL-25TW4R7M). Replace the pair in the affected position (both channels) so the channels stay matched. If the trace indicted IC401, replace it (NJM4560DX or M5218PR).<ul>
+<li><em>Expect:</em> Part details: coupling caps C401/C402 + C407/C408 = 4.7 µF 25 V low-leak electrolytic (LL-25TW4R7M), qty 4 — buy only for the indicted position, replacing both channels in that position to keep them matched · IC401 flat-amp IC = NJM4560DX (or M5218PR), qty 1 — buy only if the trace shows signal into IC401 and none out of the dead channel's half.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B23, B16</li>
+</ul>
+</li>
+<li><strong>[s3-s5] TEST</strong> — Retest to the Issue S2 acceptance standard: true stereo with MONO out, composite with MONO in, both channels even.</li>
+</ul>
+<h4>Issue 4 — [s4] FM-only partial — Bulletin #1 ceramics C006–C008 at IC001</h4>
+<ul>
+<li><strong>Board:</strong> TIM-510A, FM IF input</li>
+<li><strong>Symptom:</strong> FM display works but no signal-strength indication and no sound — the bulletin's exact complaint wording. On this unit it can only ever be a contributor: it cannot explain dead AM.</li>
+<li><strong>Evidence:</strong> Service Bulletin #1 (All Units, Aug 30 1984): leaky or shorted disk ceramics C006, C007, C008 at the input of IC001 (LA1235) unbalance the FM IF differential pair. The bulletin's own verification: pins 1, 2 and 3 of IC001 must be identical at approximately 2.6 V; a wide variance means change C006–C008. This check has never been performed on this unit.</li>
+<li><strong>Steps (3), in order:</strong></li>
+<li><strong>[s4-s1] TEST</strong> — Perform the bulletin's check exactly: measure DC voltage at IC001 pins 1, 2 and 3 on TIM-510A.<ul>
+<li><em>Expect:</em> All three ≈ 2.6 V and identical. A variance of 0.2 V or greater between pins indicts C006–C008 (the bulletin text's threshold; its “−2 volts” OCR reading is flagged uncertain in the digest — the 0.2 V sense is the extraction-confirmed reading).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B15</li>
+</ul>
+</li>
+<li><strong>[s4-s2] REPLACE</strong> — If indicted: replace C006, C007 and C008 as a set. Their value is not stated in the service-manual digest, so read it off the fitted parts before ordering — do not guess it.<ul>
+<li><em>Expect:</em> Part detail: Bulletin #1 ceramics C006/C007/C008 = disk ceramic at the IC001 (LA1235) input on TIM-510A, qty 3 (replace as a set) — value NOT stated in the digest; order the value read off the fitted parts. Buy only if the pin 1–3 check in step 1 fails.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B15</li>
+</ul>
+</li>
+<li><strong>[s4-s3] CHECK</strong> — Retest FM: signal-strength indication present and sound restored. Remember this fix is FM-only — if AM is still dead, Issue S1 owns the remainder.</li>
+</ul>
+<h4>Issue 5 — [s5] FM-only partial — front-end module ground lug (photo 7E8E9450)</h4>
+<ul>
+<li><strong>Board:</strong> TIM-510A, FM001 front-end module (FD292E15)</li>
+<li><strong>Symptom:</strong> Candidate only, from the Dec 7 photo set: the shielded front-end module's left ground-lug solder joint is rough and balled with a brown heat-discoloured ring at its base; the right lug is visibly cleaner.</li>
+<li><strong>Evidence:</strong> FM001 is grounded through its lugs/braided straps; a high-resistance ground at the front end degrades or kills FM. A photo can show a joint's face, not its resistance — this is electrically untested, and FM-only in scope: it cannot explain dead AM, so it sits below the common-path suspects.</li>
+<li><strong>Steps (3), in order:</strong></li>
+<li><strong>[s5-s1] TEST</strong> — Measure resistance from each FM001 ground lug/strap to chassis ground, and flex the module gently while watching the reading.<ul>
+<li><em>Expect:</em> ≈0 Ω and stable on both lugs. Anything measurable or intermittent on the left lug indicts that joint.</li>
+</ul>
+</li>
+<li><strong>[s5-s2] DO</strong> — If indicted (or as cheap insurance while TIM-510A is open): reflow the left ground-lug joint with fresh solder, ensuring the lug and strap are fully wetted — it is a high-thermal-mass joint, so give it time to flow.</li>
+<li><strong>[s5-s3] TEST</strong> — Retest FM reception and the scan-stop behaviour. Record the result against this candidate so it stops being an open photo question.</li>
+</ul>
+<h4>Issue 6 — [s6] Latent risk + close-out — R635 (Bulletin #5) and alignment verification</h4>
+<ul>
+<li><strong>Board:</strong> MA-508A</li>
+<li><strong>Symptom:</strong> No present symptom: the unit is not dead and its lights are not dim. R635 is a known weak part still in place — a future-failure risk, addressed preventively while the unit is on the bench.</li>
+<li><strong>Evidence:</strong> Bulletin #5 (All Units, Oct 15 1986): R635, 3.3 kΩ ½ W, burns open → “unit is dead, no output, very dim lights.” Factory fix: replace with 3.3 kΩ 1 W. Wolff's refurb instructions §2 implement the same change. MA-508A is otherwise the healthiest-documented board in this unit — rails in spec, stock filter caps (8,200 µF 42 V pair photographed), no C&amp;C board, SVR603 untouched.</li>
+<li><strong>Steps (4), in order:</strong></li>
+<li><strong>[s6-s1] REPLACE</strong> — Replace R635 on MA-508A: remove the factory 3.3 kΩ ½ W part and fit 3.3 kΩ 1 W (Bulletin #5 fix). This is a buy-now preventive — do it while the chassis is open for S1–S5, not as a diagnosis.<ul>
+<li><em>Expect:</em> Part detail: R635 uprate resistor = 3.3 kΩ 1 W, replacing the factory 3.3 kΩ ½ W (KA50ST332J) — Service Bulletin #5 (All Units) factory fix for the burns-open dead-unit fault. Qty for this unit: 1 (the consolidated list carries 2 — one per MXR-130).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> A6</li>
+</ul>
+</li>
+<li><strong>[s6-s2] TEST</strong> — Verify the ±16 V rails once more at C622/C623 after all work: black lead chassis ground.<ul>
+<li><em>Expect:</em> ≈ +16 V / −16 V (Dec 6 baseline: +16.0 / −15.9). If a rail is low or rippling under load, the main filter caps are the next test — their specs are in the part box below; no fault is currently recorded against them.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B24</li>
+</ul>
+</li>
+<li><strong>[s6-s3] TEST</strong> — Amplifier alignment verification (manual p. 4), only if the main amp was disturbed: volume MINIMUM, 8 Ω dummy load, no signal, 2 minutes preheat. Voltage adjust: DC voltmeter at D626 cathode, adjust SVR603. Idle: voltmeter across TP602/TP601 (L) and TP604/TP603 (R), adjust SVR501 / SVR502.<ul>
+<li><em>Expect:</em> SVR603: 61.0 ± 0.1 V at D626 cathode · Idle: 5.0 ± 1.0 mV per channel (the manual page prints “V”; the sister scan and extraction settle it as mV — a misprint).</li>
+</ul>
+</li>
+<li><strong>[s6-s4] CHECK</strong> — Watch items to close out in your notes: the two pink/orange heat-shrink splices at a PLL-511 connector (non-factory wiring on a board whose functions all work — document what they join if you open that area; they are not a suspect for F1 or F2). Leave the A+B speaker wiring alone — it is series-wired by design, not a fault.</li>
+</ul>
+<h2>Unit: Carver MXR-130 Receiver — Upgraded</h2>
+<ul>
+<li><strong>ID:</strong> <code>mxr-upg</code> · <strong>Short:</strong> MXR-130 · Upgraded</li>
+<li><strong>Serial:</strong> Serial A40703812 (prefix 407). Bulletin #2 is gated to prefix 406 and lower — by its own terms it does not apply to this unit. Prior-owner work: C&amp;C capacitor kit (12,000 µF 63 V + 10,000 µF 50 V) and the C&amp;C regulator board documented below. Dec 10–11 reflow (PMT-508, MSW-508, CNR-527B, T251 site) was on THIS unit only.</li>
+<li><strong>Status:</strong> Dead display + dead function keys — do not power until the pre-power gate clears</li>
+<li><strong>Fault summary:</strong> Two symptoms in two different supply domains — the audit's central finding is that they must not be merged. Dead keys live in the ±15 V domain: keys → CSF-511 (photographed clean, eliminated) → IC802, which runs on the rails the C&amp;C regulator board generates through a bent-pin interface whose output has never been measured. Dead display lives in the +5 V domain: IC253 pin 18 fed from the “4.8” node via R297, decoupled by C271 — a documented model-specific failure — and the manual never identifies where the +5 V rail is generated. The T251 burn does NOT explain the display: verified against the fold-out, T251 is AM scan-stop sense only.</li>
+</ul>
+<h3>Safety gate — Upgraded MXR-130 pre-power gate — nothing gets powered until every line clears</h3>
+<ol>
+<li>Remove the bare strand whiskering out of the black wiring landing toward the blue landing (a bridge risk between two landings), the long untrimmed bare lead lying across a foil side, and the loose curled wire whisker.</li>
+<li>Remove the loose screws photographed sitting on the top chassis rail (and check for others) — loose hardware inside a live chassis is a short looking for a place to happen.</li>
+<li>Assess the destroyed T251 pad field on PLL-511 (Issue U3) and complete the driver/output-corner cold tests (Issue U4) before power — both are must-address-before-power items in the audit.</li>
+<li>Clean up the wiring-landing zone: blackened/crusty blue and black landings, poorly wetted red/cream landings, pooled flux. Reflow what is poorly wetted after the whisker is removed.</li>
+<li>Locate the missing PRE OUT / MAIN IN U-jumpers (all four jacks photographed empty). The unit cannot play through its own amp without them. They explain no-audio only — they are not a display or key cause.</li>
+<li>Rail points on THIS unit: C622/C623 pads on MA-508A carry the C&amp;C board's output — expect ≈ ±15 V, NOT ±16 V. The C622/C623, ZD606/ZD607 and R655–R658 footprints are EMPTY by design (the C&amp;C board replaced the factory network wholesale). Never probe the C&amp;C board's ±40 V input feed live. IC802 cross-check: pins 2/24 (+), pin 12 (−), pin 5 = GROUND.</li>
+<li>Exact input names only: PHONO, VIDEO/DAD, AUX. Function keys SW252–SW256 drive IC802 directly via C77–C81 → E77–E81 → IC802 pins 19–23; CSF-511 carries no ICs.</li>
+</ol>
+<h3>Issues (7) — in source order</h3>
+<h4>Issue 1 — [u1] Dead keys — the ±15 V domain: C&amp;C regulator board interface (prime suspect)</h4>
+<ul>
+<li><strong>Board:</strong> C&amp;C 41008 Rev E regulator + MA-508A regulator corner</li>
+<li><strong>Symptom:</strong> Function keys dead; function LEDs LD251–LD255 do not respond. Symptoms persisted across the Dec 5 panel swap, pointing at the chassis supply, not the panel.</li>
+<li><strong>Evidence:</strong> The board is a Circuits and Concepts 41008 Rev E “MXR-130 High Performance Regulator” (Les Wolff): silkscreened ±40 V in → ±15 V out. Its labelled output footprint (“15V 0V −15V”) is UNPOPULATED — output reaches the receiver only through ~10 underside pins, several VISIBLY BENT (worst at one end), against a reference install that sits flat with straight pins. The foil corner it plugs into carries a scorched cratered joint, a second dull cratered joint, blackened-based joints, and two white jumper wires. The board's output has never been measured — not at the C622/C623 pads, not anywhere. CSF-511 (the key board) is photographed clean on both sides and eliminated; IC802 itself has never been photographed in place on this unit and is unexonerated and unaccused.</li>
+<li><strong>Steps (7), in order:</strong></li>
+<li><strong>[u1-s1] SAFETY</strong> — Clear the pre-power gate above first (whisker, loose hardware, landing cleanup). Unit unplugged for all of steps 2–3.</li>
+<li><strong>[u1-s2] DO</strong> — Remove the C&amp;C board and straighten its underside pins carefully, one at a time, so the board seats flat and level like the reference install. Inspect each pin's solder joint on the board underside; reflow any dull pin joint. Note the noticeably leaning +40 V input electrolytic — check its joints while the board is out.</li>
+<li><strong>[u1-s3] DO</strong> — Repair the MA-508A foil corner: reflow the scorched cratered joint and the blackened-based joints the board plugs into; confirm the two white foil-side jumper wires are sound and intentional (they are part of how this swap was executed). Reseat the board flat with all pins fully home.</li>
+<li><strong>[u1-s4] TEST</strong> — First power is a measurement, nothing else: meter on DC volts, black lead chassis ground, read the C622 pad (+) and C623 pad (−) on MA-508A — the pads the C&amp;C output lands on.<ul>
+<li><em>Expect:</em> ≈ +15 V and ≈ −15 V. NOT ±16 V — that expectation belongs to the stock unit. Absent, collapsed, or one-sided rails = the C&amp;C board or its interface is the fault; power off and test the board out of circuit.</li>
+</ul>
+</li>
+<li><strong>[u1-s5] TEST</strong> — Cross-check at the load: IC802 pins 2 and 24 should carry the + rail, pin 12 the − rail. Pin 5 is ground (0 V) — do not read it as a missing rail.<ul>
+<li><em>Expect:</em> ≈ +15 V on pins 2/24, ≈ −15 V on pin 12, 0 V on pin 5. Rails good at C622/C623 but absent at IC802 = a distribution break between MA-508A and FEQ-508A — trace it, don't replace IC802 yet.</li>
+</ul>
+</li>
+<li><strong>[u1-s6] TEST</strong> — With rails proven at IC802, test the keys: PHONO, VIDEO/DAD, AUX, FM, AM — watch LD251–LD255 and listen for switching.<ul>
+<li><em>Expect:</em> Keys and LEDs responding = the domain is fixed. Rails good, keys still dead, CSF-511 already eliminated → IC802 is indicted by elimination. Part detail: IC802 function-switch IC = TC9152P (on FEQ-508A), qty 1 — buy only when ±15 V is proven at its pins (2/24 +, 12 −, 5 = ground) and the keys still don't switch.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B18</li>
+</ul>
+</li>
+<li><strong>[u1-s7] CHECK</strong> — While in this corner: R635 is present and visually intact on this unit (Dec 15 photo) — its continuity is a one-reading check; do it now and record it (full treatment in Issue U5).</li>
+</ul>
+<h4>Issue 2 — [u2] Dead display — the +5 V domain: C271 (prime suspect)</h4>
+<ul>
+<li><strong>Board:</strong> PLF-511 display board + PLL-511 feed</li>
+<li><strong>Symptom:</strong> Frequency display dark. The display board itself grades clean: FL251 tube physically intact, foil side clean, both driver ICs present and clean, no fell-back VFD seating failure.</li>
+<li><strong>Evidence:</strong> IC253 (TC9158P) pin 18 is fed from a “4.8” node via R297 (47 Ω), decoupled to ground by C271 = 220 µF 10 V. A working tech's field note for this exact model (ElectronDepot, Mark Zacharias): a “bad 220 at 10 V loading the 5 volt supply” — C271's exact value and voltage, on the exact node feeding the display driver. C271 photographs clean from the side only; its top was never visible and capacitance/leakage are meter questions. IC251 on PLL-511 is fed at pins 41/42 via R256 (470 Ω) with C256 (100 µF 10 V) and C257 (1000 µF 6.3 V). The manual never identifies the +5 V source; the only ≈5 V device in the book is ZD605 (5.1 V) on MA-508A — a plausible shunt origin, unproven.</li>
+<li><strong>Steps (7), in order:</strong></li>
+<li><strong>[u2-s1] TEST</strong> — Measure the display feed first (this measurement is shared with Issue U1's first power — do both rail domains in the same session): DC volts at C271 on PLF-511, i.e. the “4.8” node feeding IC253 pin 18 through R297.<ul>
+<li><em>Expect:</em> ≈4.8–5 V. Low or absent = the rail is being loaded or never arrives — proceed in order; do not swap any display board (a good board changes nothing if the fault is power, and could be damaged).</li>
+</ul>
+</li>
+<li><strong>[u2-s2] TEST</strong> — Measure the PLL-side feed: IC251 pins 41/42 on PLL-511 (fed via R256, decoupled by C256/C257).<ul>
+<li><em>Expect:</em> ≈5.0 V (the PLL board's rail flag). Comparing the two readings localises the fault: both dead = upstream/source; PLL good but PLF low = the R297/C271 node.</li>
+</ul>
+</li>
+<li><strong>[u2-s3] TEST</strong> — Test C271 out of circuit (lift one leg): capacitance and, decisively, leakage / current draw at 10 V. A cap can load a rail down without bulging or leaking visibly.<ul>
+<li><em>Expect:</em> Any significant leakage = failed, regardless of how it photographs.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> A7</li>
+</ul>
+</li>
+<li><strong>[u2-s4] REPLACE</strong> — Replace C271 if indicted — and given the documented model-specific failure, fitting a fresh 220 µF 10 V (NS-10TW221M) here is justified even on a borderline reading while the board is out.<ul>
+<li><em>Expect:</em> Part detail (buy now): C271 display-rail capacitor = 220 µF 10 V electrolytic (NS-10TW221M), qty 1 — the documented model-specific failure on the exact node feeding IC253 (PLF-511, via R297 47 Ω).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> A7</li>
+</ul>
+</li>
+<li><strong>[u2-s5] TEST</strong> — If C271 is clean and the rail is still low at both loads: test C256 (100 µF 10 V) and C257 (1000 µF 6.3 V) on PLL-511 the same way, and check R256 (470 Ω) and R297 (47 Ω) values.<ul>
+<li><em>Expect:</em> Part details: C256 = 100 µF 10 V, qty 1 · C257 = 1000 µF 6.3 V (NS6R3TW102M), qty 1 · check R256 = 470 Ω and R297 = 47 Ω at the same time. Buy only if C271 passes and the +5 V rail is still low at IC251 pins 41/42.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B19</li>
+</ul>
+</li>
+<li><strong>[u2-s6] TEST</strong> — If all load-side parts pass and +5 V exists nowhere: trace the rail physically on MA-508A from ZD605 (ZD50-051, 5.1 V) — the book's only candidate source. Test ZD605 and its feed network.<ul>
+<li><em>Expect:</em> This is a tracing job, not a lookup: the manual documents the rail only at its loads. Part detail: ZD605 zener (suspected +5 V source) = ZD50-051, 5.1 V ½ W, on MA-508A, qty 1 — the manual never identifies the +5 V source and ZD605 is the book's only candidate; buy only if this trace lands there and it tests failed.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B20</li>
+</ul>
+</li>
+<li><strong>[u2-s7] CHECK</strong> — Only with +5 V proven at C271 and at IC251 pins 41/42 does a still-dark display indict the display silicon (IC253 TC9158P, IC251 TC9147BP, or FL251's filament — visually traced continuous, meter proof outstanding). Both ICs are donor-tier parts — full sourcing details in the part boxes below.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> C2, C4</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 3 — [u3] T251 site — destroyed pad field on PLL-511 (AM scan-stop only)</h4>
+<ul>
+<li><strong>Board:</strong> PLL-511, beside the SLD-511 shield</li>
+<li><strong>Symptom:</strong> Proven consequence: AM scan-stop is dead. Proven non-consequences: it does not touch FM, the display drive, or IC251's clock/supply.</li>
+<li><strong>Evidence:</strong> Two damage layers at one site. Found Dec 8 (before the Dec 10–11 sessions): a cluster of small joints at T251's pad field melted into one dull, grainy mass in black carbonised material, with a solder tail toward a neighbouring joint. Dec 11: T251 was desoldered there and the pad cluster was destroyed — pads gone/merged in a carbonised crater of roughly 4–6 holes, one pad ring cooked orange-brown, a bent lead stub standing in the cluster. The removed can: coil and built-in cap look intact, base cooked, pins bent, one wire sticking out sideways (possible torn winding lead). Per the fold-out, T251 (140032) feeds TP251 on the line into IC251 pin 31; AM alignment step 8 adjusts T251 for maximum output at TP251 at 1000 kHz. Carbonised board is slightly conductive — whether the merged mass touches nets beyond T251's own is unproven.</li>
+<li><strong>Steps (6), in order:</strong></li>
+<li><strong>[u3-s1] TEST</strong> — Settle the blast radius (the recorded Dec 8 test, never done): continuity from the merged carbonised mass to each adjacent discrete joint, compared against the same corner of the STOCK unit's PLL-511.<ul>
+<li><em>Expect:</em> Continuity only within T251's own field = blast radius is T251 only. Continuity into a neighbouring net = that net must be separated (step 2) before power.</li>
+</ul>
+</li>
+<li><strong>[u3-s2] DO</strong> — Clean the site: remove the carbonised material from the crater (it is slightly conductive), clear the bent lead stub, and expose clean trace ends for every T251 connection. Map each trace against the fold-out (T251 → TP251 → IC251 pin 31) and photograph the cleaned site.</li>
+<li><strong>[u3-s3] TEST</strong> — Meter the removed T251 can against the stock unit's T251: winding continuity pin-to-pin, pin-to-can, and a wiggle test for the sideways wire (possible torn winding lead).<ul>
+<li><em>Expect:</em> Readings matching the stock can = the removed transformer may be reusable once the site is rebuilt. An open winding or torn lead = donor part required (step 5).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> C1</li>
+</ul>
+</li>
+<li><strong>[u3-s4] DO</strong> — Rebuild the landing field: with the pads gone, the replacement (or the proven removed can) is point-to-point wired to the cleaned trace ends with insulated leads, secured so nothing can move. Verify each connection against the fold-out mapping, and confirm no connection to any net outside T251's own.</li>
+<li><strong>[u3-s5] REPLACE</strong> — If the removed can fails its meter checks: a genuine T251 (140032, AM IFT) comes only from a donor — ask Les Wolff (Circuits &amp; Concepts) for a pull. There is no new-part source in the records.<ul>
+<li><em>Expect:</em> Part detail (donor tier): T251 AM sense / IF transformer = Carver 140032, AM IFT (feeds TP251 → IC251 pin 31), qty 1 — donor-only, no new-part source; ask Les Wolff (Circuits &amp; Concepts) for a pull, and only if the removed can failed step 3.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> C1</li>
+</ul>
+</li>
+<li><strong>[u3-s6] TEST</strong> — After the display/keys domains are alive and the set can be powered safely: AM alignment step 8 — 1000 kHz, modulation 0%, input 75 dB via the loop/dummy per the manual's AM conditions, VTVM at TP251; adjust T251 for maximum output. Confirm AM scan now stops on real stations.<ul>
+<li><em>Expect:</em> Maximum at TP251; scan-stop restored. Do not attempt this alignment before U1/U2 pass — it needs a live, working receiver.</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 4 — [u4] One channel's driver/output corner — failing joints (must address before power)</h4>
+<ul>
+<li><strong>Board:</strong> MA-508A amplifier section (Dec 8 photo set; attribution adopted, not capture-confirmed)</li>
+<li><strong>Symptom:</strong> Unrelated to the dead display/keys — this is an output-stage reliability defect on one channel, in the highest-current joints on the unit.</li>
+<li><strong>Evidence:</strong> D1406's three pin joints are dark, crusty and balled on tarnished legs, with a dark strand toward a blackened melted-looking joint beside it; both D1411 drivers are grainy/dull/crusty (one with possible webbing between pins); that channel's 2SC3281 is dark/balled while its partner 2SA1302 is bright and factory-formed — the within-pair contrast reads as a previously replaced output device soldered poorly. B1018 dull/lumpy; a column of three large joints cratered, pitted, oxidised; a peanut-shaped solder blob merging two pads (factory bridge vs fault unresolved — the comparison against the other channel was never recorded). The other channel is factory-clean throughout.</li>
+<li><strong>Steps (5), in order:</strong></li>
+<li><strong>[u4-s1] SAFETY</strong> — Unit unplugged, rails confirmed down. This corner is cleared before power — it is part of the pre-power gate, not an afterthought.</li>
+<li><strong>[u4-s2] DO</strong> — Settle the merged-pad blob: compare that exact spot against the clean channel's corresponding joints. If the clean channel has separate pads, the blob is a bridge — separate it.<ul>
+<li><em>Expect:</em> Continuity between the two pads should match the clean channel's reading at the same spot.</li>
+</ul>
+</li>
+<li><strong>[u4-s3] DO</strong> — Rework the corner: clean and reflow D1406's three joints, both D1411s, B1018, and the cratered joint column with fresh solder; clean the dark strand's path and confirm it is flux/oxidation, not a conductor bridging joints.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A9</li>
+</ul>
+</li>
+<li><strong>[u4-s4] TEST</strong> — Cold diode-test that channel's output pair and drivers against the clean channel, same designators both sides: 2SC3281 / 2SA1302 outputs (Q513/Q514 = 2SC3281, Q515/Q516 = 2SA1302), drivers Q509/Q510 (2SC3298) and Q511/Q512 (2SA1306), and the reworked small devices (read types off the fitted parts).<ul>
+<li><em>Expect:</em> Matched readings channel-to-channel. A shorted output or driver = replace that device before power. Part details: outputs Q513/Q514 = 2SC3281, Q515/Q516 = 2SA1302 · drivers Q509/Q510 = 2SC3298, Q511/Q512 = 2SA1306 — qty as indicted; the dark/balled 2SC3281 is the prime candidate and gets extra scrutiny, as it reads as a prior poor replacement.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> B21</li>
+</ul>
+</li>
+<li><strong>[u4-s5] TEST</strong> — Collector/tab-to-heatsink resistance on that channel's power devices.<ul>
+<li><em>Expect:</em> Open/high on every device. Low = failed insulator — hard stop.</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 5 — [u5] R635 — the factory's own dead-unit part (Bulletin #5)</h4>
+<ul>
+<li><strong>Board:</strong> MA-508A</li>
+<li><strong>Symptom:</strong> Partial match only: Bulletin #5's presentation is “unit is dead, no output, very dim lights.” This unit's display/keys presentation overlaps, and R635's state is a meter question that costs one reading.</li>
+<li><strong>Evidence:</strong> Bulletin #5 (All Units): R635 3.3 kΩ ½ W burns open; factory fix is 3.3 kΩ 1 W. On this unit R635 is present and visually intact (Dec 15 photo) — present ≠ proven closed; a resistor can be open without photographing as damaged. Wolff §2 implements the same uprate.</li>
+<li><strong>Steps (2), in order:</strong></li>
+<li><strong>[u5-s1] TEST</strong> — Measure R635 in circuit (lift one leg if the reading is ambiguous).<ul>
+<li><em>Expect:</em> ≈3.3 kΩ. Open or high = it has done exactly what the bulletin describes.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> A6</li>
+</ul>
+</li>
+<li><strong>[u5-s2] REPLACE</strong> — Replace R635 with 3.3 kΩ 1 W — whether it tests open (the fault) or closed (the preventive uprate, since the board is open anyway).<ul>
+<li><em>Expect:</em> Part detail: R635 uprate resistor = 3.3 kΩ 1 W, replacing the factory 3.3 kΩ ½ W (KA50ST332J) — Service Bulletin #5 (All Units). Qty for this unit: 1 (the consolidated list carries 2 — one per MXR-130).</li>
+<li><em>Part IDs (see consolidated parts list below):</em> A6</li>
+</ul>
+</li>
+</ul>
+<h4>Issue 6 — [u6] PRE OUT / MAIN IN jumpers missing + NRS-511 blob + SP-508 watch items</h4>
+<ul>
+<li><strong>Board:</strong> Rear panel · NRS-511 · SP-508</li>
+<li><strong>Symptom:</strong> Housekeeping and watch items from the audit's lower ranks — none explains the presenting fault; all must be closed before the unit is expected to play.</li>
+<li><strong>Evidence:</strong> Rear-panel photo: all four PRE OUT / MAIN IN jacks empty — the stock unit's jumpers are fitted, this unit's are missing (possibly off and stored; the unit is mid-disassembly). NRS-511: a merged solder blob spans two adjacent pins in the lower row (Dec 8 night) — bridge vs factory fillet unresolved; it sits in the noise-reduction path only. SP-508: the roughest joints in the Dec 8 set (balled joints, a solder strand across its middle, heavy flux), and which SP-508 board is currently fitted in this unit is not cleanly recorded after the relay-kit history. Relays are RL601/RL602 (FBR621D024); Bulletin #4 (All Units) names defective relays for intermittent channels — no such symptom is recorded here because the unit has never played in the record.</li>
+<li><strong>Steps (4), in order:</strong></li>
+<li><strong>[u6-s1] DO</strong> — Locate the PRE OUT / MAIN IN U-jumpers (check the parts tray / storage from the disassembly) and refit them, L and R. If they cannot be found, fit replacement U-jumpers: U-bar jumper links, L + R pairs, 1 set — buy only if the originals can't be located.<ul>
+<li><em>Expect:</em> Without them the power amp is disconnected from the preamp by design; expect silence through the unit's own amp even with everything else fixed.</li>
+<li><em>Part IDs (see consolidated parts list below):</em> A8</li>
+</ul>
+</li>
+<li><strong>[u6-s2] TEST</strong> — Settle the NRS-511 blob: continuity between the two spanned pins, compared against the stock unit's NRS-511 at the same spot.<ul>
+<li><em>Expect:</em> Matching the stock board = factory fillet, leave it. Continuity the stock board doesn't have = a bridge; separate it.</li>
+</ul>
+</li>
+<li><strong>[u6-s3] DO</strong> — Establish which SP-508 is fitted in this unit and record it; clean and reflow its balled joints and remove the solder strand across its middle while the unit is open. Its relays, if one ever tests bad: RL601/RL602 = FBR621D024 (Bulletin #4 parts), qty 2 — no intermittent-channel symptom is recorded on this unit, so buy only if one appears once the unit plays or a fitted relay tests bad.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A9, B22</li>
+</ul>
+</li>
+<li><strong>[u6-s4] TEST</strong> — Documentation gaps to close with the camera while everything is open (audit rank 10): photograph IC802 in place on FEQ-508A, and VR-509 — neither has ever been photographed on this unit. TIM-510 on this unit is ungraded beyond the severed AM scan-stop input; grade it only after U1–U3 pass and the tuner can be exercised.</li>
+</ul>
+<h4>Issue 7 — [u7] Close-out verification — rails and alignment (after U1–U6 pass)</h4>
+<ul>
+<li><strong>Board:</strong> Whole unit</li>
+<li><strong>Symptom:</strong> Final proof that both supply domains are healthy and the main amp is set to the manual's numbers, before the unit is expected to play through its own amp.</li>
+<li><strong>Evidence:</strong> Alignment procedure, manual p. 4. Conditions: volume MINIMUM, 8 Ω dummy load, no signal, 2 minutes preheat. Nothing here is attempted until the display and keys are alive and the jumpers are fitted.</li>
+<li><strong>Steps (4), in order:</strong></li>
+<li><strong>[u7-s1] TEST</strong> — Rail summary, one session, recorded: C622/C623 pads (≈ ±15 V, C&amp;C domain) · C271 “4.8” node (≈4.8–5 V) · IC251 pins 41/42 (≈5.0 V) · IC802 pins 2/24 and 12 (≈ ±15 V), pin 5 = 0 V.<ul>
+<li><em>Expect:</em> All four domains in range together — this is the two-fault question answered with numbers.</li>
+</ul>
+</li>
+<li><strong>[u7-s2] TEST</strong> — Voltage adjust: DC voltmeter at D626 (cathode side) to chassis, adjust SVR603.<ul>
+<li><em>Expect:</em> 61.0 ± 0.1 V.</li>
+</ul>
+</li>
+<li><strong>[u7-s3] TEST</strong> — Idle: DC voltmeter across TP602/TP601 (L) and TP604/TP603 (R), adjust SVR501 / SVR502.<ul>
+<li><em>Expect:</em> 5.0 ± 1.0 mV per channel (manual prints “V” — a misprint; the sister scan reads mV).</li>
+</ul>
+</li>
+<li><strong>[u7-s4] TEST</strong> — Full function sweep with the exact names: PHONO, VIDEO/DAD, AUX, FM, AM — keys respond, LD251–LD255 track, display lit, AM scan-stop works (after Issue U3), FM receives. Then a listening test through the unit's own amp with the jumpers fitted.<ul>
+<li><em>Expect:</em> Any domain that fails sends you back to its issue card — not to a board swap.</li>
+</ul>
+</li>
+</ul>
+<h2>Consolidated Parts List (<code>parts.ts</code> PARTS — every line, exactly as written)</h2>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Tier</th>
+<th>Part</th>
+<th>Spec</th>
+<th>Carver P/N</th>
+<th>Qty</th>
+<th>Unit</th>
+<th>Issue</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>A</td>
+<td>Discharge resistor assembly</td>
+<td>1 kΩ 25 W wirewound resistor on insulated clip leads (discharge stick)</td>
+<td>—</td>
+<td>1</td>
+<td>TFM-45</td>
+<td>Safety gate · T1–T8</td>
+<td>≈45 s per 9000 µF cap to &lt;1%; peak ≈14 W, inside the part's rating. Never discharge with a plain wire or clip short.</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>A</td>
+<td>DeoxIT D5 (red)</td>
+<td>Contact cleaner / treatment for switches</td>
+<td>—</td>
+<td>1 can</td>
+<td>MXR-130 stock (+ all units' switches)</td>
+<td>S2 · S3 · U-gate</td>
+<td>The S402 treatment that was planned and never recorded as done. Wolff's refurb instructions likewise specify DeoxIT for every switch and pot.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>A</td>
+<td>DeoxIT F5 (green)</td>
+<td>Fader/potentiometer cleaner</td>
+<td>—</td>
+<td>1 can</td>
+<td>MXR-130 stock</td>
+<td>S2</td>
+<td>For VR452 volume and VR451 balance — general scratchiness, not the F1 cause.</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>A</td>
+<td>Line fuse, TFM-45</td>
+<td>MDA 12 A slo-blo (115 V units)</td>
+<td>—</td>
+<td>2 (1 fitted + 1 spare)</td>
+<td>TFM-45</td>
+<td>T8</td>
+<td>The only fuse in the design. Verify against the unit's own rear-panel marking. Never upsize — and ignore the manual Step 6E note about a temporary 15 A fuse; this guide does not authorise it.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>A</td>
+<td>Rear-panel fuse, MXR-130</td>
+<td>AGC 7 A (FU601; holder FH-032C)</td>
+<td>—</td>
+<td>2</td>
+<td>Both MXR-130s</td>
+<td>Bench gate</td>
+<td>Rating settled from the gold-standard panel print and the fold-out's FU601 annotation. Never upsize.</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>A</td>
+<td>R635 uprate resistor</td>
+<td>3.3 kΩ 1 W (replaces factory 3.3 kΩ ½ W, KA50ST332J)</td>
+<td>—</td>
+<td>2 (one per MXR-130)</td>
+<td>Both MXR-130s</td>
+<td>S6 · U5</td>
+<td>Service Bulletin #5 (All Units) factory fix for the burns-open dead-unit fault. Preventive on the stock unit, test-and-replace on the upgraded unit.</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>A</td>
+<td>C271 display-rail capacitor</td>
+<td>220 µF 10 V electrolytic (NS-10TW221M)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>Documented model-specific failure on the exact node feeding IC253 (PLF-511, via R297 47 Ω). Buy now; the test in U2 decides, but the part is cheap and the board comes out anyway.</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>A</td>
+<td>PRE OUT / MAIN IN U-jumpers</td>
+<td>U-bar jumper links, L + R pairs</td>
+<td>—</td>
+<td>1 set</td>
+<td>MXR-130 upgraded</td>
+<td>U6</td>
+<td>All four jacks photographed empty. Only buy if the originals can't be located in the disassembly parts — check first.</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>A</td>
+<td>Bench consumables</td>
+<td>Rosin-core solder, flux, heat-shrink, high-temp insulating tape/varnish (transformer wrap repair)</td>
+<td>—</td>
+<td>As needed</td>
+<td>All three</td>
+<td>T5 · T6 · U-gate · U4</td>
+<td>For the PSU reflows, the TFM-45 transformer wrap re-insulation, and the upgraded unit's landing-zone cleanup.</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>B</td>
+<td>PSU control-loop capacitor beside RP1 (the “EVS” cap)</td>
+<td>READ THE VALUE OFF THE FITTED PART BEFORE ORDERING — value and voltage are illegible in every photo and are not stated in the sources</td>
+<td>—</td>
+<td>1</td>
+<td>TFM-45</td>
+<td>T1</td>
+<td>Buy only if the leakage test in T1 indicts it. The documented failure mode is leakage with full capacitance — a capacitance reading alone does not clear it.</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>B</td>
+<td>Main filter cans C26 / C27</td>
+<td>9000 µF 125 V</td>
+<td>205-00081-00</td>
+<td>2 (pair)</td>
+<td>TFM-45</td>
+<td>T3</td>
+<td>Buy only on a failed capacitance/ESR/leakage test. Your cans' sleeves are illegible — record the fitted values in T3 step 2 either way.</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>B</td>
+<td>±31 V tier caps C14 / C15</td>
+<td>3300 µF 35 V (specified value)</td>
+<td>205-00079-00</td>
+<td>2 (pair)</td>
+<td>TFM-45</td>
+<td>T4</td>
+<td>Your fitted pair reads 3900 µF with rating illegible. Buy if the fitted pair fails test OR its voltage rating cannot be verified in hand.</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>B</td>
+<td>Mid-tier caps C20 / C21</td>
+<td>VERIFY FROM THE PHYSICAL PART / MANUAL — the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; your fitted pair reads Sprague 2200 µF</td>
+<td>205-00080-00</td>
+<td>2 (pair)</td>
+<td>TFM-45</td>
+<td>T4</td>
+<td>Buy only on a failed test, and match the fitted part you remove — do not order from either manual reading alone.</td>
+</tr>
+<tr>
+<td>B5</td>
+<td>B</td>
+<td>Triac</td>
+<td>35 A 600 V TO-3 — the manual prints NO generic part number; do not substitute a Q6040K7 alternistor (wrong gate class)</td>
+<td>319-00063-00</td>
+<td>1</td>
+<td>TFM-45</td>
+<td>T2</td>
+<td>Supersedes the 25 A part (318-00077-00) per ECO 1151. Buy only if the fitted triac tests shorted/failed in T2.</td>
+</tr>
+<tr>
+<td>B6</td>
+<td>B</td>
+<td>Optocoupler U1 (regulator board)</td>
+<td>CNY17-2</td>
+<td>330-40002-00</td>
+<td>1</td>
+<td>TFM-45</td>
+<td>T2</td>
+<td>Fault 1's named cause of all supplies staying low. Buy only on a failed optocoupler test.</td>
+</tr>
+<tr>
+<td>B7</td>
+<td>B</td>
+<td>Regulator steering transistors Q1–Q4</td>
+<td>Q1/Q3 = MPSA06 · Q2/Q4 = MPSA56 · D1–D6 = 1N4004 if indicted</td>
+<td>—</td>
+<td>As indicted</td>
+<td>TFM-45</td>
+<td>T2</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B8</td>
+<td>B</td>
+<td>PSU op-amps U1 / U2</td>
+<td>U1 = 4558 · U2 = TL072 (parts list; your U2's full marking is unread in photos — verify from the physical part)</td>
+<td>—</td>
+<td>1 each</td>
+<td>TFM-45</td>
+<td>T4 / T8</td>
+<td>Buy only if the Test Procedure measurements indict the control loop after caps and drive chain pass.</td>
+</tr>
+<tr>
+<td>B9</td>
+<td>B</td>
+<td>±11.4 V regulator parts</td>
+<td>Q9 = 2SC3423 · Q10 = 2SA1360 · D22/D23 = 1N4742 (12 V zener) · C16/C17 as indicted</td>
+<td>—</td>
+<td>As indicted</td>
+<td>TFM-45</td>
+<td>T4</td>
+<td>Fault 3's both-channels offset lists live here. Buy only on a short/leak found in the T4 cold tests.</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>B</td>
+<td>Power devices, amp boards</td>
+<td>2SC3281 (NPN) / 2SA1302 (PNP), genuine Toshiba or verified equivalent — only Q20/Q22 are outputs; the rest are drivers/commutators</td>
+<td>—</td>
+<td>As indicted</td>
+<td>TFM-45</td>
+<td>T7</td>
+<td>Buy only for a device the T7 cold tests isolate as shorted. Your fitted devices are all genuine Toshiba and none is visibly damaged.</td>
+</tr>
+<tr>
+<td>B11</td>
+<td>B</td>
+<td>Emitter resistors R94 / R95</td>
+<td>0.05 Ω 5 W (PACCOM-type cement)</td>
+<td>—</td>
+<td>2 per affected board</td>
+<td>TFM-45</td>
+<td>T7</td>
+<td>Buy only if a red-X'd resistor measures open or drifted. An open sense resistor also breaks the T8 idle setting.</td>
+</tr>
+<tr>
+<td>B12</td>
+<td>B</td>
+<td>Damping pot update (Bulletin TFM-45-4)</td>
+<td>RP2 = 500 Ω pot + R9 = 750 Ω ¼ W, per amp board</td>
+<td>259-30001-00 (RP2) · 251-00067-00 (R9)</td>
+<td>2 sets</td>
+<td>TFM-45</td>
+<td>T7</td>
+<td>Serial-gated (bulletin header S/N 02760) and your serial is unrecorded — read the rear plate first. Only relevant if a 2K pot proves to sit in the RP2 position.</td>
+</tr>
+<tr>
+<td>B13</td>
+<td>B</td>
+<td>IC151 + muting transistors</td>
+<td>IC151 = LA6458D dual op-amp · Q210/Q211/Q212 — read types off the fitted parts / parts list before ordering</td>
+<td>—</td>
+<td>1 + as indicted</td>
+<td>MXR-130 stock</td>
+<td>S1</td>
+<td>The shared AM/FM audio exit on TIM-510A. Buy only when the S1 trace indicts the stage.</td>
+</tr>
+<tr>
+<td>B14</td>
+<td>B</td>
+<td>TIM-510A local regulators</td>
+<td>Q201/Q231 = 2SC3242A-E,F · ZD201 = ZD50-062 (6.2 V) · ZD204 = ZD50-117 (11.7 V)</td>
+<td>—</td>
+<td>As indicted</td>
+<td>MXR-130 stock</td>
+<td>S1</td>
+<td>Buy only if the S1 rail measurements show a dead local supply.</td>
+</tr>
+<tr>
+<td>B15</td>
+<td>B</td>
+<td>Bulletin #1 ceramics C006 / C007 / C008</td>
+<td>Disk ceramic, at IC001 input — READ THE VALUE OFF THE FITTED PARTS / MANUAL PARTS LIST BEFORE ORDERING; the digest does not state the value</td>
+<td>—</td>
+<td>3 (set)</td>
+<td>MXR-130 stock</td>
+<td>S4</td>
+<td>Buy only if the bulletin check fails: IC001 pins 1–3 not identical at ≈2.6 V.</td>
+</tr>
+<tr>
+<td>B16</td>
+<td>B</td>
+<td>IC401 flat-amp IC</td>
+<td>NJM4560DX (or M5218PR)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 stock</td>
+<td>S3</td>
+<td>Buy only if the S3 signal trace shows signal into IC401 and none out of the dead channel's half.</td>
+</tr>
+<tr>
+<td>B17</td>
+<td>B</td>
+<td>S402 MONO·ST / MUTING switch</td>
+<td>SW-1200132 (PA-509)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 stock</td>
+<td>S2</td>
+<td>Last resort: only after D5 treatment fails AND S3 clears the caps and plugs.</td>
+</tr>
+<tr>
+<td>B18</td>
+<td>B</td>
+<td>IC802 function-switch IC</td>
+<td>TC9152P (FEQ-508A)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U1</td>
+<td>Buy only when ±15 V is proven at its pins (2/24 +, 12 −, 5 = ground), CSF-511 is already eliminated, and the keys still don't switch.</td>
+</tr>
+<tr>
+<td>B19</td>
+<td>B</td>
+<td>PLL +5 V decoupling caps C256 / C257</td>
+<td>C256 = 100 µF 10 V · C257 = 1000 µF 6.3 V (NS6R3TW102M) · check R256 = 470 Ω and R297 = 47 Ω at the same time</td>
+<td>—</td>
+<td>1 each</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>Buy only if C271 passes and the +5 V rail is still low at IC251 pins 41/42.</td>
+</tr>
+<tr>
+<td>B20</td>
+<td>B</td>
+<td>ZD605 zener (suspected +5 V source)</td>
+<td>ZD50-051, 5.1 V ½ W (MA-508A)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>The manual never identifies the +5 V source; ZD605 is the book's only candidate. Buy only if the U2 physical trace lands there and it tests failed.</td>
+</tr>
+<tr>
+<td>B21</td>
+<td>B</td>
+<td>Output / driver devices, damaged corner</td>
+<td>Outputs Q513/Q514 = 2SC3281, Q515/Q516 = 2SA1302 · drivers Q509/Q510 = 2SC3298, Q511/Q512 = 2SA1306</td>
+<td>—</td>
+<td>As indicted</td>
+<td>MXR-130 upgraded</td>
+<td>U4</td>
+<td>Buy only for a device the U4 channel-comparison tests isolate. The dark/balled 2SC3281 is the prime candidate.</td>
+</tr>
+<tr>
+<td>B22</td>
+<td>B</td>
+<td>Speaker relays RL601 / RL602</td>
+<td>FBR621D024</td>
+<td>—</td>
+<td>2</td>
+<td>MXR-130 upgraded</td>
+<td>U6</td>
+<td>Bulletin #4's parts. No intermittent-channel symptom is recorded on this unit — buy only if one appears once the unit plays, or the fitted SP-508's relays test bad.</td>
+</tr>
+<tr>
+<td>B23</td>
+<td>B</td>
+<td>PA-509 coupling caps C401/C402 + C407/C408</td>
+<td>4.7 µF 25 V low-leak electrolytic (LL-25TW4R7M)</td>
+<td>—</td>
+<td>4</td>
+<td>MXR-130 stock</td>
+<td>S3</td>
+<td>Buy only for the position the S3 trace indicts; replace both channels in that position to keep them matched.</td>
+</tr>
+<tr>
+<td>B24</td>
+<td>B</td>
+<td>Main filter caps (stock values)</td>
+<td>C618/C619 = 10,000 µF 63 V · C620/C621 = 8,200 µF 42 V</td>
+<td>—</td>
+<td>As indicted</td>
+<td>MXR-130 stock</td>
+<td>S6</td>
+<td>No fault is recorded against these — listed only so a failed ESR/leakage reading during S1–S6 has a spec to order against. The upgraded unit's C&amp;C kit values (12,000 µF 63 V + 10,000 µF 50 V) are a different set; do not mix them.</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>C</td>
+<td>T251 AM sense / IF transformer</td>
+<td>Carver 140032, AM IFT (feeds TP251 → IC251 pin 31)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U3</td>
+<td>Donor-only: ask Les Wolff (Circuits &amp; Concepts) for a pull. Needed only if the removed can fails its meter checks in U3 — test it first.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>C</td>
+<td>IC251 PLL synthesizer</td>
+<td>TC9147BP (Toshiba) — parts list suffix BP; the schematic's AP is a suffix-only disagreement</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>Source via Les Wolff / Circuits &amp; Concepts (he lists TC9147BP among his replacement parts) or a donor PLL-511. Only if +5 V is proven at pins 41/42 and the display stays dark.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>C</td>
+<td>IC252 prescaler</td>
+<td>TD6104P (divide-by-30/32)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>Donor-level part. A bad prescaler kills tuning, not the display — low priority; listed for completeness of the PLL-511 set.</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>C</td>
+<td>IC253 display / input-control IC</td>
+<td>TC9158P (PLF-511)</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>Donor-level part. Only after +5 V is proven at C271 / pin 18.</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>C</td>
+<td>X251 crystal</td>
+<td>7.199 MHz, HC18/U</td>
+<td>—</td>
+<td>1</td>
+<td>MXR-130 upgraded</td>
+<td>U2</td>
+<td>Your X251 photographs present and untouched — listed only so the spec is on record. Do NOT transplant a donor board's 7.200 MHz crystal as a spec part.</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>C</td>
+<td>TC251 trimmer capacitor</td>
+<td>CTZ53F113 (PLL-511)</td>
+<td>—</td>
+<td>1</td>
+<td>Either MXR-130 (if tuning faults appear)</td>
+<td>—</td>
+<td>Wolff treats TC251 as a known failure item and supplies it in his refurb kit (Circuits &amp; Concepts). Not a presenting fault on either of your units — source later, only if mistuned/dead tuning appears.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>DONOR_WARNING (parts.ts, verbatim)</h3>
+<p>Donor-board caution (from the Dec 14–16 research): the eBay “Display / Tuner / Function Board for Carver MXR130 / MXR150” (item 358252726940, seller rhythmgonerogue) is NOT an MXR-130 board — its IC201 / X201 / D7507CU fingerprint matches the PLL-763 assembly of the Carver Receiver 6250. It is incompatible as an assembly (different connectors and architecture); its only value would have been chip-level (TC9147BP / TD6104P). That purchase was cancelled Dec 16, 2026 — the board is not coming. Do not re-order that listing type expecting a plug-in MXR-130 board.</p>
+<h2>Source-internal contradictions / unverified flags — Carver guide</h2>
+<p>Collected verbatim-mention scan (see issue evidence/step text above for full context):
+- TFM-45 serial: "Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read." (Unit serial field, T1–T8 gate context)
+- T1 EVS cap: value/voltage illegible — sleeve reads only “EVS −40+85 °C”; do not order from a guessed value.
+- T3 C26/C27: sleeves entirely illegible; deposits cannot be distinguished photo-only as weepage vs flux/glue.
+- T4: fitted 3900 µF vs specified 3300 µF 35 V (205-00079-00); companion C20/C21 manual self-conflict — parts list 200 µF 80 V vs schematic 2200 µF 80 V.
+- T7: Bulletin TFM-45-4 (RP2 → 500 Ω + R9 750 Ω) is serial-gated (header S/N 02760) and serial is unrecorded.
+- MXR units: see each unit's gate/issue evidence in full above for its own conflicts (e.g. C622, SLPX voltage, pin-5 ground correction) — preserved in place, not merged.</p>
+<hr />
+</div>
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body></html>

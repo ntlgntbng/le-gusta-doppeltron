@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="Every project on the bench and off it at LE GUSTA AUDIO LAB: the Carver repair guides in full, the DX-9 tower build, the UNI-SYNC PMS-1 recap, and the completed work — stated exactly as far as it got.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--teal);font-weight:700}img,svg{max-width:100%;height:auto;display:block}
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:4px solid var(--yellow)}
+.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}
+.brand{flex:none;line-height:.9}.brand b{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em;color:var(--yellow);display:block}.brand span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d8cbb2}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);border:2px solid #f2e8d555;border-radius:999px;padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+nav a:hover{border-color:var(--yellow)}nav a.on{background:var(--red);border-color:var(--cream);color:white;box-shadow:3px 3px 0 var(--yellow)}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
+.hero{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:34px;position:relative;overflow:hidden}
+.hero.y{background:var(--yellow)}.hero.t{background:var(--teal);color:var(--paper)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#16120c2b 1.6px,transparent 1.7px);background-size:14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000)}
+.herogrid{position:relative;display:grid;grid-template-columns:1.55fr .7fr;gap:28px;align-items:center}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hero .kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 10px;transform:rotate(-1deg)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7.2vw,82px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:18px 0}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px currentColor}
+.hero.y h1 .outline{-webkit-text-stroke-color:var(--ink)}.hero.t h1 .outline{-webkit-text-stroke-color:var(--paper)}
+.lede{font-size:19px;max-width:64ch;font-weight:500;margin:0}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sticker{display:inline-block;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
+.sticker:nth-child(2){transform:rotate(1.4deg);background:var(--red);color:white}.sticker:nth-child(3){background:var(--orange)}
+.facecard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;transform:rotate(1.5deg);text-align:center}
+.facecard b{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:24px}.facecard p{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;margin:4px 0 0}
+.caution{height:20px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,var(--ink) 16px 32px);margin:26px 0}
+section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;margin:28px 0}
+section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
+h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
+h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
+section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
+p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.card.y{background:var(--yellow)}.card.o{background:#ffe0c7}.card.t{background:#cdeae7}.card.r{background:#ffd6cf}
+.lab{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.big{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:8px 0}.val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fig{border:3px solid var(--ink);background:#fffdf4;color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.fig.darkfig{background:var(--dark)}
+figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;padding-top:10px;border-top:2px dashed #16120c55;margin-top:10px}
+.timeline{display:grid;gap:16px;margin-top:18px}
+.job{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;border:3px solid var(--ink);background:white;padding:18px;box-shadow:5px 5px 0 var(--ink);align-items:start}
+.num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
+.result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
+.ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
+.ticket .lab{color:var(--red)}
+.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
+.switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
+.switch b{font-family:"JetBrains Mono",monospace;font-size:13px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.node{flex:1 1 170px;border:3px solid var(--ink);background:white;color:var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.node.hot{background:var(--red);color:white}.arrow{align-self:center;font-family:"Archivo Black",sans-serif;font-weight:900;font-size:26px}
+.check{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);background:white;color:var(--ink);padding:15px;margin:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}.check.done{background:#cdeae7}.check.done b{text-decoration:line-through}
+.progress{height:22px;border:3px solid var(--ink);background:white;overflow:hidden}.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#0a5f5d 12px 24px);transition:width .25s}
+button{font-family:"JetBrains Mono",monospace;font-weight:700;border:3px solid var(--ink);background:var(--yellow);padding:10px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.speech{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.05;text-transform:uppercase}
+footer{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(max-width:880px){.grid3,.grid4,.switches{grid-template-columns:1fr 1fr}.job{grid-template-columns:58px 1fr}.job .result{grid-column:2}}
+@media(max-width:680px){.wrap{padding:18px 12px 50px}.navin{display:block;padding:10px 12px}nav{margin-top:8px}.hero,section{padding:20px 17px;box-shadow:6px 6px 0 var(--ink)}.herogrid,.grid2,.grid3,.grid4,.switches{grid-template-columns:1fr}h1{font-size:44px}.lede{font-size:17px}.job{grid-template-columns:1fr}.job .result{grid-column:auto}.facecard{max-width:280px}.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+</style>
+</head><body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a></nav></div></header><main class="wrap"><div class="page-head">
+<div class="kicker">Projects · The bench book</div>
+<h1>Projects</h1>
+<p class="lede">Everything on the bench and everything off it — the in-progress jobs with their complete repair guides ported in full, and the finished work with its record. Amber means amber: a project is called finished only where the record says it is.</p>
+</div>
+
+<section><div class="kicker">In progress · guides in full</div><h2>On the bench now</h2>
+<div class="grid2" style="margin-top:18px">
+<article class="ticket"><div class="lab">In progress · Safety — stays OFF</div><h3 style="margin-top:8px">Carver TFM-45</h3>
+<p>Fault confirmed Dec 5, 2026: meters swing and vibrate, loud mechanical hum, sparks at the speaker terminals. The supply holds charge for weeks; there is no speaker relay, no DC disconnect, no rail fuses. It stays <strong>OFF — no speakers, no live probing</strong> — until the guide's safety gate and the manual's own Test Procedure are followed step by step.</p>
+<p><a href="guide-carver-amps.html"><strong>The complete TFM-45 guide →</strong></a></p></article>
+<article class="ticket"><div class="lab">In progress · MXR-130 · Stock K41002220</div><h3 style="margin-top:8px">MXR-130 — stock unit</h3>
+<p>Mono-button fault (both channels only with MONO pressed — the S402-A switch contacts are the prime suspect) and a silent tuner, AM and FM. Rails and the +5 V domain get metered before anything is soldered.</p>
+<p><a href="guide-carver-amps.html"><strong>Guide — Carver Amps →</strong></a> · <a href="guide-mxr-130.html"><strong>Walkthrough &amp; blueprint →</strong></a></p></article>
+<article class="ticket"><div class="lab">In progress · MXR-130 · Upgraded A40703812</div><h3 style="margin-top:8px">MXR-130 — upgraded unit</h3>
+<p>C&amp;C regulator board fitted (±15 V out). Dead display and dead function keys — C271 (220 µF) and the C&amp;C board's bent pins are the documented prime suspects, in that order, after the rails are metered.</p>
+<p><a href="guide-carver-amps.html"><strong>Guide — Carver Amps →</strong></a> · <a href="guide-mxr-130.html"><strong>Walkthrough &amp; blueprint →</strong></a></p></article>
+<article class="ticket"><div class="lab">Upcoming · Arriving by Dec 29, 2026</div><h3 style="margin-top:8px">Carver MXR-2000 (Receiver 2000)</h3>
+<p>Purchased Dec 2026 — FM tested only, scratchy pots, and the broken knob is the Tape Monitor selector (shaft orientation gets marked on arrival). The full 70-step guide is written and waiting; the unit gets a bench check before it drives anything.</p>
+<p><a href="guide-mxr-2000.html"><strong>The complete MXR-2000 guide →</strong></a></p></article>
+<article class="ticket"><div class="lab">In progress · Not yet in service</div><h3 style="margin-top:8px">DX-9 external crossover towers</h3>
+<p>Built under Slam-Stack Rev O — but <strong>not running yet</strong>; a little work remains. Open gates, stated open: the tweeter fuse call (owner's decision), the WS28 pinout (provisional), and the mid cap bank (38.56 vs 68.56 µF, unresolved). The Rev 3 design stays quarantined.</p>
+<p><a href="crossover-builder.html"><strong>The tower blueprint &amp; builder →</strong></a></p></article>
+<article class="ticket"><div class="lab">In progress · Filler-plate route</div><h3 style="margin-top:8px">Bose 301 Series V — binding-post upgrade</h3>
+<p>Approved route: Parts Express 260-302 posts on a 3 mm filler plate, rotated, no new cabinet holes. The left recess is filled and curing; interior clearance is still open, and the right speaker doesn't get poured until the left proves out.</p>
+<p><a href="bose-301.html"><strong>The 301 record →</strong></a></p></article>
+<article class="ticket"><div class="lab">In progress · One test decides</div><h3 style="margin-top:8px">Definitive Technology ProSub 1000</h3>
+<p>The deciding test comes before any recap or mod: one correct 3.2 A slow-blow fuse under the same load that killed the last one. It clears that, or the fault hunt starts — not before.</p></article>
+<article class="ticket"><div class="lab">In progress · Recap — 4 of 10 caps done</div><h3 style="margin-top:8px">UNI-SYNC PMS-1 (BSR LED meter bridge)</h3>
+<p>Taken apart on Dec 18, 2026 to paint the chassis. The recap plan is all 10 electrolytics, all radial upright: 4× 470 µF/25 V PSU filters (C101–C104), 4× 33 µF/16 V, and 2× 1 µF (C7). On Dec 23, 2026 the four PSU caps C101–C104 were swapped for Nippon Chemi-Con 470 µF/63 V (batch metered 444–445 µF, in tolerance; the 63 V rating is a safe overrate and the bigger cans fit) — and both channels' READY lights came up strong, which says both ±18 V rails are up. <strong>The remaining six caps (4× 33 µF, 2× 1 µF) are still original, and no signal test has been run yet — the recap is not finished.</strong> Next check: run signal through it and watch both ladders climb evenly. LED colors for a later swap are parked — the owner picks them.</p></article>
+</div></section>
+
+<section><div class="kicker">Completed · On the record</div><h2>Finished work</h2>
+<div class="grid2" style="margin-top:18px">
+<article class="ticket"><div class="lab">Completed · Dec 2026</div><h3 style="margin-top:8px">DX-9 factory-crossover recap + new fuses</h3>
+<p>The DX-9s' factory crossovers (250 Hz / 5,000 Hz, 12 dB/oct) were <strong>freshly recapped across the board and fitted with new fuses</strong> — that recapped factory network is what plays in the living room today, while the external towers wait. The stock rear jack plates were upgraded to banana-plug / binding-post terminals in the same pass, and the speaker wire is custom-built by hand: 10-gauge SKAR Audio, Nakamichi banana plugs.</p>
+<p><a href="signal-chains.html"><strong>Hear it in the chain →</strong></a></p></article>
+<article class="ticket"><div class="lab">Completed · Restoration record</div><h3 style="margin-top:8px">Bose 901 Series I Active EQ restoration</h3>
+<p>The Series I Active EQ overhaul — what was upgraded, component by component, and why — documented on its own page, with the open items still listed as open.</p>
+<p><a href="bose-901-eq.html"><strong>The EQ restoration →</strong></a></p></article>
+<article class="ticket"><div class="lab">Completed · Rebuild record</div><h3 style="margin-top:8px">Bose 301 Series V rebuild</h3>
+<p>The rebuild and its Oct 26, 2026 root-cause find, on the 301 page. (The binding-post upgrade above is the sequel, still in progress.)</p>
+<p><a href="bose-301.html"><strong>The 301 record →</strong></a></p></article>
+</div></section>
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer><script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body></html>

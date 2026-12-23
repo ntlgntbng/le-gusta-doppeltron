@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carver MXR-2000 Repair Guide — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The complete MXR-2000 (Receiver 2000) repair guide: 10 cards, 70 steps — arrival inspection through function sweep, with its unverified list stated in full.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--teal);font-weight:700}img,svg{max-width:100%;height:auto;display:block}
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:4px solid var(--yellow)}
+.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}
+.brand{flex:none;line-height:.9}.brand b{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em;color:var(--yellow);display:block}.brand span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d8cbb2}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);border:2px solid #f2e8d555;border-radius:999px;padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+nav a:hover{border-color:var(--yellow)}nav a.on{background:var(--red);border-color:var(--cream);color:white;box-shadow:3px 3px 0 var(--yellow)}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
+.hero{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:34px;position:relative;overflow:hidden}
+.hero.y{background:var(--yellow)}.hero.t{background:var(--teal);color:var(--paper)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#16120c2b 1.6px,transparent 1.7px);background-size:14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000)}
+.herogrid{position:relative;display:grid;grid-template-columns:1.55fr .7fr;gap:28px;align-items:center}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hero .kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 10px;transform:rotate(-1deg)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7.2vw,82px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:18px 0}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px currentColor}
+.hero.y h1 .outline{-webkit-text-stroke-color:var(--ink)}.hero.t h1 .outline{-webkit-text-stroke-color:var(--paper)}
+.lede{font-size:19px;max-width:64ch;font-weight:500;margin:0}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sticker{display:inline-block;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
+.sticker:nth-child(2){transform:rotate(1.4deg);background:var(--red);color:white}.sticker:nth-child(3){background:var(--orange)}
+.facecard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;transform:rotate(1.5deg);text-align:center}
+.facecard b{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:24px}.facecard p{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;margin:4px 0 0}
+.caution{height:20px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,var(--ink) 16px 32px);margin:26px 0}
+section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;margin:28px 0}
+section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
+h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
+h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
+section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
+p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.card.y{background:var(--yellow)}.card.o{background:#ffe0c7}.card.t{background:#cdeae7}.card.r{background:#ffd6cf}
+.lab{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.big{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:8px 0}.val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fig{border:3px solid var(--ink);background:#fffdf4;color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.fig.darkfig{background:var(--dark)}
+figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;padding-top:10px;border-top:2px dashed #16120c55;margin-top:10px}
+.timeline{display:grid;gap:16px;margin-top:18px}
+.job{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;border:3px solid var(--ink);background:white;padding:18px;box-shadow:5px 5px 0 var(--ink);align-items:start}
+.num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
+.result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
+.ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
+.ticket .lab{color:var(--red)}
+.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
+.switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
+.switch b{font-family:"JetBrains Mono",monospace;font-size:13px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.node{flex:1 1 170px;border:3px solid var(--ink);background:white;color:var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.node.hot{background:var(--red);color:white}.arrow{align-self:center;font-family:"Archivo Black",sans-serif;font-weight:900;font-size:26px}
+.check{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);background:white;color:var(--ink);padding:15px;margin:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}.check.done{background:#cdeae7}.check.done b{text-decoration:line-through}
+.progress{height:22px;border:3px solid var(--ink);background:white;overflow:hidden}.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#0a5f5d 12px 24px);transition:width .25s}
+button{font-family:"JetBrains Mono",monospace;font-weight:700;border:3px solid var(--ink);background:var(--yellow);padding:10px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.speech{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.05;text-transform:uppercase}
+footer{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(max-width:880px){.grid3,.grid4,.switches{grid-template-columns:1fr 1fr}.job{grid-template-columns:58px 1fr}.job .result{grid-column:2}}
+@media(max-width:680px){.wrap{padding:18px 12px 50px}.navin{display:block;padding:10px 12px}nav{margin-top:8px}.hero,section{padding:20px 17px;box-shadow:6px 6px 0 var(--ink)}.herogrid,.grid2,.grid3,.grid4,.switches{grid-template-columns:1fr}h1{font-size:44px}.lede{font-size:17px}.job{grid-template-columns:1fr}.job .result{grid-column:auto}.facecard{max-width:280px}.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+</style>
+<style>
+.guide{max-width:860px}.guide h2{margin-top:44px}.guide h3{margin-top:30px;font-size:22px}.guide h4{font-family:"Archivo Black",sans-serif;font-size:16px;text-transform:uppercase;margin:22px 0 6px}
+.guide p,.guide li{line-height:1.55}.guide table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.guide th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#16120c;color:#f2e8d5;text-align:left}
+.guide th,.guide td{border:2px solid #16120c;padding:7px 9px;display:table-cell}
+.guide blockquote{border-left:5px solid #e43d2b;background:#fff8e8;padding:10px 16px;margin:16px 0}
+.guide code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:#fff8e8;padding:0 3px}
+.guide .tscroll{overflow-x:auto}
+</style></head><body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a></nav></div></header><main class="wrap"><div class="page-head">
+<div class="kicker">Projects · Repair guide · MXR-2000</div>
+<h1>Carver MXR-2000 Repair Guide</h1>
+<p class="lede">The Receiver 2000 arrives by Dec 29, 2026 — this is the guide it will be worked through: ten cards, seventy steps, from arrival inspection to the function-sweep close-out, with everything the records could not verify listed as unverified, in the open.</p>
+<p class="small dim">Ported in full from the bench repair guide built for this unit — every step, every part named with its details inline. Where the source leaves a value illegible or in conflict, the guide says so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+</div>
+<div class="guide">
+<p><strong>Source:</strong> <code>the bench guide source — carver-mxr-2000-repair-guide/client/src/guide-data.ts</code> (85,667 bytes) — <code>PARTS</code>, <code>CARDS</code>, <code>BOARDS</code>, <code>SIGNAL_CHAIN</code>, <code>GATE_ITEMS</code>, <code>UNVERIFIED</code>, <code>PHOTOS</code>.</p>
+<blockquote>
+<p>Source law (file header, verbatim): "every value here is traced to the genuine Receiver 2000 service manual (SM, with printed page) or owner's manual (OM) as extracted in the verified research pack, OR labeled COMMUNITY with its source, OR labeled ANECDOTE (single source), OR marked UNVERIFIED. Manual-internal discrepancies are carried, not merged. No part prices and no retailer links."</p>
+</blockquote>
+<p><strong>Counts in source:</strong> Cards: 10 · Steps total: 70 (export <code>TOTAL_STEPS</code>; sum of card steps = 70) · Parts: 11 (export <code>TOTAL_PARTS</code>; PARTS array = 11) · Boards: 23 · Gate items: 8 · Unverified items: 14</p>
+<h2>Signal chain (verbatim)</h2>
+<p>TIM-612B (tuner) → PLL-613A (TC9147BP control) → CSF-613A (source select keys) → FEQ-614 (phono + function switching + Sonic Holography network) → TON-616A (tone) → VR-616A (volume) → MA-615A (power amp) → SP-615A / SPS-615A (speaker terminals / selector). CNR-527D is the Sonic Holography noise-reduction board.</p>
+<h2>Safety / Arrival Gate — GATE_ITEMS (verbatim, in order)</h2>
+<ol>
+<li>Serial photographed and recorded (Card 1, Step 2)</li>
+<li>FU801 fitted rating read and recorded — expect AGC 10 A; the parts-list “1 A” is a misprint (Step 10)</li>
+<li>Tape Monitor shaft orientation photographed and marked before touching (Steps 5–7)</li>
+<li>Cover-off visual passed — no vented/leaking main caps, no burnt parts, no loose hardware (Card 2)</li>
+<li>Main caps discharged and meter-verified &lt;1 V before any internal handling (Step 21)</li>
+<li>Relay bodies at RY802 / RY803 / RY501 read and recorded (Step 19)</li>
+<li>NO speakers connected</li>
+<li>First power only via the Card 5 procedure — variac ramp (COMMUNITY), manual setup conditions (volume minimum, 8 Ω dummy load, no signal — SM p.4)</li>
+</ol>
+<h2>Parts (PARTS — every part, exactly as written)</h2>
+<h3>[part-knob] Tier A — Flat selector knob, reproduction (Circuits &amp; Concepts) — Qty: ×1</h3>
+<ul>
+<li><strong>Spec:</strong> Flat pointer knob for the Speaker Select / Tape Select / Tape Monitor selectors. The seller's listing names the Receiver 2000 (MXR-2000) and the Tape Monitor function explicitly.</li>
+<li><strong>Ref:</strong> Card 4 · SPS-615A / chassis tape selectors SWC402/SWC403</li>
+<li><strong>Note:</strong> Original flat knobs are unobtainable (see Tier C) — this repro is the working replacement. A set of 3 also exists if the other selectors' collars are cracked. Keep the cracked original as the spline/orientation reference sample; never discard it.</li>
+</ul>
+<h3>[part-d5] Tier A — DeoxIT D5 contact cleaner — Qty: 1 can (consumable)</h3>
+<ul>
+<li><strong>Spec:</strong> Contact cleaner/deoxidizer for metal-to-metal switch contacts: rotary selector decks (SWC402/SWC403, SW252), slide and push switches.</li>
+<li><strong>Ref:</strong> Card 3 · cleaning plan</li>
+<li><strong>Note:</strong> GENERAL PRACTICE / COMMUNITY convention — the service manual contains no cleaning procedure. D5 is for switch contacts, not the main treatment for pot tracks (it strips track lubricant).</li>
+</ul>
+<h3>[part-f5] Tier A — DeoxIT Fader F5 — Qty: 1 can (consumable)</h3>
+<ul>
+<li><strong>Spec:</strong> Lubricating cleaner formulated for conductive-plastic / carbon pot tracks: VR604 Volume, VR605 Balance (VR-616A); VR601 Treble, VR602 Midrange, VR603 Bass (TON-616A).</li>
+<li><strong>Ref:</strong> Card 3 · cleaning plan</li>
+<li><strong>Note:</strong> GENERAL PRACTICE / COMMUNITY convention — no manual cleaning procedure exists. If a pot is severely oxidized: minimal D5 flush first, worked dry, then F5.</li>
+</ul>
+<h3>[part-relays] Tier B — Output (speaker) relays RY802 / RY803 — Qty: ×2</h3>
+<ul>
+<li><strong>Spec:</strong> Manual alternates (SM p.33): AJR39040 or FBR623D024 or VB24MBU-UL, 24 V class. Circuits &amp; Concepts sells FBR621D024 as the 2000 relay — note the conflict: 623 (manual) vs 621 (C&amp;C). One worked unit had a 24 V Matsushita relay fitted.</li>
+<li><strong>Ref:</strong> Card 6 · SP-615A, driven by protection IC703 (TA7317P)</li>
+<li><strong>Note:</strong> DECIDING TEST: read the part numbers printed on the fitted relay bodies (Card 2, Step 19) before ordering anything. Replace only on indictment — a channel fault that follows the relay, measured contact resistance, or visible contact damage.</li>
+</ul>
+<h3>[part-refurb-kit] Tier B — Receiver 2000 refurb kit (Circuits &amp; Concepts) — Qty: 1 kit</h3>
+<ul>
+<li><strong>Spec:</strong> 2000-specific kit: 2 output relays + 1 Sonic Holography relay + install manual. This is the correct kit for this model.</li>
+<li><strong>Ref:</strong> Card 6 · SP-615A (the kit's holography relay is Card 9's RY501 on FEQ-614)</li>
+<li><strong>Note:</strong> NOT interchangeable with the MXR-130/150/900 bulletin kit (relays + trim cap + R635 resistor) — that kit does NOT apply to the 2000; C&amp;C explicitly redirects 2000 owners to this 2000-specific kit.</li>
+</ul>
+<h3>[part-capset] Tier B — PSU filter capacitor set C849–C852, pin-for-pin (Circuits &amp; Concepts) — Qty: 1 set of 4</h3>
+<ul>
+<li><strong>Spec:</strong> C849/C850 = 8200 µF / 50 V; C851/C852 = 12,000 µF / 71 V per the manual schematic (SM p.43). The widely sold replacement set is described as 80 V for C851/C852 — an 80 V replacement is a safe uprate, but 71 V is the fitted spec the manual prints.</li>
+<li><strong>Ref:</strong> Card 8 · MA-615A (the filter bank physically sits on the main amp board)</li>
+<li><strong>Note:</strong> Buy on test: domed/stained cans at the Card 2 visual, hum evidence, or measured rail trouble. Discharge and meter-verify &lt;1 V before touching — the high-rail pair C851/C852 alone stores ≈57 J at the 69 V rail, and all four main cans together ≈67–78 J (computed from the manual's cap values).</li>
+</ul>
+<h3>[part-smallcaps] Tier B — Small-cap recap kit, Receiver 2000 PS/amp boards (Circuits &amp; Concepts) — Qty: 1 kit</h3>
+<ul>
+<li><strong>Spec:</strong> Small electrolytics for the 2000's power-supply and amp boards.</li>
+<li><strong>Ref:</strong> Card 8 · PS-615A / MA-615A</li>
+<li><strong>Note:</strong> CAVEAT: the kit's contents were not captured from its own listing during research — verify the contents against the board before relying on it.</li>
+</ul>
+<h3>[part-ry501] Tier B — Sonic Holography relay RY501 — Qty: ×1</h3>
+<ul>
+<li><strong>Spec:</strong> AG2333 or KX2-12K (SM parts list, FEQ-614). Coil diode D501 = 1S1588. Contacts switch L/R audio at the holography network output.</li>
+<li><strong>Ref:</strong> Card 9 · FEQ-614, bottom edge of the board</li>
+<li><strong>Note:</strong> Also included in the 2000 refurb kit (Tier B above). One documented unit had a Matsushita DS2V-S-DC12V fitted at this position — read the fitted body first, as with the output relays.</li>
+</ul>
+<h3>[part-tc9147] Tier C — TC9147BP PLL / front-controller IC (IC301) — Qty: ×1</h3>
+<ul>
+<li><strong>Spec:</strong> IC301 on PLL-613A, confirmed SM p.29, with X301 = 7.200 MHz crystal. Documented symptoms for a bad TC9147BP (Circuits &amp; Concepts, listing names the MXR-2000): incorrect displays, non-functional controls, no tuning.</li>
+<li><strong>Ref:</strong> Card 10 routing · PLL-613A</li>
+<li><strong>Note:</strong> Circuits &amp; Concepts' IC-only listing names the MXR-2000 but was OUT OF STOCK at the Dec 20, 2026 check — donor/source later. A separate IC + trim-cap combo listing never names the 2000: AMBIGUOUS — ask Les Wolff before relying on it.</li>
+</ul>
+<h3>[part-fl301] Tier C — FL301 FG710E1 fluorescent display tube — Qty: ×1</h3>
+<ul>
+<li><strong>Spec:</strong> Vacuum-fluorescent display tube on PLF-613A; driver ICs IC304 TC9158P + IC305 LB1423 (PLF-613A); IC303 TC9150P sits on PLL-613A, not PLF-613A; −24 V display rail (ZD303 23.5 V).</li>
+<li><strong>Ref:</strong> Card 10 routing · PLF-613A</li>
+<li><strong>Note:</strong> No source found during research. Donor unit is the realistic path if the tube itself — not its drivers or rail — is proven dead.</li>
+</ul>
+<h3>[part-knob-orig] Tier C — Original flat selector knobs — Qty: —</h3>
+<ul>
+<li><strong>Spec:</strong> Factory flat pointer knobs for Speaker Select / Tape Select / Tape Monitor.</li>
+<li><strong>Ref:</strong> Card 4</li>
+<li><strong>Note:</strong> Unobtainable new — the plastic collar/spline failure is a documented pattern on this model (two owner reports plus this unit). The Tier A reproduction is the working path; keep any original, even cracked, as a reference sample.</li>
+</ul>
+<h2>Cards / Issues — in order, every step in order</h2>
+<h3>Card 1 — [c1] Arrival inspection — unbox, document, external  (Arrival bench check)</h3>
+<ul>
+<li><strong>Symptom:</strong> The unit arrives by Dec 29, 2026 with FM proven by the seller and everything else untested. Before any electronics work: capture the unit's identity and as-received state — the serial was never readable in the seller's photos, and the Tape Monitor shaft position is evidence that is lost the moment anyone touches it.</li>
+<li><strong>Evidence:</strong></li>
+<li>Seller (TaranStore, eBay 900156534950) tested FM ONLY: “I performed limited testing only. The receiver powers on and I was able to receive and play FM radio stations successfully… I have not tested every input, output, button, switch, feature, or function.”</li>
+<li>Serial NOT on record — the serial sticker was not readable in any seller photo. Photographing the rear plate is step 2 of this card, before covers come off.</li>
+<li>PRE OUT / MAIN IN jumpers were present in the seller's rear photo — confirm they are still seated; a missing jumper makes the power amp silent on every input and would poison every later test.</li>
+<li>The manual contradicts itself on the unit's only fuse (FU801): schematic (SM p.44) prints “FU801 10A” and the Voltage Conversion sheet (SM p.41) calls the US fuse AGC10 — but the parts list (SM p.38) prints “Fuse 250V 1A,” treated by the manual extractors as a misprint. Rule: read the fitted fuse and record it; never fit a 1 A fuse on the parts-list line, and never uprate.</li>
+<li><strong>Photo needed:</strong> Your own unit's photos on arrival — shipping box, serial plate close-up, front / rear / top / both wood sides / bottom — become this card's record. No photo of your unit exists yet. Note: NO underside photos of any MXR-2000 were found in any listing searched, so your bottom shot also closes a gap in the reference pack.</li>
+<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><em>Reference MXR-2000 rear panel with factory PRE OUT / MAIN IN jumper bars in place</em> — Caption: Full rear panel with the factory PRE OUT / MAIN IN jumper bars in place — the layout your unit's rear photo should match. · Source: US Audio Mart listing 649518550</li>
+<li><em>Reference MXR-2000 rear badge block close-up showing AGC10 fuse cap and MADE IN JAPAN</em> — Caption: Highest-resolution rear detail in the pack: the “THE CARVER RECEIVER 2000” badge block, Bob Carver patent lines, fuse warning text, UNSWITCHED outlet, FUSE TYPE AGC10 cap, MADE IN JAPAN. · Source: NTC Tech storefront, MXR-2000 “Fair Condition” unit · FLAG: The serial sticker visible in this photo belongs to that listing's unit only.</li>
+<li><em>Reference MXR-2000 rear panel left half: antenna section and RCA bank</em> — Caption: Left-half close-up: FM 75 Ω coax / 300 Ω / GND / AM terminals, MC/MM phono switch, GROUND post, and the full RCA bank — PHONO, CD, VIDEO, AUX, TAPE 1 IN/OUT, TAPE 2 IN/OUT. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
+<li><em>Reference MXR-2000 rear panel right half: speaker posts, badge, fuse holder</em> — Caption: Right-half close-up: SPEAKER A / B binding posts, PRE OUT / MAIN IN, the badge block, UNSWITCHED outlet, FUSE TYPE AGC10 holder, power cord entry. · Source: US Audio Mart / Canuck Audio Mart listing 650056433 · FLAG: The serial sticker visible in this photo belongs to that listing's unit only — it is not your unit's serial.</li>
+<li><em>Reference MXR-2000 closed top cover with vent slots and wood side panels</em> — Caption: Closed unit from above: black vented top cover (vent slots over the rear half), wood side panels, front edge with knobs and handles. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
+<li><strong>Steps (12), in order:</strong></li>
+<li><strong>Step 1: DO — Photograph the shipping chain</strong> — Photograph the shipping box on all sides before opening, then each layer of packing as you remove it. Keep all packing until the close-out (Card 10) is signed off.<ul>
+<li><em>Expect:</em> A complete photo chain from sealed box to bare unit. If the box shows crush/water damage, stop and photograph in detail before going further — that is a shipping-claim record, not a repair step.</li>
+</ul>
+</li>
+<li><strong>Step 2: DO — Serial plate FIRST</strong> — Before any other handling, find the serial sticker/plate on the rear panel and photograph it close-up, legible. Transcribe the serial number character-for-character into the log.<ul>
+<li><em>Expect:</em> A legible serial transcription in the log. The seller photos never showed it readable, so this is the first time this unit's identity is actually recorded. It gates nothing in this procedure, but it must be captured now, before covers come off and labels get handled.</li>
+<li><em>Photo needed:</em> Serial plate close-up of YOUR unit — none exists yet; the serial is not on record.</li>
+</ul>
+</li>
+<li><strong>Step 3: CHECK — As-received condition vs the seller description</strong> — Photograph the unit as-received: front, rear, top, both wood side panels, bottom. Compare against the seller-photo description (faceplate presentable, side panels scuffed, top dusty).<ul>
+<li><em>Expect:</em> Condition matches the seller description, with scuffs/dust in the same places. Any NEW damage (bent rear panel, cracked faceplate, pushed-in jack) fails this step — log and photograph it separately; do not power up until Card 2's inspection rules it cosmetic only.</li>
+</ul>
+</li>
+<li><strong>Step 4: CHECK — Inventory the loose items</strong> — Inventory the loose items in the box against the listing: the broken-off Tape Monitor knob (cracked inner splines) must be present and loose, plus the included antenna and any other items the listing included. No remote and no manual were in the listing.<ul>
+<li><em>Expect:</em> Broken knob present. If the knob is missing, log it now — Card 4 assumes the cracked original is on hand as the spline/orientation reference.</li>
+</ul>
+</li>
+<li><strong>Step 5: SAFETY — Do not touch the Tape Monitor shaft yet</strong> — Do not rotate, push, or “test the feel of” the exposed Tape Monitor shaft. Do not plug the unit in. If the Tape Monitor selector sits in a tape position, the receiver routes a silent tape input and appears dead on FM/AUX/CD — a false fault that has nothing to do with the electronics. The knob is off, so the shaft position is the only evidence of where the switch sits.<ul>
+<li><em>Expect:</em> Shaft untouched since unboxing. Any accidental movement gets logged with a photo — the as-received position is evidence and cannot be recreated once lost.</li>
+</ul>
+</li>
+<li><strong>Step 6: DO — Photograph and mark the shaft position</strong> — Photograph the bare shaft straight-on, close enough to show the flat/spline orientation and any index mark. Place a strip of painter's tape on the panel beside the shaft and mark the shaft's current rotational position on the tape with a fine marker line aligned to the shaft flat. Behind this knob is a chassis rotary switch — SWC402 or SWC403 (SM: SWC402 = SW-2X36135, SWC403 = SW-2X36136). The manual never maps this knob to SWC402 vs SWC403 by name — record the position, not a guessed switch identity. (Do not confuse these with SW402/SW403, the slide switches on FEQ-614 — different parts.)<ul>
+<li><em>Expect:</em> Photo + tape mark agree, and the position is in the log.</li>
+<li><em>Photo needed:</em> Straight-on close-up of YOUR unit's bare Tape Monitor shaft — this photo is the orientation evidence for Card 4.</li>
+</ul>
+</li>
+<li><strong>Step 7: CHECK — Name the as-received Tape Monitor position</strong> — From the photo, determine which panel legend position the shaft flat points to (SOURCE vs TAPE 1 vs TAPE 2) and write it in the log as “as-received Tape Monitor position.”<ul>
+<li><em>Expect:</em> One named position in the log, or an honest “between detents / indeterminate.” If it sits in a tape position, remember it at Card 5 — first function tests must start with the selector deliberately set to SOURCE, or every input will read as dead.</li>
+</ul>
+</li>
+<li><strong>Step 8: CHECK — Rear panel, left to right</strong> — Antenna terminals, all RCA jacks (RCA401 PHONO/CD/VIDEO, RCA402 TAPE 1/AUX, RCA403 TAPE 2 — all on FEQ-614), speaker terminals A and B (SP801/SP802 on SP-615A), AC cord and unswitched outlet ACO801. Look for bent jack shells, cracked terminal plastic, corrosion, and any non-factory wiring or splices. Use the reference rear photos in this card for orientation.<ul>
+<li><em>Expect:</em> All jacks/terminals mechanically sound, no field repairs. A damaged phono ground terminal or speaker terminal fails this step and gets its own repair note before power-up.</li>
+</ul>
+</li>
+<li><strong>Step 9: CHECK — PRE OUT / MAIN IN jumpers seated</strong> — Confirm the PRE OUT / MAIN IN jumpers are present and fully seated in the PMR-615A jacks (RCA801), as they were in the seller's rear photo and in the reference photo above.<ul>
+<li><em>Expect:</em> Both jumpers present and seated. A missing jumper is not a fault — but it makes the power amp silent on every input, so if one is missing, log it and fit a jumper or short RCA patch cable before the function sweep, or Card 10's results will be meaningless.</li>
+</ul>
+</li>
+<li><strong>Step 10: CHECK — Read the fitted fuse — FU801</strong> — Remove the rear fuse cap (holder FH801) and READ THE FITTED FUSE: photograph it and record exactly what is printed/stamped on it (rating, type, voltage) in the log. Refit the same fuse if it is intact. Do NOT replace it based on the parts list — the manual contradicts itself (schematic p.44 “FU801 10A”; Voltage Conversion p.41 US fuse AGC10; parts list p.38 “Fuse 250V 1A” — flagged as a misprint). This is the ONLY fuse in the entire unit; there are no rail fuses.<ul>
+<li><em>Expect:</em> The fitted fuse's actual rating is in the log — whatever it says. Working value for a US 120 V unit is AGC 10 A fast-acting, 250 V class; no slo-blo marking appears anywhere in the manual. If the fitted fuse is neither ~10 A class nor explicable, log it as a finding and resolve it before Card 5 — do not power up on an unknown fuse.</li>
+</ul>
+</li>
+<li><strong>Step 11: CHECK — Vents, cord, plug</strong> — Inspect vents (top cover and bottom), the AC cord along its full length, and the plug. Look for vent blockage, dust mats, cord cuts/nicks, a replaced plug, or heat discoloration at the cord entry.<ul>
+<li><em>Expect:</em> Cord undamaged, vents clear enough to see through. A damaged cord is a REPLACE-before-power item, no exceptions.</li>
+</ul>
+</li>
+<li><strong>Step 12: DO — Set the known starting state</strong> — Exercise nothing yet. Set all front controls to a known starting state by their knobs only where knobs exist: Volume fully counter-clockwise (minimum), Balance centered, tone controls centered, Speaker selector to A, source to FM. For the knobless Tape Monitor shaft, leave it exactly as marked in Step 6.<ul>
+<li><em>Expect:</em> Log records the starting state. Volume at minimum is also the manual's alignment setup condition (SM p.4) and is mandatory for Card 5.</li>
+</ul>
+</li>
+</ul>
+<h3>Card 2 — [c2] Cover-off visual inspection, in board order  (Arrival bench check)</h3>
+<ul>
+<li><strong>Symptom:</strong> Before power: a systematic visual pass over every board, in the manual's layout order — PS-615A is “in the center of unit on the left side” (SM p.41), MA-615A sits center-chassis on the main heatsink, FEQ-614 is a large board on the chassis floor, SP-615A is at the rear speaker terminals. This pass also captures the as-fitted relay part numbers that every later parts decision depends on.</li>
+<li><strong>Evidence:</strong></li>
+<li>ANECDOTE (single documented case): a CarverSite case measured ±99 V on the ±69 V rails (triac regulator loop driven to 100% duty) — overvoltage rails risk venting the main PSU caps. A pre-vented big can on this unit would mean it may already have seen that fault.</li>
+<li>Bad solder joints on the main board are this model's stated known fault (Classic Receivers; the specific R715 joint is an ANECDOTE worked case) — the MA-615A solder side gets a magnified pass here, not later.</li>
+<li>The manual lists relay ALTERNATES, not what any given unit was built with — no relay is ever ordered from the book alone.</li>
+<li><strong>Photo needed:</strong> Your own unit's internals, board by board, as you work this card. Only 2 internal reference photos exist in the pack (internals are genuinely rare in listings) — your photos become the unit's own record.</li>
+<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><em>Reference MXR-2000 interior, top-down with cover off</em> — Caption: Full top-down interior, cover off: shielded tuner box (top left), power-supply/amp board with the large filter capacitors (center), tall finned heatsink (center right), large main board (right), front-panel boards and harnesses (bottom). The key internal reference. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
+<li><em>Reference MXR-2000 interior center close-up: PSU/amp board, filter caps, heatsink</em> — Caption: Portrait close-up of the chassis center: PSU/amplifier board, large filter capacitors, output-device board at top, finned heatsink at right. A different unit from the full interior shot. · Source: US Audio Mart listing 649518550</li>
+<li><strong>Steps (8), in order:</strong></li>
+<li><strong>Step 13: SAFETY — Hands out until discharge is proven</strong> — Remove the top cover. Before any hand goes inside: the unit has been unplugged since arrival and was last powered by the seller, so treat C849–C852 as charged. Discharge and meter-verify per Step 21's method now if you will touch anything in this card beyond looking; for a purely visual pass, keep hands and tools out of the chassis.<ul>
+<li><em>Expect:</em> No contact with board surfaces during the visual pass unless Step 21 discharge has been done and verified &lt;1 V.</li>
+</ul>
+</li>
+<li><strong>Step 14: CHECK — PS-615A — power supply board</strong> — Inspect: triac TR801 (SM16GZ41 — the manual prints SM16GZ41 in two places: the parts list, p.31, and the PS-615 schematic, p.44), optocoupler PC801 (TLP631), regulators IC801 (AN78M12, +12 V) and IC802 (AN78M15, +15 V), the ZD801–ZD805 zener string, the Q801–Q808 area, and the PS electrolytics (notably C811/C812, 4700 µF/25 V on the ±19 V rails, and C804–C819 small electrolytics). Look for bulged/leaking caps, heat-darkened board, cracked solder at the transformer terminals (PT801 NPT-2014, PT802 NPT-2024S), and any prior rework.<ul>
+<li><em>Expect:</em> No vented or bulging caps, no scorched areas, no lifted pads. Note the manual's own Q801–Q808 conflict (parts list lumps all as 2SA1015-GR; schematic splits Q801/Q802 = 2SA1015, Q803–Q808 = 2SC1815): if devices look replaced, photograph their markings; do not order PS transistors from the parts list alone.</li>
+</ul>
+</li>
+<li><strong>Step 15: CHECK — Main filter capacitors — on MA-615A, board centre</strong> — Inspect all four big cans (SM foil view p.11; values schematic p.43): C849, C850 — 8200 µF / 50 V (low-rail pair); C851, C852 — 12,000 µF / 71 V (high-rail pair — 71 V per the manual; the “80 V” figure in community listings is the replacement's rating, not the fitted spec). Look at tops for doming/vent scoring, sleeves for electrolyte staining, and the board beneath for leakage residue.<ul>
+<li><em>Expect:</em> All four tops flat, no residue. Any domed or stained big can FAILS this step and aborts the power-up cards — on this model, overvoltage rails (the documented ±99 V case) vent exactly these caps. Photograph and move the cap to Card 8; do not proceed to Card 5.</li>
+</ul>
+</li>
+<li><strong>Step 16: CHECK — MA-615A component side — output stage</strong> — Inspect output devices Q719–Q722 (2SA1265) / Q731–Q734 (2SC3182) and commutators Q723/Q724 (2SC3181) / Q725/Q726 (2SA1264) on the heatsink (mica-insulated), emitter resistors R767–R770 (0.22 Ω cement), flameproof resistors R733–R750, protection IC703 (TA7317P), and thermal relay TH801. Look for replaced outputs (mixed date codes/markings), cracked cement resistors, heat damage.<ul>
+<li><em>Expect:</em> A coherent, mostly original-looking output stage. Mismatched or obviously substituted outputs are a finding to log (not an automatic abort), because idling readings in Card 5 must then be interpreted per-channel.</li>
+</ul>
+</li>
+<li><strong>Step 17: CHECK — MA-615A solder side — the known weak spot</strong> — This model has a documented known weak spot: bad solder joints on the main board (COMMUNITY/shop consensus; also “hot running resistors, bad solder connections” for Carver receivers generally). With a magnifier, work the solder side systematically — output-device pins, R767–R770 leads, connector headers, and any joint that looks grainy, ringed, or cracked. Card 7 is the repair card this inspection feeds.<ul>
+<li><em>Expect:</em> Every suspect joint listed by board location in the log. Ring-cracked joints at the outputs or emitter resistors fail this step: reflow them (after Step 21 discharge) before any power-up, since an intermittent emitter-resistor joint corrupts both the idling measurement and the bias itself.</li>
+</ul>
+</li>
+<li><strong>Step 18: CHECK — FEQ-614 — function &amp; EQ board</strong> — Inspect: input jack solder joints (RCA401/402/403 get mechanical stress), phono section (Q401–Q408, IC401–IC403/IC405), electronic function switch IC404 (TC9152P), PHONO MC/MM slide switch SW401, slide switches SW402/SW403, and the Sonic Holography 500-series network (IC501–IC509). Look for cracked jack joints, prior rework, and cap leakage.<ul>
+<li><em>Expect:</em> Jack joints solid, no leakage. Cracked RCA joints are a log-and-reflow finding — they present later as “dead input,” so they must be separated from electronic faults before the sweep.</li>
+</ul>
+</li>
+<li><strong>Step 19: CHECK — Relay bodies — READ AND RECORD before any ordering</strong> — Three relay locations, plus a fourth while you are there. RY802, RY803 on SP-615A (speaker A / speaker B output relays, driven by protection IC703) — manual alternates (SM p.33): AJR39040 or FBR623D024 or VB24MBU-UL. RY501 on FEQ-614 (Sonic Holography in/out relay, bottom edge of the board) — manual alternates: AG2333 or KX2-12K. RY801 on PS-615A (power relay) — parts list AG23339 vs schematic AG2333 or KX2-12K, another manual-internal conflict. For each relay: photograph the case top and transcribe the actual part number printed on the fitted relay.<ul>
+<li><em>Expect:</em> Three (four with RY801) transcribed as-fitted part numbers in the log. The manual lists alternates, not what this unit was built with — no relay is ordered from the book alone. Cracked cases, heat discoloration, or signs of a prior poor-quality substitute (a documented finding on another Receiver 2000) get flagged here.</li>
+</ul>
+</li>
+<li><strong>Step 20: CHECK — Remaining boards, quick pass</strong> — TIM-612B tuner board (rear half), PLL-613A / PLF-613A / CSF-613A front stack, TON-616A, VR-616A, ASW-616A, CNR-527D noise-reduction board (large board, bottom/rear-center), SP-615A terminal area (output coils L801/L802, R865–R870), SPS-615A speaker selector (SW252), HP-615A headphone board. Look only for the gross faults: loose boards/connectors, spilled liquid, insect/rodent damage, missing hardware, burnt parts. (A burnt 33 Ω resistor on a protection board is documented on another unit of this model — check the SP-615A/protection-area resistors R865–R870 by eye.)<ul>
+<li><em>Expect:</em> Nothing gross found, or each finding logged with a photo and board name. Any liquid damage or burnt part aborts to a repair card — no power-up.</li>
+</ul>
+</li>
+</ul>
+<h3>Card 3 — [c3] Cold checks + DeoxIT cleaning plan  (Arrival bench check)</h3>
+<ul>
+<li><strong>Symptom:</strong> Unplugged electrical sanity checks, then the cleaning the seller's “scratchy pots — contacts could use some additional cleaning” note calls for. The manual publishes NO resistance/diode values and NO cleaning procedure: cold-check expectations are GENERAL PRACTICE judged by short-vs-not-short and L/R symmetry, and the D5/F5 split is GENERAL PRACTICE / COMMUNITY convention (D5 for metal switch contacts, Fader F5 for pot tracks).</li>
+<li><strong>Evidence:</strong></li>
+<li>The manual supports the test POINTS (D853, R767–R770) for voltage but publishes no cold values — every expectation in Steps 23–25 is labeled GENERAL PRACTICE in the source procedure.</li>
+<li>An as-received blown line fuse on this model is a documented shorted-part symptom (COMMUNITY) — a blown FU801 starts a short hunt, not a fuse swap.</li>
+<li>Seller: scratchy/static pots — the cleaning targets are VR604/VR605 (VR-616A) and VR601–VR603 (TON-616A), plus the rotary selector decks SWC402/SWC403 and SW252.</li>
+<li><strong>Steps (11), in order:</strong></li>
+<li><strong>Step 21: SAFETY — Discharge the filter caps — and prove it</strong> — Unit unplugged. Meter on DC volts, range above 69 V. Measure across each of C849, C850, C851, C852 in turn. Discharge any cap showing charge through a resistor on insulated leads (GENERAL PRACTICE: ~1 kΩ–50 kΩ, a few watts; never a bare screwdriver short). Re-measure, and re-measure again after a pause — electrolytics creep back up by dielectric absorption. This model's charge-retention time is UNVERIFIED — hence discharge-and-verify every time, no exceptions.<ul>
+<li><em>Expect:</em> Every one of the four caps reads &lt;1 V, twice, including after the pause. If a cap will not stay below 1 V or shows a large voltage with the unit long unplugged, stop and log it — that is itself a finding.</li>
+</ul>
+</li>
+<li><strong>Step 22: TEST — FU801 continuity, out of circuit</strong> — Remove FU801 from holder FH801 and measure it out of circuit.<ul>
+<li><em>Expect:</em> Continuity / near 0 Ω for an intact fuse. An open fuse FAILS: do NOT simply fit a fresh 10 A AGC and power up — an as-received blown line fuse on this model is a documented shorted-part symptom (COMMUNITY); the short hunt comes first (Steps 24–25), and the variac gate in Card 5 becomes mandatory, not optional.</li>
+</ul>
+</li>
+<li><strong>Step 23: TEST — Speaker-terminal check</strong> — Meter on resistance, across each speaker terminal pair (A-L, A-R, B-L, B-R) at SP-615A.<ul>
+<li><em>Expect:</em> GENERAL PRACTICE — the manual gives no terminal-resistance spec: open / very high reading on all four pairs. That is the normal unpowered state because RY802/RY803 sit open between the amp outputs and the terminals. A 0 Ω / dead-short reading on any pair FAILS — shorted relay contact, wiring short, or terminal fault. Note the limit: an “open” pass does NOT clear the output devices, because the open relays hide them; outputs are exercised in Steps 24 and 38 (Card 5) instead.</li>
+</ul>
+</li>
+<li><strong>Step 24: TEST — Rail short check</strong> — Meter on resistance, at the manual's own voltage test point: D853 to chassis (the −69 V rail point, SM p.4/p.6), and across the terminals of C851 and C852 individually; repeat across C849/C850 for the low rail.<ul>
+<li><em>Expect:</em> GENERAL PRACTICE — the manual supports the test points but publishes no resistance values: no dead short (0 Ω steady) on any rail. A reading that starts low and climbs as the meter charges the big caps is normal capacitive behaviour. A steady near-0 Ω reading FAILS and aborts power-up — likely shorted bridge diode (D851–D854 / D847–D850 are P300DL or 1N5402-F), shorted cap, or shorted output device; diode-test the bridges and outputs cold before proceeding.</li>
+</ul>
+</li>
+<li><strong>Step 25: TEST — Output-device sanity, cold</strong> — Diode-test the heatsink outputs in circuit (Q719–Q722, Q731–Q734, plus commutators Q723–Q726), collector-to-emitter both ways, comparing L vs R channel readings.<ul>
+<li><em>Expect:</em> GENERAL PRACTICE: no 0 V / dead-short C–E reading on any device, and L/R readings roughly mirror each other. One channel reading markedly unlike the other devices of its type is a finding — log the designator; Card 5 will watch that channel first.</li>
+</ul>
+</li>
+<li><strong>Step 26: CHECK — Cord and primary sanity — no bypass bodges</strong> — Continuity from plug blades to the unit side of the LF801/FU801 path as far as accessible without disassembly; confirm the power switch and RY801 area show no prior bypass bodge. (A bypassed triac/relay on a magnetic-field supply is a documented danger pattern in the family — M-500 bulletin, FAMILY PRACTICE.) Also remember: the remote receiver can false-trigger and turn this model on by itself (documented) — unplugged means unplugged; never trust the panel power switch as isolation.<ul>
+<li><em>Expect:</em> No bypass wiring found. Any sign the triac TR801 has been jumpered out FAILS the whole procedure — stop; that configuration must never see full line voltage.</li>
+</ul>
+</li>
+<li><strong>Step 27: DO — Pots — Fader F5</strong> — Apply F5 sparingly into: VOLUME VR604 and BALANCE VR605 (VR-616A board), and TREBLE VR601, MIDRANGE VR602, BASS VR603 (TON-616A board). Work each pot through its full travel 20–30 times after application. Solvent work is done unplugged, after Step 21 discharge, and allowed to dry fully before Card 5.<ul>
+<li><em>Expect:</em> Travel feels smoother by the end of the section. This directly targets the seller's scratchy-pots fault. Do not flood the pots with D5 as the main treatment — D5 strips track lubricant; if a pot is severely oxidized, a minimal D5 flush first, worked dry, then F5, is the accepted sequence (GENERAL PRACTICE).</li>
+<li><em>Part ID(s):</em> part-f5</li>
+</ul>
+</li>
+<li><strong>Step 28: DO — Rotary selector switches — D5</strong> — Apply D5 to the contact decks of: the Tape Monitor / Tape Select rotary switches SWC402 and SWC403 (chassis rotary switches behind the front tape knobs — the knobless shaft from Card 1 is one of these; the manual does not say which), and the Speaker selector SW252 (SPS-615A). Work each switch through all detents repeatedly. When you rotate the Tape Monitor shaft now, keep the Step 6 tape mark as your reference and return the shaft to its marked as-received position afterward until Card 10 deliberately sets it.<ul>
+<li><em>Expect:</em> Detents feel positive, no gritty dead spots. A switch that stays intermittent after two D5 applications is a mechanical-wear finding for the close-out, not a reason for a third flood.</li>
+<li><em>Part ID(s):</em> part-d5</li>
+</ul>
+</li>
+<li><strong>Step 29: DO — Slide and push switches — D5</strong> — Apply D5 sparingly to: PHONO MC/MM slide SW401, Tape Monitor/Dubbing slides SW402/SW403 (all FEQ-614), LOUDNESS push SW604 (VR-616A), the ASW-616A switch group SW601–SW603, and the PMD-615A level switch SW251. Work each through its positions.<ul>
+<li><em>Expect:</em> All switches cycle cleanly. Set SW401 to MM and leave it there — the phono test in Card 10 is an MM test, and testing on the MC setting would misread as a fault.</li>
+</ul>
+</li>
+<li><strong>Step 30: DO — Function/band keys — D5, minimal</strong> — The source-select tact keys SW301–SW316 on CSF-613A and the FM/AM band keys SW318/SW319 on AF-616A are sealed tact switches; use at most a minimal D5 application at the plunger if a key is sticky, and work it repeatedly. Do not soak the front-panel boards — the PLF-613A vacuum-fluorescent display and PLL-613A controller are immediately adjacent.<ul>
+<li><em>Expect:</em> Every key gives a positive click and (verified later, Card 10) a corresponding display/LED change. A key that is mechanically dead is logged, not flooded.</li>
+</ul>
+</li>
+<li><strong>Step 31: CHECK — Dry, and restore the starting state</strong> — Let all treated controls dry fully (solvent flashed off, no wet sheen) before the cover work ends. Re-confirm Step 12's starting state (Volume minimum, etc.) and that the Tape Monitor shaft is back on its Step 6 mark.<ul>
+<li><em>Expect:</em> Dry controls, starting state restored. Wet solvent + power-up is a hard no.</li>
+</ul>
+</li>
+</ul>
+<h3>Card 4 — [c4] Tape Monitor knob replacement  (Arrival bench check)</h3>
+<ul>
+<li><strong>Symptom:</strong> Known fault 1 on this unit: the Tape Monitor knob is broken off, included loose, its inner splines cracked. The manual's Appearance Parts list does not map any knob part number to the Tape Monitor function — so fit is proven against the shaft and the cracked original, not against a book number.</li>
+<li><strong>Evidence:</strong></li>
+<li>CONSENSUS fault: the plastic flat selector knobs (Speaker Select, Tape Select, Tape Monitor) break on this model — two owner reports plus this unit. Originals are unobtainable; reproductions exist (Tier A).</li>
+<li>Knob identity was confirmed before purchase by panel position against other MXR-2000s: the lower-left row runs SPEAKERS, BASS, MIDRANGE, TREBLE, TAPE DUBBING, then TAPE MONITOR at the far right — the missing knob's position.</li>
+<li>The switch behind the knob is SWC402 (SW-2X36135) or SWC403 (SW-2X36136) — the manual never maps which knob function belongs to which switch. Card 10 resolves it empirically.</li>
+<li><strong>Photo needed:</strong> Your unit's knobless shaft (Card 1, Step 6 photo) and the fitted replacement, straight-on — the before/after pair for this card.</li>
+<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><em>Reference MXR-2000 front panel left half close-up, LED meters lit</em> — Caption: Left half close-up, powered on: “Magnetic Field Power Amplifier” LED meter strip, PHONES jack, SPEAKERS selector, BASS / MIDRANGE / TREBLE / TAPE knobs. · Source: Reverb listing 65499734</li>
+<li><strong>Steps (4), in order:</strong></li>
+<li><strong>Step 32: DO — Bench-fit the repro against the cracked original first</strong> — Side by side: compare hub bore, spline count/profile, overall diameter, skirt depth, and pointer/indicator line position relative to the spline keying.<ul>
+<li><em>Expect:</em> Spline profile and indicator orientation match the original. If the repro's indicator line sits at a different angle to its splines than the original's, note the offset now — otherwise every panel legend reading afterward will be off by that offset.</li>
+</ul>
+</li>
+<li><strong>Step 33: TEST — Dry-fit on the shaft — hand pressure only</strong> — With the shaft still at its Step 6 as-received mark, dry-fit the repro knob without forcing it: it should slide onto the splines fully, seat against its stop, and its indicator should point at the same legend position recorded in Step 7.<ul>
+<li><em>Expect:</em> Full seat by hand pressure only, indicator agreeing with Step 7's recorded position. If it needs force, STOP — wrong spline profile; forcing it cracks the repro hub exactly the way the original cracked. If the indicator disagrees with Step 7, the repro is keyed differently: log the offset and re-mark; do not re-index the shaft to make the knob “look right.”</li>
+<li><em>Part ID(s):</em> part-knob</li>
+</ul>
+</li>
+<li><strong>Step 34: DO — Final fit and detent check</strong> — Fit the knob finally. Rotate it gently through all detents to confirm the switch still indexes positively with the knob on, then return it to the marked as-received position.<ul>
+<li><em>Expect:</em> All detents reachable, knob secure with no wobble or slip on the shaft. Slip under light torque = spline mismatch — back to Step 33's finding, not glue.</li>
+</ul>
+</li>
+<li><strong>Step 35: DO — Keep the cracked original as the reference sample</strong> — Bag and label the cracked original knob (“MXR-2000 Tape Monitor, original, cracked splines — reference”) and keep it with the unit's file.<ul>
+<li><em>Expect:</em> Original retained. It is the only spline/orientation reference for this unit; it is never discarded and never refitted as the working knob.</li>
+<li><em>Part ID(s):</em> part-knob-orig</li>
+</ul>
+</li>
+</ul>
+<h3>Card 5 — [c5] First power-up gate — rails, idling, offset health check  (Arrival bench check)</h3>
+<ul>
+<li><strong>Symptom:</strong> First power on the bench, under the manual's own setup conditions (SM p.4: Volume Control MINIMUM; Speaker Load 8 Ω dummy; Input: No signal) with a variac ramp. The variac itself is COMMUNITY guidance, not a manual procedure: TheCarverSite experts endorse a variac specifically for this model — “Troubleshooting will require a Variac… If you don't have a Variac consider sending it to a professional.” Remember the triac caveat: the regulator answers low line voltage by driving the triac toward 100% duty, so the variac is a current-limiting/diagnostic gate here, not a guarantee of proportionally low rails. A dim-bulb tester is NOT used — its suitability on this model is UNVERIFIED and mechanistically suspect.</li>
+<li><strong>Evidence:</strong></li>
+<li>ANECDOTE (single documented case) — runaway on this exact model: ±99 V measured on the ±69 V rails (TheCarverSite case; triac-drive/optocoupler suspected, unresolved), with expert warning that overvoltage makes venting a main cap “very high” probability, presenting with loud power-transformer hum.</li>
+<li>CONSENSUS: idle magnetic-field transformer hum — mechanical, heard in the air, not through the speakers — is a common trait of this model, reported by multiple sources. By itself it is NOT proof of health and NOT proof of a fault; what aborts this card is the Step 37/39 combination of loud hum with rails driving out of spec.</li>
+<li>Manual adjustment specs (SM p.4) — the only amp adjustments that exist: SVR801 voltage adjust → −69.0 ± 0.1 V at D853 to chassis; SVR701 (L) / SVR702 (R) idling → 3.5 ± 1.5 mV after 1-min preheat, 4.5 ± 1.5 mV after 3-min, across R767/R769 (L) and R768/R770 (R).</li>
+<li>Explicit negatives, so nobody hunts for them: NO DC-offset adjustment exists in this manual (no offset pot anywhere), and NO power-meter calibration trim exists (PMD-615A has no semi-variable resistor).</li>
+<li><strong>Steps (8), in order:</strong></li>
+<li><strong>Step 36: SAFETY — Set up before line voltage exists</strong> — Connect: NO speakers. 8 Ω dummy loads on Speaker A terminals only. No input cables. Volume at minimum. Tape Monitor at the Step 6 mark (if that mark is a tape position, set it to SOURCE for this card and log the change — otherwise the later sweep is invalid; the mark photo preserves the evidence). Unit on the variac, variac at zero, DMM clipped to D853 / chassis (the −69 V rail test point, SM pp.4, 6) so the rail is watched hands-off.<ul>
+<li><em>Expect:</em> Everything connected and metered before line voltage exists. If the dummy loads are not on hand, this card does not start — headphones are not a substitute load for the rail check.</li>
+</ul>
+</li>
+<li><strong>Step 37: TEST — Variac ramp — watch the rail, not the dial</strong> — Raise the variac slowly from zero. Watch, in order: line current behaviour, the moment the supply starts (triac fires / relay activity), transformer noise, and the D853 reading as it climbs. Pause at each stable plateau and log line voltage vs rail voltage.<ul>
+<li><em>Expect:</em> Rail rises and settles at or below the −69 V neighbourhood as line approaches full voltage, with at most a soft transformer hum. ABORT (back to zero, unplug) on any of: rail driving past −69 V toward the documented −99 V runaway, loud transformer hum at any point, sharp current draw, smell, heat, or relay chatter. A unit that only misbehaves at full line gets its diagnosis at the plateau where the fault appears — not at 120 V.</li>
+</ul>
+</li>
+<li><strong>Step 38: TEST — Rail and idling measurements at full line</strong> — At full line (120 V), with the unit stable: (1) Voltage adjust CHECK — D853 / chassis must read −69.0 ± 0.1 V (SVR801 spec, SM p.4). (2) Idling CHECK — DMM across R767/R769 (L ch) and across R768/R770 (R ch): 3.5 ± 1.5 mV after 1 minute preheat; 4.5 ± 1.5 mV after 3 minutes (SVR701/SVR702 spec, SM p.4). Log the 1-minute and 3-minute readings separately, per channel.<ul>
+<li><em>Expect:</em> Rail inside ±0.1 V and both channels' idling inside the printed windows at both time marks. Do not adjust anything yet — this is a check, not an alignment. Readings outside the windows are findings for the close-out: a rail off-spec points at the PS-615A regulator loop (ZD801–ZD805, Q801–Q804, PC801, TR801); idling off-spec or wildly asymmetric points at MA-615A bias/outputs. Only after the function sweep passes is an SVR801/SVR701/SVR702 adjustment booked as its own repair step, done to the manual procedure.</li>
+</ul>
+</li>
+<li><strong>Step 39: SAFETY — Standing abort criteria — this card and Card 10</strong> — Kill power (variac to zero, then unplug) immediately on any of: either rail beyond the Step 38 tolerance and still moving, or anywhere near the documented ±99 V fault value; loud transformer hum (the documented runaway signature); relay chatter, repeated protection cycling, or no relay click at all after power-up settling; any heatsink too hot to keep a hand on, any component smell, any discoloration appearing; audible hum, buzz, or thumps from the dummy-load monitoring or headphones once connected.<ul>
+<li><em>Expect:</em> Any abort is followed by Step 21 discharge before hands go back inside. An aborted unit is not re-powered “just to check” — the abort cause goes in the log and moves to a repair card.</li>
+</ul>
+</li>
+<li><strong>Step 40: TEST — DC offset at the speaker terminals — health CHECK only</strong> — With dummy loads connected, idling stable, no signal: measure DC mV directly at the Speaker A terminals, L and R. The manual documents no DC-offset adjustment and no offset limit for this unit — there is nothing to “trim to zero.” Do not touch SVR701/702 to chase offset; they set idling current, not offset.<ul>
+<li><em>Expect:</em> GENERAL PRACTICE threshold — not a Carver spec: under ~50 mV per channel is unremarkable; 50–100 mV is a log-and-watch finding; over ~100 mV, or offset that climbs as the unit warms, FAILS this check — do not connect real speakers, and the cause (MA-615A front end/outputs) goes to a repair card.</li>
+</ul>
+</li>
+<li><strong>Step 41: TEST — Relay behaviour</strong> — Power off, wait, power on again at full line and listen: the speaker relays RY802/RY803 (driven by protection IC703 TA7317P) should engage once, cleanly, after a short settling delay — no chatter, no repeated cycling.<ul>
+<li><em>Expect:</em> One clean engagement per power-up. (The “one click, then a second click” description circulating for Carver receivers is receiver-family practice, not an MXR-2000 spec — so judge this step on clean single engagement and stable operation, not on counting clicks.) Chatter or cycling = Step 39 abort.</li>
+</ul>
+</li>
+<li><strong>Step 42: TEST — Headphone-level listen — first audio</strong> — Only with Steps 37–41 passed: plug in headphones (HP-615A jack), source still FM (the seller-proven function), volume raised slowly from minimum just to audible.<ul>
+<li><em>Expect:</em> Recognisable FM audio in both ears, no loud hum, no crackling bursts, no one-sided silence. This is the first time audio is trusted to any transducer, and it is deliberately the lowest-energy one. Any gross fault here stops the sweep — diagnose before speakers.</li>
+</ul>
+</li>
+<li><strong>Step 43: CHECK — Heat soak, 15 minutes</strong> — Let the unit idle (no signal, dummy loads, volume minimum) for 15 minutes. Recheck D853 rail and both idling readings at the end, and feel both heatsinks.<ul>
+<li><em>Expect:</em> Rail still −69.0 ± 0.1 V, idling drifted only within the manual's 1-min → 3-min pattern and stable thereafter, heatsinks evenly warm at most. A channel whose idling keeps climbing is thermal-runaway behaviour — Step 39 abort, repair card for that channel.</li>
+</ul>
+</li>
+</ul>
+<h3>Card 6 — [c6] Output relays RY802 / RY803 — noise, intermittent or lost channels  (Repair cards)</h3>
+<ul>
+<li><strong>Symptom:</strong> Noise, intermittency, or a lost channel that comes and goes — the classic aged speaker-relay contact signature. Open this card when the function sweep (Card 10) or the relay behaviour check (Step 41) indicts a relay, not on suspicion alone.</li>
+<li><strong>Evidence:</strong></li>
+<li>CONSENSUS fault #1 (≥2 independent sources tied to the 2000): output/speaker relays fail — noise, intermittent or lost channels. Circuits &amp; Concepts' 2000 kit is built around 2 output relays + 1 holography relay; a bench repair and two seller refreshes corroborate.</li>
+<li>Documented pattern on another Receiver 2000: right channel fine on Speaker B and headphones while Speaker A was dead — which is why A, B, and headphones are verified as three separate paths in Card 10 rather than assumed from each other.</li>
+<li>Identity conflict, carried not merged: manual alternates are AJR39040 / FBR623D024 / VB24MBU-UL (SM p.33); C&amp;C sells FBR621D024 as the 2000 relay; one worked unit had a 24 V Matsushita relay fitted. Step 19's as-fitted transcription decides.</li>
+<li><strong>Steps (3), in order:</strong></li>
+<li><strong>CHECK — Confirm the fault follows the relay, not the channel</strong> — From Card 10's sweep: note whether the fault is on Speaker A only, B only, or both; whether headphones (HP-615A, a separate path) are clean; and whether a gentle tap near SP-615A changes it. A fault present on headphones too is not a speaker-relay fault — route it to MA-615A instead.<ul>
+<li><em>Expect:</em> Fault isolated to one speaker path with clean headphones, or this card closes and the fault routes elsewhere.</li>
+</ul>
+</li>
+<li><strong>TEST — Contact check</strong> — With the unit powered and idling stable (Card 5 conditions), measure across the suspect relay's contacts / at the speaker terminals for signal drop and DC behaviour while the fault is present; compare against the good path.<ul>
+<li><em>Expect:</em> Signal lost or degraded across the relay while present at its input = contact indictment. Clean pass-through while the fault is audible = the relay is not the cause; keep hunting (Card 7 solder joints are next).</li>
+</ul>
+</li>
+<li><strong>REPLACE — Replace the indicted relay — against the as-fitted number</strong> — Discharge per Step 21 first. Replace RY802 and/or RY803 on SP-615A using the part number transcribed from the fitted bodies in Step 19 — manual alternate FBR623D024, C&amp;C's FBR621D024, or the as-fitted equivalent. The 2000 refurb kit (Tier B) bundles both output relays with the holography relay if both paths are indicted.<ul>
+<li><em>Expect:</em> New relay(s) fitted, solder joints clean, and Step 41's clean single engagement restored. Re-run the affected Card 10 speaker-path checks (Step 51) before closing this card.</li>
+<li><em>Part ID(s):</em> part-relays, part-refurb-kit</li>
+</ul>
+</li>
+</ul>
+<h3>Card 7 — [c7] Main-board solder joints — MA-615A  (Repair cards)</h3>
+<ul>
+<li><strong>Symptom:</strong> Intermittent, temperature-sensitive, or tap-sensitive faults on the main amp board — channels that come and go, readings that won't sit still. Open this card from Card 2 Step 17's suspect-joint list or when a fault refuses to indict a component.</li>
+<li><strong>Evidence:</strong></li>
+<li>CONSENSUS fault #2: Classic Receivers states bad solder joints on the main board as this model's known fault. (Research flag: that wording was quoted from indexed text — the site's direct fetch was firewall-blocked.)</li>
+<li>ANECDOTE — one fully documented unit (the “Baar” unit): a cold joint at R715 was part of its fault set, alongside IC701 NJM072DE thermal-intermittent (→ LF353N) and C309. The R715 designator is a documented example, not a certainty for this unit.</li>
+<li>A cold-joint differential diagnosis appears in the worked cases: joints separate from components as suspects before parts are condemned.</li>
+<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><em>Reference MXR-2000 interior center close-up: PSU/amp board, filter caps, heatsink</em> — Caption: Portrait close-up of the chassis center: PSU/amplifier board, large filter capacitors, output-device board at top, finned heatsink at right. A different unit from the full interior shot. · Source: US Audio Mart listing 649518550</li>
+<li><strong>Steps (3), in order:</strong></li>
+<li><strong>CHECK — Magnified inspection, solder side</strong> — Discharge per Step 21. Under magnification and strong light, work the MA-615A solder side systematically: output-device pins, R767–R770 emitter-resistor leads, connector headers, and the R715 area (documented example). Look for grainy, dull, ringed, or cracked joints.<ul>
+<li><em>Expect:</em> Every suspect joint listed by board location before any iron work — the list from Step 17 plus anything new this pass finds.</li>
+</ul>
+</li>
+<li><strong>DO — Reflow the indicted joints</strong> — Reflow each suspect joint with fresh solder; where a joint is cracked through, wick and re-make it rather than bridging over the crack. Keep heat off the emitter resistors' cement bodies and re-check mica insulation on any output device whose pins were worked.<ul>
+<li><em>Expect:</em> Reflowed joints bright and concave, no bridges, no lifted pads. Any pad damaged in the work is repaired and logged before power.</li>
+</ul>
+</li>
+<li><strong>TEST — Prove it under power</strong> — Return to Card 5 conditions (dummy loads, volume minimum) and re-run Steps 38, 40, 41 and 43: rail, idling both channels at 1 and 3 minutes, offset health check, relay behaviour, heat soak.<ul>
+<li><em>Expect:</em> All readings inside the Card 5 windows and stable through the heat soak. A fault that survives a full reflow of its area is not a solder fault — route it to the component-level card for that channel.</li>
+</ul>
+</li>
+</ul>
+<h3>Card 8 — [c8] PSU electrolytics — hum, age, storage  (Repair cards)</h3>
+<ul>
+<li><strong>Symptom:</strong> 60 Hz / idle hum, pops, a unit dead after storage, or big cans that failed Card 2's visual (domed tops, electrolyte staining). Also opened prophylactically only on evidence — this is a buy-on-test card, not a blanket recap order.</li>
+<li><strong>Evidence:</strong></li>
+<li>CONSENSUS fault #3: PSU electrolytics aged out — 60 Hz/idle hum, pops, dead after storage. Circuits &amp; Concepts sells the exact 2000 filter set with the C849–C852 designators confirmed against the manual.</li>
+<li>Values (SM schematic p.43): C849/C850 = 8200 µF / 50 V; C851/C852 = 12,000 µF / 71 V — all four physically on MA-615A. COMMUNITY CORRECTION, carried as a correction: the widely sold replacement set is described as 80 V for C851/C852; the manual's schematic says 71 V. An 80 V replacement is a safe uprate; 71 V is the fitted spec.</li>
+<li>The high-rail pair C851/C852 alone stores ≈57 J at the 69 V rail; all four main cans together ≈67–78 J (computed from the manual's cap values) — the discharge step below is repeated here deliberately.</li>
+<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><em>Reference MXR-2000 interior, top-down with cover off</em> — Caption: Full top-down interior, cover off: shielded tuner box (top left), power-supply/amp board with the large filter capacitors (center), tall finned heatsink (center right), large main board (right), front-panel boards and harnesses (bottom). The key internal reference. · Source: US Audio Mart / Canuck Audio Mart listing 650056433</li>
+<li><strong>Steps (4), in order:</strong></li>
+<li><strong>SAFETY — Discharge before touching — again</strong> — Repeat Step 21 in full on all four cans: resistor discharge on insulated leads, meter-verify &lt;1 V, re-check after a pause for dielectric rebound. This card puts hands directly on the bank; no shortcuts from having done it in an earlier card.<ul>
+<li><em>Expect:</em> All four caps &lt;1 V, twice, including after the pause.</li>
+</ul>
+</li>
+<li><strong>TEST — Indict before replacing</strong> — Correlate the symptom with the bank: hum present on all inputs and headphones points at the rails, not one channel; a domed/stained can from Step 15 is already indicted. Where a meter allows, check rail ripple behaviour against the Step 38 rail reading before condemning small caps.<ul>
+<li><em>Expect:</em> A named suspect set (main bank, small PS caps, or neither) with the evidence written down. “Neither” closes this card — hum then routes to grounding/FEQ-614 paths, not a recap.</li>
+</ul>
+</li>
+<li><strong>REPLACE — Filter bank — pin-for-pin set</strong> — Replace C849–C852 as a set with the pin-for-pin 2000 set: C849/C850 8200 µF / 50 V, C851/C852 12,000 µF / 71 V fitted spec (80 V rated replacements are a safe uprate). Mind polarity on every can and photograph the bank before removal so lead dress is reproduced.<ul>
+<li><em>Expect:</em> Bank fitted with correct polarity and values; Step 21 discharge verified before the board is handled further; Card 5 gate re-run in full (Steps 36–43) before any speaker is connected.</li>
+<li><em>Part ID(s):</em> part-capset</li>
+</ul>
+</li>
+<li><strong>REPLACE — Small electrolytics — only on indictment</strong> — If the small-cap kit route is taken for PS-615A / MA-615A small electrolytics, verify the kit contents against the physical board first — the kit's contents were not captured from its own listing during research.<ul>
+<li><em>Expect:</em> Each replaced cap's value and polarity checked against the board it came from, not the kit bag. Card 5 gate re-run before speakers.</li>
+<li><em>Part ID(s):</em> part-smallcaps</li>
+</ul>
+</li>
+</ul>
+<h3>Card 9 — [c9] Sonic Holography relay RY501 + SH switch cleaning  (Repair cards)</h3>
+<ul>
+<li><strong>Symptom:</strong> A channel fault or image weirdness that appears or vanishes with the Sonic Holography switch, or holography that no longer switches in and out. CNR-527D is the holography noise-reduction board; the holography network itself is integrated into FEQ-614 (no separate board).</li>
+<li><strong>Evidence:</strong></li>
+<li>CONSENSUS fault #4: the Sonic Holography relay and SH switches are touchy/dirty — the SH relay is replaced in documented refreshes, and a dirty SH switch caused a documented channel fault.</li>
+<li>RY501 CONFIRMED on FEQ-614: AG2333 or KX2-12K, coil diode D501 (1S1588); contacts switch L/R audio at the holography network output. Holography ICs IC501–IC509 = M5218PR or NJM4560DX ×9 (the schematic legend prints “501~510” — unreconciled, carried as a manual discrepancy).</li>
+<li>ANECDOTE: in the left-phono-out case, RY501 was among the suspects (with IC404 and Q402/Q404) and the FEQ-614 relay fitted in that unit was a Matsushita DS2V-S-DC12V — read this unit's fitted body (Step 19) before ordering.</li>
+<li><strong>Steps (3), in order:</strong></li>
+<li><strong>TEST — Engage/disengage channel check</strong> — Under Card 10 Step 47 conditions (line source playing, low volume): switch Sonic Holography in and out repeatedly. Listen for RY501's click, the audible image change, and any channel drop, crackle, or one-sided loss tied to the switching.<ul>
+<li><em>Expect:</em> Holography audibly changes the image on both channels, RY501 clicks on each change, and no channel fault follows the switch position. A fault that tracks the SH position indicts this card; a fault indifferent to it routes elsewhere.</li>
+</ul>
+</li>
+<li><strong>DO — Clean the SH switch path first</strong> — Discharge per Step 21. D5 the Sonic Holography engage switch and re-test. A documented channel fault on this model was a dirty SH switch, not the relay — cleaning is the first move, replacement the second.<ul>
+<li><em>Expect:</em> Fault gone after cleaning = switch dirt, card closes. Fault unchanged after two applications = proceed to the relay step.</li>
+</ul>
+</li>
+<li><strong>REPLACE — RY501 — against the as-fitted body</strong> — Replace RY501 on FEQ-614 (AG2333 or KX2-12K per the manual; also bundled in the 2000 refurb kit). Check coil diode D501 (1S1588) while the board is open.<ul>
+<li><em>Expect:</em> Clean engage/disengage switching with the image change on both channels, re-verified under Step 47 conditions.</li>
+<li><em>Part ID(s):</em> part-ry501</li>
+</ul>
+</li>
+</ul>
+<h3>Card 10 — [c10] Function sweep close-out — every untested function, one new path at a time  (Arrival bench check)</h3>
+<ul>
+<li><strong>Symptom:</strong> The seller left AM, phono, CD, VIDEO, AUX, tape loops, pre-out/main-in, Speaker A/B and headphones untested. This sweep starts from the one proven function (FM) and adds exactly one new path at a time, so any failure has exactly one new suspect. Every step is done at low volume first. Tape Monitor must be on SOURCE except where a tape step says otherwise (Step 7's finding applies throughout). Real speakers appear only at Step 51.</li>
+<li><strong>Evidence:</strong></li>
+<li>Routing note — tuner/display/control faults: IC301 = TC9147BP on PLL-613A (confirmed SM p.29; X301 = 7.200 MHz crystal). Documented symptoms for a bad TC9147BP (Circuits &amp; Concepts, listing names the MXR-2000): incorrect displays, non-functional controls, no tuning. The IC is Tier C — out of stock at the Dec 20, 2026 check.</li>
+<li>Display: FL301 = FG710E1 fluorescent tube on PLF-613A (driver ICs IC304 TC9158P + IC305 LB1423 on PLF-613A; IC303 TC9150P sits on PLL-613A; −24 V display rail, ZD303 23.5 V). The meter is an LED bar-graph strip (PLD-615A LEDs driven by PMD-615A, LB1423), NOT analog VU meters — photo-verified across reference units.</li>
+<li>Tuner alignment (SM p.4) exists as full AM/FM tables — alignment is a later-stage procedure, NOT part of this arrival sweep. The same applies to the CNR-527D noise-reduction adjustments (SM p.5).</li>
+<li>Front-panel layout note: the left-to-right panel map is provisional from the owner's-manual diagram until locked from your own unit's photo on arrival (Card 1).</li>
+<li>Steps 44–56 in this card complete the 56-step arrival bench check (Cards 1, 2, 3, 4, 5 and 10 together hold numbered steps 1–56); the unnumbered routing step at the end of this card bridges from the arrival check to the repair cards (Cards 6–9).</li>
+<li><strong>Reference photos (another unit, not the user's — per REF_LABEL):</strong></li>
+<li><em>Reference MXR-2000 front panel, powered on, display reading FM 93.70 MHz</em> — Caption: Full front panel, powered on — the cleanest full-face reference in the pack. The power meter is an LED bar-graph strip at the left, not analog VU meters. · Source: Reverb listing 103279961</li>
+<li><em>Reference MXR-2000 tuner and right front panel section, display reading FM 88.90 MHz</em> — Caption: Tuner/right section close-up: CARVER display, SIGNAL / STEREO / LOCKED indicators, presets 1–6, FUNCTION keys (PHONO / CD / VIDEO / AUX / TUNER), SONIC HOLOGRAM, VOLUME and BALANCE. · Source: US Audio Mart listing 650069308</li>
+<li><em>Reference MXR-2000 front panel left half close-up, LED meters lit</em> — Caption: Left half close-up, powered on: “Magnetic Field Power Amplifier” LED meter strip, PHONES jack, SPEAKERS selector, BASS / MIDRANGE / TREBLE / TAPE knobs. · Source: Reverb listing 65499734</li>
+<li><em>Reference MXR-2000 full front panel, display reading AM 520 kHz</em> — Caption: Full front panel, powered on, display reading AM 520 kHz, LED meter strip lit. · Source: Reverb listing 91725328</li>
+<li><em>Reference MXR-2000 front panel with blue LED display modification</em> — Caption: Silver-brushed faceplate unit, FM 93.10 MHz. Knob layout, labels and meter strip are stock. · Source: US Audio Mart / Canuck Audio Mart listing 650056433 · FLAG: This unit's display illumination is BLUE — a documented LED modification on that unit, NOT stock. Do not use its display color as a reference.</li>
+<li><strong>Steps (14), in order:</strong></li>
+<li><strong>Step 44: CHECK — FM — the proven baseline</strong> — Source = FM, headphones or dummy-load monitoring. Tune across the band; check tuning display (PLF-613A), stereo indicator, signal-strength indication, and both channels.<ul>
+<li><em>Expect:</em> PASS: clean stereo FM across the band, display and indicators working, matching the seller's claim. If FM now fails, the fault was introduced on the bench (re-check Card 5's state) — FM is the control group for the whole sweep.</li>
+</ul>
+</li>
+<li><strong>Step 45: CHECK — AM</strong> — Band key to AM (AF-616A SW319 / AMS-612B decoder path — the AM section includes Motorola C-QUAM AM Stereo, OM p.18). Tune across the band with the AM loop antenna connected.<ul>
+<li><em>Expect:</em> PASS: recognisable AM stations, both channels, no excessive hum. Total AM silence with FM working isolates the fault to the TIM-612B AM section / AMS-612B — log it as such; it does not block the audio-path steps below. (Manual discrepancy carried: the AMS board is 612B in the foil views, 612A in parts list §2; TIM-612B vs §21's 612A likewise.)</li>
+</ul>
+</li>
+<li><strong>Step 46: CHECK — AUX, then CD, then VIDEO — line inputs</strong> — Feed the known-good line source into AUX (RCA402) first, then CD and VIDEO (RCA401), one at a time, same source and level. These run through the electronic function switch IC404 (TC9152P, FEQ-614).<ul>
+<li><em>Expect:</em> PASS: identical, clean, both-channel audio on all three inputs. One dead input with the others good = that jack/IC404 channel path (re-check Step 18's jack joints first). All three dead with FM good = IC404 / function-switch control path — a single shared suspect, logged as such.</li>
+</ul>
+</li>
+<li><strong>Step 47: CHECK — Controls under signal — the scratchy-pots verdict</strong> — With the line source playing, work each control slowly: Volume VR604, Balance VR605, Bass VR603, Mid VR602, Treble VR601, Loudness SW604, Tone Defeat (ASW-616A), Mono, Sonic Holography on/off (listen for RY501 to switch the effect in/out — Card 9), AM Filter.<ul>
+<li><em>Expect:</em> PASS: no scratch, static bursts, dropouts, or channel loss through any control's travel — this is the verdict step for the seller's scratchy-pots fault and for Card 3's DeoxIT work. Tone controls change their bands audibly (manual spec: Bass ±8 dB @ 100 Hz, Treble ±8 dB @ 10 kHz, Mid ±6 dB @ 1.5 kHz — SM p.3); Holography audibly changes the image and RY501 clicks. Any control still noisy is named individually in the close-out.</li>
+</ul>
+</li>
+<li><strong>Step 48: CHECK — Phono (MM)</strong> — SW401 confirmed on MM (Step 29). Connect the MM turntable/source to PHONO (RCA401), ground wire fitted. Raise volume gradually — phono gain is higher (manual spec: PHONO 35 dB gain MM, 82 dB S/N MM — SM p.3; Q401–404 = 2SC3329-GR, Q405/406 = 2SK381-D FETs, IC401–403 + IC405 = M5218PR or NJM4560DX). Then repeat briefly on the MC position only if an MC source exists.<ul>
+<li><em>Expect:</em> PASS: clean both-channel phono at expected level, no hum (hum with ground fitted = lead/shielding or FEQ-614 phono-section finding; one dead channel = Q401–Q408 / IC401–IC403 path on that side). NEVER feed the line source into the phono input to “test” it — overload proves nothing and the RIAA stage will make it sound broken when it is not.</li>
+</ul>
+</li>
+<li><strong>Step 49: CHECK — Tape loops — TAPE 1 and TAPE 2, plus dubbing</strong> — With the line source playing on AUX: (a) switch Tape Monitor to TAPE 1, then TAPE 2, with nothing connected to the tape jacks — audio should drop (that proves the monitor switch routes away from source); (b) fit RCA patch cables from TAPE 1 OUT to TAPE 1 IN, monitor TAPE 1 — audio should return; repeat for TAPE 2; (c) exercise the Dubbing function with the loops patched. Operating Tape Monitor vs Dubbing here is also what resolves the SWC402-vs-SWC403 identity empirically — observe which physical switch each knob drives.<ul>
+<li><em>Expect:</em> PASS: drop-and-return behaviour on both loops, both channels, and the replacement knob (Card 4) indexes every position positively. A loop that never returns audio = that loop's OUT/IN path or the SWC402/SWC403 contact deck; a loop that never drops = monitor switching fault. Either way this step is the verdict on the knob fault's electronics (as opposed to its knob).</li>
+</ul>
+</li>
+<li><strong>Step 50: CHECK — Pre-out / Main-in — split the unit in half</strong> — Remove the PMR-615A jumpers (Step 9). (a) Feed PRE OUT to a known-good external amp or powered monitor at low level — the preamp section should drive it. (b) Feed the known-good line source (attenuated, starting at zero) into MAIN IN — the power amp should play with the receiver's volume control now out of the path.<ul>
+<li><em>Expect:</em> PASS: both halves work independently. This splits every earlier ambiguous fault in half: preamp-side (FEQ/ASW/TON/VR boards) vs power-amp-side (MA-615A). Refit the jumpers afterward and confirm normal operation returns.</li>
+</ul>
+</li>
+<li><strong>Step 51: CHECK — Speaker B — and first use of real speakers</strong> — Only now: power off, fit the test speakers to Speaker A, power on, confirm clean audio at modest volume; then switch the Speaker selector (SW252, SPS-615A) through A → B (test speakers moved or a second pair on B) → A+B if fitted.<ul>
+<li><em>Expect:</em> PASS: audio follows the selector to the correct terminals, RY802 (A) and RY803 (B) each engage cleanly, no channel loss on either set. B dead with A good = RY803 / SW252 / SP-615A B-path — and Step 19's transcribed RY803 part number is what any replacement is ordered against (Card 6).</li>
+</ul>
+</li>
+<li><strong>Step 52: CHECK — Headphones, full check</strong> — Headphones in (HP-615A), speakers selected off if the design allows, volume swept.<ul>
+<li><em>Expect:</em> PASS: clean both-ear audio, no hum or crackle, jack solid with no intermittent cutout when the plug is gently wiggled. A, B, and headphones are verified as three separate paths (Steps 42/51/52) rather than assumed from each other — a documented unit had a channel dead on A but fine on B and headphones.</li>
+</ul>
+</li>
+<li><strong>Step 53: DO — Complete the log</strong> — Serial number (Step 2), fitted fuse as found (Step 10), as-received Tape Monitor position (Step 7), as-fitted relay numbers (Step 19), all Step 38/40/43 measurements, and every step's pass/fail. A step with no entry is a step not done.<ul>
+<li><em>Expect:</em> The log alone can reconstruct the unit's as-received state and first-bench results without the unit present.</li>
+</ul>
+</li>
+<li><strong>Step 54: DO — Disposition — Known Fault 1 (Tape Monitor knob)</strong> — Close it as KNOB-ONLY if: Card 4's fit passed AND Step 49 proved both tape loops switch correctly. If Step 49 showed a switching fault, open a repair card for the rotary switch deck (SWC402/SWC403 — determine which by continuity-tracing from the knob shaft, since the manual does not map them) and/or the FEQ-614 SW402/SW403 / IC404 path, citing Step 49's exact failure mode.<ul>
+<li><em>Expect:</em> One of the two dispositions, in writing. “Knob replaced” alone never closes this fault.</li>
+</ul>
+</li>
+<li><strong>Step 55: DO — Disposition — Known Fault 2 (scratchy pots)</strong> — Close it if Step 47 passed on every control. For any control still noisy, open a per-control repair card naming the designator (VR601–VR605) and board (TON-616A / VR-616A), with the next action being control replacement — the manual prints only supplier part numbers for these pots (VR604 = EWK-8JA337BC5, VR605 = EWG-H0A337751, VR601–603 = EWG-G0A337B24; NO resistance values are printed anywhere in the manual), so the card must specify measuring the removed pot to source a match.<ul>
+<li><em>Expect:</em> Closed, or one card per still-noisy control. A blanket “pots cleaned” entry does not close it.</li>
+</ul>
+</li>
+<li><strong>Step 56: DO — Disposition — everything the sweep found</strong> — Open one repair card per failed item, each citing its step: rail off-spec → PS-615A regulator loop card (SVR801 is an adjustment, not a repair — adjustment is booked only against a working loop); idling off-spec/asymmetric → MA-615A channel card; offset over the Step 40 general-practice gate → MA-615A card (no adjustment exists — parts-level diagnosis); any dead input/band/loop → the board-level suspect named in that step; AM silence → TIM-612B/AMS-612B card. Refit the top cover only after every card is written; leave the unit unplugged in storage if any Card 5 abort occurred.<ul>
+<li><em>Expect:</em> Pass list and repair-card list together account for every function the seller left untested: AM, phono, CD, VIDEO, AUX, tape loops, pre-out/main-in, Speaker B, headphones. Nothing untested remains untested on paper.</li>
+</ul>
+</li>
+<li><strong>DO — Routing — tuner / display / control faults found above</strong> — If the sweep indicted the controller or display: IC301 TC9147BP (PLL-613A) presents as incorrect displays, non-functional controls, or no tuning (Circuits &amp; Concepts). The display tube is FL301 FG710E1 (PLF-613A) — check its driver ICs (IC304 TC9158P and IC305 LB1423, on PLF-613A) and IC303 TC9150P (on PLL-613A), plus the −24 V rail (ZD303 23.5 V), before condemning the tube; the panel lamp LA301 (12 V / 0.07 A) sits on CSF-613A. Tuner alignment per SM p.4 is a separate later-stage procedure, booked only against a working tuner.<ul>
+<li><em>Expect:</em> Controller/display faults carried as Tier C sourcing (below) — no substitute IC is fitted on a guess.</li>
+<li><em>Part ID(s):</em> part-tc9147, part-fl301</li>
+</ul>
+</li>
+</ul>
+<h2>Boards (BOARDS — 23 rows, verbatim)</h2>
+<ul>
+<li><strong>TIM-612B — Tuner:</strong> FM front end FE001 (FE407-A12 packaged front end), FM IF IC001 LA1222, detector IC002 LA1235 + T002 coil, MPX IC051 LA3401, AM IC101 LA1247. Switchable WIDE/NARROW IF via T051/T052 selected by IC201 (MN4066B/TC4066B). · Note: Parts list §21 prints 612A — manual discrepancy, carried not merged.</li>
+<li><strong>PLL-613A — PLL / Front Controller:</strong> IC301 = TC9147BP (confirmed SM p.29) + X301 7.200 MHz crystal. Reads the function keys, drives tuning and display.</li>
+<li><strong>CSF-613A — Source Selector:</strong> Function keys SW301–316 (KHH10910 tact switches); panel lamp LA301 12 V / 0.07 A.</li>
+<li><strong>FEQ-614 — Function &amp; EQ:</strong> Phono stage (Q401–404 2SC3329-GR, Q405/406 2SK381-D FETs, IC401–403 + IC405 M5218PR/NJM4560DX; SW401 MC/MM slide), electronic function switch IC404 TC9152P, input jacks RCA401/402/403, and the integrated Sonic Holography network (IC501–IC509, relay RY501). No suffix on this board number. · Note: Schematic legend prints holography ICs “501~510” vs parts list IC501–509 — unreconciled.</li>
+<li><strong>TON-616A — Tone Control:</strong> Pot-based active tone around ONE dual op-amp: VR601 Treble / VR602 Midrange / VR603 Bass (all EWG-G0A337B24) + IC604 M5218PR or NJM4560DX. No tone IC exists. · Note: Pot resistance values are NOT printed anywhere in the manual (supplier codes only) — measure a removed pot to source a replacement.</li>
+<li><strong>VR-616A — Volume Control:</strong> VR604 volume (EWK-8JA337BC5), VR605 balance (EWG-H0A337751), loudness switch SW604 (SW-1100162).</li>
+<li><strong>MA-615A — Main Amp:</strong> Power amp (outputs Q719–722 2SA1265 / Q731–734 2SC3182, commutators Q723–726, drivers Q711–714, emitter resistors R767–R770 0.22 Ω cement), protection IC703 TA7317P, thermal relay TH801 — and it also carries the PSU filter caps C849–C852 and diode bridges D847–D854 (P300DL or 1N5402-F).</li>
+<li><strong>PS-615A — Power Supply:</strong> Magnetic Field supply: triac TR801 SM16GZ41 via TLP631 photocoupler PC801, regulators IC801 AN78M12 / IC802 AN78M15, transformers PT801 NPT-2014 / PT802 NPT-2024S, power relay RY801. “In the center of unit on the left side” (SM p.41) — the only board location the manual states in words.</li>
+<li><strong>SP-615A — Speaker Terminal:</strong> Speaker terminals, output relays RY802/RY803, output coils L801/L802, resistors R865–R870.</li>
+<li><strong>SPS-615A — Speaker Selector:</strong> Speaker Select rotary switch SW252 (SW-2246137).</li>
+<li><strong>CNR-527D — Noise Reduction:</strong> Sonic Holography noise-reduction board. Adjustments RP5, RP6, RP301, RP9, RP1, RP7, RP8 with printed targets (SM p.5) — later-stage alignment, not arrival work. · Note: Alignment Points caption prints CNR-572D — manual transposition.</li>
+<li><strong>AMS-612B — AM Stereo Decoder:</strong> IC151 MC13020P — Motorola C-QUAM AM Stereo decoder (OM p.18). · Note: Parts list §2 prints 612A — manual discrepancy.</li>
+<li><strong>AF-616A — Tuner Band Selector:</strong> FM/AM band keys SW318/SW319, read by the TC9147BP controller.</li>
+<li><strong>ASW-616A — Audio Accessory Switch:</strong> Accessory switch group SW601–SW603; IC602 = TC9155P (no “A”) is an electronic SWITCH IC on ±6 V — it is NOT the tone control, correcting a circulating claim.</li>
+<li><strong>MSW-614 — Mute Defeat Switch:</strong> Its switch SW404 is listed under MA-615A. · Note: The parts-list opening for this board is missing from the scan — only its “(cont'd)” tail survives.</li>
+<li><strong>PLF-613A — Frequency Display:</strong> FL301 FG710E1 fluorescent tube; driver ICs IC304 TC9158P + IC305 LB1423; −24 V display rail (ZD303 23.5 V). IC303 TC9150P sits on PLL-613A, not on this board.</li>
+<li><strong>PLD-615A — Power Meter LED:</strong> LED bar-graph strip (SLP471D / SLP171D LEDs) — the front-left meter. Not analog VU meters.</li>
+<li><strong>PMD-615A — Power Meter Driver:</strong> LB1423 meter driver; level switch SW251. · Note: No semi-variable resistor on this board — there is NO power-meter calibration trim. Do not hunt for one.</li>
+<li><strong>HP-615A — Headphone Jack:</strong> Headphone output — verified as its own path in the sweep (Steps 42/52).</li>
+<li><strong>PMR-615A — Pre-Main RCA Jack:</strong> PRE OUT / MAIN IN jacks RCA801 and their jumpers — the pre/power split point used in Step 50.</li>
+<li><strong>R-617 — Remote Control Receiver:</strong> Remote sensor/receiver. Documented behaviour: fluorescent light on the sensor is hearsay-reported to false-trigger a self-turn-on — treat “off” as unplugged, always.</li>
+<li><strong>RMC-611 — Remote Handset:</strong> The remote control handset itself (not fitted inside the unit). This unit's listing included no remote.</li>
+<li><strong>SLD-613A — Shield:</strong> Shield assembly — its parts list is just 2 terminal pins; no foil drawing exists in the manual.</li>
+</ul>
+<h2>UNVERIFIED (source's own list, verbatim, in order)</h2>
+<ol>
+<li>The user's unit itself: everything about it is seller-described until it arrives (expected Dec 29, 2026); serial not on record.</li>
+<li>FU801: manual self-contradiction (AGC 10 A vs parts-list 1 A) — resolved as “read the fitted fuse,” working value 10 A.</li>
+<li>C851/C852 voltage: schematic 71 V governs; community/C&amp;C 80 V is the replacement's rating, not the fitted spec.</li>
+<li>Relay identity at RY802/RY803: manual FBR623D024 vs C&amp;C FBR621D024 vs a fitted Matsushita in one worked unit — read the fitted bodies.</li>
+<li>The +5 V logic supply's generating device on PS-615A could not be legibly traced in the manual scan — UNVERIFIED.</li>
+<li>Dim-bulb suitability for this model: UNVERIFIED, family record conflicts — no dim-bulb procedure is given in this guide.</li>
+<li>Charge-retention time of this model's caps: UNVERIFIED — hence discharge-and-verify every time, no exceptions.</li>
+<li>Pot resistance values (VR601–605): not printed in the manual — measure to replace.</li>
+<li>Knob-to-switch mapping (SWC402 vs SWC403): not in the manual — resolved empirically in the function sweep (Step 49).</li>
+<li>Manual-internal discrepancies carried, not merged: CNR-527D vs CNR-572D; AMS-612A vs 612B; TIM-612A vs 612B; 615A vs 615B assembly-list suffixes; MSW-614 parts entry truncated in the scan; IC501–509 vs schematic “501~510”; RY801 AG23339 vs AG2333; Q801–Q808 transistor split (parts list vs schematic — check the physical board before ordering); R804 conversion step printed “270K to 270K.”</li>
+<li>Front-panel left-to-right layout: provisional from the owner's-manual diagram until locked from the user's own unit photo.</li>
+<li>Classic Receivers' “known fault” wording was quoted from indexed text (direct fetch was firewall-blocked) — flagged in the research notes.</li>
+<li>NO factory service bulletins or ECOs exist for the Receiver 2000 / MXR-180 in any source searched. The bulletin kit for MXR-130/150/900 (relays + trim cap + R635 resistor) does NOT apply to this unit.</li>
+<li>Naming trap: the famous Stereo Review (Apr 1984) and Audio (Jun 1984) lab tests are of the 130 W MXR-130 predecessor, NOT this receiver — their measurements are not quoted anywhere in this guide.</li>
+</ol>
+<h2>Other source-internal contradictions flagged in cards/parts (in place above)</h2>
+<ul>
+<li>FU801 fuse: schematic SM p.44 "FU801 10A" / Voltage Conversion SM p.41 AGC10 vs parts list SM p.38 "Fuse 250V 1A" — treated in source as a misprint; rule in Card 1: read the fitted fuse, never fit 1 A, never uprate.</li>
+<li>Relays RY802/RY803: manual FBR623D024 vs Circuits &amp; Concepts FBR621D024 vs a fitted Matsushita in one worked unit.</li>
+<li>C851/C852: manual schematic 12,000 µF / 71 V vs widely sold replacement described as 80 V (safe uprate, not fitted spec).</li>
+<li>TC9147BP combo listing: "never names the 2000: AMBIGUOUS — ask Les Wolff"; IC-only listing was OUT OF STOCK at Dec 20, 2026 check.</li>
+<li>Small-cap kit: "kit's contents were not captured from its own listing during research — verify contents against the board."</li>
+</ul>
+<hr />
+</div>
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body></html>

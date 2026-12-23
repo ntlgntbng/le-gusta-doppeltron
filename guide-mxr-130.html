@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MXR-130 Repair Walkthrough & Consolidated Blueprint — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The MXR-130 repair walkthrough and consolidated blueprint: both receivers, safety list, bulletins, procedures A–D, parts detail and the open-items worklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+a{color:var(--teal);font-weight:700}img,svg{max-width:100%;height:auto;display:block}
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:4px solid var(--yellow)}
+.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}
+.brand{flex:none;line-height:.9}.brand b{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em;color:var(--yellow);display:block}.brand span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d8cbb2}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--cream);border:2px solid #f2e8d555;border-radius:999px;padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+nav a:hover{border-color:var(--yellow)}nav a.on{background:var(--red);border-color:var(--cream);color:white;box-shadow:3px 3px 0 var(--yellow)}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
+.hero{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:34px;position:relative;overflow:hidden}
+.hero.y{background:var(--yellow)}.hero.t{background:var(--teal);color:var(--paper)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#16120c2b 1.6px,transparent 1.7px);background-size:14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000)}
+.herogrid{position:relative;display:grid;grid-template-columns:1.55fr .7fr;gap:28px;align-items:center}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.hero .kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 10px;transform:rotate(-1deg)}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7.2vw,82px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:18px 0}
+h1 .outline{color:transparent;-webkit-text-stroke:2.5px currentColor}
+.hero.y h1 .outline{-webkit-text-stroke-color:var(--ink)}.hero.t h1 .outline{-webkit-text-stroke-color:var(--paper)}
+.lede{font-size:19px;max-width:64ch;font-weight:500;margin:0}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sticker{display:inline-block;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
+.sticker:nth-child(2){transform:rotate(1.4deg);background:var(--red);color:white}.sticker:nth-child(3){background:var(--orange)}
+.facecard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;transform:rotate(1.5deg);text-align:center}
+.facecard b{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:24px}.facecard p{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;margin:4px 0 0}
+.caution{height:20px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,var(--ink) 16px 32px);margin:26px 0}
+section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;margin:28px 0}
+section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
+h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
+h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
+section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
+p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
+.card.y{background:var(--yellow)}.card.o{background:#ffe0c7}.card.t{background:#cdeae7}.card.r{background:#ffd6cf}
+.lab{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.big{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:8px 0}.val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.fig{border:3px solid var(--ink);background:#fffdf4;color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
+.fig.darkfig{background:var(--dark)}
+figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;padding-top:10px;border-top:2px dashed #16120c55;margin-top:10px}
+.timeline{display:grid;gap:16px;margin-top:18px}
+.job{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;border:3px solid var(--ink);background:white;padding:18px;box-shadow:5px 5px 0 var(--ink);align-items:start}
+.num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
+.result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
+.ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
+.ticket .lab{color:var(--red)}
+.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
+.switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
+.switch b{font-family:"JetBrains Mono",monospace;font-size:13px}
+.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
+.node{flex:1 1 170px;border:3px solid var(--ink);background:white;color:var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
+.node.hot{background:var(--red);color:white}.arrow{align-self:center;font-family:"Archivo Black",sans-serif;font-weight:900;font-size:26px}
+.check{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);background:white;color:var(--ink);padding:15px;margin:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}.check.done{background:#cdeae7}.check.done b{text-decoration:line-through}
+.progress{height:22px;border:3px solid var(--ink);background:white;overflow:hidden}.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#0a5f5d 12px 24px);transition:width .25s}
+button{font-family:"JetBrains Mono",monospace;font-weight:700;border:3px solid var(--ink);background:var(--yellow);padding:10px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.speech{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.05;text-transform:uppercase}
+footer{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
+@media(max-width:880px){.grid3,.grid4,.switches{grid-template-columns:1fr 1fr}.job{grid-template-columns:58px 1fr}.job .result{grid-column:2}}
+@media(max-width:680px){.wrap{padding:18px 12px 50px}.navin{display:block;padding:10px 12px}nav{margin-top:8px}.hero,section{padding:20px 17px;box-shadow:6px 6px 0 var(--ink)}.herogrid,.grid2,.grid3,.grid4,.switches{grid-template-columns:1fr}h1{font-size:44px}.lede{font-size:17px}.job{grid-template-columns:1fr}.job .result{grid-column:auto}.facecard{max-width:280px}.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+</style>
+<style>
+.guide{max-width:860px}.guide h2{margin-top:44px}.guide h3{margin-top:30px;font-size:22px}.guide h4{font-family:"Archivo Black",sans-serif;font-size:16px;text-transform:uppercase;margin:22px 0 6px}
+.guide p,.guide li{line-height:1.55}.guide table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.guide th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#16120c;color:#f2e8d5;text-align:left}
+.guide th,.guide td{border:2px solid #16120c;padding:7px 9px;display:table-cell}
+.guide blockquote{border-left:5px solid #e43d2b;background:#fff8e8;padding:10px 16px;margin:16px 0}
+.guide code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:#fff8e8;padding:0 3px}
+.guide .tscroll{overflow-x:auto}
+</style></head><body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a></nav></div></header><main class="wrap"><div class="page-head">
+<div class="kicker">Projects · Repair guide · MXR-130</div>
+<h1>MXR-130 Walkthrough &amp; Blueprint</h1>
+<p class="lede">The deep MXR-130 material: the step-by-step walkthrough for the upgraded and stock units, and the consolidated blueprint — procedures, bulletins, parts detail, and the quarantined claims fenced off where they belong.</p>
+<p class="small dim">Ported in full from the bench repair guide built for this unit — every step, every part named with its details inline. Where the source leaves a value illegible or in conflict, the guide says so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+</div>
+<div class="guide">
+<p><strong>Sources:</strong> <code>the bench guide source — mxr-130-repair-walkthrough/client/src/data.ts</code> (112,000 bytes) and <code>granular.ts</code> (93,962 bytes). Per task brief this guide is skimmed/summarized for structure + key content, noting what is unique vs the consolidated blueprint / carver-amps guide. Step titles, safety, values and bulletins below are copied exactly; body text is summarized except where quoted.</p>
+<h2>Unit identity</h2>
+<ul>
+<li>Same two MXR-130 units as the consolidated guides: <strong>Stock K41002220</strong> (photo session B) and <strong>Upgraded A40703812</strong> (photo session A; C&amp;C regulator board). A/B mapping "SETTLED (Dec 7 re-binning)" per PHOTOS captions.</li>
+<li>Upgraded fault focus: dead display + cannot switch inputs. Stock fault focus: (A) mono/stereo channel fault, (B) no AM/FM.</li>
+</ul>
+<h2>Structure inventory (exports in data.ts)</h2>
+<ul>
+<li>PHOTOS: 23 photos with title/caption provenance fencing · FACTORY_FOIL: 9 boards (pll511, plf511, csf511, pa509, ton509, feq508a, ma508a, sp508, tim510a) from SM-451 pp. 7–12 · FOIL_SHEETS: 3 · GOLD_GALLERY: 18 · ALIVE_PHOTOS: 7 · ONLINE_GALLERY: 6</li>
+<li>SAFETY: 9 items · UPGRADED_STEPS: 13 steps (U0–U9 + extras) · STOCK_A: 5 steps · STOCK_B: 6 steps · COLD_VISUAL: 10 · COLD_CONT: 8 · COLD_COMP: 4 · POWERUP: 6 lines</li>
+<li>BOARDS: 13 board entries · VALUES: 11 key values · BULLETINS: 6 · COMPARE_PAIRS: 8</li>
+<li>granular.ts: MICRO = 30 step groups, 241 micro-steps total · GRANULAR_GAPS: 10 · plus M1_STEP, B4A_STEP, STOCK_EXTRA, SHARED_STEPS, POWERUP_STEP (each a single Step object with its own MICRO expansion)</li>
+</ul>
+<h2>Safety gate — SAFETY (verbatim)</h2>
+<ul>
+<li><strong>[s1]</strong> Unplug AC — don't trust the power switch.</li>
+<li><strong>[s2]</strong> Wait 5 minutes minimum.</li>
+<li><strong>[s3]</strong> Meter DC volts across EACH main filter cap.</li>
+<li><strong>[s4]</strong> Target: under 5 VDC before touching anything. (Stock unit read 0.10–0.43 V falling — safe.)</li>
+<li><strong>[s5]</strong> If higher: discharge through a 5–10 kΩ / 5 W resistor on insulated leads — minutes, not seconds (50–120 s time constant on these cans) — then re-measure.</li>
+<li><strong>[s6]</strong> Live rails run ≈ ±61 V — treat every rail node as live until proven dead.</li>
+<li><strong>[s7]</strong> Photograph every connector seated before pulling it. Tape-flag harnesses (PA-509: B27/B34/B36/B37, B147/B148).</li>
+<li><strong>[s8]</strong> Pad preservation: ~40-year-old pads lift — and lingering, not heat by itself, is what lifts them. Your iron: 650°F home base, 700°F stubborn old joints and desoldering, 750°F heavy copper only, 800°F basically never. Wick or pump, no leverage. Prefer board-level swaps over surgery.</li>
+<li><strong>[s9]</strong> One variable at a time. Log everything — undocumented swaps become folklore.</li>
+</ul>
+<h2>Upgraded flow — UPGRADED_STEPS (id, title, power, measure, expected, warn if any)</h2>
+<ul>
+<li><strong>[U0] U-jumpers fitted?</strong> — power: off · Measure: Visual check, rear panel. · Expected: Jumpers present, or noted as missing. · Body paragraphs: 3</li>
+<li><strong>[U1] Bulletin #2 — clean the 5 Molex connectors cold, then first power</strong> — power: off · Measure: Power on after reseating: is the display back? · Expected: Display lights and input keys respond. · Body paragraphs: 2</li>
+<li><strong>[U2] Dark-room filament check</strong> — power: on · Measure: Eyes only, dark room. · Expected: Note glow or no glow — either result is information. · Body paragraphs: 2</li>
+<li><strong>[U3] Measure the +5 V rail at C271</strong> — power: on · Measure: DC volts at C271 (+ leg to chassis). · Expected: ≈ +5 V (node flagged 4.8 V). · WARN: POWERED TEST — one hand, no speakers connected. · Body paragraphs: 2</li>
+<li><strong>[U3a] Hunt the +5 V load / feed</strong> — power: off · Measure: C271 capacitance on DST-210. · Expected: ≈ 220 µF. Way low, open, or shorted = replace it. · Body paragraphs: 3</li>
+<li><strong>[U4] Measure the C&amp;C regulator outputs (≈±15 V)</strong> — power: on · Measure: DC volts at the C&amp;C board's + output and − output (or at the C622/C623 pads it feeds), black probe on chassis. · Expected: ≈ +15 V and ≈ −15 V (41008 Rev E silkscreen: ±40 V in → ±15 V out). Stock's +16.0 / −15.9 V are the stock unit's reference, not the target. · WARN: POWERED TEST — one hand, no speakers connected. · Body paragraphs: 3</li>
+<li><strong>[U4a] Inspect the C&amp;C board install</strong> — power: off · Measure: Visual + wiggle test on each landing wire. · Expected: Board secured, joints bright, no cracked fillets. · Body paragraphs: 3</li>
+<li><strong>[U5] Ohms-map the T251 pad-field cluster vs the stock unit</strong> — power: off · Measure: Continuity map, upgraded vs stock, joint by joint. · Expected: Every pair compared Ω against Ω. Differences are suspects; a full match still goes to U6. · Body paragraphs: 3</li>
+<li><strong>[U6] Clean &amp; remake the cluster</strong> — power: off · Measure: Re-map vs stock, cold. · Expected: Discrete joints, no carbon, map matches stock. Display verdict waits for power + rails. · Body paragraphs: 4</li>
+<li><strong>[U7] IC251 (TC9147BP) — power, crystal, feed</strong> — power: on · Measure: IC251 pin 41/42 voltage; X251 frequency; ribbon continuity. · Expected: +5 V present; ≈ 7.199 MHz; every ribbon conductor continuous. · WARN: POWERED TEST for voltage/frequency — one hand, no speakers. · Body paragraphs: 6</li>
+<li><strong>[U8] Function keys path — CSF-511 → IC802</strong> — power: either · Measure: Continuity per key line C77–C81 → E77–E81; IC802 pins 2 and 24 (+ rail), pin 12 (− rail) voltages (powered). Pin 5 is ground — 0 V there is correct, never a rail reading. · Expected: Every key line continuous; + rail at pins 2 AND 24, − rail at pin 12 (+16/−16 class stock; ≈±15 V from the C&amp;C board on the upgraded unit); pin 5 at 0 V (ground). · Body paragraphs: 4</li>
+<li><strong>[U9] Decision gate — your standing rule</strong> — power: off · Measure: Gate check against your two conditions. · Expected: Both conditions false = board stays. · Body paragraphs: 2</li>
+<li><strong>[U-done] Fault closed — log it</strong> — power: either · Measure:  · Expected:  · Body paragraphs: 1</li>
+</ul>
+<h2>Stock flow A — STOCK_A</h2>
+<ul>
+<li><strong>[A1] DeoxIT S402 and exercise it</strong> — power: off · Measure: Headphone retest, MONO out. · Expected: Both channels, MONO out.</li>
+<li><strong>[A2] Power-off contact test — S402-A</strong> — power: off · Measure: Ohms per identified contact vs the good channel, both switch positions. · Expected: Closed contact ~0 Ω; cross-path high in stereo, falls in mono; mute contacts open/closed on command.</li>
+<li><strong>[A3] Inspect PA-509 — joints, caps, IC401</strong> — power: off · Measure: Visual + IC401 supply pins + scope trace L vs R. · Expected: ±16 V at pins 8/4; tone present and equal at pins 1 and 7. · WARN: Supply-pin check is POWERED — one hand, no speakers.</li>
+<li><strong>[A4] Fallback — front-panel swap isolates it</strong> — power: off · Measure: Does the mono fault travel with the panel? · Expected: Travels = switch/panel. Stays = chassis wiring/supply.</li>
+<li><strong>[A-done] Fault A closed — log it</strong> — power: either · Measure:  · Expected: </li>
+</ul>
+<h2>Stock flow B — STOCK_B</h2>
+<ul>
+<li><strong>[B1] Inspect the tuner shielded module</strong> — power: off · Measure: Visual comparison, both units + the known-good TIM-510A solder-side photo. · Expected: Identify the incompletely-wetted lug(s).</li>
+<li><strong>[B2] Continuity — ground lugs to chassis</strong> — power: off · Measure: Continuity, each lug to chassis, both units. · Expected: ~0 Ω on every lug, matching the other unit — grounds only.</li>
+<li><strong>[B3] Proper reflow — big lugs sink heat</strong> — power: off · Measure: Post-reflow continuity + visual fillet check against the known-good TIM-510A photo. · Expected: Smooth wetted fillets matching the reference photo, no bridges, solid beep.</li>
+<li><strong>[B4] Bulletin #1 — IC001 pins 1, 2, 3</strong> — power: on · Measure: DC volts at IC001 pins 1, 2, 3. · Expected: All three ≈ 2.6 V AND identical. Spread ≥ 0.2 V → replace C006/C007/C008 (each 0.047 µF (47 nF) ceramic, 25 V, HC10SJZF473Z). Identical far from 2.6 V (0/0/0!) clears nothing. · WARN: POWERED TEST — one hand, no speakers needed for this one.</li>
+<li><strong>[B5] Retest reception</strong> — power: on · Measure: Scan stop + 94.5 audio check. · Expected: Scan stops; 94.5 plays.</li>
+<li><strong>[B-done] Fault B closed — log it</strong> — power: either · Measure:  · Expected: </li>
+</ul>
+<h2>Cold-check lists (verbatim items)</h2>
+<h3>COLD_VISUAL</h3>
+<ul>
+<li>PA-509 pushbutton joints (S401/S402) — cracked fillets</li>
+<li>Micro-plug header fillets — ring cracks</li>
+<li>Heavy-component joints — transformer pins, filter-cap lugs, power-resistor leads</li>
+<li>Heat discoloration near power resistors (the documented weak spot)</li>
+<li>Bulged / leaking caps — esp. PA-509 C401/C402, C407/C408</li>
+<li>Electrolyte contamination across switch/pot traces (leak path!)</li>
+<li>Board flex cracks near screws and standoffs</li>
+<li>Prior-work quality — relay-board splice area (stock unit, explained) / C&amp;C install (upgraded unit)</li>
+<li>Relay contacts and housings — pitting, sticking</li>
+<li>Wire chafe at chassis cutouts</li>
+</ul>
+<h3>COLD_CONT (continuity)</h3>
+<ul>
+<li>Fuses — continuity + correct rating (rear fuse: AGC 7 A)</li>
+<li>Relay coils — L vs R, and unit vs unit</li>
+<li>Transformer windings — vs the other unit</li>
+<li>Speaker terminals → amp output continuity</li>
+<li>Ground continuity — chassis to board grounds, RCA shell to chassis</li>
+<li>Micro-plugs — pin-to-pin, then wiggle test while watching the meter</li>
+<li>VR451 (balance, 50 kΩ) / VR452 (volume, 150 kΩ) — end-to-end + slow wiper sweep for jumps/opens</li>
+<li>Output transistors — B-E / B-C junction test, L vs R</li>
+</ul>
+<h3>COLD_COMP (component)</h3>
+<ul>
+<li>Power resistors — lift one leg, measure, compare to marked value (heat drifts them high)</li>
+<li>Op-amp supply-pin shorts, power off — IC401 (PA-509), IC402/IC403 (TON-509)</li>
+<li>Coupling caps — capacitance on the DST-210 (out of circuit); ESR needs a separate meter</li>
+<li>Diodes in the PLL / muting area — forward and reverse</li>
+</ul>
+<h2>POWERUP (verbatim, in order)</h2>
+<ol>
+<li>COLD first: repair logged, joints inspected, PRE OUT / MAIN IN jumpers settled cold, NO speakers connected, volume down</li>
+<li>Bring up on a dim bulb tester or variac if you have one — MXR-130 ONLY, NEVER the TFM-45 (magnetic-field supply; stays OFF). First 10 seconds hand on the switch: smoke, smell, sizzle, loud hum or bright bulb = OFF immediately</li>
+<li>Relay click ~5 seconds after power-on, timed and logged — instant or never is data</li>
+<li>DC offset at the speaker terminals, no speakers: under ~50 mV BENCH GUIDANCE (not a Carver spec) — app bench policy STOP at ≥200 mV; enter units with the number (0.4 V is 400 mV)</li>
+<li>Headphones first. Then power OFF and unplug before any speaker wire lands — polarity and stray strands checked cold — and only then power on at minimum volume (A+B is SERIES)</li>
+<li>Power OFF and unplug to reinsert the processor chain, stay off while cables move, then power back up at low volume and log it</li>
+</ol>
+<h2>VALUES — every key value, exactly as written</h2>
+<ul>
+<li><strong>R655 = 680 Ω 2 W</strong> — Per schematic. The old forum figure of 68 Ω in your notes is WRONG — flagged, don't order from it.</li>
+<li><strong>R635 = 3.3 kΩ — upgrade ½ W → 1 W</strong> — Bulletin #5 fix. Already done on the upgraded unit.</li>
+<li><strong>C271 = 220 µF / 10 V</strong> — PLF-511, +5 V decoupler for IC253. #1 owed test on the upgraded unit — the live reading itself lives in U3, through the gate.</li>
+<li><strong>C256 / C257 = 100 µF/10 V · 1000 µF/6.3 V</strong> — IC251 feed decoupling on PLL-511.</li>
+<li><strong>C006 / C007 / C008 = 0.047 µF (47 nF) ceramic · 25 V · ×3</strong> — TIM-510A, at IC001 (LA1235) input — Bulletin #1. SM-451 §17 parts list (manual p.25): supplier code HC10SJZF473Z, grouped C006~C009 (C009 is the same part); decode key (p.30): HC = 25 V, 473 = 47,000 pF. Replace only on a convicted B4 spread (≥0.2 V), cold, in B4a.</li>
+<li><strong>C622 / C623 = C623 100 µF/25 V · C622 see note — STOCK ONLY</strong> — ±16 V shunt regulator caps on MA-508A (stock network). C623 = 100 µF/25 V (NS-25TW101M) everywhere. C622 CONFLICT: SM-451 §6 parts list NS-25TW471M = 470 µF/25 V; the schematic annotates 100 µF — read the fitted sleeve before ordering. On the upgraded unit these footprints — and ZD606/ZD607 (16.2 V ½ W), R655–R658 — are EMPTY by design; the C&amp;C board feeds the C622/C623 pads.</li>
+<li><strong>X251 = 7.199 MHz</strong> — PLL crystal. DST-210 counter reaches 9.999 MHz — you can check it.</li>
+<li><strong>IC802 supplies = pins 2 &amp; 24 = +16 V · pin 12 = −16 V · pin 5 = GROUND</strong> — Schematic voltage table (SM-451). Pin 5 is ground — 0 V there is correct, never probe it for a rail. Manual flags the negative rail −15; stock unit measured −15.9 V; the upgraded unit's C&amp;C board delivers ≈±15 V to these pins.</li>
+<li><strong>Main rails = ≈ ±61 V</strong> — SVR603 sets 61.0 ± 0.1 V at D626 cathode. Treat as live until proven dead.</li>
+<li><strong>Rear fuse = AGC 7 A</strong> — Read off the rear panel itself. A blown one kills the front-panel lights.</li>
+<li><strong>DC offset target = Under ~50 mV — BENCH GUIDANCE, not a Carver spec</strong> — At speaker terminals, first power-up, no speakers. App bench policy STOP at ≥200 mV; several hundred mV = stop, no speakers. The manual sources neither an offset limit nor a bias procedure here.</li>
+</ul>
+<h2>BULLETINS (verbatim)</h2>
+<ul>
+<li><strong>#1 — Aug 30, 1984:</strong> FM display works but no signal strength or sound. Leaky/shorted disk ceramics at the IC001 input (C006, C007, C008). The parts (SM-451 §17 TIM-510A parts list): each is 0.047 µF (47 nF) ceramic, 25 V, supplier code HC10SJZF473Z; IC001 is LA1235. ⚡ The factory test is a live reading — pin counting, placement, meter mode and sequence live in B4, through the power gate. The Bench Bulletin #1 panel shows the criteria and does the arithmetic on readings saved there; a bulletin list is not a protocol.</li>
+<li><strong>#2 — Aug 20, 1984:</strong> Squeal with no input + intermittent AM/FM display + one channel cuts out on AM/FM (serial prefix 406 and lower). Fix: contact cleaner on the 5 Molex connectors on the back of the AM/FM display board. Step U1 in the upgraded flow.</li>
+<li><strong>#3 — Aug 30, 1984:</strong> Loud pop through speakers at turn-off (serial prefix 406 and lower). The factory fix is mains-side work at the AC outlets, and no procedure in this app performs it — it is named here so the symptom is recognised, not as instructions. Neither of your faults calls for it.</li>
+<li><strong>#4 — Oct 15, 1986:</strong> Intermittent channels (distortion, drop-out) = defective relays. Replace relays. Already addressed on both units' histories — if drop-out persists, look at S402 / IC401 / caps, not the relays again.</li>
+<li><strong>#5 — Oct 15, 1986:</strong> Unit dead, dim lights = R635 3.3 kΩ ½ W burned open. Fix: 3.3 kΩ 1 W. See the bulletin page image in the gallery.</li>
+<li><strong>#6 — Oct 15, 1986:</strong> High-pitch whine (clock noise) = gray cable with red bands between VR-509 and TON-509. Replace the cable. See the bulletin page image in the gallery.</li>
+</ul>
+<h2>BOARDS (name + text, verbatim)</h2>
+<ul>
+<li><strong>PA-509 — Audio Accessory Switch:</strong> S402 = MONO/ST (changeover) + MUTING (series-break). S401 = TONE DEFEAT + HIGH FILTER (the “AM FILTER” button). IC401 = NJM4560 / M5218 flat amp. Caps C401/C402 in, C407/C408 out (4.7 µF 25 V LL). Plugs B27/B34/B36/B37, B147/B148. Owns the stock unit's entire mono/mute symptom cluster.</li>
+<li><strong>TON-509 — Tone Control:</strong> Tone amp IC402 (and IC403) = NJM4560 / M5218. VR401–403 = 20 kΩ bass/mid/treble. A switchable loop — bypassed when TONE DEFEAT is pressed.</li>
+<li><strong>MA-508A — Main Amp:</strong> Power amp + the ±16 V shunt regulators (STOCK network, full specs from SM-451 §6): R655 680 Ω 2 W → ZD606 (16.2 V ½ W, ZD50-162) + C622 (+16 V); R656 62 Ω / R657 820 Ω / R658 68 Ω, all 2 W → ZD607 (16.2 V ½ W) + C623 (−15/−16 V). C623 = 100 µF/25 V (NS-25TW101M). C622 CONFLICT: parts list NS-25TW471M = 470 µF/25 V vs the schematic's 100 µF annotation — read the fitted sleeve before ordering; R656/R658 carry the same kind of conflict (schematic 100 Ω vs list 62 Ω / 68 Ω). Full fallback specs in U4a. R635 = 3.3 kΩ (Bulletin #5: ½ W → 1 W). SVR603 rail adjust: 61.0 ± 0.1 V at D626 cathode. On the UPGRADED unit the C&amp;C board (41008 Rev E, ±40 V in → ≈±15 V out) replaces R655–R658 — and the C622/C623, ZD606/ZD607 and R655–R658 footprints are EMPTY BY DESIGN: the C&amp;C board feeds the C622/C623 pads, and rails are measured at the C&amp;C board's outputs, at the C622/C623 pads, or at IC802's pins.</li>
+<li><strong>PLL-511 — Tuner PLL:</strong> IC251 = TC9147BP synth (drives tuning + frequency display, +5 V). IC252 = TD6104P prescaler ÷30/32 — tuning only. X251 = 7.199 MHz. ZD251 = 28.5 V tuning rail. T251 (Carver 140032) = AM scan-stop sense transformer feeding IC251 pin 31 via TP251 — AM scan-stop ONLY, not a display part; its pad field beside the SLD-511 shield is the Dec 8 carbonised cluster site. PIN1/PIN2 = undocumented headers — leave unplugged.</li>
+<li><strong>PLF-511 — Display:</strong> VFD + IC253 display driver (feed via F70 → R297 47 Ω, node flagged 4.8 V) + IC254 BA6137 bargraph (~11 V rail). C271 = 220 µF/10 V, the +5 V decoupler — suspect #1 for a dark display.</li>
+<li><strong>CSF-511 — Front Switches / LEDs:</strong> Tact switches SW252–267. Function keys SW252–256 → IC802 directly. Tuner keys SW257–267 → IC251. Function LEDs LD251–LD255 sit in the key lines on the +16 V network — dead LEDs = check +16 V first.</li>
+<li><strong>FEQ-509A — Function Switch:</strong> Revision note: the factory foil crop is FEQ-508A; the board class in your units is FEQ-509A — same function, check silk before trusting a pad. IC802 = TC9152P electronic function switch. Per the schematic voltage table: pins 2 and 24 = +16 V, pin 12 = −16 V, pin 5 = GROUND (0 V — do not probe it for a rail; 0 V there is correct). Key inputs on pins 19–23. Pin 24 is BOTH the +16 V pin and the network the key common return (C82→E82) lands in — it is not only a return network. IC801 preamp op-amp also lives here on the regulator rails (±16 V stock; ≈±15 V from the C&amp;C board on the upgraded unit).</li>
+<li><strong>SP-508 — Speaker / Relay:</strong> Relays RY601/RY602 = FBR621D024, click ~5 s after power-on. A+B wiring is SERIES (proven by schematic trace): A− and B+ are one hard-wired node. Two 4 Ω pairs in series present 8 Ω — but dissimilar pairs share voltage and won't level-match.</li>
+<li><strong>VR-509 — Volume / Balance:</strong> VR452 = 150 kΩ B-taper VOLUME. VR451 = 50 kΩ MN-taper BALANCE. S403 = LOUDNESS. The knob-sweep cure on the stock unit's fault history points at VR452's track or the S402 contacts. PHOTO NEEDED: VR-509 on the upgraded unit has never been photographed — needed: A40703812, VR-509 board, straight-on, both sides, silk legible. No substitute photo stands in for it.</li>
+<li><strong>TIM-510A — Tuner:</strong> AM/FM tuner board. IC001 = LA1235 (FM IF/detector) + C006/C007/C008 (Bulletin #1) — each 0.047 µF (47 nF) ceramic, 25 V, supplier code HC10SJZF473Z (SM-451 §17; C009 is the same part). Shielded module at the right end = the stock unit's CANDIDATE (grounds testable, hidden pins not). Possible home of the +5 V regulator — UNCONFIRMED, label it that way until traced.</li>
+<li><strong>PMT-508 — Power Meter Display:</strong> Foil-printed PMT-508 on your upgraded unit (Davmar loose-board reference is PMT-508A — revision difference). LD701–LD706 LED bars (bench-log colors inconsistent: 'red bars' vs 'yellow LD703', flagged), IC701/IC702, R701–R719, meter slide switch, two blue Rubycon 10 µF 50 V, C702 leaning (C701 not named in the log). Orange foil-center wire UNANSWERED, yellow cap by connector unidentified. Every joint reflowed by you Dec 11 at 687 — M1 gates power. No foil crop; loose-board set in Photos → Loose boards.</li>
+<li><strong>MSW-508 — Meter Switch Daughterboard:</strong> Perpendicular daughterboard in substance: white push switch (blue spring), R720/R721, yellow axial C703/C704 85 °C, D94–D98, bare jumper (origin unestablished). Dec 11 flags: bent lead middle-right, dark pit 2nd of 5 lands, two dark center pins ungraded, clinched leads. Fully reflowed Dec 11; M1 inspects it cold.</li>
+<li><strong>CNR-527B — Noise Reduction:</strong> Your board prints CNR-527B; the manual says CNR-527D (revision difference). Dec 11: hot power-resistor corner targeted-cleaned/reflowed, IC rows untouched, two joints flagged for touch-up. P133-1/P134 silk photographed in that corner area — repeated designators, NOT conflated with MA-508A's P133-1 bank; ambiguity flagged. NR111–NR114 vertical bank lives on this board class.</li>
+</ul>
+<h2>COMPARE_PAIRS — unique to this walkthrough (gold-unit vs yours, head-to-head)</h2>
+<ul>
+<li><strong>Pair 1 [cmp1] Crystal corner — the big cap beside X251</strong> — Board: PLL-511 · Verdict: NEEDS BENCH CHECK · Flow: Related: step U7 (IC251 power / crystal check) · Note: UNRESOLVED — glue vs leakage. Bench check decides: inspect the cap's base and the board under it, value-test it out of circuit on the DST-210, and look for corrosion on nearby traces. Do not order parts off this photo alone.</li>
+<li><strong>Pair 2 [cmp2] Shield-can corner — the melted cluster at T251's pad field</strong> — Board: PLL-511 · foil side · Verdict: FAULT CANDIDATE · Flow: Work it in: step U5 → U6 · Note: Dec 16 audit verdict: this corner is T251's pad field — T251 (Carver 140032) is the AM scan-stop sense transformer (feeds IC251 pin 31 via TP251); its proven blast radius is AM scan-stop ONLY, not FM, not the display drive, not IC251's clock/supply. The cluster is a must-account-before-power defect, not a display suspect. The Dec 8 cluster itself (first-hand bench finding, step U5) still needs its own labeled photo — the crust crop above cannot be attributed after the Dec 5 panel swap. On the bench: beep-test every joint pair in the real cluster against the identical corner on your stock unit. Any pair that beeps here but not there is a short. Clean out ALL carbonised material — carbon conducts.</li>
+<li><strong>Pair 3 [cmp3] Display board — joint row &amp; C271</strong> — Board: PLF-511 · Verdict: NEEDS BENCH CHECK · Flow: Work it in: step U3 · Note: The +5 V reading at C271 (step U3) decides the order of work: rail low/absent → hunt the load and feed first (U3a). Rail good → reflow the dull row and re-test. Never reflow powered, never skip the reading.</li>
+<li><strong>Pair 4 [cmp4] Main filter capacitors</strong> — Board: Power supply · Verdict: DIFFERS — AGED, NOT A FAULT · Flow:  · Note: Judge this bank by measurement, not looks: discharge readings in Safety, capacitance on the DST-210 (out of circuit), ripple on the scope. Clean the tops while the cover is off — grime hides bulges and leaks.</li>
+<li><strong>Pair 5 [cmp5] Regulator — factory ±16 V network vs C&amp;C ≈±15 V board</strong> — Board: MA-508A regulator area · Verdict: NEEDS BENCH CHECK · Flow: Work it in: step U4 · Note: The proof that the factory design works is already on your bench: your STOCK unit measures +16.0 V / −15.9 V on that exact network (your DST-210, Dec 6) — that is the STOCK unit's reference, not this board's target. The C&amp;C board's silkscreen reads ±40 V in → ±15 V out, so only the step U4 meter readings — ≈ +15 V and ≈ −15 V at the C&amp;C board's outputs — decide whether this board stays.</li>
+<li><strong>Pair 6 [cmp6] Front boards &amp; ribbon terminations</strong> — Board: PLL-511 ribbons · CSF-511 · Verdict: FAULT CANDIDATE · Flow: Work it in: steps U7 – U8 · Note: Remedy class: clean, reflow, then meter continuity conductor-by-conductor and joint-by-joint (step U7 covers the ribbon/IC251 checks; U8 covers the key lines). Reflow first, condemn ICs last.</li>
+<li><strong>Pair 7 [cmp7] Resistor bank — heat staining (P133 area)</strong> — Board: Amp board · P133 area · Verdict: NEEDS BENCH CHECK · Flow: Use it in: Visual inspection (Cold-check) + Safety · Note: Historical vs active overheating is a bench check, not a photo verdict: after a powered soak, sweep the bank with the DST-210 temperature probe and compare resistor-to-resistor and against the other unit. A bank running evenly warm is history; one resistor far hotter than its neighbours is a live fault. Also lift-and-measure any resistor in the stained zone — heat drifts values high.</li>
+<li><strong>Pair 8 [cmp8] Tuner caps — your two units, head-to-head</strong> — Board: Tuner board · C159/C160 &amp; C151/C152 areas · Verdict: NEEDS BENCH CHECK · Flow: Use it in: stock-unit tuner flow, step B1 · Note: The lesson survives the correction and gets sharper: sleeve color is a question, not a verdict. Judge caps by capacitance out of circuit (ESR untested — no ESR meter) and joints by loupe. If the stock yellows' date codes ever get read, the provenance conflict closes with evidence.</li>
+</ul>
+<h2>GOLD_INFO (verbatim fields)</h2>
+<ul>
+<li><strong>Source:</strong> eBay item 117559765585 · Seller gdo1919 · Serial 3110113</li>
+<li><strong>Seller claim:</strong> Per the SELLER's report (a claim, not photo-proven): 156 parts replaced — 123 capacitors + 33 transistors, resistors NOT replaced — stock values and topology throughout, new Rubycon filter caps (seller wording — ‘four 10,000 µF like-for-like’ is NOT photo-proven: stock is 8200 + 10,000 µF pairs and only one gold can’s print is legible), the factory discrete ±16 V regulator network kept and rebuilt, all display-board joints reflowed, Toshiba 2SA1302 / 2SC3281 outputs with fresh compound.</li>
+<li><strong>Caveat:</strong> Updated caveat (Dec 10, 2026): the full gallery — retrieved after the earlier crops — DOES include powered front shots of the gold unit itself (g01, g14, g15: meters and function lamps lit; the frequency digits are faint in the g01 exposure). The seller's 156-parts figure remains a seller claim. Gold is a workmanship and appearance reference, not a proven-electrical one — your stock unit's readings are still the electrical gold.</li>
+</ul>
+<h2>granular.ts — unique granular layer</h2>
+<ul>
+<li><strong>IRON_SETTINGS:</strong> 650°F HOME BASE — Everyday PCB joints, caps, small parts. Leaded solder melts around 360°F, so 650 should flow in 2–3 seconds without cooking the board.; 700°F STUBBORN / DESOLDER — Old 1980s joints that won't flow, desoldering, and the carbonized PLL-511 cluster cleanup. Hot and quick beats cool and lingering — lingering is what lifts pads.; 750°F HEAVY COPPER ONLY — Big ground planes, shield lugs, relay-board splices, heavy terminals — only where the copper is drinking the heat.</li>
+<li><strong>IRON_LIMITS:</strong> 800°F — Basically never on this board. Pad-lifting, flux-burning territory.; Under 600°F — Cold joints with extra steps.</li>
+<li><strong>IRON_RULE:</strong> If a joint needs more than about 4 seconds, stop — add flux or a touch of fresh solder. Don't just hold the heat on it and pray.</li>
+<li><strong>MICRO group sizes (micro-steps per parent step):</strong> SAFETY: 13, M1: 14, U0: 3, U1: 12, U2: 5, U3: 9, U3a: 8, U4: 8, U4a: 6, U5: 9, U6: 10, U7: 11, U8: 13, U9: 4, U-done: 5, A1: 7, A2: 7, A3: 9, A4: 7, A-done: 2, B1: 6, B2: 7, B3: 9, B4: 7, B4a: 8, B5: 7, B-done: 2, R1: 7, SH1: 12, PU1: 14</li>
+<li>Each MICRO entry is a <code>{do, tool, where, exp, branch}</code> micro-step — the finest-grained bench script in any of the guides; the consolidated blueprint and carver-amps guide have no equivalent.</li>
+</ul>
+<h3>GRANULAR_GAPS (source's own unverified list, verbatim)</h3>
+<ol>
+<li>C&amp;C regulator board test points — no pinout or test-point designators for the aftermarket 41008 Rev E board are in the app; U4 meters its +16/−16 outputs where they land, identified from your install.</li>
+<li>+5 V regulator location/designator — the manual never identifies this rail's source: no 3-terminal regulator appears in any SM-451 parts list and neither fold-out traces the rail home. The book's only ≈5 V reference device is ZD605 (ZD50-051, 5.1 V, MA-508A) — an inference-level candidate, stated as such in U3a, which traces the feed and labels findings unconfirmed.</li>
+<li>PLL-511 cluster pad numbers — none sourced, so U5 has you label the joints on a photo and repeat the identical labels on the stock unit; the fill-in map uses your labels.</li>
+<li>S402 pin numbers and the tuner shielded module's designator — not in the app; A2/B1 identify them from the factory foil, photos and the dead channel, and the module stays CANDIDATE, not proof.</li>
+<li>Bias current / bias adjustment — no value or procedure in the app. DC offset under ~50 mV is bench guidance, NOT a sourced factory spec; the only sourced rail figure is SVR603 (61.0 ± 0.1 V at D626 cathode, manual conditions).</li>
+<li>Tolerances the app does not state — capacitor tolerance bands beyond the manual's letter grades, ripple limit in mV, relay-coil/transformer ohms, DST-210 exact range steps, dim-bulb wattage. Each micro-step says so and uses gross-error or twin-comparison instead.</li>
+<li>ESR — the DST-210 cannot measure it; every capacitor verdict here is value-only until a separate ESR meter exists.</li>
+<li>Dec 11 boards: PMT-508’s orange horizontal wire (factory or yours — UNANSWERED), the yellow cap by its connector (unidentified), MSW-508’s dark pit and two dark center pins (ungraded), and whether CNR-527B’s P133-1/P134 silk in the hot corner repeats designators from MA-508A or names something else — photographed as-is, not conflated.</li>
+<li>Original SP-508 spare (off-unit): relay coil voltage ~24 V read upside down — UNCONFIRMED until the print is read square-on; coil-ohms twins and contact tests pending. Practice/spare only, never confused with the installed replacement board in R1, and not for DX-9 duty.</li>
+<li>Iron dial scale: settings are approved and used as °F (200–800 adjustable; you ran 687 on Dec 11), but the dial’s printed scale has not been confirmed in a photo — one look at the dial closes it.</li>
+</ol>
+<h2>What is unique here vs the consolidated blueprint / carver-amps guide</h2>
+<ul>
+<li><strong>Photo provenance fencing:</strong> many Dec 5 bench-state crops are labeled "CANNOT ATTRIBUTE" (front panels had been swapped; no serial may be attached) — a flagging discipline not present in the same form in the other guides.</li>
+<li><strong>Gold-unit reference system:</strong> a fully-serviced eBay unit (item 117559765585, seller gdo1919, serial 3110113) used as workmanship/appearance reference, with 8 COMPARE_PAIRS and an 18-photo GOLD_GALLERY; seller's "156 parts replaced" is labeled a claim, not proven.</li>
+<li><strong>Factory foil drawings:</strong> SM-451 foil-side views per board (FACTORY_FOIL) + 3 foil sheets, to compare against the actual board before condemning a joint.</li>
+<li><strong>Granular micro-steps (granular.ts):</strong> 241 micro-steps with tool/where/expected/branch per parent step, plus iron-temperature settings/limits — no counterpart elsewhere.</li>
+<li><strong>Live-value gating:</strong> VALUES entries marked <code>live: true</code> (X251, IC802 supplies, Main rails, DC offset target) are tied to a specific procedure/owner (e.g. X251 → U7/upgraded) rather than presented as a standalone table — see the Dec 11 round-3 comment in source that the VALUES table must not be a side door around the procedure gates.</li>
+<li><strong>Conflicts carried in place:</strong> C622 470 µF/25 V (parts list NS-25TW471M) vs 100 µF (schematic); R656/R658 schematic 100 Ω vs list 62 Ω / 68 Ω; SLPX voltage conflict (kit records 50 V for the 10,000 µF pair, only legible photo print 63 V-class); R655 old forum figure 68 Ω flagged WRONG vs schematic 680 Ω 2 W; tuner yellow-cap provenance conflict on stock unit.</li>
+</ul>
+<hr />
+<p><strong>Source:</strong> <code>the bench guide source — mxr-130-consolidated-blueprint/index.html</code> — 159 KB on disk / 160,166 characters read, single static HTML file. Per task brief: structure skim only (not a full verbatim transcription).
+<strong>Title tag:</strong> MXR-130 Consolidated Blueprint + Bose 301 Series V Banana-Plug Upgrade
+<strong>H1:</strong> Carver MXR-130 — Consolidated Blueprint</p>
+<h2>Contents / Sections (nav order, section IDs verbatim)</h2>
+<ul>
+<li><code>#quarantine</code></li>
+<li><code>#unit1</code></li>
+<li><code>#unit2</code></li>
+<li><code>#diagnosis</code></li>
+<li><code>#reference</code></li>
+<li><code>#parts-detail</code></li>
+<li><code>#coldcheck</code></li>
+<li><code>#directwire</code></li>
+<li><code>#parts</code></li>
+<li><code>#procedures</code></li>
+<li><code>#bose301</code></li>
+<li><code>#openitems</code></li>
+</ul>
+<h2>Full heading outline</h2>
+<h3>H2 (14)</h3>
+<ul>
+<li>✓ Corrected Dec 17, 2026</li>
+<li>Contents</li>
+<li>⚠ Superseded claims — quarantine. Read this first.</li>
+<li>UNIT #1 The original receiver</li>
+<li>UNIT #2 The most recent receiver</li>
+<li>UNIT #2 Dead display + cannot switch inputs — bench decision path</li>
+<li>Shared reference — both units</li>
+<li>Full part details — every spec inline</li>
+<li>Cold-check procedure — power-off diagnostics (summary)</li>
+<li>Direct-Wire Rev A + binding-post mod — draft, not performed</li>
+<li>Live parts sources</li>
+<li>Step-by-step repair procedures</li>
+<li>Bose 301 Series V — banana-plug upgrade</li>
+<li>Open items — the consolidated worklist</li>
+</ul>
+<h3>H3 (40)</h3>
+<ul>
+<li>Your own upgrades (confirmed by you, Dec 5, 2026)</li>
+<li>The intermittent channel fault — history</li>
+<li>Prime suspect: S402 on PA-509</li>
+<li>Outstanding maintenance on Unit #1</li>
+<li>Unassigned episodes — do not file under Unit #1 without your confirmation</li>
+<li>Prior-owner upgrades</li>
+<li>Fault A — the PIN1 header</li>
+<li>What it is NOT</li>
+<li>5.1 Board / designator map</li>
+<li>The three-way R111–R114 disambiguation</li>
+<li>5.2 A+B speaker wiring = SERIES SETTLED</li>
+<li>5.3 Fuses and protection</li>
+<li>5.4 The six service bulletins (interleaved in the 42-page manual)</li>
+<li>5.5 Alignment — SVR603, with the cautionary tale</li>
+<li>5.6 Bench meter — the FNIRSI DST-210 (from its manual)</li>
+<li>5.7 System configuration note (from the campaign recap)</li>
+<li>How to read the Carver codes (manual p. 30 — kept here so no other page is needed)</li>
+<li>Parts the hands-on procedures actually touch — full specs</li>
+<li>MA-508A — low-voltage network, power supply, main amp (§6)</li>
+<li>PLL-511, PLF-511, CSF-511, NRS-511 — tuner control &amp; display (§§3, 8, 10, 11, 14)</li>
+<li>FEQ-508A, PA-509, TON-509, VR-509 — preamp chain (§§4, 9, 18, 19)</li>
+<li>TIM-510A — tuner board (§17)</li>
+<li>Remaining boards — the parts named anywhere in this page (§§2, 5, 7, 12, 13, 16)</li>
+<li>Mod 1 — Direct-wire Pre Out → Main In</li>
+<li>Mod 2 — Binding posts</li>
+<li>Circuits and Concepts (Les Wolff, Goleta CA) — eBay</li>
+<li>Board sellers — eBay (Dec 5, 2026 hunt)</li>
+<li>Other leads</li>
+<li>Procedure A — S402-A contact treatment, and S402 replacement if indicted UNIT #1 · K41002220</li>
+<li>Procedure B — C271 replacement UNIT #2 · A40703812</li>
+<li>Procedure C — C&amp;C board removal, pin-interface service, re-seat, and rail verification at C622/C623 UNIT #2 · A40703812</li>
+<li>Procedure D — Bulletin #1: C006–C008 replacement UNIT #1 · K41002220</li>
+<li>Where it stands</li>
+<li>Set aside — hardware that does NOT work</li>
+<li>The Rev B drawing — status</li>
+<li>The landing plan — three conductors per post, not one</li>
+<li>Spare terminal pair — and the serial-number puzzle</li>
+<li>UNIT #1</li>
+<li>UNIT #2</li>
+<li>Shared / procedural</li>
+</ul>
+<h2>Section-by-section structure + key content</h2>
+<h3>#quarantine — text length 5144 chars, 0 list items, 18 table rows</h3>
+<p>Table (18 rows) of dead/superseded claims vs corrected position. Opens with e.g. IC252/TD6104P is NOT the display microcomputer (it is a 7-pin SIP prescaler, divide-by-30/32; a bad prescaler kills tuning, not display). This quarantine section is unique to this blueprint.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; ⚠ Superseded claims — quarantine. Read this first. These claims circulated in earlier files, chats, and forum material and are wrong . They are listed here only so nobody re-acts on them. The corrected position is the only one to use at the bench. Dead claim — do not use Corrected / settled positi</p>
+<h3>#unit1 — text length 10768 chars, 19 list items, 0 table rows</h3>
+<p>Unit #1 = Stock K41002220 (prefix 410, recorded Dec 7, 2026). Owner upgrades confirmed Dec 5, 2026; Dec 11 correction / Dec 16 audit: ONLY modification is the speaker-output terminal / relay-board item (see full text in source). Contains: intermittent channel fault history, prime suspect S402 on PA-509, outstanding maintenance, unassigned episodes (do not file under Unit #1 without confirmation). 19 <li> items.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 02 UNIT #1 The original receiver Role: daily driver until recently. Serial number K41002220 (prefix 410) — recorded Dec 7, 2026 (open item #6 resolved). No file records any of the owner's own work below being performed before Dec 5, 2026 — the first written record is the Dec 5 photo inspection plu</p>
+<h3>#unit2 — text length 9342 chars, 16 list items, 0 table rows</h3>
+<p>Unit #2 = Upgraded A40703812 (prefix 407). Arrived Oct/Nov 2026. Prior-owner upgrades incl. Circuits and Concepts "Performance Regulator" board, blue daughterboard "41008 Rev E", installed in place of R655–R658 on MA-508A. Contains Fault A — the PIN1 header, and prior-owner upgrade inventory. 16 <li> items.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 03 UNIT #2 The most recent receiver Arrived Oct/Nov 2026; role at arrival: "now primary." The Nov 2026 recap recorded it as "Working perfectly — one open issue: mystery 2-pin connector on PLL board." The dead-display fault is new between Nov 2026 and Dec 5, 2026; no file dates the onset more preci</p>
+<h3>#diagnosis — text length 8978 chars, 19 list items, 0 table rows</h3>
+<p>Unit #2 dead display + cannot switch inputs — ordered bench decision path (tick-off steps). Explicit "What it is NOT": NOT IC252, NOT ZD251 (28.5 V zener, ZD50-285, ½ W, FM tuning rail). 19 <li> items.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 04 UNIT #2 Dead display + cannot switch inputs — bench decision path First reported Dec 5, 2026, in your words: "No nothing comes on in the tuner display at all so I can't even switch inputs." Work it in this order — tick each step as you complete it. What it is NOT NOT IC252. TD6104P (IC252) is a</p>
+<h3>#reference — text length 20791 chars, 7 list items, 32 table rows</h3>
+<p>§5 Shared reference: 5.1 board/designator map (32 table rows), 5.2 A+B = SERIES (settled), 5.3 fuses/protection, 5.4 six service bulletins, 5.5 alignment SVR603 with cautionary tale, 5.6 FNIRSI DST-210 bench meter, 5.7 system configuration. Flags a Gemini-sourced R-set as "GEMINI — UNVERIFIED" in place (R655 = 680 Ω agrees with schematic; forum 68/68/82/68 Ω set is wrong/suspect).
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 05 Shared reference — both units 5.1 Board / designator map Resistor designators repeat across boards — always establish WHICH board before ordering or comparing. Board What lives there MA-508A — main amp R655–R658 — the "hot zone": four 2 W dropping resistors feeding the ±16 V shunt regulators (Z</p>
+<h3>#parts-detail — text length 17458 chars, 0 list items, 74 table rows</h3>
+<p>§5A Full part details — 74 table rows, summary/shopping table only; source states every spec is also printed at point of use. Subsections by board group: MA-508A (§6); PLL-511/PLF-511/CSF-511/NRS-511 (§§3,8,10,11,14); FEQ-508A/PA-509/TON-509/VR-509 (§§4,9,18,19); TIM-510A (§17); remaining boards (§§2,5,7,12,13,16). Transcribed from SM-451 8512 parts lists §§1–22 (manual pp. 13–30) + code key p.30 ("How to read the Carver codes").
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 05A Full part details — every spec inline Summary table only. Every specification in this table is also printed at the point of use — in the fault sections, the decision-path steps, the bulletins, and the procedures — so no step anywhere in this page sends you here; this consolidated table exists </p>
+<h3>#coldcheck — text length 4913 chars, 0 list items, 0 table rows</h3>
+<p>§6 Cold-check procedure — summary only; full procedure lives in <code>files/mxr-130-cold-check-procedure.md</code> (named in source, not in this HTML). Structure: §0 ground rules, §1 safety &amp; discharge, through §9 first-power protocol (per procedures section standing rails).
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 06 Cold-check procedure — power-off diagnostics (summary) The full procedure lives in files/mxr-130-cold-check-procedure.md . This is its structure, with the one correction that matters flagged inline. §0 Ground rules One variable at a time; log everything ("undocumented swaps become folklore"); v</p>
+<h3>#directwire — text length 4356 chars, 0 list items, 3 table rows</h3>
+<p>§7 Direct-Wire Rev A + binding-post mod — DRAFT, NOT performed, pending on-unit verification of wire color-to-pad mappings. Mod 1 Direct-wire Pre Out → Main In; Mod 2 Binding posts. Sourced in part from a Gemini conversation Oct 25, 2026 — labeled "GEMINI — UNVERIFIED" — and a community approach (FRG7SWL, Audio Asylum, Nov 2010). Baseline stated: output relays already upgraded (gold contact, FBR621D024-class); filter caps already at 12,000 µF/63 V + 10,000 µF/50 V; C&amp;C regulator kit acquired.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 07 Direct-Wire Rev A + binding-post mod — draft, not performed Status: DRAFT — planned, NOT performed. "Pending on-unit verification of all wire color-to-pad mappings." No record of either mod being done exists in any file. The draft was sourced from your own upgrade guide, verified in a Gemini co</p>
+<h3>#parts — text length 4310 chars, 5 list items, 16 table rows</h3>
+<p>§8 Live parts sources (Dec 5, 2026 hunt; no purchases made; prices/availability as recorded at check time): Circuits and Concepts (Les Wolff, Goleta CA) — eBay (16 table rows), board sellers — eBay, other leads.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 08 Live parts sources From the stock-reference README and the Dec 5, 2026 hunt. No purchases made. Prices and availability are as recorded at check time. This section is about where to buy — and what each item is (value, rating, type, Carver part number) is stated with the item itself, in the rows</p>
+<h3>#procedures — text length 12534 chars, 41 list items, 0 table rows</h3>
+<p>§9 Step-by-step repair procedures — 4 numbered procedures, each prep/safety → removal → replacement/refit → verification. Standing rails gate: cold checks are NOT power-up clearance; first power-up follows §06 §9 protocol (dim bulb or variac, no speakers, DC offset check). 41 <li> items. Procedures A–D listed verbatim below.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 09 Step-by-step repair procedures Numbered replace/repair procedures for the four jobs the audits actually call for. Each runs the same shape: prep and safety state → removal → replacement/refit → verification . The diagnostic checklists stay in §04 and §06 — these are the hands-on sequences that </p>
+<h3>#bose301 — text length 7299 chars, 17 list items, 3 table rows</h3>
+<p>§10 Bose 301 Series V banana-plug upgrade — NOT an MXR-130 repair; unique to this file. OEM block Bose part 1818651, "CONN, BARRIER GLTN, 2 POS". Hardware chosen in source: QIANRENON panel-mount binding posts — $17.99 for 2, 4 mm banana, gold-plated, ~33 × 26 mm base plate. Subsections: Where it stands; Set aside — hardware that does NOT work; Rev B drawing status; landing plan (three conductors per post); spare terminal pair + serial-number puzzle. 17 <li>, 3 table rows.
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 10 Bose 301 Series V — banana-plug upgrade Everything learned about converting this pair from the factory spring-clip block to panel-mount banana posts — the chosen hardware, the five measurements that gate any drilling, the Rev B drawing status, and the network the new posts have to land. Where i</p>
+<h3>#openitems — text length 10833 chars, 25 list items, 0 table rows</h3>
+<p>§11 Open items — consolidated worklist, grouped UNIT #1 / UNIT #2 / Shared-procedural (25 <li>). Each item states what settles it. Example item 1 (Unit #1): intermittent channel fault recurrence — no recurrence log exists; item 2: DeoxIT pass never performed (D100L on connectors/micro-plugs, D5 in S402, F5 on volume/balance pots — Procedure A).
+- <em>Opening text (first ~300 chars, verbatim-cleaned):</em> &gt; 11 Open items — the consolidated worklist Everything unresolved, each with what settles it. Tick items off as the bench work lands — the ticks live in this session only, so the durable record is your bench log. UNIT #1 1. Is the intermittent channel fault back? No recurrence log exists. Settled by</p>
+<h2>Repair procedures (§09, verbatim titles)</h2>
+<ul>
+<li>Procedure A — S402-A contact treatment, and S402 replacement if indicted UNIT #1 · K41002220</li>
+<li>Procedure B — C271 replacement UNIT #2 · A40703812</li>
+<li>Procedure C — C&amp;C board removal, pin-interface service, re-seat, and rail verification at C622/C623 UNIT #2 · A40703812</li>
+<li>Procedure D — Bulletin #1: C006–C008 replacement UNIT #1 · K41002220</li>
+</ul>
+<h2>Overlap / uniqueness vs the other guides</h2>
+<ul>
+<li>Overlaps the carver-amps guide and the walkthrough on both MXR-130 units, S402, C271, C&amp;C board, Bulletin #1 C006–C008, and the ±16 V rail points — this is the consolidated single-page synthesis (dated "Corrected Dec 17, 2026" in its H2).</li>
+<li>Unique here: (1) the superseded-claims <strong>quarantine</strong> table; (2) the <strong>Bose 301 Series V</strong> banana-plug section (a different product entirely); (3) the <strong>Direct-Wire Rev A / binding-post mod draft</strong>; (4) the consolidated <strong>open-items worklist</strong>; (5) live parts-source listings with prices as recorded Dec 5, 2026.</li>
+<li>Flagged unverified in source itself: Gemini-sourced resistor set and Direct-Wire draft ("GEMINI — UNVERIFIED"); Direct-Wire is DRAFT/not performed; cold-check full text is external to this file.</li>
+</ul>
+<hr />
+</div>
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body></html>

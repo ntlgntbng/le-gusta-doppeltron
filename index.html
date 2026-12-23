@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ntlgntbng — LE GUSTA AUDIO LAB</title>
-<meta name="description" content="Vintage audio restored by hand and documented the same way: Bose 901 Series I, Cerwin-Vega DX-9 Slam Stack, Carver iron, and the verified AmpMatch engine.">
+<meta name="description" content="Vintage audio restored by hand and documented the same way: one living-room system — Cerwin-Vega DX-9s on freshly recapped factory crossovers, Crown power, a 2004 MartinLogan Dynamo — plus Carver iron on the bench and the verified AmpMatch engine.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,7 +46,7 @@ background-image:radial-gradient(#e43d2b55 2px,transparent 2.6px);background-siz
 .hero h1 .red{color:var(--red);text-shadow:4px 4px 0 var(--ink)}
 .lede{font-size:19px;font-weight:500;max-width:34em;background:var(--cream);border:3px solid var(--ink);padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
 .mascot{background:var(--bench);color:var(--yellow);border-left:3px solid var(--ink);padding:22px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.mascot pre{margin:0 auto;font-family:"JetBrains Mono",monospace;font-size:clamp(6px,1.05vw,11.5px);line-height:1.18;white-space:pre}
+.mascot pre{margin:0 auto;font-family:"JetBrains Mono",monospace;font-size:clamp(4.6px,0.85vw,9px);line-height:1.05;white-space:pre}
 .mascot figcaption{text-align:center;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.25em;color:var(--paper);margin-top:14px;text-transform:uppercase}
 .ticker{background:var(--ink);color:var(--paper);border-top:3px solid var(--ink);padding:10px 16px;font-family:"JetBrains Mono";font-size:13px;display:flex;flex-wrap:wrap;gap:8px 26px}
 .ticker b{color:var(--yellow)}.ticker .off{color:#ff7a6b}
@@ -98,7 +98,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:34px}
 footer{background:var(--ink);color:var(--paper);border-top:5px solid var(--yellow);padding:34px 18px;text-align:center}
 footer .display{font-size:clamp(24px,5vw,44px);color:var(--yellow)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero-in,.grid2{grid-template-columns:1fr}.mascot{border-left:0;border-top:3px solid var(--ink)}.mascot pre{font-size:clamp(6px,2.0vw,12px)}
+@media(max-width:860px){.hero-in,.grid2{grid-template-columns:1fr}.mascot{border-left:0;border-top:3px solid var(--ink)}.mascot{overflow:hidden}.mascot pre{font-size:4.4px}
 .stats{grid-template-columns:1fr 1fr}.grid3,.dir{grid-template-columns:1fr 1fr}.ctl-grid{grid-template-columns:1fr}}
 @media(max-width:640px){body{font-size:16px}.wrap{padding:0 13px 56px}.panel,.rig-body{padding:19px}.hero-copy{padding:28px 20px}
 .grid3,.dir,.ctl-grid.two{grid-template-columns:1fr}.stats{gap:14px}.vu{width:132px}section{margin-top:42px;scroll-margin-top:150px}
@@ -122,103 +122,81 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 @media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 </style>
 </head><body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a></nav></div></header>
 <main class="wrap">
 
 <div class="hero"><div class="hero-in">
 <div class="hero-copy">
 <span class="badge red">Bay 00 — The bench at idle</span>
 <h1>Le<br><span class="out">Gusta</span><br><span class="red">Audio</span> Lab</h1>
-<p class="lede"><strong>ntlgntbng</strong> — vintage audio, restored by hand and documented the same way. Cerwin-Vega DX-9s, Bose 901s, Carver iron, and a signal chain that earns every link.</p>
-<p>One bench, two living systems, one tower build, two receivers under repair and a wall of verified pairing data. Every readout on this site traces to the bench notes — and where the notes run out, the lamp stays amber and the readout says so.</p>
+<p class="lede"><strong>ntlgntbng</strong> — vintage audio, restored by hand and documented the same way. Cerwin-Vega DX-9s, Carver iron, one living-room system, and a signal chain that earns every link.</p>
+<p>One bench, one living system, one tower build still being finished, two receivers under repair and a wall of verified pairing data. Every readout on this site traces to the bench notes — and where the notes run out, the lamp stays amber and the readout says so.</p>
 <p><a class="btn" href="signal-chains.html">See what's wired up →</a></p>
 </div>
 <figure class="mascot" aria-label="The Couillon, lab mascot, drawn in ASCII">
-<pre>                                                   //
-                                                  //
-                                                 //
-              ______________________________________
-             /                                      \
-            /                                        \
-           /                                          \
-          |           T H E   C O U I L L O N          |
-      ____|__________________________________________|____
-     /   ______________________________________________   \
-    |   |                                              |   |
-    |   |  C[============]~~~~~~~~~~~~[============]C  |   |
-    |   |  C[////////////]            [////////////]C  |   |
-    |   |  C[============]~~~~~~~~~~~~[============]C  |   |
-    |   |                                              |   |
-    |   |                    |_                        |   |
-    |   |                                              |   |
-    |   |       ______________________________         |   |
-    |   |      / |  |  |  |  |  |  |  |  |  | \        |   |
-    |   |      \______________________________/        |   |
-    |   |         \__________________________/         |   |
-     \   \__________________________________________/   /
-      \________________________________________________/
-        *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*
-       /                                                \
-      |          o o o o o o o o o o o o o o             |
-      |        o                           o             |
-      |         o   o o o o o o o o o o   o              |
-      |          o                       o               |
-      |           o   o o o o o o o o   o                |
-      |            o                   o                 |
-      |             o   o o o o o o   o                  |
-      |              o               o                   |
-      |               o o o o o o o o                    |
-      |                                                  |
-      |        \                           /             |
-      |         \                         /              |
-      |          \_______         _______/               |
-      |                  \       /                       |
-      |                   \     /                        |
-      |                    \   /                         |
-      |                     \ /                          |
-      |                      X                           |
-      |                     / \                          |
-      |                    /   \                         |
-      |                   /     \                        |
-       \_________________/_______\______________________/</pre>
-<figcaption>The Operator · Plate 01 — do not repaint</figcaption></figure>
+<pre>                 ##*#*##* ::
+                 *@:*****#@##* :
+                  #@*:::**@# #@#:
+                  :@#**::*##  #:@*
+                    #@@##::*#*  *##:
+                    :**##:: :## *@##        :::::::::
+                       :*##*  ####:@: :*###############*
+                        :##****##  #@##**:            *#@:
+                          :#@#* ##*#@:*                :#@
+                            *@#**###@::   ::*************@#
+                            #@#@#####*##******:::     :*#*@#
+                            ##**#@@@@#*:        :::***:*###@*:::**:::
+                            #@#@@**@@********#***################@@@@#####*:
+                            #@#@@###@######**#######****###@@@@@@@@@@@@###@@
+                        ::**#@#@@@@##****:  ::*:           :*@@@@@@#**#@@@#:
+                    :*###@@@@@@@@#:::*#####:   ::   ::  :#@@##@#####@@@#*:
+                :*#@@@@@@@@@@@#:    ##*  *#@@#*: *: : *#@#: ::@#@####*
+              :##@@@@@@@@@@@@::::***#**######@@@@#**#@@@######@###
+              @@##@####@@@@@@@###@#@@*#@@@@@#*::#####*@@@@@#*:####
+              :##@@@@@#@@*##**   **#@@##@@@@@#####: #@@@@@@@@*#@@
+                   ::::*@ *#         *##@@@@@@@@@: ::*#@@@@#@###*#:
+                        ##***  **** ::#***######:#*  :*###****:*:*@
+                          :@# :****@@@##***:   : ::***:  :*#@@@:# @
+                       :  :@* ::#:*# @@##*#********#**#*###@@ :**#@
+                       ###@@@  ::# :  #@#*#:##*##**#**#*#*@@  * :@
+                    :#@@#*: @@   :: :  :###*##:**:*#:*#*###  : *@#*
+                  :*###:   *@@@*     **   **##*##**#**#*#*:*: ##*@#@#:
+                 *#@#:      #*@@@#:   **:   *****###*#**: ::#@#:  :*@#*
+                :#@#           #@@@@#* :::   :::****:::  *#@@#**    *@#:
+                *@#@@*:         :#@@@@#####*       :  ::#@@@@#:     :###:
+                :#@@##@#**        *@#@##*:*@@@###*#@###@@@@#@*     :*@@#*
+                *@#  *#*@@#*       *@#@##*: :*#####****#@#@#@:     :###@#
+                @@      :**@#:      *@#@####*:     :*#######@      #@# :@*
+                @@     ::  **@@*     *@###***########**##*#@@     *@*   *@
+                #@*    ::****#@##*    *@#####**:*:::*###:##@#    #@* :   @*
+                *@#*       :*#######*  #@##**########*  ###@:   #@#*#:   *@*
+                 @#*#    :::*###***####:#@##*: :*##*#*#@@##@**:#*@#*  :   #@*
+                 #@##:       #@#*******##@##@@####*:  *#@*  :*###@####*::  *@:
+                  @@#     :**#*#@####***##*::      *:   *#:****#@#####***   @#
+                  #@@@:       *##*@#::              :    #@@##*      :**::  #@
+                  *@*@@:     *#: #* ::              ** ::@#            :    #@:
+                   ##*@@*    :  **                **##*@@#    ::            @#
+                    *  #@@                     :#@@@@@#** :                @@:
+                        *@@#*              :##@@@@@@@@@########********###@@:
+                          *@@@#: :::*###@@@###*:    :***##*#####@@@@@#####*
+                            *#@@##@@@@@#**</pre>
+<figcaption>The Couillon — do not repaint</figcaption></figure>
 </div>
 <div class="ticker" aria-label="Bench status">
-<span>901 EQ <b>PLAYING</b></span><span>DX-9 TOWERS <b>BUILT</b> · fuse call open</span>
+<span>DX-9 · FACTORY CROSSOVERS (RECAPPED) <b>IN SERVICE</b></span><span>DX-9 TOWERS <b>NOT YET IN SERVICE</b> · fuse call open</span>
 <span>MXR-130 ×2 <b>ON BENCH</b></span><span>TFM-45 <b class="off">OFF · charged — do not power</b></span>
 </div></div>
 
 <div class="stats">
-<div class="sticker"><div class="n">2</div><div class="l">Systems verified current</div></div>
+<div class="sticker"><div class="n">1</div><div class="l">System verified current</div></div>
 <div class="sticker"><div class="n">301</div><div class="l">Disc capacity — Sony DVP-CX860D changer</div></div>
 <div class="sticker"><div class="n">101×100</div><div class="l">Amps × speakers in AmpMatch</div></div>
 <div class="sticker"><div class="n">4 ⚠</div><div class="l">DX-9 flags still honestly open</div></div>
 </div>
-<p class="mono small" style="margin-top:18px">TWO SYSTEMS VERIFIED CURRENT · OPEN ITEMS STAY OPEN — SEE CROSSOVER. The two systems actually wired up today live on the Signal Chains page. Anything that could not be verified as current was pulled from this site, not carried along.</p>
+<p class="mono small" style="margin-top:18px">ONE SYSTEM VERIFIED CURRENT · OPEN ITEMS STAY OPEN — SEE CROSSOVER. The one system actually wired up today lives on the Signal Chains page. Anything that could not be verified as current was pulled from this site, not carried along.</p>
 
 <section id="rigs" class="reveal">
-<div class="sec-head"><div><div class="kicker">Verified current · no ghost rigs</div><h2>The Two Rigs</h2></div><span class="badge teal">CD + vinyl primary</span></div>
-<div class="grid2">
-<article class="panel rig">
-<div class="rig-art"><svg viewBox="0 0 520 260" role="img" aria-label="Diagram of a Bose 901: one driver facing the listener, eight facing the rear wall">
-<rect x="8" y="6" width="504" height="36" fill="#16120c"/><text x="260" y="30" text-anchor="middle" fill="#ffc928" font-family="JetBrains Mono" font-size="15" font-weight="bold">REAR WALL — THE ROOM IS THE SPEAKER</text>
-<g stroke="#ffc928" stroke-width="4" stroke-dasharray="8 7"><path d="M130 110 L70 48"/><path d="M215 88 L195 48"/><path d="M305 88 L330 48"/><path d="M390 110 L455 48"/></g>
-<polygon points="85,132 165,72 355,72 435,132 375,212 145,212" fill="#f2e8d5" stroke="#16120c" stroke-width="6"/>
-<g fill="#e43d2b" stroke="#16120c" stroke-width="3">
-<circle cx="140" cy="120" r="19"/><circle cx="190" cy="100" r="19"/><circle cx="235" cy="94" r="19"/><circle cx="282" cy="94" r="19"/>
-<circle cx="328" cy="100" r="19"/><circle cx="380" cy="120" r="19"/><circle cx="212" cy="140" r="19"/><circle cx="308" cy="140" r="19"/></g>
-<circle cx="260" cy="196" r="20" fill="#ffc928" stroke="#16120c" stroke-width="4"/>
-<text x="260" y="172" text-anchor="middle" font-family="Archivo Black" font-size="19">8 BACK · 1 FRONT</text>
-<text x="12" y="250" font-family="JetBrains Mono" font-size="13" font-weight="bold">DIRECT / REFLECTING</text>
-<text x="508" y="250" text-anchor="end" font-family="JetBrains Mono" font-size="13" font-weight="bold">↓ TO LISTENER</text></svg></div>
-<div class="rig-body"><span class="badge">Living room · Playing</span>
-<h3>Bose 901<br>Series I</h3>
-<p>Nine drivers a side, eight of them firing at the wall — and the matching <strong>Series I Active EQ</strong> doing the heavy lifting. Bose's 901 I &amp; II service manual specifies that Active Equalizer at <strong>maximum gain: 18 dB @ 35 Hz</strong> — a factory spec point, not a corner-frequency or flat-shelf claim beyond what the manual states (its test procedure allows 18 dB Series I / 19 dB Series II, ±3 dB), and this particular EQ has never been swept. 18 dB is <strong>63.1× the power</strong> at that frequency: it is why these speakers eat amplifier headroom.</p>
-<div class="chain"><b>Sony DVP-CX860D</b> 301-disc changer <span>→ TOSLINK →</span><br><b>Fosi ZD3</b> DAC, bypass on <span>→</span> <b>Fosi ZP3</b> preamp, master volume <span>→</span><br>dbx 1066 <span>→</span> Aphex 104 <span>→</span> <b>901 Series I EQ</b> <span>→</span><br>Phonic MAX 1500 <span>→ speaker wire →</span> <b>901 Series I × 1 pair</b></div>
-<p class="small">Vinyl comes off the turntable toward a ZP3 line input — the ZP3 has no phono stage, so where the RIAA gain happens is an open flag on the Signal Chains page. <strong>CD + vinyl are the primary sources; streaming is on a break</strong> — not part of this chain right now. Nothing sits between the 901 EQ and the power amp, by design.</p>
-<p><a class="btn ghost" href="bose-901-eq.html">The EQ restoration →</a></p></div>
-</article>
-
+<div class="sec-head"><div><div class="kicker">Verified current · no ghost rigs</div><h2>The Rig</h2></div><span class="badge teal">CD + vinyl primary</span></div>
 <article class="panel rig orange">
 <div class="rig-art"><svg viewBox="0 0 520 250" role="img" aria-label="Diagram of a Cerwin-Vega DX-9 beside its external Rev O crossover tower">
 <rect x="70" y="18" width="165" height="216" fill="#1b1712" stroke="#16120c" stroke-width="5"/>
@@ -232,14 +210,14 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <g font-family="JetBrains Mono" font-size="13" font-weight="bold" text-anchor="middle">
 <text x="400" y="61">HF TIER ⚠</text><text x="400" y="131">MID TIER ⚠</text><text x="400" y="201" fill="#fff">WOOFER TIER</text></g>
 <text x="400" y="248" text-anchor="middle" font-family="Archivo Black" font-size="15">REV O TOWER</text></svg></div>
-<div class="rig-body"><span class="badge orange">Bedroom · Towers built</span>
-<h3>DX-9<br>Slam Stack</h3>
-<p>Cerwin-Vega DX-9s on serious Crown iron, with <strong>external crossover towers built under Rev O</strong>. Factory crossovers — <strong>250 Hz / 5,000 Hz, 12 dB/oct</strong> — are in service for now, because three tower gates are still open and this lab doesn't fake a green lamp.</p>
-<div class="chain">Laptop <span>→ USB →</span> <b>PreSonus AudioBox USB 96</b><br>master volume <span>→ line →</span> <b>Crown Power-Tech 3</b><br>540 W/ch @ 8 Ω · 760 W/ch @ 4 Ω <span>→</span> <b>Cerwin-Vega DX-9</b></div>
-<p class="small"><strong>The honest caveat:</strong> protection does not cap a clean signal — 760 clean watts can still damage the HF7 tweeters. The knob is the limiter.</p>
-<p><a class="btn ghost" href="crossover-builder.html">Open the crossover builder →</a></p></div>
+<div class="rig-body"><span class="badge orange">Living room · The one system</span>
+<h3>DX-9<br>Living-Room System</h3>
+<p>There is one system now — the bedroom rig is gone, consolidated into the living room on Dec 23, 2026. Cerwin-Vega DX-9s on serious Crown iron, with a 2004 MartinLogan Dynamo filling in underneath. The <strong>external crossover towers built under Rev O are not in service yet</strong> — a little work remains, and three tower gates are still open. What plays today is the <strong>factory crossover network — 250 Hz / 5,000 Hz, 12 dB/oct — freshly recapped across the board, with new fuses</strong>. The stock rear crossover jack plates were upgraded to <strong>banana-plug / binding-post terminals</strong>, and the speaker wire is <strong>custom-built by hand: 10-gauge SKAR Audio, terminated with Nakamichi banana plugs</strong>.</p>
+<div class="chain"><b>Mac Mini</b> <span>·</span> <b>Sony DVP-CX860D</b> 301-disc changer <span>·</span> <b>Angels Horn</b> turntable<br><span>→</span> <b>Fosi ZD3</b> DAC <span>→</span> <b>Fosi ZP3</b> preamp <span>→</span> dbx 1066 <span>→</span> Aphex 104 <span>→</span><br><b>Crown Power-Tech 3</b> <span>→ custom-built 10-ga SKAR Audio, Nakamichi bananas →</span> <b>Cerwin-Vega DX-9</b> + <b>MartinLogan Dynamo</b> (2004)</div>
+<p class="small"><strong>The honest caveat:</strong> protection does not cap a clean signal — the Crown's clean watts can still damage the HF7 tweeters. The knob is the limiter.</p>
+<p><a class="btn ghost" href="signal-chains.html">The full chain, dial by dial →</a> <a class="btn ghost" href="crossover-builder.html">Open the crossover builder →</a></p></div>
 </article>
-</div></section>
+</section>
 
 <section id="ampmatch" class="reveal">
 <div class="panel dark">
@@ -253,7 +231,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <div class="ctl-grid" style="clear:both">
 <div><label class="ctl" for="hAmp">Amplifier</label><select id="hAmp"></select></div>
 <div><label class="ctl" for="hSpk">Speaker</label><select id="hSpk"></select></div>
-<div><label class="ctl" for="hPairs">Pairs</label><select id="hPairs"><option value="1">1 pair</option><option value="2" selected>2 pairs</option></select></div>
+<div><label class="ctl" for="hPairs">Pairs</label><select id="hPairs"><option value="1" selected>1 pair</option><option value="2">2 pairs</option></select></div>
 </div>
 <div class="verdict" id="hVerdict"><div class="word" id="hWord">—</div><div class="sub" id="hSub">patching…</div></div>
 <ul class="small" id="hReason"></ul>
@@ -274,7 +252,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <div class="panel" style="background:#ffe9b8">
 <div class="kicker">DX-9 towers — open flags · Rev O governs</div>
 <h2 style="font-size:32px;margin:10px 0">Amber means amber</h2>
-<p>The towers are built. Three gates are still open — plus one quarantined design that stays quarantined — and this site will not pretend otherwise:</p>
+<p>The towers are built — but not yet in service; a little work remains. Three gates are still open — plus one quarantined design that stays quarantined — and this site will not pretend otherwise:</p>
 <div class="lamp-row">
 <span class="lamp amber"><i></i>Tweeter fuse type — owner's call</span>
 <span class="lamp amber"><i></i>WS28 pinout — provisional until the DMM map</span>
@@ -311,17 +289,18 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </div></section>
 
 <section id="directory" class="reveal">
-<div class="sec-head"><div><div class="kicker">Directory</div><h2>Patch in</h2></div><span class="badge red">Seven jacks · zero filler</span></div>
+<div class="sec-head"><div><div class="kicker">Directory</div><h2>Patch in</h2></div><span class="badge red">Eight jacks · zero filler</span></div>
 <div class="dir">
-<a href="signal-chains.html"><div class="no">01 / CHAINS</div><h3>Signal Chains</h3><p>The two systems verified current — the living-room 901 rig and the bedroom Slam Stack — with the dial positions actually on the knobs.</p></a>
+<a href="signal-chains.html"><div class="no">01 / CHAINS</div><h3>Signal Chains</h3><p>The one system verified current — the living-room DX-9 system — with the dial positions actually on the knobs.</p></a>
 <a href="crossover-builder.html"><div class="no">02 / XOVER</div><h3>Crossover</h3><p>Ten DX-9 crossover designs, a live textbook calculator, the Rev O tower wiring, and the build tracker.</p></a>
 <a href="bose-901-eq.html"><div class="no">03 / 901 EQ</div><h3>901 EQ</h3><p>The Series I Active EQ restoration record — what was fixed, what is still on order, what was never done.</p></a>
 <a href="bose-301.html"><div class="no">04 / 301</div><h3>Bose 301</h3><p>The 301 Series V rebuild, its root-cause find, and the planned binding-post upgrade.</p></a>
 <a href="ampmatch.html"><div class="no">05 / MATCH</div><h3>AmpMatch</h3><p>The AmpMatch console: catalogue verdicts, the manual calculator, quick find and the best-match sweep.</p></a>
 <a href="telemetry.html"><div class="no">06 / METER</div><h3>Telemetry</h3><p>Bench instruments: signal generator, scope, RTA, filter maths, room modes, DMM audit, WS28 pinout.</p></a>
+<a href="projects.html"><div class="no">07 / PROJECTS</div><h3>Projects</h3><p>Every job on the bench and off it — the Carver repair guides in full, the PMS-1 recap, and the finished work, stated exactly as far as it got.</p></a>
 </div></section>
 </main>
-<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p></footer>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
 <script>
 (function(){var els=document.querySelectorAll('.reveal');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
@@ -3293,8 +3272,8 @@ els.forEach(function(e){io.observe(e)})})();
       reason = document.getElementById('hReason');
   E.AMPS.forEach(function (a, i) { var o = document.createElement('option'); o.value = i; o.textContent = a.maker + ' ' + a.model; ampSel.appendChild(o); });
   E.SPKS.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s.maker + ' ' + s.model; spkSel.appendChild(o); });
-  ampSel.value = E.AMPS.findIndex(function (a) { return a.maker === 'Phonic' && a.model === 'MAX 1500'; });
-  spkSel.value = E.SPKS.findIndex(function (s) { return s.maker === 'Bose' && s.model === '901 Series I'; });
+  ampSel.value = E.AMPS.findIndex(function (a) { return a.maker === 'Crown' && a.model === 'Power-Tech 3 (PT-3)'; });
+  spkSel.value = E.SPKS.findIndex(function (s) { return s.maker === 'Cerwin-Vega' && s.model === 'DX-9'; });
   function run() {
     var r = E.evaluate(E.AMPS[+ampSel.value], E.SPKS[+spkSel.value], +pairsSel.value);
     word.textContent = r.verdict;
