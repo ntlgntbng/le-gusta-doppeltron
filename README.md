@@ -86,7 +86,7 @@ An earlier version of this README described a "10-hop" living-room processing ra
 
 ---
 
-### **The eleven pages**
+### **The twelve pages**
 
 * **Home** — the one system, a live AmpMatch module running the same engine and data as the full console, a WebAudio tone / pink-noise generator, the DX-9 open flags, and the current bench tickets (Carver TFM-45 off and charged; two MXR-130s under repair; Bose 301 binding-post plan).
 * **[Signal Chains](https://ntlgntbng.com/signal-chains.html)** — the one system verified current Dec 23, 2026 (chain order per the Dec 8, 2026 bench notes), knob by knob, with photo-read dial positions labelled approximate and unresolved items (turntable RIAA path, cartridge, ZD3→ZP3 link, Crown sensitivity) flagged, not guessed.
@@ -96,7 +96,7 @@ An earlier version of this README described a "10-hop" living-room processing ra
 * **[AmpMatch](https://ntlgntbng.com/ampmatch.html)** — 101 amplifiers × 100 speakers, pairing verdicts from load gate, power window and headroom rules plus documented special cases, a manual calculator and a best-match sweep.
 * **[Telemetry](https://ntlgntbng.com/telemetry.html)** — bench instruments: signal generator, oscilloscope, RTA, filter maths, room modes, DMM pre-power audit checklist, WS28 pinout explorer. These are browser instruments and checklists, not measurements of the real hardware.
 * **[Projects](https://ntlgntbng.com/projects.html)** — every job on the bench and off it: the Carver repair guides in full (TFM-45 + both MXR-130s, the MXR-2000, the MXR-130 walkthrough/blueprint), the DX-9 tower build, the UNI-SYNC PMS-1 recap in progress, and the completed work — each stated exactly as far as it got.
-* **Repair guides** — [Carver Amps (TFM-45 + MXR-130 ×2)](https://ntlgntbng.com/guide-carver-amps.html) · [MXR-130 Walkthrough & Blueprint](https://ntlgntbng.com/guide-mxr-130.html) · [Carver MXR-2000](https://ntlgntbng.com/guide-mxr-2000.html), the bench guides in full, part details inline.
+* **Repair guides** — [Carver Amps (TFM-45 + MXR-130 ×2)](https://ntlgntbng.com/guide-carver-amps.html) · [MXR-130 Walkthrough & Blueprint](https://ntlgntbng.com/guide-mxr-130.html) · [Carver MXR-2000](https://ntlgntbng.com/guide-mxr-2000.html) · [Bose 10.2 Series II — Spring Clips to Banana Posts](https://ntlgntbng.com/guide-bose-102.html), the bench guides in full, part details inline.
 
 No build step and no JavaScript dependencies. It is not quite "zero-dependency": the pages load fonts from Google Fonts, and fall back to system fonts without them.
 
