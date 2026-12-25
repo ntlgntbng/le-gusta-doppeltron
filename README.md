@@ -86,13 +86,14 @@ An earlier version of this README described a "10-hop" living-room processing ra
 
 ---
 
-### **The twelve pages**
+### **The thirteen pages**
 
 * **Home** — the one system, a live AmpMatch module running the same engine and data as the full console, a WebAudio tone / pink-noise generator, the DX-9 open flags, and the current bench tickets (Carver TFM-45 off and charged; two MXR-130s under repair; Bose 301 binding-post plan).
 * **[Signal Chains](https://ntlgntbng.com/signal-chains.html)** — the one system verified current Dec 23, 2026 (chain order per the Dec 8, 2026 bench notes), knob by knob, with photo-read dial positions labelled approximate and unresolved items (turntable RIAA path, cartridge, ZD3→ZP3 link, Crown sensitivity) flagged, not guessed.
 * **[Crossover Builder](https://ntlgntbng.com/crossover-builder.html)** — ten documented DX-9 crossover designs, a live textbook calculator, the governing Rev O tower wiring wire by wire, and the build tracker. Unresolved items (tweeter fuse choice, WS28 pinout, mid cap bank) are flagged on-page; the Rev 3 design is quarantined.
 * **[Bose 901 Series I Active EQ](https://ntlgntbng.com/bose-901-eq.html)** — the recap and repairs exactly as done, including the S5 switch wiring and the hand-laid trace fix.
 * **[Bose 301 Series V](https://ntlgntbng.com/bose-301.html)** — the crossover parts actually used and the Oct 26, 2026 root-cause fix. The banana-plug terminal upgrade is **planned, not finished** — five measurements are still owed.
+* **[Bose 301 Series I — System Restoration & Upgrade](https://ntlgntbng.com/bose-301-series-1-restoration.html)** — the full restoration of my old man's 301 Series I pair and his Mitsubishi DA-R11: the stock network reconfigured into a true crossover, a Mundorf MCap EVO cap, hand-twisted 12 AWG internal wiring, closed-cell foam lining, and surrounds refoamed.
 * **[AmpMatch](https://ntlgntbng.com/ampmatch.html)** — 101 amplifiers × 100 speakers, pairing verdicts from load gate, power window and headroom rules plus documented special cases, a manual calculator and a best-match sweep.
 * **[Telemetry](https://ntlgntbng.com/telemetry.html)** — bench instruments: signal generator, oscilloscope, RTA, filter maths, room modes, DMM pre-power audit checklist, WS28 pinout explorer. These are browser instruments and checklists, not measurements of the real hardware.
 * **[Projects](https://ntlgntbng.com/projects.html)** — every job on the bench and off it: the Carver repair guides in full (TFM-45 + both MXR-130s, the MXR-2000, the MXR-130 walkthrough/blueprint), the DX-9 tower build, the UNI-SYNC PMS-1 recap in progress, and the completed work — each stated exactly as far as it got.
