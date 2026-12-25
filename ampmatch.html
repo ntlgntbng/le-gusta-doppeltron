@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AmpMatch — Will It Slam, Or Will It Smoke? · ntlgntbng</title>
-<meta name="description" content="AmpMatch by ntlgntbng: 101 verified amplifiers against 100 speakers, four gates, one verdict — GOOD, BAD, or JUST PLAIN WRONG.">
+<meta name="description" content="AmpMatch by ntlgntbng: 101 amplifiers, 100 verified, against 100 speakers, four gates, one verdict — GOOD, BAD, or JUST PLAIN WRONG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -336,9 +336,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     and the documented special cases. When the data can't answer, it says so instead of guessing.
     Me gusta. Your output transistors might not.</p>
     <div class="stickers" aria-label="Catalogue statistics">
-      <div class="sticker"><span class="n">101</span><span class="l">Amps · 101 verified</span></div>
+      <div class="sticker"><span class="n">101</span><span class="l">Amps · 100 verified</span></div>
       <div class="sticker"><span class="n">100</span><span class="l">Speakers · 97 verified</span></div>
-      <div class="sticker"><span class="n">3</span><span class="l">Flagged unverified</span></div>
+      <div class="sticker"><span class="n">4</span><span class="l">Flagged unverified</span></div>
       <div class="sticker"><span class="n">20,200</span><span class="l">Pairings on trial</span></div>
     </div>
     <div class="hero-cta">
@@ -660,8 +660,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
                             *#@@##@@@@@#**</pre></div>
     <div>
       <h2>The catalogue is the product</h2>
-      <p>201 entries, each with a source, the shaky ones flagged instead of hidden. 101 amplifiers, all
-      verified. 100 speakers, 97 verified and 3 wearing the yellow flag in public. The engine is small on
+      <p>201 entries, each with a source, the shaky ones flagged instead of hidden. 101 amplifiers, 100 verified and 1 wearing the yellow flag. 100 speakers, 97 verified and 3 wearing the yellow flag in public. The engine is small on
       purpose — four gates and a short list of documented fights. The years went into the data.</p>
       <p>Run your own rig through it. If the stamp comes down red, it isn't personal. It's arithmetic.</p>
       <p class="sig">AMPMATCH BY NTLGNTBNG · LE GUSTA AUDIO LAB</p>
@@ -1875,8 +1874,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   "watts_4": 450,
   "min_load_ohms": null,
   "source": "Phonic MAX 1500 Plus manufacturer manual (V1.2) specifications, via the Slam-Stack blueprint files",
-  "verified": true,
-  "notes": "Bonus entry beyond the 100 (my amp). Power figures are from the MAX 1500 Plus manual; my unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by his rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null."
+  "verified": false,
+  "notes": "Bonus entry beyond the 100 (my amp). Power figures are from the MAX 1500 Plus manual; my unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by my rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null."
  }
 ]; window.PB_SPKS = [
  {
@@ -3645,9 +3644,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 
   var ampSel = $('ampSel'), spkSel = $('spkSel');
   var state = {
-    amp: Math.max(0, E.AMPS.findIndex(function (a) { return a.maker === 'Phonic' && a.model === 'MAX 1500'; })),
-    spk: Math.max(0, E.SPKS.findIndex(function (s) { return s.maker === 'Bose' && s.model === '901 Series I'; })),
-    pairs: 2
+    amp: Math.max(0, E.AMPS.findIndex(function (a) { return a.maker === 'Crown' && a.model === 'Power-Tech 3 (PT-3)'; })),
+    spk: Math.max(0, E.SPKS.findIndex(function (s) { return s.maker === 'Cerwin-Vega' && s.model === 'DX-9'; })),
+    pairs: 1
   };
 
   /* ---- shareable state: #amp=Maker|Model&spk=Maker|Model&pairs=2 ---- */
