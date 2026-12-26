@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
+:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#c12718;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
 .wrap{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
@@ -41,7 +41,8 @@ tr:nth-child(even) td{background:#fff3d9}
 footer.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
 .qa-display{font-family:"Archivo Black",sans-serif;color:var(--yellow);font-size:clamp(24px,5vw,44px);text-transform:uppercase}
 footer.qa-footer p{font-family:"JetBrains Mono",monospace;font-size:12px}
-@media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}section{padding:18px}}
+@media(max-width:680px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}section{padding:18px}.card{min-width:0}table{table-layout:fixed}th:first-child,td:first-child{width:34%}td,th{overflow-wrap:break-word}}
+@media(max-width:480px){table,thead,tbody,tr,th,td{display:block;width:auto}th:first-child,td:first-child{width:auto}thead tr{margin-bottom:6px}tbody tr{border-bottom:2px solid #16120c22;padding:4px 0}td{border-bottom:none;padding:3px 9px}td:first-child{font-weight:600}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
 <style id="qa-unified-chrome">
@@ -64,7 +65,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a><a href="gear-breakdowns.html" aria-current="page">Gear Breakdowns</a></nav></div></header>
 <main class="wrap">
 <div class="page-head"><div class="kicker">Every unit · same four questions</div><h1>Gear Breakdowns</h1></div>
-<div class="lede">No more scattered notes. Every piece of gear I own gets the same four-part breakdown: <strong>tech specs</strong> (from the manual or my own records — nothing filled in from vibes), <strong>optimal configuration</strong> (how I actually run it, labelled against what the manual says), <strong>tips, tricks &amp; hacks</strong> (the gear-specific stuff that bites if you don't know it), and <strong>upgrade options</strong> (with honest status). Where a unit has a safety gate on it, the gate is printed in the entry — an upgrade option never outranks a gate.</div>
+<div class="lede">No more scattered notes. My gear — plus my dad's pair, restored here — gets the same four-part breakdown: <strong>tech specs</strong> (from the manual or my own records — nothing filled in from vibes), <strong>optimal configuration</strong> (how I actually run it, labelled against what the manual says), <strong>tips, tricks &amp; hacks</strong> (the gear-specific stuff that bites if you don't know it), and <strong>upgrade options</strong> (with honest status). Where a unit has a safety gate on it, the gate is printed in the entry — an upgrade option never outranks a gate.</div>
 
 <section class="toc"><div class="lab">Index</div><h2>What's on this page</h2>
 <div class="grid3">
@@ -79,6 +80,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><a href="#pt3">Crown Power-Tech 3</a></li>
 <li><a href="#dx9">Cerwin-Vega DX-9</a></li>
 <li><a href="#dynamo">MartinLogan Dynamo (2004)</a></li>
+</ul>
+<h3 style="font-size:16px">Also on hand — not part of the chain</h3><ul>
 <li><a href="#partybox">JBL PartyBox 710</a></li>
 </ul></div>
 <div><h3 style="font-size:16px">Stored &amp; on the bench</h3><ul>
@@ -128,11 +131,11 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <h4>Tech specs</h4><table>
 <tr><th>Item</th><th>Value</th></tr>
 <tr><td>Model</td><td>HP-H002 (exact suffix unconfirmed)</td></tr>
-<tr><td>Output in use</td><td>Line level → ZP3 RCA 2</td></tr>
+<tr><td>Output — OPEN</td><td>The phono path into the ZP3 is still open — LINE (the turntable's own preamp) vs a raw MM phono path. Not settled, and not printed here as wired.</td></tr>
 <tr><td>Cartridge — OPEN</td><td>AT3600L stock (3.5 g nominal, 3.0–4.0 g range per its manual) vs AT-VM95E swap (2.0 g). Which one is fitted is not confirmed — the two tracking-force figures must never be mixed.</td></tr>
 </table>
 <h4>Optimal configuration</h4><ul>
-<li>The ZP3 has <strong>no phono stage</strong> — RIAA gain has to come from the turntable's own preamp/LINE output. That path is how it's wired; a separate phono stage is the open alternative, not the current setup.</li>
+<li>The ZP3 has <strong>no phono stage</strong> — RIAA gain has to come from somewhere, but which path feeds it is still <strong>open</strong>: the turntable's own preamp/LINE output vs a raw MM phono path through a separate phono stage. Neither is printed as the current setup — the feed is open, the same way the cartridge is open.</li>
 </ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li>Before setting tracking force, settle which cartridge is actually on the arm. 3.5 g on a VM95E (or 2.0 g on an AT3600L) is how records and styli get hurt quietly.</li>
@@ -148,7 +151,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </table>
 <h4>Optimal configuration — how I run it</h4><ul>
 <li><strong>Bypass ON</strong> (bottom panel): volume bypassed, fixed full output — a pure DAC. The ZP3 is the only volume control in the chain.</li>
-<li>Which output pair feeds the ZP3 is recorded two ways in my notes (blueprint wires RCA 1; a bench note records XLR in use). Both pairs are live; the honest state is: check the back panel, not the paperwork.</li>
+<li><strong>The ZD3's XLR outputs feed the ZP3</strong> — verified Dec 5 and Dec 16, 2026. (An older blueprint wired it on RCA; that wiring is superseded.) Both pairs are live at once; the XLR pair is the one in the chain.</li>
 </ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li><strong>There is no digital-filter menu on this unit.</strong> Fosi support confirmed it. An older rig document of mine claimed seven filters — that was wrong; don't go hunting for a menu that doesn't exist.</li>
@@ -159,7 +162,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <h4>Tech specs</h4><table>
 <tr><th>Item</th><th>Value</th></tr>
 <tr><td>Inputs</td><td>Line only: RCA ×2 + XLR. <strong>No phono stage.</strong></td></tr>
-<tr><td>Input map</td><td>RCA 1 = ZD3 · RCA 2 = turntable</td></tr>
+<tr><td>Input map</td><td>XLR = ZD3 (the ZD3's XLR outputs feed this preamp — verified) · turntable feed — OPEN: LINE vs raw MM phono path not settled (see the Angels Horn entry)</td></tr>
 <tr><td>HPF selector (underside)</td><td>20 Hz–20 kHz / 80 Hz–20 kHz / 120 Hz–20 kHz positions + BYPASS/OFF switch (photographed)</td></tr>
 </table>
 <h4>Optimal configuration — how I run it</h4><ul>
@@ -181,7 +184,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Photo-read dial positions (Dec 8, 2026, approximate) are on the Signal Chains page; PeakStop positions read mismatched between channels and are <em>not</em> confirmed.</li>
 </ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
-<li>In −10 dBV mode the 1066 boosts input / attenuates output by 11.8 dB, and its I/O meter reads ~12 dB above the actual output level (manual). So the dial numbers are offset: a PeakStop dial of ≈+12 puts the real ceiling at ~0.775 V — the Crown's full-power input sensitivity. Dial ≈+16 is really ≈1.26 V at the Crown. Do the subtraction before trusting the knob.</li>
+<li>In −10 dBV mode the 1066 boosts input / attenuates output by 11.8 dB, and its I/O meter reads ~12 dB above the actual output level (manual). So the dial numbers are offset: a PeakStop dial of ≈+12 puts the real ceiling at ~0.775 V — the Crown's domestic <em>factory</em> sensitivity setting. Those ceiling figures are <strong>derived, not manual-stated</strong> for the limiter, and they only hold if the Crown's sensitivity switch actually sits at that factory setting — the switch position on my unit has never been read, so treat them as derived estimates, not settled gain staging. On that same derived basis, dial ≈+16 is really ≈1.26 V at the Crown. Do the subtraction before trusting the knob — and don't build gain staging on either figure until the switch is read.</li>
 <li>Stereo Couple does <strong>not</strong> override channel 2's Contour/Bypass/SC switches (manual) — set Contour IN on both channels or the couple is lying to you.</li>
 <li>Its limiter is not the speakers' last line of protection. The volume knob is.</li>
 </ul>
@@ -210,12 +213,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <tr><th>Item</th><th>Value (Crown manual)</th></tr>
 <tr><td>Power</td><td>540 W/ch @ 8 Ω · 760 W/ch @ 4 Ω (guaranteed 1 kHz minimums, §4). The 2 Ω figure is parallel-mono only.</td></tr>
 <tr><td>Topology</td><td>Grounded-bridge (the manual's description — not a plain "Class AB" label)</td></tr>
-<tr><td>Protection</td><td>ODEP, ultrasonic/RF, drive and transformer-thermal protection, input/output DC protection, 4-second turn-on delay. IOC flashes when output differs from input by more than 0.05%. No clip limiter, no clean-signal cap.</td></tr>
+<tr><td>Protection</td><td>ODEP, ultrasonic/RF, drive and transformer-thermal protection, short-circuit protection, input/output DC protection, 4-second turn-on delay. IOC flashes when output differs from input by more than 0.05%. No clip limiter, no clean-signal cap.</td></tr>
 <tr><td>Input sensitivity</td><td>Internal switch: 0.775 V domestic factory setting (1.4 V / 26 dB options exist)</td></tr>
 </table>
 <h4>Optimal configuration — how I run it</h4><ul><li>STEREO mode, driving the DX-9 pair, fed by the Aphex 104.</li></ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
-<li><strong>The sensitivity switch position on my unit has never been read.</strong> My bench Bible records 1.4 V for this amp; the factory domestic setting is 0.775 V. Don't build gain staging on either figure until somebody opens the rear access cover and looks — and unplug the AC before touching that switch; it lives inside the cover.</li>
+<li><strong>The sensitivity switch position on my unit has never been read.</strong> The factory domestic setting is 0.775 V, with 1.4 V / 26 dB as the other switch options. Don't build gain staging on either figure until somebody opens the rear access cover and looks — and unplug the AC before touching that switch; it lives inside the cover.</li>
 <li>Crown's clean watts can still damage the HF7 tweeters. Protection circuits guard the amp and DC faults — they do not cap a clean signal. The knob is the limiter.</li>
 </ul>
 <h4>Upgrade options</h4><p>None. The upgrade path for this position was the DX-9 crossover towers, and those are a speaker-side project (below).</p></article>
@@ -234,13 +237,13 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <tr><td>Woofer (installed now)</td><td>152WR pair out of a set of D-9s, professionally refoamed</td></tr>
 <tr><td>Midrange</td><td>DXM6 — DCR 4.8 Ω measured on mine (the Bible's 5.75 Ω figure is wrong)</td></tr>
 <tr><td>Tweeter</td><td>HF7 360° radial horn, phenolic diaphragm, 8 Ω, DCR ≈6.8 Ω (not a soft dome, whatever older notes say)</td></tr>
-<tr><td>Sim corners (labelled sim)</td><td>Woofer ≈361–413 Hz · tweeter ≈2.48 kHz · minimum system load 2.63 Ω @ 627 Hz</td></tr>
+<tr><td>Sim corners (labelled sim)</td><td>Woofer ≈361–413 Hz · tweeter ≈2.48 kHz at the documents' Re (≈2.27 kHz at the corrected Re 6.8 Ω) · minimum system load 2.63 Ω @ 627 Hz</td></tr>
 </table>
 <h4>Optimal configuration — how I run them</h4><ul>
-<li><strong>Factory crossovers, freshly recapped across the board, with new fuses</strong> — that's what's in service today. The external towers are built but not yet in service.</li>
+<li><strong>Factory crossovers, freshly recapped across the board, with new fuses</strong> — that's the standing configuration for these cabinets (currently stood down for the seasonal swap below). The external crossover towers are built but not yet in service.</li>
 <li>Stock rear crossover jack plates upgraded to banana/binding-post terminals; wire is my own build: 10-gauge SKAR Audio, Nakamichi banana plugs.</li>
 <li>Paired with the Dynamo filling in underneath (next entry).</li>
-<li><strong>Seasonal note (Dec 25, 2026):</strong> the towers are stood down for Christmas — the tree and presents needed the floor. The Bose 10.2s are sitting in their spot until the tree comes down. This standing chain is unchanged; it's a swap, not a rewire.</li>
+<li>Seasonal swap — Dec 25, 2026: the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (the tree and presents needed the floor space) — Mac Mini → ZD3 → ZP3 → PT-3 → 10.2s, Dynamo in, both processors (dbx 1066, Aphex 104) bypassed. The DX-9 chain is the standing configuration and goes back in when the tree comes down.</li>
 </ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li>The restoration started as a wiring job: internal wire is now 14 AWG silicone stranded tinned copper. It grew — cabinets gutted, resealed (port tubes included), lined with closed-cell foam, fresh loose polyfill, mid enclosure resealed, painted Ford gray face / black body after the factory MX-400 look, on hidden red 2″ locking casters.</li>
@@ -385,7 +388,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li><strong>The "pins 2/5" metering note in older traces is retired and dangerous</strong> — pin 5 is ground. The manual's printed voltage table wins.</li>
 <li>There is no LC7822 in this unit. Function switching is IC802, a TC9152P. Retire that claim wherever it appears.</li>
-<li>Manual-internal trap: C622 reads 470 µF in the parts list but 100 µF on the schematic (C623 is 100 µF everywhere). Don't quote one side as settled.</li>
+<li>C622/C623 fitted = <strong>100 µF/25 V — settled</strong>; that's the schematic value. The manual's parts list prints 470 µF for C622 — a documented manual error. Don't fit the 470 µF reading.</li>
 <li>Factory bulletins worth knowing: #5 — R635 3.3 kΩ ½ W burns open, replace with 1 W; #2 — squeal/display/channel faults on serial prefix ≤406 are often just dirty display-board Molex connectors; #1 — leaky disk ceramics at the LA1235 input.</li>
 </ul>
 <h4>Faults &amp; upgrade options</h4><p><span class="chip open">Fault</span> <strong>Mono fault:</strong> MONO out = one channel missing; MONO in = proper mono composite. The chain order puts MONO summing at the S402-A contacts upstream of balance and volume — a pot gang can't make this pattern, so the old volume-pot diagnosis is refuted; S402-A's contacts are the prime suspect and the DeoxIT D5 treatment was never actually done.<br>
@@ -433,6 +436,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li>Relay numbers: the manual's speaker-relay alternates are AJR39040 / FBR623D024 / VB24MBU-UL. FBR621D024 is a seller's number, not the manual's. Read the fitted relay bodies; don't order from the book alone. My photos show RY801 is a Matsushita DS2Y-S — one more reason the book doesn't govern.</li>
 <li>Unplugged means unplugged: the IR receiver can false-trigger on fluorescent light and switch this model on by itself. Never trust the panel switch as isolation.</li>
 <li>The famous Hirsch and Feldman lab reviews are of the <strong>MXR-130</strong>, not this receiver. No independent measured review of the Receiver 2000 was found — don't let anyone quote you its "176 W/ch clipping" figure.</li>
+<li>No damping-factor, input-sensitivity, or phono-overload figure is printed for this model here — the figures in circulation for it are the <strong>MXR-130's</strong>, not this receiver's. Don't let anyone quote them as the 2000's.</li>
 <li>Stored energy: ≈57 J in the high-rail pair alone, ≈67–78 J across all four cans. Assume charged until meter-proven otherwise.</li>
 </ul>
 <h4>Work done &amp; upgrade options</h4><p><span class="chip done">Done</span> <strong>DeoxIT deep clean (Dec 25, 2026, unpowered):</strong> every switch, button, and pot — FaderLube F5 on the pots, D5 on switches/selectors/jacks. The loudness button and its neighbour were grabbing every third push; ~200–300 actuations and three DeoxIT rounds over 15–20 minutes freed both to factory-smooth. Whether the seller's "scratchy pots" is cured is unverifiable until the unit is powered.<br>
@@ -445,7 +449,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <tr><th>Item</th><th>Value (cabinet label)</th></tr>
 <tr><td>Amplifier range</td><td>10–150 W/ch at 4–8 Ω</td></tr>
 <tr><td>Rating</td><td>IEC 75 W continuous · 6 Ω nominal</td></tr>
-<tr><td>Construction</td><td>No crossover board — C1 and the RT1 lamp are loose point-to-point. Network across the posts measures 4.4–4.8 Ω. Terminal block (Bose part 1818651) is clip-in, no fasteners: unclip from inside, push out.</td></tr>
+<tr><td>Construction</td><td>No crossover board — C1 and the RT1 lamp are loose point-to-point. Network across the posts measures 4.4–4.8 Ω. Terminal block (Bose part 181865 — the number the manuals print; the block itself is recorded in my notes as 1818651, as recorded on the block, not factory-confirmed) is clip-in, no fasteners: unclip from inside, push out.</td></tr>
 <tr><td>Terminal recess (my calipers, Dec 15, 2026)</td><td>Oval 64.9 × 45.3 mm · depth 19.8 mm deepest / 15 mm shallowest (~4.8 mm variance) · factory housing 53.8 × 43.7 mm · cabinet wall 12.7 mm. The only published-record dimensions for this recess anywhere — nobody else has measured it into print.</td></tr>
 </table>
 <h4>My rebuild (Rev L.4 network — my document, not a Bose publication)</h4><ul>
@@ -466,7 +470,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <tr><td>Identity</td><td>"Stereo Everywhere® System, with Acoustimass® speaker technology" · ©1988 Bose · left cabinet serial 104932</td></tr>
 </table>
 <h4>Optimal configuration — current status</h4><ul>
-<li><strong>Right now (Dec 25, 2026): these are the living-room speakers.</strong> The DX-9s stood down for Christmas — tree and presents needed the floor — and the 10.2s are in their spot: Mac Mini → ZD3 → ZP3 → Crown PT-3 → 10.2s, Dynamo still in, and both the Aphex 104 and dbx 1066 <strong>bypassed — a raw feed</strong>. It's a seasonal swap; when the tree comes down, the towers come back and this pair goes back to the bench side of the house.</li>
+<li>Seasonal swap — Dec 25, 2026: the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (the tree and presents needed the floor space) — Mac Mini → ZD3 → ZP3 → PT-3 → 10.2s, Dynamo in, both processors (dbx 1066, Aphex 104) bypassed. The DX-9 chain is the standing configuration and goes back in when the tree comes down.</li>
 </ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li>Factory internal leads are wire-wrapped on two threaded studs in two pairs — green and brown on one stud, yellow and orange on the other. <strong>Polarity is carried by a note, not by memory and not by wire colour.</strong> The pair that fed the red clip goes to the red-ringed post. I deliberately don't publish which colour pair is positive — the note from the job is the authority, and colour memory is how speakers get wired backwards.</li>
@@ -499,7 +503,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </table>
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li>One of my teardown photos is rotated ~90° and makes the channel caps look laid flat. They are <strong>not</strong> axial — all ten are radial upright. Order radial, or you'll be holding the wrong parts (my first buy sheet made exactly that mistake on the small caps).</li>
-<li>READY lights strong on both channels = both ±18 V rails are up (READY is fed from +18 V). Ladders dark at idle is correct, not a fault.</li>
+<li>READY lights strong on both channels = the +18 V feed is up — READY is fed from +18 V only (through R18), so it says nothing about the −18 V rail, which READY doesn't test; that rail waits for the signal test below. Ladders dark at idle is correct, not a fault.</li>
 <li>LED colour math, done from the schematic: blue/white LEDs (~3.2 V forward vs ~2 V era parts) drop segment current only ~1 mA through the stock 1.3 kΩ resistors — <strong>no resistor changes needed for any colour scheme</strong>. Prefer diffused lenses.</li>
 </ul>
 <h4>Upgrade options &amp; status</h4><p><span class="chip done">Done</span> <strong>PSU recap (Dec 23, 2026):</strong> all four C101–C104 swapped to Nippon Chemi-Con 470 µF/63 V from a batch I metered at 444–445 µF (−5.4%, in tolerance; 63 V is a safe overrate of the 25 V spec, and the bigger cans fit). READY lights came up strong on both channels. Four spares from the batch remain.<br>
@@ -516,7 +520,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <article class="card" id="bose301i"><div class="lab">Speakers · Dad's</div><h3>Bose 301 Series I (dad's pair)</h3>
 <h4>Tech specs</h4><table>
 <tr><th>Item</th><th>Value</th></tr>
-<tr><td>Identity</td><td>8 Ω · walnut-grained vinyl over particle board, cabinets made in Canada · ©1975/1977 Bose · Syncom Computer Tested</td></tr>
+<tr><td>Identity</td><td>8 Ω · walnut-grained vinyl over particle board, cabinets made in Canada</td></tr>
 <tr><td>Left cabinet</td><td>PART 1-LEFT, serial 1062714</td></tr>
 <tr><td>Right cabinet</td><td>PART 1-RIGHT — the consecutive mate (its serial digits aren't certified from my photos, so I don't print them)</td></tr>
 <tr><td>Drivers</td><td>Woofers Bose 111791 K · tweeters 107405 · Direct Energy Control vane intact</td></tr>
@@ -526,25 +530,28 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <h4>The upgrade (Dec 2026)</h4><ul>
 <li>TI 2.4 µF replaced in both cabinets with a <strong>Mundorf MCap EVO Aluminium Oil 2.2 µF ±3% 450 VDC</strong>.</li>
 <li>I reconfigured the network into <strong>a true crossover instead of the stock design</strong>. The exact topology, slopes, and crossover point were not traced from the photos and aren't on record — so they're not claimed here, either.</li>
-<li>Colber resistors, the Tran-Scan coil, and the glass fuse were retained. Internal wiring replaced with hand-twisted <strong>12 AWG</strong> pairs, heat-shrunk, cable-tied. Cabinets resealed and lined with closed-cell foam; fresh polyfill.</li>
+<li>Only the TI cap and the internal wiring are recorded as replaced — the Colber resistors, the Tran-Scan coil, and the glass fuse are not recorded as changed. Internal wiring replaced with hand-twisted <strong>12 AWG</strong> pairs, heat-shrunk, cable-tied. Cabinets resealed and lined with closed-cell foam; fresh polyfill.</li>
+</ul>
+<h4>Configuration — how it runs now</h4><ul>
+<li>Back at my dad's place, driven by his Mitsubishi DA-R11 (the next entry).</li>
 </ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
 <li>Both woofer surrounds were refoamed by a friend of mine. I don't refoam or recone — that work is credited where it belongs.</li>
-<li>Stands for this pair are still an open hunt (Dec 18, 2026 shortlist was all custom work, $270–365/pair territory, because Bose never sold a Series I stand and no off-the-shelf top plate fits the 17 × 9.5″ footprint). Nothing bought.</li>
+<li>Stands for this pair are still an open hunt (Dec 18, 2026 shortlist was all custom work, roughly $300–$350+/pair, because Bose never sold a Series I stand and no off-the-shelf stand was found with a top plate near the 17 × 9.5″ footprint). Nothing bought.</li>
 </ul></article>
 
 <article class="card" id="dar11"><div class="lab">Receiver · Dad's</div><h3>Mitsubishi DA-R11 (dad's)</h3>
 <h4>Tech specs (rear label)</h4><table>
 <tr><th>Item</th><th>Value</th></tr>
 <tr><td>Label</td><td>Model DA-R11 · 120 V ~ 60 Hz · 120 W consumption · Mitsubishi Electric Corp. · assembled in Taiwan · serial US 16204</td></tr>
-<tr><td>Inside (photographed)</td><td>Curved-fin heatsink · two large filter caps · boards R-6732S / L241B509 · F11 fuse silkscreened 125 V 4 A · rear RCA board: REC/PLAY 1 + 2, AUX, PHONO</td></tr>
+<tr><td>Inside (photographed)</td><td>Curved-fin heatsink · two large filter caps · boards R-6732S / L241B509 · F11 fuse silkscreened 125 V 4 A</td></tr>
 </table>
 <h4>Configuration — how it runs now</h4><ul><li>Restored and back in its walnut case, driving dad's 301 Series I pair, with a <strong>Bluetooth receiver connected at PLAY 2</strong>.</li></ul>
 <h4>Tips, tricks &amp; hacks</h4><ul>
-<li>The restoration was a full teardown: faceplate and knobs off, shafts cleaned (one shaft was caked with tan dried crud), internals gone through, case back on.</li>
+<li>The restoration was a full teardown: faceplate and knobs off, shafts cleaned, internals gone through, case back on.</li>
 <li>Found in the rear memory-backup compartment: three ancient corroded Sanyo UM-3 AA batteries. If a receiver of this era holds its memory on AAs, check that compartment before the corrosion does the deciding for you. (Whether dad's got replaced isn't stated in my notes — the find is the tip.)</li>
 </ul>
-<h4>Upgrade options</h4><p>None — this was a restoration, not a mod. It went home working.</p></article>
+<h4>Upgrade options</h4><p>None — this was a restoration, not a mod. It went back to his place restored.</p></article>
 
 </div></section>
 
