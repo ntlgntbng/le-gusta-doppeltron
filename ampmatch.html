@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AmpMatch — Will It Slam, Or Will It Smoke? · ntlgntbng</title>
-<meta name="description" content="AmpMatch by ntlgntbng: 101 amplifiers, 100 verified, against 100 speakers, four gates, one verdict — GOOD, BAD, or JUST PLAIN WRONG.">
+<meta name="description" content="AmpMatch by ntlgntbng: 102 amplifiers, 101 verified, against 100 speakers, four gates, one verdict — GOOD, BAD, or JUST PLAIN WRONG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -173,7 +173,7 @@ select{font-weight:700;appearance:none;-webkit-appearance:none;
 .bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 .bar-card{border:var(--bd);background:#fff;padding:16px 18px 14px;box-shadow:var(--sh-sm)}
 .bar-card h3{font-size:.95rem;margin:0 0 2px}
-.bar-card .gate{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.bar-card .gate{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d92c1a}
 .bar-card .read{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;margin-top:9px;overflow-wrap:anywhere}
 .bar-card .note{font-size:13.5px;margin:6px 0 0;opacity:.85}
 .track{position:relative;height:22px;border:3px solid var(--ink);background:var(--cream);margin-top:32px;
@@ -201,6 +201,9 @@ ul.reasons li::before{content:"»";position:absolute;left:12px;top:6px;font-fami
 .wire-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
 .diagram{border:var(--bd);background:var(--dark);box-shadow:var(--sh);padding:18px;color:var(--cream)}
 .diagram svg{display:block;width:100%;height:auto}
+#wireSvg{overflow-x:auto}
+.scroll-hint{display:none}
+@media(max-width:720px){#wireSvg svg{width:640px;max-width:none}.scroll-hint{display:block;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--yellow);margin-bottom:10px}}
 .diagram .cap{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;margin-top:12px;color:var(--yellow);overflow-wrap:anywhere}
 .math-cards{display:grid;gap:14px}
 .math-card{border:var(--bd);background:#fff;padding:16px 18px;box-shadow:var(--sh-sm)}
@@ -336,10 +339,10 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
     and the documented special cases. When the data can't answer, it says so instead of guessing.
     Me gusta. Your output transistors might not.</p>
     <div class="stickers" aria-label="Catalogue statistics">
-      <div class="sticker"><span class="n">101</span><span class="l">Amps · 100 verified</span></div>
+      <div class="sticker"><span class="n">102</span><span class="l">Amps · 101 verified</span></div>
       <div class="sticker"><span class="n">100</span><span class="l">Speakers · 97 verified</span></div>
       <div class="sticker"><span class="n">4</span><span class="l">Flagged unverified</span></div>
-      <div class="sticker"><span class="n">20,200</span><span class="l">Pairings on trial</span></div>
+      <div class="sticker"><span class="n">20,400</span><span class="l">Pairings on trial</span></div>
     </div>
     <div class="hero-cta">
       <a class="btn" href="#console">Run a pairing ↓</a>
@@ -368,7 +371,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
         <div class="fighter amp">
           <span class="corner">TEAL CORNER · AMPLIFIER</span>
           <h3 id="ampName">—</h3>
-          <label class="ctl" for="ampFind">Search 101 amps</label>
+          <label class="ctl" for="ampFind">Search 102 amps</label>
           <input type="search" id="ampFind" placeholder="Carver, Marantz, GFA…" autocomplete="off">
           <label class="ctl" for="ampSel">Amplifier</label>
           <select id="ampSel"></select>
@@ -481,6 +484,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   </div>
   <div class="wire-grid">
     <div class="diagram">
+      <div class="scroll-hint" aria-hidden="true">Scroll → to see the full diagram</div>
       <div id="wireSvg" role="img" aria-label="Wiring diagram for the current pairing"></div>
       <div class="cap" id="wireCap"></div>
     </div>
@@ -512,7 +516,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 
 <section id="best" aria-label="Best matches">
   <div class="sec-head">
-    <h2>Best Matches</h2><span class="tag">All 101 amps · same gates</span>
+    <h2>Best Matches</h2><span class="tag">All 102 amps · same gates</span>
     <p>The full catalogue thrown at the speaker in the console, ranked by what survives — GOOD first,
     then by peak level at 3&nbsp;m. It re-runs itself every time the speaker or pair count changes.
     Tap a card to load that amp into the ring.</p>
@@ -525,7 +529,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   <div class="sec-head">
     <h2>How The Verdict Works</h2><span class="tag">Four gates, in order</span>
     <p>No vibes, no brand loyalty, no “my cousin ran one for years.” The same gates, in the same order,
-    for all 20,200 pairings — and the documented real-world pairings outrank the generic maths, at the
+    for all 20,400 pairings — and the documented real-world pairings outrank the generic maths, at the
     pair count they were documented at.</p>
   </div>
   <div class="gates">
@@ -539,7 +543,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       <h3>The load gate</h3>
       <p>Effective load — using the speaker's published minimum where one exists — below the amp maker's
       rated minimum is <strong>JUST PLAIN WRONG</strong>. This is the gate the Infinity Kappa 9 fails
-      against 94 of the 101 amps in the catalogue: it dips to about 0.8&nbsp;Ω. The other seven are the
+      against 94 of the 102 amps in the catalogue: it dips to about 0.8&nbsp;Ω. The other eight are the
       ones whose makers publish no minimum load at all — and an unverifiable load under 4&nbsp;Ω is capped
       at <strong>BAD</strong>, never stamped GOOD, because “no published minimum” is not the same as
       “can drive a Kappa 9.” (It used to stamp five of them GOOD. Caught in the Dec&nbsp;11 audit.)</p>
@@ -660,7 +664,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
                             *#@@##@@@@@#**</pre></div>
     <div>
       <h2>The catalogue is the product</h2>
-      <p>201 entries, each with a source, the shaky ones flagged instead of hidden. 101 amplifiers, 100 verified and 1 wearing the yellow flag. 100 speakers, 97 verified and 3 wearing the yellow flag in public. The engine is small on
+      <p>202 entries, each with a source, the shaky ones flagged instead of hidden. 102 amplifiers, 101 verified and 1 wearing the yellow flag. 100 speakers, 97 verified and 3 wearing the yellow flag in public. The engine is small on
       purpose — four gates and a short list of documented fights. The years went into the data.</p>
       <p>Run your own rig through it. If the stamp comes down red, it isn't personal. It's arithmetic.</p>
       <p class="sig">AMPMATCH BY NTLGNTBNG · LE GUSTA AUDIO LAB</p>
@@ -986,7 +990,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   "maker": "Yamaha",
   "min_load_ohms": 4,
   "model": "CR-2020",
-  "notes": "US FTC-style rating is 100W/ch into 8Ω (20Hz-20kHz); 105W is the 1kHz figure.",
+  "notes": "The Vintage Knob factory table rates 100W/ch min RMS into 4Ω (20Hz-20kHz); the 105W figure is into 8Ω at 1kHz.",
   "source": "HiFi Engine specs via multiple listings: 105W/ch into 8Ω, speaker load 4Ω minimum; The Vintage Knob factory spec table: 100W min RMS into 4Ω (20Hz-20kHz), 105W into 8Ω at 1kHz; hifi-wiki: 1977-1979",
   "type": "receiver",
   "verified": true,
@@ -1176,11 +1180,11 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   "maker": "Denon",
   "min_load_ohms": 6,
   "model": "POA-2200",
-  "notes": "Ratings vary by market/standard: Japanese spec is 200W/ch into 8Ω (20Hz-20kHz); hifi-wiki DIN figures reach 242W/8Ω and 383W/4Ω. The 220W US HiFi Engine figure is used for watts_8; watts_4 is the DIN 1kHz figure. Minimum load is unusually high at 6Ω (12Ω for A+B).",
+  "notes": "Ratings vary by market/standard: Japanese spec is 200W/ch into 8Ω (20Hz-20kHz); hifi-wiki DIN figures reach 242W/8Ω and 383W/4Ω, and the sources quote a DIN 1kHz figure of 300W/ch into 4Ω. The 220W US HiFi Engine figure is used for watts_8; watts_4 is left null - the minimum load is unusually high at 6Ω (12Ω for A+B), so no 4Ω wattage is carried for an amp that must not run there.",
   "source": "HiFi Engine POA-2200 page: 220W/ch into 8Ω, speaker load impedance 6Ω minimum; hifi-wiki/The Vintage Knob: years 1985-1987, 300W/ch into 4Ω (DIN, 1kHz), A or B speakers must not run below 6Ω",
   "type": "power",
   "verified": true,
-  "watts_4": 300,
+  "watts_4": null,
   "watts_8": 220,
   "years": "1985-1987"
  },
@@ -1278,6 +1282,18 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   "watts_4": null,
   "watts_8": 130,
   "years": "1983"
+ },
+ {
+  "maker": "Carver",
+  "min_load_ohms": null,
+  "model": "MXR-2000",
+  "notes": "My amp - received Dec 24, 2026, and on my bench. The Receiver 2000 manual rates 200 W/ch RMS into 8 ohms only (20Hz-20kHz, no more than 0.15% THD, both channels driven); no factory 4-ohm wattage and no factory minimum-load figure are published in the manual record, so both stay null. No factory damping-factor or input-sensitivity figure for this model is verified in my files either - the ones in circulation trace to the MXR-130 manual and are not used here.",
+  "source": "HiFi Engine MXR-2000; Carver Receiver 2000 manufacturer service manual spec page",
+  "type": "receiver",
+  "verified": true,
+  "watts_4": null,
+  "watts_8": 200,
+  "years": "1985"
  },
  {
   "maker": "Carver",
@@ -3513,7 +3529,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       if (is901VI(sp)) {
         /* No Series I numbers are claimed for this speaker. But Bose's
            10 W window floor plus no published sensitivity would stamp a
-           17 W amp GOOD on an EQ'd 901, and the my pairing rules apply
+           17 W amp GOOD on an EQ'd 901, and my pairing rules apply
            the EQ headroom tax to all 901s - so 60 W stays as an explicitly
            extrapolated engine floor, not a Bose figure or a sourced Hirsch one. */
         if (out.perPair < 60) { bad = true; out.reasons.push('Series VI, judged on its own Bose 10–450 W window — but that 10 W floor is a compatibility claim, not a headroom one, and Bose published no sensitivity to compute the EQ\'s bass tax from. AmpMatch keeps a conservative 60 W per pair floor here, extrapolated from the Series I/II evidence and labelled as extrapolation: it is not a Bose figure or a sourced Hirsch one, and the Series I +18 dB / 63× numbers were never measured on this ported speaker. ' + out.perPair + ' W per pair is under it.'); }
@@ -3843,8 +3859,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       '<circle cx="' + (x + 60) + '" cy="' + (y + 38) + '" r="5" fill="' + color + '"/>' +
       '<circle cx="' + (x + 60) + '" cy="' + (y + 86) + '" r="24" fill="none" stroke="#16120c" stroke-width="4"/>' +
       '<circle cx="' + (x + 60) + '" cy="' + (y + 86) + '" r="9" fill="' + color + '"/>' +
-      '<text x="' + (x + 60) + '" y="' + (y + 140) + '" text-anchor="middle" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700">' + esc(label) + '</text>' +
-      '<text x="' + (x + 60) + '" y="' + (y + 160) + '" text-anchor="middle" fill="#ffc928" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">' + esc(sub) + '</text></g>';
+      '<text x="' + (x + 60) + '" y="' + (y + 140) + '" text-anchor="middle" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">' + esc(label) + '</text>' +
+      '<text x="' + (x + 60) + '" y="' + (y + 160) + '" text-anchor="middle" fill="#ffc928" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700">' + esc(sub) + '</text></g>';
   }
   function wire(d, color) {
     return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linejoin="miter"/>';
@@ -3855,15 +3871,15 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
       '<circle cx="52" cy="170" r="17" fill="#16120c" stroke="#f2e8d5" stroke-width="3"/>' +
       '<circle cx="100" cy="170" r="11" fill="#16120c" stroke="#f2e8d5" stroke-width="3"/>' +
       '<rect x="126" y="158" width="28" height="24" fill="#ffc928" stroke="#16120c" stroke-width="3"/>' +
-      '<text x="93" y="106" text-anchor="middle" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700">ONE CHANNEL</text>' +
-      '<text x="93" y="246" text-anchor="middle" fill="#ffc928" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">' +
+      '<text x="93" y="106" text-anchor="middle" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">ONE CHANNEL</text>' +
+      '<text x="93" y="246" text-anchor="middle" fill="#ffc928" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700">' +
       (r.chanW != null ? esc(fmtW(r.chanW)) + ' / CH' : 'NO VERDICT') + '</text>' +
-      '<text x="176" y="142" fill="#ff5a44" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">+</text>' +
-      '<text x="176" y="214" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700">−</text></g>';
+      '<text x="176" y="142" fill="#ff5a44" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700">+</text>' +
+      '<text x="176" y="214" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700">−</text></g>';
     var body = '', cap = '';
     if (R == null) {
       body = '<text x="400" y="160" text-anchor="middle" fill="#ffc928" font-family="Archivo Black,sans-serif" font-size="24">IMPEDANCE UNVERIFIED</text>' +
-             '<text x="400" y="192" text-anchor="middle" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="13">NO DIAGRAM WITHOUT A NUMBER. THAT IS THE POINT.</text>';
+             '<text x="400" y="192" text-anchor="middle" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="15">NO DIAGRAM WITHOUT A NUMBER. THAT IS THE POINT.</text>';
       cap = name(sp) + ' — no verified nominal impedance in the catalogue, so no load maths and no verdict.';
     } else if (state.pairs === 1) {
       body = wire('M168 138 H300 V150 H420', '#ff5a44') + wire('M168 206 H300 V196 H420', '#f2e8d5') +
@@ -3877,9 +3893,9 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
         wire('M290 252 H240 V206 H168', '#f2e8d5') +
         speakerSvg(290, 34, 'PAIR A', R + ' Ω · ' + fmtW(r.perPair), '#ff7a1a') +
         speakerSvg(290, 212, 'PAIR B', R + ' Ω · ' + fmtW(r.perPair), '#ffc928') +
-        '<text x="482" y="176" fill="#ffc928" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">A− = B+</text>' +
-        '<text x="482" y="194" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="11">ONE HARD-WIRED</text>' +
-        '<text x="482" y="210" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="11">NODE · SP-508</text>';
+        '<text x="482" y="176" fill="#ffc928" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700">A− = B+</text>' +
+        '<text x="482" y="194" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="14">ONE HARD-WIRED</text>' +
+        '<text x="482" y="210" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="14">NODE · SP-508</text>';
       cap = 'SERIES (FACTORY A+B) — ' + R + ' Ω + ' + R + ' Ω = ' + r.loadNom + ' Ω. The MXR-130 stacks its pairs and they share voltage: ' +
         fmtW(r.chanW) + ' total, ' + fmtW(r.perPair) + ' a pair. The only amp in the catalogue wired this way.';
     } else {
@@ -3889,8 +3905,8 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
         speakerSvg(300, 26, 'PAIR A', R + ' Ω · ' + fmtW(r.perPair), '#ff7a1a') +
         speakerSvg(300, 224, 'PAIR B', R + ' Ω · ' + fmtW(r.perPair), '#ffc928') +
         '<text x="452" y="168" fill="#ff5a44" font-family="Archivo Black,sans-serif" font-size="21">= ' + r.loadNom + ' Ω</text>' +
-        '<text x="452" y="192" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="11">HALF THE IMPEDANCE</text>' +
-        '<text x="452" y="208" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="11">TWICE THE CURRENT</text>';
+        '<text x="452" y="192" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="14">HALF THE IMPEDANCE</text>' +
+        '<text x="452" y="208" fill="#f2e8d5" font-family="JetBrains Mono,monospace" font-size="14">TWICE THE CURRENT</text>';
       cap = 'PARALLEL — ' + R + ' Ω ÷ 2 = ' + r.loadNom + ' Ω nominal' +
         (r.loadMin !== r.loadNom ? ' (' + num(r.loadMin) + ' Ω at the dip)' : '') + '. ' +
         fmtW(r.chanW) + ' a channel splits evenly: ' + fmtW(r.perPair) + ' a pair.';
@@ -4096,5 +4112,5 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   calcRun();
 })();
 </script>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body>
+</body>
 </html>

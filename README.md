@@ -70,7 +70,7 @@ Count Couillon: smug Me Gusta face, arms crossed, pimp hat with feather, Cartier
                                         ╚═╝   ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
 ```
 
-> **"Started with two stock DX-9s and a Phonic amp. Now it's one verified system, a crossover-tower build, and a bench full of Carver iron. ME GUSTA."**
+> **"Started with two stock DX-9s on a pair of Fosi V3 Mono blocks. Now it's one standing system, a crossover-tower build, and a bench full of Carver iron. ME GUSTA."**
 
 ---
 
@@ -80,20 +80,20 @@ Count Couillon: smug Me Gusta face, arms crossed, pimp hat with feather, Cartier
 
 An earlier version of this README described a "10-hop" living-room processing rack and a workstation app with features this site does not have (KaTeX typesetting, a PCB neighbour-topology inspector, per-device hardware bypass state, a 2D room-acoustics simulator claiming +9 dB boundary gain). That rig is gone and those features were never in this codebase, so both are removed rather than left to mislead:
 
-* The **dbx 3BX and dbx 120XP were sold on Dec 4, 2026**, and the **BBE 882i was sold in the Dec 22 consolidation**. The DOD graphic EQ, BDS PP-31 and UniSync analyser from that old rack are archived, not in any current chain. The DB Drive subwoofer stack and the "1500 W parallel-mono subwoofer drive" line went with them — 1500 is the Phonic's model number, not its output (280 W/ch @ 8 Ω · 450 W/ch @ 4 Ω per the Plus V1.2 manual, with my exact variant still to be settled from the rear label).
-* The towers run the installed **152WR** woofers, sourced from Cerwin-Vega D9s and professionally refoamed. The original DXW15s are kept for eventual service. DXW-15 / 4 Ω / DCR 3.3 Ω is the factory figure only, for the original woofer — not the driver currently installed.
-* The Crown Power-Tech 3 is **540 W/ch @ 8 Ω · 760 W/ch @ 4 Ω**; the old README's "Class AB" label is dropped because Crown's manual describes a grounded-bridge design and does not use that label. Its input-sensitivity switch position (0.775 V domestic factory vs the 1.4 V the bench Bible records) is **not verified** — see the Signal Chains page.
+* The **dbx 3BX and dbx 120XP were sold in the consolidation** (listed as sold in my Dec 22, 2026 site draft; no sale date is recorded for either), and the **BBE 882i was sold Dec 12, 2026 and shipped Dec 15, 2026**. The DOD graphic EQ and BDS PP-31 analyser from that old rack are archived, not in any current chain. The UNI-SYNC PMS-1 meter bridge is not archived — it is an active bench project (recap in progress, see Projects), just not in any current chain. The DB Drive subwoofer stack and the "1500 W parallel-mono subwoofer drive" line went with them — 1500 is the Phonic's model number, not its output (280 W/ch @ 8 Ω · 450 W/ch @ 4 Ω per the Plus V1.2 manual, with my exact variant still to be settled from the rear label).
+* The DX-9 cabinets run the installed **152WR** woofers, sourced from Cerwin-Vega D9s and professionally refoamed. (The woofers live in the cabinets, which run the factory crossovers; the external Rev O towers themselves are built but not yet in service.) The original DXW15s are kept for eventual service. DXW-15 / 4 Ω / DCR 3.3 Ω is the factory figure only, for the original woofer — not the driver currently installed.
+* The Crown Power-Tech 3 is **540 W/ch @ 8 Ω · 760 W/ch @ 4 Ω**; the old README's "Class AB" label is dropped because Crown's manual describes a grounded-bridge design and does not use that label. Its input-sensitivity switch position (0.775 V domestic factory setting vs the 1.4 V option) is **not verified** — see the Signal Chains page.
 
 ---
 
 ### **The fourteen pages**
 
 * **Home** — the one system, a live AmpMatch module running the same engine and data as the full console, a WebAudio tone / pink-noise generator, the DX-9 open flags, and the current bench tickets (Carver TFM-45 off and charged; two MXR-130s under repair; Bose 301 binding-post plan).
-* **[Signal Chains](https://ntlgntbng.com/signal-chains.html)** — the one system verified current Dec 23, 2026 (chain order per the Dec 8, 2026 bench notes), knob by knob, with photo-read dial positions labelled approximate and unresolved items (turntable RIAA path, cartridge, ZD3→ZP3 link, Crown sensitivity) flagged, not guessed.
-* **[Crossover Builder](https://ntlgntbng.com/crossover-builder.html)** — ten documented DX-9 crossover designs, a live textbook calculator, the governing Rev O tower wiring wire by wire, and the build tracker. Unresolved items (tweeter fuse choice, WS28 pinout, mid cap bank) are flagged on-page; the Rev 3 design is quarantined.
+* **[Signal Chains](https://ntlgntbng.com/signal-chains.html)** — the one system verified current Dec 23, 2026 (chain order per the Dec 8, 2026 bench notes), knob by knob, with photo-read dial positions labelled approximate and unresolved items (turntable RIAA path, cartridge, Crown sensitivity) flagged, not guessed.
+* **[Crossover Builder](https://ntlgntbng.com/crossover-builder.html)** — ten documented DX-9 crossover designs, a live textbook calculator, the governing Rev O tower wiring wire by wire. Unresolved items (tweeter fuse choice, WS28 pinout, mid cap bank) are flagged on-page; the Rev 3 design is quarantined.
 * **[Bose 901 Series I Active EQ](https://ntlgntbng.com/bose-901-eq.html)** — the recap and repairs exactly as done, including the S5 switch wiring and the hand-laid trace fix.
 * **[Bose 301 Series V](https://ntlgntbng.com/bose-301.html)** — the crossover parts actually used and the Oct 26, 2026 root-cause fix. The banana-plug terminal upgrade is **in progress** — the filler-plate route is approved (Parts Express 260-302 on a 3 mm filler plate, rotated, no new cabinet holes), the left recess is filled and curing, and interior clearance is still open.
-* **[Bose 301 Series I — System Restoration & Upgrade](https://ntlgntbng.com/bose-301-series-1-restoration.html)** — the full restoration of my old man's 301 Series I pair and his Mitsubishi DA-R11: the stock network reconfigured into a true crossover, a Mundorf MCap EVO cap, hand-twisted 12 AWG internal wiring, closed-cell foam lining, and surrounds refoamed.
+* **[Bose 301 Series I — System Restoration & Upgrade](https://ntlgntbng.com/bose-301-series-1-restoration.html)** — the full restoration of my old man's 301 Series I pair and his Mitsubishi DA-R11: the stock network reconfigured into a true crossover, a Mundorf MCap EVO cap, hand-twisted 12 AWG internal wiring, closed-cell foam lining, and the woofer surrounds refoamed by a friend of mine (I don't refoam or recone).
 * **[AmpMatch](https://ntlgntbng.com/ampmatch.html)** — 101 amplifiers × 100 speakers, pairing verdicts from load gate, power window and headroom rules plus documented special cases, a manual calculator and a best-match sweep.
 * **[Telemetry](https://ntlgntbng.com/telemetry.html)** — bench instruments: signal generator, oscilloscope, RTA, filter maths, room modes, DMM pre-power audit checklist, WS28 pinout explorer. These are browser instruments and checklists, not measurements of the real hardware.
 * **[Projects](https://ntlgntbng.com/projects.html)** — every job on the bench and off it: the Carver repair guides in full (TFM-45 + both MXR-130s, the MXR-2000, the MXR-130 walkthrough/blueprint), the DX-9 tower build, the UNI-SYNC PMS-1 recap in progress, and the completed work — each stated exactly as far as it got.
@@ -127,11 +127,11 @@ Living room (CD and vinyl primary; Spotify off the Mac mini is back in the chain
 ```
 Sony DVP-CX860D (301-disc capacity) ──TOSLINK──┐
 Mac mini (local files + Spotify) ──USB─────────┴─> Fosi ZD3 ─> Fosi ZP3 ─> dbx 1066 ─> Aphex 104 ─> Crown Power-Tech 3 ─> Cerwin-Vega DX-9 + MartinLogan Dynamo (2004)
-Turntable ──> ZP3 line input   (RIAA gain path UNCONFIRMED — the ZP3 has no phono stage)
+Angels Horn turntable ──> ZP3 line input   (RIAA gain path UNCONFIRMED — the ZP3 has no phono stage)
 ```
 
-Speaker wire: custom-built by hand — 10-gauge SKAR Audio, terminated with Nakamichi banana plugs. The DX-9s run their factory crossovers (250 Hz / 5,000 Hz, 12 dB/oct), freshly recapped across the board with new fuses; the stock rear jack plates were upgraded to banana-plug / binding-post terminals. The external Rev O towers are built but **not yet in service**.
+Speaker wire: custom-built by hand — 10-gauge SKAR Audio, terminated with Nakamichi banana plugs. The DX-9s run their factory crossovers (250 Hz / 5,000 Hz, 12 dB/oct), freshly recapped across the board with new fuses; the stock rear jack plates were upgraded to banana-plug / binding-post terminals. The external Rev O towers are built and near-complete — a little work remains — but **not yet in service**.
 
-Dec 23, 2026 consolidation: the bedroom setup was scrapped entirely — there is one system now. The Bose 901 rig is no longer presented as a current system anywhere on the site; the 901 EQ page stands as a restoration record. The seasonal Christmas / Bose 10.2 rig is **not** a current system and is not documented as a live chain anywhere on the site; the Signal Chains page names what was pulled, and why.
+Dec 23, 2026 consolidation: the bedroom setup was scrapped entirely — there is one system now. The Bose 901 rig is no longer presented as a current system anywhere on the site; the 901 EQ page stands as a restoration record. Seasonal swap — Dec 25, 2026: the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (the tree and presents needed the floor space) — Mac Mini → ZD3 → ZP3 → PT-3 → 10.2s, Dynamo in, both processors (dbx 1066, Aphex 104) bypassed. The DX-9 chain is the standing configuration and goes back in when the tree comes down.
 
 The rage-comic "le me" theme runs through every page of the site — always has, always will.
