@@ -33,7 +33,7 @@ section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0
 section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
 h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
 h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
-section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
+section .kicker{color:#c62f1f}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
 p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
@@ -48,7 +48,7 @@ figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5
 .num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
 .result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
 .ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
-.ticket .lab{color:var(--red)}
+.ticket .lab{color:#c62f1f}
 .switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
 .switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
@@ -84,7 +84,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 @media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 </style>
 </head><body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a><a href="gear-breakdowns.html">Gear Breakdowns</a></nav></div></header><main class="wrap"><div class="page-head">
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html" aria-current="page">Projects</a><a href="gear-breakdowns.html">Gear Breakdowns</a></nav></div></header><main class="wrap"><div class="page-head">
 <div class="kicker">Projects · The bench book</div>
 <h1>Projects</h1>
 <p class="lede">Everything on the bench and everything off it — the in-progress jobs with their complete repair guides in full, and the finished work with its record. Amber means amber: a project is called finished only where the record says it is.</p>
@@ -102,32 +102,33 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <p>C&amp;C regulator board fitted (±15 V out). Dead display and dead function keys — C271 (220 µF) and the C&amp;C board's bent pins are the documented prime suspects, in that order, after the rails are metered.</p>
 <p><a href="guide-mxr-130.html"><strong>Guide — MXR-130 →</strong></a> · <a href="guide-mxr-130.html"><strong>Walkthrough &amp; blueprint →</strong></a></p></article>
 <article class="ticket"><div class="lab">In progress · On the bench</div><h3 style="margin-top:8px">Carver MXR-2000 (Receiver 2000)</h3>
-<p>Received Dec 24, 2026 — ahead of the Dec 29 estimate — serial B 51203192, and on the bench now. Heat damage at R832 (charred resistor lead, scorched PSU board) — do not power up until that corner is understood. DeoxIT deep clean done (unpowered, Dec 25, 2026). Power button SW601 does not latch — newly found, not disclosed by the seller. FM tested only, scratchy pots, and the broken knob is the Tape Monitor selector; the shaft orientation gets marked before anything turns. The full 70-step guide is written and waiting, and the bench check comes before it drives anything.</p>
+<p>Received Dec 24, 2026 — ahead of the Dec 29 estimate — serial B 51203192, and on the bench now. Heat damage at R832 (charred resistor lead, scorched PSU board) — do not power up until that corner is understood. DeoxIT deep clean done (unpowered, Dec 25, 2026). Power button SW601 does not latch — newly found, not disclosed by the seller. FM tested only, scratchy pots, and the broken knob is the Tape Monitor selector; the shaft orientation gets marked before anything turns. The full guide is written and waiting — 56 numbered steps plus the repair cards — and the bench check comes before it drives anything.</p>
 <p><a href="guide-mxr-2000.html"><strong>The complete MXR-2000 guide →</strong></a></p></article>
 <article class="ticket"><div class="lab">In progress · Not yet in service</div><h3 style="margin-top:8px">DX-9 external crossover towers</h3>
 <p>Built under Slam-Stack Rev O — but <strong>not running yet</strong>; a little work remains. Open gates, stated open: the tweeter fuse call (my decision), the WS28 pinout (provisional), and the mid cap bank (38.56 vs 68.56 µF, unresolved). The Rev 3 design stays quarantined.</p>
 <p><a href="crossover-builder.html"><strong>The tower blueprint &amp; builder →</strong></a></p></article>
 <article class="ticket"><div class="lab">In progress · Filler-plate route</div><h3 style="margin-top:8px">Bose 301 Series V — binding-post upgrade</h3>
-<p>Approved route: Parts Express 260-302 posts on a 3 mm filler plate, rotated, no new cabinet holes. The left recess is filled and curing; interior clearance is still open, and the right speaker doesn't get poured until the left proves out.</p>
+<p>Approved route: Parts Express 260-302 posts on a 3 mm filler plate, rotated, no new cabinet holes. The left recess was filled Dec 18, 2026 (cure/press-test completion not yet confirmed); interior clearance is still open, and the right speaker doesn't get poured until the left proves out.</p>
 <p><a href="bose-301.html"><strong>The 301 record →</strong></a></p></article>
 <article class="ticket"><div class="lab">In progress · One test decides</div><h3 style="margin-top:8px">Definitive Technology ProSub 1000</h3>
 <p>The deciding test comes before any recap or mod: one correct 3.2 A slow-blow fuse under the same load that killed the last one. It clears that, or the fault hunt starts — not before.</p></article>
 <article class="ticket"><div class="lab">In progress · Recap — 4 of 10 caps done</div><h3 style="margin-top:8px">UNI-SYNC PMS-1 (BSR LED meter bridge)</h3>
 <p>Taken apart on Dec 18, 2026 to paint the chassis. The recap plan is all 10 electrolytics, all radial upright: 4× 470 µF/25 V PSU filters (C101–C104), 4× 33 µF/16 V, and 2× 1 µF (C7). On Dec 23, 2026 the four PSU caps C101–C104 were swapped for Nippon Chemi-Con 470 µF/63 V (batch metered 444–445 µF, in tolerance; the 63 V rating is a safe overrate and the bigger cans fit) — and both channels' READY lights came up strong, which says the +18 V rail feeding them is up. <strong>The remaining six caps (4× 33 µF, 2× 1 µF) are still original, and no signal test has been run yet — the recap is not finished.</strong> Next check: run signal through it and watch both ladders climb evenly. LED colors for a later swap are parked — I pick them.</p></article>
 <article class="ticket"><div class="lab">In progress · On the bench</div><h3 style="margin-top:8px">Hafler DH-500 — Fantasia PC-1 upgrade</h3>
-<p>The DH-500 is on the workbench; its Fantasia PC-1 upgrade kit is in hand Dec 24, 2026. The kit is unassembled — bare PC-1 boards plus bagged parts, soldered up by me — and the install stays gated on the amp's health checks: the DC offset has never been metered, and a relay click doesn't clear it. Nothing here calls the amp cleared or the upgrade done.</p></article>
+<p>The DH-500 is on the workbench. Its Fantasia PC-1 upgrade kit — the board itself is silkscreened PC-1B — was purchased Dec 17, 2026 and in hand by Dec 24, 2026. The kit is still unassembled — bare boards plus bagged parts, soldered up by me — and the install stays gated on the amp's health checks: the DC offset has never been metered, and a relay click doesn't clear it. Nothing here calls the amp cleared or the upgrade done.</p></article>
+<article class="ticket"><div class="lab">In progress · Not finished — six open items</div><h3 style="margin-top:8px">Bose 901 Series I Active EQ restoration</h3>
+<p>The Series I Active EQ overhaul — what was upgraded, component by component, and why — documented on its own page, with the open items still listed as open. The speakers themselves are in storage as of Dec 23, 2026; a return to service in the bedroom is being considered, not decided. That possible bedroom return is a new use for the stored 901s, not the old bedroom rig coming back — the bedroom setup was scrapped Dec 23, 2026, and the living room is the one system.</p>
+<p><a href="bose-901-eq.html"><strong>The EQ restoration →</strong></a></p></article>
 </div></section>
 
 <section><div class="kicker">Completed · On the record</div><h2>Finished work</h2>
 <div class="grid2" style="margin-top:18px">
 <article class="ticket"><div class="lab">Completed · Dec 2026</div><h3 style="margin-top:8px">DX-9 factory-crossover recap + new fuses</h3>
-<p>The DX-9s' factory crossovers (250 Hz / 5,000 Hz, 12 dB/oct) were <strong>freshly recapped across the board and fitted with new fuses</strong> — that recapped factory network is what plays in the living room today, while the external towers wait. The stock rear jack plates were upgraded to banana-plug / binding-post terminals in the same pass, and the speaker wire is custom-built by hand: 10-gauge SKAR Audio, Nakamichi banana plugs.</p>
+<p>The DX-9s' factory crossovers (250 Hz / 5,000 Hz, 12 dB/oct) were <strong>freshly recapped across the board and fitted with new fuses</strong> — that recapped factory network is what plays in the living room in the standing configuration, while the external towers wait. The stock rear jack plates were upgraded to banana-plug / binding-post terminals in the same pass, and the speaker wire is custom-built by hand: 10-gauge SKAR Audio, Nakamichi banana plugs.</p>
+<p>Seasonal swap — Dec 25, 2026: the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (the tree and presents needed the floor space) — Mac Mini → ZD3 → ZP3 → PT-3 → 10.2s, Dynamo in, both processors (dbx 1066, Aphex 104) bypassed. The DX-9 chain is the standing configuration and goes back in when the tree comes down.</p>
 <p><a href="signal-chains.html"><strong>Hear it in the chain →</strong></a></p></article>
-<article class="ticket"><div class="lab">Completed · Restoration record</div><h3 style="margin-top:8px">Bose 901 Series I Active EQ restoration</h3>
-<p>The Series I Active EQ overhaul — what was upgraded, component by component, and why — documented on its own page, with the open items still listed as open. The speakers themselves are in storage as of Dec 23, 2026; a return to service in the bedroom is being considered, not decided.</p>
-<p><a href="bose-901-eq.html"><strong>The EQ restoration →</strong></a></p></article>
 <article class="ticket"><div class="lab">Completed · Rebuild record</div><h3 style="margin-top:8px">Bose 301 Series V rebuild</h3>
-<p>The rebuild and its Oct 26, 2026 root-cause find, on the 301 page. (The binding-post upgrade above is the sequel, still in progress.)</p>
+<p>The rebuild and its Oct 26, 2026 root-cause find, on the 301 page. (The binding-post upgrade above is the sequel, still in progress.) <strong>Warning: the speakers are currently open-backed and not playing</strong> — the left cabinet's factory terminal block is out and its recess is filled for that upgrade.</p>
 <p><a href="bose-301.html"><strong>The 301 record →</strong></a></p></article>
 <article class="ticket"><div class="lab">Completed · Dec 2026</div><h3 style="margin-top:8px">Bose 10.2 Series II — binding-post upgrade</h3>
 <p>The 10.2 II pair's factory spring clips are gone: a binding-post plate in the same recess, on the same four screws, taking banana plugs — no new holes in the cabinet. The factory wiring was photographed and noted before anything moved, so polarity carried over by the note: the pair that fed the red clip feeds the red-ringed post. Six steps, with photos, on the guide page.</p>
