@@ -312,7 +312,7 @@
   "maker": "Yamaha",
   "min_load_ohms": 4,
   "model": "CR-2020",
-  "notes": "US FTC-style rating is 100W/ch into 8Ω (20Hz-20kHz); 105W is the 1kHz figure.",
+  "notes": "The Vintage Knob factory table rates 100W/ch min RMS into 4Ω (20Hz-20kHz); the 105W figure is into 8Ω at 1kHz.",
   "source": "HiFi Engine specs via multiple listings: 105W/ch into 8Ω, speaker load 4Ω minimum; The Vintage Knob factory spec table: 100W min RMS into 4Ω (20Hz-20kHz), 105W into 8Ω at 1kHz; hifi-wiki: 1977-1979",
   "type": "receiver",
   "verified": true,
@@ -502,11 +502,11 @@
   "maker": "Denon",
   "min_load_ohms": 6,
   "model": "POA-2200",
-  "notes": "Ratings vary by market/standard: Japanese spec is 200W/ch into 8Ω (20Hz-20kHz); hifi-wiki DIN figures reach 242W/8Ω and 383W/4Ω. The 220W US HiFi Engine figure is used for watts_8; watts_4 is the DIN 1kHz figure. Minimum load is unusually high at 6Ω (12Ω for A+B).",
+  "notes": "Ratings vary by market/standard: Japanese spec is 200W/ch into 8Ω (20Hz-20kHz); hifi-wiki DIN figures reach 242W/8Ω and 383W/4Ω, and the sources quote a DIN 1kHz figure of 300W/ch into 4Ω. The 220W US HiFi Engine figure is used for watts_8; watts_4 is left null - the minimum load is unusually high at 6Ω (12Ω for A+B), so no 4Ω wattage is carried for an amp that must not run there.",
   "source": "HiFi Engine POA-2200 page: 220W/ch into 8Ω, speaker load impedance 6Ω minimum; hifi-wiki/The Vintage Knob: years 1985-1987, 300W/ch into 4Ω (DIN, 1kHz), A or B speakers must not run below 6Ω",
   "type": "power",
   "verified": true,
-  "watts_4": 300,
+  "watts_4": null,
   "watts_8": 220,
   "years": "1985-1987"
  },
@@ -604,6 +604,18 @@
   "watts_4": null,
   "watts_8": 130,
   "years": "1983"
+ },
+ {
+  "maker": "Carver",
+  "min_load_ohms": null,
+  "model": "MXR-2000",
+  "notes": "My amp - received Dec 24, 2026, and on my bench. The Receiver 2000 manual rates 200 W/ch RMS into 8 ohms only (20Hz-20kHz, no more than 0.15% THD, both channels driven); no factory 4-ohm wattage and no factory minimum-load figure are published in the manual record, so both stay null. No factory damping-factor or input-sensitivity figure for this model is verified in my files either - the ones in circulation trace to the MXR-130 manual and are not used here.",
+  "source": "HiFi Engine MXR-2000; Carver Receiver 2000 manufacturer service manual spec page",
+  "type": "receiver",
+  "verified": true,
+  "watts_4": null,
+  "watts_8": 200,
+  "years": "1985"
  },
  {
   "maker": "Carver",
@@ -1200,7 +1212,7 @@
   "watts_4": 450,
   "min_load_ohms": null,
   "source": "Phonic MAX 1500 Plus owner's manual (V1.2) specifications, via the Slam-Stack blueprint files",
-  "verified": true,
+  "verified": false,
   "notes": "Bonus entry beyond the 100 (the owner's amp). Power figures are from the MAX 1500 Plus manual; the owner's unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by his rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null."
  }
 ]
