@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bench Tools — ntlgntbng · LE GUSTA AUDIO LAB</title>
+<meta name="description" content="Ten single-file bench tools from ntlgntbng: restoration tracking, spec reconciliation, transistor substitution, capacitor verdicts, tube-swap math, Thiele-Small measurement, gain staging, room placement, restoration economics and EQ refitting. Every tool works offline, no account, no tracking, your data never leaves your machine.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* Landing-local styles */
+.hero{padding-top:34px}
+.lede{font-size:19px;max-width:46em}
+.promise{background:var(--tq-yellow);border:var(--tq-border);box-shadow:var(--tq-shadow-s);padding:16px 20px;margin:22px 0;font-size:18px}
+.promise strong{text-transform:uppercase}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin:22px 0 8px}
+.tool-grid .card{margin:0;display:flex;flex-direction:column}
+.tool-card h3{font-family:"Archivo Black","Arial Black",sans-serif;font-size:20px;line-height:1.1;text-transform:uppercase;margin:0 0 .4em}
+.tool-card p{margin:.35em 0}
+.tool-card .who{font-size:15px}
+.tool-card .who b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#b42318}
+.tool-card .links{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.group-note{max-width:46em}
+@media(max-width:640px){.tool-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<p class="kicker">The Bench Tools</p>
+<h1>The Bench Tools</h1>
+<p class="lede">Ten tools I built for the jobs the bench actually hands me — the ones that used to live in forum post #47, a spreadsheet I no longer trusted, and my own memory, which edits itself within weeks. Each one is a single HTML file: the page you open <em>is</em> the download, view-source honest, no build, no install.</p>
+<div class="promise"><strong>The standing promise:</strong> every tool works offline, no account, no tracking, your data never leaves your machine. Download a tool, unplug the network, and it works exactly the same — because there is nothing in it that phones home, including this page.</div>
+<p>How the shelves are arranged: <strong>At the Bench</strong> is for a unit already open in front of you. <strong>Design &amp; Set Up</strong> is for measuring, staging and placing things before they play. <strong>Decide &amp; Dial In</strong> is for the money call and the final fit. Every card below opens the tool and carries its own &ldquo;Download for offline use&rdquo; link to that same file in the GitHub repo — take whichever copy you like, they are the same file.</p>
+</div>
+
+<section aria-labelledby="g-bench">
+<h2 id="g-bench">At the Bench</h2>
+<p class="group-note">A unit is on the bench, the cover is off, and the question is what state things are actually in — not what anybody remembers them being in.</p>
+<div class="tool-grid">
+
+<article class="card tool-card">
+<h3>BenchLog</h3>
+<p>Tracks a restoration designator by designator — measured, replaced, verified after work, deliberately left original, or gated do-not-power — so &ldquo;looked at&rdquo; never gets mistaken for &ldquo;cleared.&rdquo;</p>
+<p class="who"><b>For</b> — Vintage restorers running a multi-session repair, especially anyone with two near-identical units that must never merge into one record. That population includes me, twice over.</p>
+<div class="links"><a class="btn" href="tool-benchlog.html">Open BenchLog</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>SpecLedger</h3>
+<p>Lines up every claimant for one disputed value — parts list, schematic, bulletin, forum post, vendor kit, the part actually fitted — does the unit math, catches the 10&times; and 1000&times; traps, and records which value governs, or leaves it honestly UNRESOLVED.</p>
+<p class="who"><b>For</b> — Restorers working from imperfect documentation, where revisions and bulletins disagree and picking a winner from memory is how values from two different designs get mixed.</p>
+<div class="links"><a class="btn" href="tool-specledger.html">Open SpecLedger</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-specledger.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>SubRight</h3>
+<p>Checks a 1970s transistor against the known-bad, replace-on-sight list first, then gives community-validated modern substitutes with pinout, gain-rank and current-rating traps — including where the right answer changes by circuit position.</p>
+<p class="who"><b>For</b> — Vintage solid-state restorers (receivers, amps, tuners) tired of reconciling a 100-page forum thread, a brand spreadsheet and two datasheets by hand.</p>
+<div class="links"><a class="btn" href="tool-subright.html">Open SubRight</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-subright.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Bench Verdict</h3>
+<p>Interprets measured ESR, capacitance and leakage for the cap&rsquo;s actual size, voltage and circuit role, and returns a keep / suspect / replace verdict with the reason — because ESR that is fatal for a big filter cap is normal for a 1 &micro;F part.</p>
+<p class="who"><b>For</b> — Anyone triaging electrolytics on vintage or modern gear who has watched three web tables give three different &ldquo;good&rdquo; numbers for the same capacitor.</p>
+<div class="links"><a class="btn" href="tool-bench-verdict.html">Open Bench Verdict</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-bench-verdict.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Swap Consequence Checker</h3>
+<p>Answers &ldquo;what actually changes if I put this tube in that socket?&rdquo; with numbers for your amp — heater-winding load, B+ shift, dissipation at your existing bias, first-cap limits and pinout hard stops — instead of a chart&rsquo;s one-word shrug.</p>
+<p class="who"><b>For</b> — Tube-gear owners, vintage and current-production alike, who would rather do the arithmetic before the swap than smell why it mattered after.</p>
+<div class="links"><a class="btn" href="tool-swap-checker.html">Open Swap Consequence Checker</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
+</article>
+
+</div>
+</section>
+
+<section aria-labelledby="g-design">
+<h2 id="g-design">Design &amp; Set Up</h2>
+<p class="group-note">Before anything plays: measure the driver, stage the chain, place the furniture. Three different jobs, one shared rule — get the numbers first.</p>
+<div class="tool-grid">
+
+<article class="card tool-card">
+<h3>Multimeter-Only T/S Wizard</h3>
+<p>Walks you, one reading per screen, through measuring a driver&rsquo;s Thiele-Small parameters with just a multimeter and an amp — with the sanity gate that sends you back when your f1/f2 readings don&rsquo;t square with Fs, instead of handing you garbage Q values.</p>
+<p class="who"><b>For</b> — Speaker builders and repairers with a mystery or freshly refoamed driver, no DATS, and no interest in building a soundcard jig.</p>
+<div class="links"><a class="btn" href="tool-ts-wizard.html">Open T/S Wizard</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-ts-wizard.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Full-Chain Gain-Staging Checker</h3>
+<p>Lays your whole chain — source, DSP, preamp, power amp — out in one set of units and tells you which interface clips first, and how much excess gain is sitting there hissing at the seat.</p>
+<p class="who"><b>For</b> — Anyone mixing consumer and pro gear: streamer and DSP owners, and vintage-amp owners running pro processors in a home chain. I have shipped a dBu error in my own design docs; this is the tool that would have caught it.</p>
+<div class="links"><a class="btn" href="tool-gain-staging.html">Open Gain-Staging Checker</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-gain-staging.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Seat &amp; Speaker Placement Decider</h3>
+<p>Puts axial room modes, speaker-boundary interference (SBIR) and seat nulls on one to-scale room plan, then ranks the three moves to try first — so you don&rsquo;t fix one bass problem by walking into another.</p>
+<p class="who"><b>For</b> — Anyone with a room and a bass complaint, home-theatre or 2-channel, modern or vintage system. Rectangular rooms get real math; odd-shaped rooms get an honest &ldquo;first guess&rdquo; label, not a pretend answer.</p>
+<div class="links"><a class="btn" href="tool-placement.html">Open Placement Decider</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></div>
+</article>
+
+</div>
+</section>
+
+<section aria-labelledby="g-decide">
+<h2 id="g-decide">Decide &amp; Dial In</h2>
+<p class="group-note">The money call and the final fit. Both of these do arithmetic around numbers you bring — neither one pretends to fetch a live price or a measurement that only exists on your bench.</p>
+<div class="tool-grid">
+
+<article class="card tool-card">
+<h3>Restoration Decision Calculator</h3>
+<p>Runs purchase price, bench fee, labour, parts and freight against the working / restored / parts values you enter for that exact model, and returns the verdict: fix it, buy it already restored, enjoy it as-is, or walk away — with separate math for keepers and resellers.</p>
+<p class="who"><b>For</b> — Vintage buyers, sellers and owners pricing a used-gear decision, including the documented trap this exists to expose: the median restored premium is smaller than a typical shop bill.</p>
+<div class="links"><a class="btn" href="tool-resto-calc.html">Open Restoration Decision Calculator</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-resto-calc.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Device-Fit Refitter</h3>
+<p>Takes an EQ preset you already have and refits it to hardware that can&rsquo;t take it verbatim — fewer bands, tighter gain limits, shelves unsupported, no preamp — then shows the overlay and a plain-English report of exactly what curve you lost.</p>
+<p class="who"><b>For</b> — Headphone and DSP users with constrained dongles, DSP cables and players, who are done silently truncating 10-band presets to 5 bands and calling the result the same curve.</p>
+<div class="links"><a class="btn" href="tool-refitter.html">Open Device-Fit Refitter</a><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-refitter.html" download>Download for offline use</a></div>
+</article>
+
+</div>
+</section>
+
+<div class="card">
+<h2 style="margin-top:0">Take the whole shelf offline</h2>
+<p>Every download link above points at the single file that tool&rsquo;s page runs, straight from the GitHub repo — <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">github.com/ntlgntbng/le-gusta-doppeltron</span>. Save the file anywhere, open it from disk with the network off, and the tool is all there: no account, no tracking, your data never leaves your machine. Each tool&rsquo;s repo notes — what it does, its data sources with dates, and its known limits — live in the repo&rsquo;s <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">tools-notes/</span> folder, linked from inside each tool.</p>
+<p>One more unit, I swear — that&rsquo;s how collections start. Tools are cheaper than receivers, and these don&rsquo;t even need a shelf. Yet.</p>
+</div>
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+</body>
+</html>
