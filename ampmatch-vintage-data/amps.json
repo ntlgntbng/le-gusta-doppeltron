@@ -1,5 +1,15 @@
 [
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "VintageAudioValues completed-eBay-sales guide (median total paid, item + shipping; page updated Dec 1, 2026), fetched Dec 27, 2026 — working-used range; restored/serviced examples trade higher",
+   "status": "evidenced",
+   "used_range_usd": [
+    609,
+    802
+   ]
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "2230",
@@ -9,9 +19,16 @@
   "verified": true,
   "watts_4": 30,
   "watts_8": 30,
-  "years": "1972-1974"
+  "years": "1972-1975"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "2245",
@@ -24,6 +41,13 @@
   "years": "1971-1976"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "2270",
@@ -36,6 +60,13 @@
   "years": "1971-1976"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "2325",
@@ -48,6 +79,13 @@
   "years": "1974-1976"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "2385",
@@ -59,6 +97,13 @@
   "years": "1977-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "Model 250",
@@ -71,6 +116,13 @@
   "years": "1971-1976"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Marantz",
   "min_load_ohms": 4,
   "model": "Model 500",
@@ -83,6 +135,13 @@
   "years": "1973-1975"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 4,
   "model": "MC2105",
@@ -95,6 +154,13 @@
   "years": "1967-1977"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 1,
   "model": "MC2205",
@@ -107,6 +173,13 @@
   "years": "1975-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 4,
   "model": "MC2505",
@@ -119,6 +192,13 @@
   "years": "1967-1977"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 4,
   "model": "MAC 1700",
@@ -131,6 +211,13 @@
   "years": "1967-1973"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 4,
   "model": "MAC 1900",
@@ -143,6 +230,13 @@
   "years": "1972-1975"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 4,
   "model": "MA6100",
@@ -155,6 +249,13 @@
   "years": "1972-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "McIntosh",
   "min_load_ohms": 4,
   "model": "MC275",
@@ -167,6 +268,16 @@
   "years": "1961-1970"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "VintageAudioValues completed-eBay-sales guide (median total paid, item + shipping; page updated Dec 1, 2026), fetched Dec 27, 2026 — working-used range (40 sales / 90 days)",
+   "status": "evidenced",
+   "used_range_usd": [
+    470,
+    625
+   ]
+  },
   "maker": "Pioneer",
   "min_load_ohms": 4,
   "model": "SX-780",
@@ -179,6 +290,13 @@
   "years": "1978-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Pioneer",
   "min_load_ohms": 4,
   "model": "SX-980",
@@ -190,6 +308,16 @@
   "years": "1978-1980"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "VintageAudioValues completed-eBay-sales guide (median total paid, item + shipping; page updated Dec 1, 2026), fetched Dec 27, 2026 — working-used range (5 sales / 90 days); Reverb's broader Good-to-Mint range is lower",
+   "status": "evidenced",
+   "used_range_usd": [
+    2999,
+    3250
+   ]
+  },
   "maker": "Pioneer",
   "min_load_ohms": 4,
   "model": "SX-1250",
@@ -201,6 +329,13 @@
   "years": "1976-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Pioneer",
   "min_load_ohms": 4,
   "model": "SX-1980",
@@ -213,6 +348,13 @@
   "years": "1978-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Pioneer",
   "min_load_ohms": 4,
   "model": "SPEC-2",
@@ -225,6 +367,13 @@
   "years": "1976-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Pioneer",
   "min_load_ohms": 4,
   "model": "SA-9500",
@@ -237,6 +386,16 @@
   "years": "1975-1979"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "VintageAudioValues completed-eBay-sales guide (median total paid, item + shipping; page updated Dec 1, 2026), fetched Dec 27, 2026 — thin evidence: 7 sales on record total, source itself says treat as a rough guide",
+   "status": "evidenced",
+   "used_range_usd": [
+    965,
+    1149
+   ]
+  },
   "maker": "Sansui",
   "min_load_ohms": 8,
   "model": "AU-717",
@@ -249,6 +408,13 @@
   "years": "1977-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sansui",
   "min_load_ohms": 8,
   "model": "AU-919",
@@ -261,6 +427,13 @@
   "years": "1978-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sansui",
   "min_load_ohms": 4,
   "model": "G-9000",
@@ -273,6 +446,13 @@
   "years": "1978-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sansui",
   "min_load_ohms": 8,
   "model": "9090DB",
@@ -285,6 +465,13 @@
   "years": "1976-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sansui",
   "min_load_ohms": 4,
   "model": "AU-9500",
@@ -297,18 +484,32 @@
   "years": "1972-1975"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Yamaha",
   "min_load_ohms": 4,
   "model": "CR-1020",
-  "notes": "HiFi Engine gives no 4Ω continuous rating; hifi-wiki service-sheet data cited by blafili lab gives 75W/8Ω and 90W/4Ω, conflicting with the 70W US rating, so watts_4 left null.",
-  "source": "HiFi Engine CR-1020 page (opened): 70W/ch into 8Ω, speaker load 4-16Ω, 1977-80",
+  "notes": "Factory full-band specification is 2x70 W into 8 ohms and 2x80 W into 4 ohms, 20Hz-20kHz (the 75 W / 90 W pair sometimes quoted is the 1 kHz pair). watts_4 corrected Dec 27, 2026 — an earlier version of this entry cited only the 1 kHz pair as conflicting and left the full-band 4-ohm rating null.",
+  "source": "HiFi Engine CR-1020 page (opened): 70W/ch into 8Ω, speaker load 4-16Ω, 1977-80; Yamaha factory specification table via The Vintage Knob (full-band 70 W / 80 W pair)",
   "type": "receiver",
   "verified": true,
-  "watts_4": null,
+  "watts_4": 80,
   "watts_8": 70,
   "years": "1977-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Yamaha",
   "min_load_ohms": 4,
   "model": "CR-2020",
@@ -321,6 +522,13 @@
   "years": "1977-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Yamaha",
   "min_load_ohms": 4,
   "model": "M-2",
@@ -333,6 +541,13 @@
   "years": "1979-1982"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Yamaha",
   "min_load_ohms": 4,
   "model": "CA-1010",
@@ -345,6 +560,13 @@
   "years": "1977-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Kenwood",
   "min_load_ohms": 4,
   "model": "KR-9600",
@@ -356,6 +578,13 @@
   "years": "1976-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Kenwood",
   "min_load_ohms": 4,
   "model": "KA-9100",
@@ -368,6 +597,13 @@
   "years": "1977-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Kenwood",
   "min_load_ohms": 4,
   "model": "KR-8050",
@@ -380,6 +616,13 @@
   "years": "1979-1980"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Kenwood",
   "min_load_ohms": 4,
   "model": "KA-801",
@@ -391,6 +634,13 @@
   "years": "1979-1981"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Harman/Kardon",
   "min_load_ohms": null,
   "model": "930",
@@ -400,9 +650,16 @@
   "verified": true,
   "watts_4": null,
   "watts_8": 45,
-  "years": "1972-1976"
+  "years": "1972-1975"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Harman/Kardon",
   "min_load_ohms": 4,
   "model": "730",
@@ -415,6 +672,13 @@
   "years": "1976-1977"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Harman/Kardon",
   "min_load_ohms": 4,
   "model": "Citation II",
@@ -427,6 +691,13 @@
   "years": "1959-1962"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Harman/Kardon",
   "min_load_ohms": 4,
   "model": "Citation 16",
@@ -439,6 +710,13 @@
   "years": "1975-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Onkyo",
   "min_load_ohms": 4,
   "model": "TX-8500",
@@ -451,6 +729,13 @@
   "years": "1976-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Onkyo",
   "min_load_ohms": 4,
   "model": "TX-2500",
@@ -463,6 +748,13 @@
   "years": "1977-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Onkyo",
   "min_load_ohms": 4,
   "model": "M-504",
@@ -475,6 +767,13 @@
   "years": "1987-1997"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Denon",
   "min_load_ohms": 4,
   "model": "DRA-685",
@@ -487,6 +786,13 @@
   "years": "2001-2004"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Denon",
   "min_load_ohms": 4,
   "model": "POA-1500",
@@ -499,18 +805,32 @@
   "years": "1983-1986"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Denon",
   "min_load_ohms": 6,
   "model": "POA-2200",
-  "notes": "Ratings vary by market/standard: Japanese spec is 200W/ch into 8Ω (20Hz-20kHz); hifi-wiki DIN figures reach 242W/8Ω and 383W/4Ω, and the sources quote a DIN 1kHz figure of 300W/ch into 4Ω. The 220W US HiFi Engine figure is used for watts_8; watts_4 is left null - the minimum load is unusually high at 6Ω (12Ω for A+B), so no 4Ω wattage is carried for an amp that must not run there.",
-  "source": "HiFi Engine POA-2200 page: 220W/ch into 8Ω, speaker load impedance 6Ω minimum; hifi-wiki/The Vintage Knob: years 1985-1987, 300W/ch into 4Ω (DIN, 1kHz), A or B speakers must not run below 6Ω",
+  "notes": "Factory specifications rate 200 W/ch into 8 ohms, 20Hz-20kHz (Japanese spec; 1986-87 German catalogue agrees). The 220 W figure appears only in forum posts and is not carried (corrected Dec 27, 2026). DIN figures reach 300 W/ch into 4 ohms at 1kHz, but the minimum load is unusually high at 6 ohms (12 ohms for A+B), so no 4 ohm wattage is carried for an amp that must not run there.",
+  "source": "Denon POA-2200 factory specifications via audio-database (200 W + 200 W into 8 ohms); Denon 1986-87 catalogue via Audio Review profile",
   "type": "power",
   "verified": true,
   "watts_4": null,
-  "watts_8": 220,
+  "watts_8": 200,
   "years": "1985-1987"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Denon",
   "min_load_ohms": 4,
   "model": "PMA-850",
@@ -523,6 +843,13 @@
   "years": "1977-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Technics",
   "min_load_ohms": 4,
   "model": "SA-1000",
@@ -535,6 +862,13 @@
   "years": "1978-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Technics",
   "min_load_ohms": 4,
   "model": "SA-800",
@@ -547,6 +881,13 @@
   "years": "1978-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Technics",
   "min_load_ohms": 4,
   "model": "SU-8080",
@@ -558,6 +899,13 @@
   "years": "1976-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sony",
   "min_load_ohms": 8,
   "model": "STR-V7",
@@ -570,6 +918,13 @@
   "years": "1978-1981"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sony",
   "min_load_ohms": 4,
   "model": "STR-6800SD",
@@ -582,6 +937,13 @@
   "years": "1976-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sony",
   "min_load_ohms": 4,
   "model": "TA-3200F",
@@ -594,6 +956,13 @@
   "years": "1970-1977"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Carver",
   "min_load_ohms": null,
   "model": "MXR-130",
@@ -606,6 +975,13 @@
   "years": null
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Carver",
   "min_load_ohms": null,
   "model": "MXR-2000",
@@ -618,6 +994,13 @@
   "years": "1985"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Carver",
   "min_load_ohms": 4,
   "model": "TFM-45",
@@ -630,18 +1013,32 @@
   "years": "c.1991"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Carver",
   "min_load_ohms": 4,
   "model": "M-1.0t",
-  "notes": "Service manual: 200 W/ch 8 ohms and 400 W/ch 4 ohms continuous, 20Hz-20kHz. Manufacturer manual 'power at clipping' is 500 W/ch into 4 ohms at 1kHz. Ad copy claims tolerance of unintended 1-ohm loads, not a rating.",
-  "source": "Carver M-1.0t service manual specs via Vintage Technology Archive; HiFi Engine",
+  "notes": "Owner's manual and period Carver ads: 200 W/ch into 8 ohms continuous, 20Hz-20kHz; 500 W/ch into 4 ohms (sustained/long-term rating in the ads; the owner's-manual 'power at clipping' figure is also 500 W/ch into 4 ohms at 1kHz). A 400 W/ch 4-ohm figure circulates in a manual-derived seller transcription, but no service-manual line states it as a continuous rating, so 500 W is carried here (corrected Dec 27, 2026). Ad copy claims tolerance of unintended 1-ohm loads, not a rating.",
+  "source": "Carver M-1.0t owner's manual specifications; period Carver advertising (Audio, 1986-1987)",
   "type": "power",
   "verified": true,
-  "watts_4": 400,
+  "watts_4": 500,
   "watts_8": 200,
-  "years": "1986"
+  "years": "1986-1990"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Carver",
   "min_load_ohms": 4,
   "model": "M-500t",
@@ -654,10 +1051,17 @@
   "years": "c.1983"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Carver",
-  "min_load_ohms": 2,
+  "min_load_ohms": 4,
   "model": "TFM-35",
-  "notes": "Original TFM-35/TFM-35x FTC rating 250 W 8 ohms / 350 W 4 ohms, bridged 700 W. Later TFM-35x manual sheets circulating online list 400 W into 4 ohms and 750 W into 2 ohms, bridged 800 W - variant conflation is common.",
+  "notes": "Original TFM-35/TFM-35x FTC rating 250 W 8 ohms / 350 W 4 ohms, bridged 700 W. Later TFM-35x manual sheets circulating online list 400 W into 4 ohms and 750 W into 2 ohms, bridged 800 W - variant conflation is common. Correction (Dec 27, 2026 re-audit): the minimum load now follows the original TFM-35's own ratings (250 W / 350 W, nothing published at 2 ohms); the 2 ohm figure belongs to the later TFM-35x sheets and is no longer mixed into this entry.",
   "source": "HiFi Engine TFM-35; Stereo Review Nov 1992 test; AudioReview TFM-35x factory specs",
   "type": "power",
   "verified": true,
@@ -666,10 +1070,20 @@
   "years": "1992"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "HiFiPrice Hafler DH-200 sold observations (14 sales, last year; page dated Dec 20, 2026), fetched Dec 27, 2026 — working-used range",
+   "status": "evidenced",
+   "used_range_usd": [
+    190,
+    305
+   ]
+  },
   "maker": "Hafler",
-  "min_load_ohms": 2,
+  "min_load_ohms": 4,
   "model": "DH-200",
-  "notes": "No current-limiting; Stereo Review lab tested it into 2-ohm loads (output fuse-limited). Full-band FTC rating is for 8 ohms.",
+  "notes": "No current-limiting; Stereo Review lab tested it into 2-ohm loads (output fuse-limited). Full-band FTC rating is for 8 ohms. Correction (Dec 27, 2026 re-audit): no factory minimum-load rating exists. The manual discusses high-power 4-ohm use (5 A speaker fuses supplied for it); the 2-ohm figure was a fuse-limited Stereo Review lab excursion (50 W continuous), not a rating, so the minimum load carried here is 4 ohms.",
   "source": "Hafler DH-200 manual via Ken Rockwell; Modern Recording Dec 1979 lab table (manufacturer spec 100 W 8 ohms / 150 W 4 ohms at 1kHz)",
   "type": "power",
   "verified": true,
@@ -678,6 +1092,13 @@
   "years": "1979-1982"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Hafler",
   "min_load_ohms": 4,
   "model": "DH-220",
@@ -690,6 +1111,13 @@
   "years": "1982-1984"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Hafler",
   "min_load_ohms": null,
   "model": "DH-500",
@@ -702,6 +1130,13 @@
   "years": "c.1982-1987"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Hafler",
   "min_load_ohms": 1,
   "model": "XL-600",
@@ -714,6 +1149,13 @@
   "years": "1988-1989"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Adcom",
   "min_load_ohms": 2,
   "model": "GFA-535",
@@ -726,6 +1168,13 @@
   "years": "c.1987"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Adcom",
   "min_load_ohms": 2,
   "model": "GFA-555",
@@ -738,6 +1187,13 @@
   "years": "1985"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Adcom",
   "min_load_ohms": 4,
   "model": "GFA-5500",
@@ -750,6 +1206,13 @@
   "years": "1995"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Adcom",
   "min_load_ohms": 4,
   "model": "GFA-5802",
@@ -762,18 +1225,32 @@
   "years": "c.1996"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Adcom",
   "min_load_ohms": 4,
   "model": "GFA-7400",
-  "notes": "5-channel amplifier: 100 W/ch into 8 ohms with ALL FIVE channels driven simultaneously, 20Hz-20kHz, <0.075% THD.",
-  "source": "Adcom GFA-7400 service manual / factory spec sheet",
+  "notes": "5-channel amplifier: 100 W/ch into 8 ohms with ALL FIVE channels driven simultaneously, 20Hz-20kHz, <0.075% THD. The owner's-manual FTC specification also rates 150 W/ch into 4 ohms, 20Hz-20kHz, all channels driven, <0.075% THD — watts_4 added Dec 27, 2026 (previously left null in error).",
+  "source": "Adcom GFA-7400 owner's manual specifications (FTC ratings: 100 W into 8 ohms / 150 W into 4 ohms, all channels driven)",
   "type": "power",
   "verified": true,
-  "watts_4": null,
+  "watts_4": 150,
   "watts_8": 100,
   "years": "1995-1999"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Crown",
   "min_load_ohms": 4,
   "model": "D-150A",
@@ -786,10 +1263,17 @@
   "years": "c.1975"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Crown",
-  "min_load_ohms": 2.5,
+  "min_load_ohms": 4,
   "model": "DC-300A",
-  "notes": "Period Crown copy: 155 W/ch min RMS into 8 ohms, 1Hz-20kHz, 0.05% THD; data sheet continuous power 150 W/ch 8 ohms / 300 W/ch 4 ohms, and 500 W into 2.5 ohms single channel driven; Crown advertised it driving loads from 2.5 to 16 ohms. Later DC-300A II is a different rating (175 W/8, 305 W/4 at 1kHz max).",
+  "notes": "Period Crown copy: 155 W/ch min RMS into 8 ohms, 1Hz-20kHz, 0.05% THD; data sheet continuous power 150 W/ch 8 ohms / 300 W/ch 4 ohms, and 500 W into 2.5 ohms single channel driven; Crown advertised it driving loads from 2.5 to 16 ohms. Later DC-300A II is a different rating (175 W/8, 305 W/4 at 1kHz max). Correction (Dec 27, 2026 re-audit): the 2.5 ohm figure is a single-channel-driven advertising figure; the FTC-era instruction manual publishes no rating below 8 ohms and rates the amp for 8 ohm usage, so the stereo minimum load carried here is 4 ohms — the lowest load with a both-channels-driven rating.",
   "source": "Crown DC-300A period advertising and data sheet (Audio magazine, World Radio History)",
   "type": "power",
   "verified": true,
@@ -798,6 +1282,13 @@
   "years": "c.1973"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Crown",
   "min_load_ohms": 4,
   "model": "PS-400",
@@ -810,6 +1301,16 @@
   "years": "c.1982"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "Reverb sold listing ($149 + $40 shipping) plus current used asking prices, fetched Dec 27, 2026 — thin evidence; the range is mostly asking prices",
+   "status": "evidenced",
+   "used_range_usd": [
+    120,
+    350
+   ]
+  },
   "maker": "Crown",
   "min_load_ohms": 4,
   "model": "Power-Tech 3 (PT-3)",
@@ -822,6 +1323,13 @@
   "years": "1990s"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Phase Linear",
   "min_load_ohms": 4,
   "model": "400",
@@ -834,6 +1342,13 @@
   "years": "1972"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Phase Linear",
   "min_load_ohms": 4,
   "model": "700B",
@@ -846,6 +1361,13 @@
   "years": "1974-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Phase Linear",
   "min_load_ohms": 4,
   "model": "400 Series Two",
@@ -858,6 +1380,13 @@
   "years": "1978-1982"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "SAE",
   "min_load_ohms": 4,
   "model": "2400",
@@ -870,6 +1399,16 @@
   "years": "1975-1977"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": 2999.99,
+   "source": "VintageAudioValues completed-eBay-sales guide (median total paid, item + shipping; page updated Dec 1, 2026), fetched Dec 27, 2026 — working-used range for the original ST-70; new price is the current-production Dynaco ST-70 Series 3 MSRP (Radial Engineering/Dynaco), fetched Dec 27, 2026",
+   "status": "evidenced",
+   "used_range_usd": [
+    840,
+    1026
+   ]
+  },
   "maker": "Dynaco",
   "min_load_ohms": 4,
   "model": "ST-70",
@@ -882,6 +1421,13 @@
   "years": "1959"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Dynaco",
   "min_load_ohms": 4,
   "model": "ST-120",
@@ -894,6 +1440,13 @@
   "years": "1966"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Dynaco",
   "min_load_ohms": 4,
   "model": "ST-400",
@@ -906,6 +1459,16 @@
   "years": "1972-1974"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "VintageAudioValues completed-eBay-sales guide (median total paid, item + shipping; page updated Dec 1, 2026), fetched Dec 27, 2026 — working-used range for the original 3020 family; the modern D 3020 is a different amplifier and is excluded",
+   "status": "evidenced",
+   "used_range_usd": [
+    222,
+    396
+   ]
+  },
   "maker": "NAD",
   "min_load_ohms": 2,
   "model": "3020",
@@ -918,6 +1481,13 @@
   "years": "1978-c.1988"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "NAD",
   "min_load_ohms": 2,
   "model": "2200PE",
@@ -930,6 +1500,13 @@
   "years": "1987-1989"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "NAD",
   "min_load_ohms": 2,
   "model": "2600",
@@ -942,6 +1519,13 @@
   "years": "1987-1991"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Rotel",
   "min_load_ohms": 4,
   "model": "RB-980BX",
@@ -954,6 +1538,13 @@
   "years": "c.1992-1997"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Luxman",
   "min_load_ohms": null,
   "model": "L-580",
@@ -966,6 +1557,13 @@
   "years": "1994"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Luxman",
   "min_load_ohms": null,
   "model": "L-85V",
@@ -978,6 +1576,13 @@
   "years": "1977-1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Luxman",
   "min_load_ohms": 4,
   "model": "M-2000",
@@ -990,6 +1595,13 @@
   "years": "1975-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Luxman",
   "min_load_ohms": 8,
   "model": "R-117",
@@ -1002,6 +1614,13 @@
   "years": "1987-1992"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Accuphase",
   "min_load_ohms": 4,
   "model": "E-303",
@@ -1014,6 +1633,13 @@
   "years": "1978-1983"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Accuphase",
   "min_load_ohms": 4,
   "model": "P-300",
@@ -1025,6 +1651,13 @@
   "years": "1973-1976"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Accuphase",
   "min_load_ohms": 4,
   "model": "E-202",
@@ -1036,6 +1669,13 @@
   "years": "1974-c.1978"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Fisher",
   "min_load_ohms": 4,
   "model": "500-C",
@@ -1048,6 +1688,13 @@
   "years": "1964-1968"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Fisher",
   "min_load_ohms": 4,
   "model": "800-C",
@@ -1060,6 +1707,16 @@
   "years": "1963-1968"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "HiFi Registry Scott 299 market transactions (16 sales; middle 50% of sales), fetched Dec 27, 2026 — range covers the 299 family as listed; listings conflate the 299/299A/299B/299C/299D variants",
+   "status": "evidenced",
+   "used_range_usd": [
+    500,
+    950
+   ]
+  },
   "maker": "Scott",
   "min_load_ohms": 4,
   "model": "299",
@@ -1072,6 +1729,13 @@
   "years": "1958-1966"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Scott",
   "min_load_ohms": 4,
   "model": "340B",
@@ -1084,6 +1748,13 @@
   "years": "1963-1964"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Sherwood",
   "min_load_ohms": 4,
   "model": "S-7100A",
@@ -1096,6 +1767,13 @@
   "years": "c.1971-1974"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Tandberg",
   "min_load_ohms": 4,
   "model": "TR-2045",
@@ -1108,6 +1786,13 @@
   "years": "1977-1979"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Tandberg",
   "min_load_ohms": 4,
   "model": "TR-2075",
@@ -1120,6 +1805,13 @@
   "years": "1975-1977"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Quad",
   "min_load_ohms": 4,
   "model": "303",
@@ -1132,6 +1824,13 @@
   "years": "1967-1985"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Quad",
   "min_load_ohms": 4,
   "model": "405",
@@ -1144,6 +1843,16 @@
   "years": "1975-1982"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": null,
+   "source": "HiFi Registry Krell KSA-50 market transactions (4 sales only — thin evidence), fetched Dec 27, 2026 — original KSA-50, not the KSA-50S",
+   "status": "evidenced",
+   "used_range_usd": [
+    1200,
+    2100
+   ]
+  },
   "maker": "Krell",
   "min_load_ohms": 1,
   "model": "KSA-50",
@@ -1156,6 +1865,13 @@
   "years": "1982-c.1989"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Krell",
   "min_load_ohms": 1,
   "model": "KSA-100",
@@ -1168,6 +1884,13 @@
   "years": "1980-1987"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Mark Levinson",
   "min_load_ohms": 2,
   "model": "ML-2",
@@ -1180,6 +1903,13 @@
   "years": "1977-1986"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "B&K",
   "min_load_ohms": null,
   "model": "ST-140",
@@ -1192,6 +1922,13 @@
   "years": "1984-c.1994"
  },
  {
+  "cost": {
+   "as_of": null,
+   "new_price_usd": null,
+   "source": null,
+   "status": "varies",
+   "used_range_usd": null
+  },
   "maker": "Bryston",
   "min_load_ohms": null,
   "model": "4B",
@@ -1204,15 +1941,25 @@
   "years": "1976-"
  },
  {
+  "cost": {
+   "as_of": "2026-12",
+   "new_price_usd": 300,
+   "source": "Reverb used listings/sales for the Phonic MAX 1500, fetched Dec 27, 2026 — thin evidence, mostly asking prices; new price is the MAX 1500 Plus (DubaiMachines listing, fetched Dec 27, 2026)",
+   "status": "evidenced",
+   "used_range_usd": [
+    79,
+    150
+   ]
+  },
   "maker": "Phonic",
-  "model": "MAX 1500",
-  "type": "power",
-  "years": null,
-  "watts_8": 280,
-  "watts_4": 450,
   "min_load_ohms": null,
+  "model": "MAX 1500",
+  "notes": "One of the 102 amplifiers in the catalogue (my amp). Power figures are from the MAX 1500 Plus manual; my unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by my rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null.",
   "source": "Phonic MAX 1500 Plus manufacturer manual (V1.2) specifications, via the Slam-Stack blueprint files",
+  "type": "power",
   "verified": false,
-  "notes": "One of the 102 amplifiers in the catalogue (my amp). Power figures are from the MAX 1500 Plus manual; my unit is recorded only as 'MAX 1500' - Plus vs non-Plus is settled only by my rear-panel label. Production years and a factory minimum-load figure were not verified, so both are null."
+  "watts_4": 450,
+  "watts_8": 280,
+  "years": null
  }
 ]
