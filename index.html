@@ -45,9 +45,9 @@ background-image:radial-gradient(#e43d2b55 2px,transparent 2.6px);background-siz
 .hero h1 .out{color:var(--cream);-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--red)}
 .hero h1 .red{color:var(--red);text-shadow:4px 4px 0 var(--ink)}
 .lede{font-size:19px;font-weight:500;max-width:34em;background:var(--cream);border:3px solid var(--ink);padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
-.mascot{background:var(--bench);color:var(--yellow);border-left:3px solid var(--ink);padding:22px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
-.mascot pre{margin:0 auto;font-family:"JetBrains Mono",monospace;font-size:clamp(4.6px,0.85vw,9px);line-height:1.05;white-space:pre}
-.mascot figcaption{text-align:center;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.25em;color:var(--paper);margin-top:14px;text-transform:uppercase}
+.mascot{background:var(--bench);color:var(--yellow);border-left:3px solid var(--ink);padding:22px 14px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
+.mascot pre{margin:0 auto;width:fit-content;font-family:"JetBrains Mono",monospace;font-size:clamp(5px,0.82vw,10.5px);line-height:1.05;white-space:pre}
+.mascot figcaption{text-align:center;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.18em;color:var(--paper);margin-top:14px;text-transform:uppercase}
 .ticker{background:var(--ink);color:var(--paper);border-top:3px solid var(--ink);padding:10px 16px;font-family:"JetBrains Mono";font-size:13px;display:flex;flex-wrap:wrap;gap:8px 26px}
 .ticker b{color:var(--yellow)}.ticker .off{color:#ff7a6b}
 /* stickers */
@@ -98,7 +98,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 footer{background:var(--ink);color:var(--paper);border-top:5px solid var(--yellow);padding:34px 18px;text-align:center}
 footer .display{font-size:clamp(24px,5vw,44px);color:var(--yellow)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.hero-in,.grid2{grid-template-columns:1fr}.mascot{border-left:0;border-top:3px solid var(--ink)}.mascot{overflow:hidden}.mascot pre{font-size:4.4px}
+@media(max-width:860px){.hero-in,.grid2{grid-template-columns:1fr}.mascot{border-left:0;border-top:3px solid var(--ink)}.mascot{overflow:hidden}.mascot pre{font-size:6.1px}
 .stats{grid-template-columns:1fr 1fr}.grid3,.dir{grid-template-columns:1fr 1fr}.ctl-grid{grid-template-columns:1fr}}
 @media(max-width:640px){body{font-size:16px}.wrap{padding:0 13px 56px}.panel,.rig-body{padding:19px}.hero-copy{padding:28px 20px}
 .grid3,.dir,.ctl-grid.two{grid-template-columns:1fr}.stats{gap:14px}.vu{width:132px}section{margin-top:42px;scroll-margin-top:150px}
@@ -137,53 +137,53 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <p><a class="btn" href="signal-chains.html">See what's wired up →</a></p>
 </div>
 <figure class="mascot" aria-label="The Couillon, lab mascot, drawn in ASCII">
-<pre>                 ##*#*##* ::
-                 *@:*****#@##* :
-                  #@*:::**@# #@#:
-                  :@#**::*##  #:@*
-                    #@@##::*#*  *##:
-                    :**##:: :## *@##        :::::::::
-                       :*##*  ####:@: :*###############*
-                        :##****##  #@##**:            *#@:
-                          :#@#* ##*#@:*                :#@
-                            *@#**###@::   ::*************@#
-                            #@#@#####*##******:::     :*#*@#
-                            ##**#@@@@#*:        :::***:*###@*:::**:::
-                            #@#@@**@@********#***################@@@@#####*:
-                            #@#@@###@######**#######****###@@@@@@@@@@@@###@@
-                        ::**#@#@@@@##****:  ::*:           :*@@@@@@#**#@@@#:
-                    :*###@@@@@@@@#:::*#####:   ::   ::  :#@@##@#####@@@#*:
-                :*#@@@@@@@@@@@#:    ##*  *#@@#*: *: : *#@#: ::@#@####*
-              :##@@@@@@@@@@@@::::***#**######@@@@#**#@@@######@###
-              @@##@####@@@@@@@###@#@@*#@@@@@#*::#####*@@@@@#*:####
-              :##@@@@@#@@*##**   **#@@##@@@@@#####: #@@@@@@@@*#@@
-                   ::::*@ *#         *##@@@@@@@@@: ::*#@@@@#@###*#:
-                        ##***  **** ::#***######:#*  :*###****:*:*@
-                          :@# :****@@@##***:   : ::***:  :*#@@@:# @
-                       :  :@* ::#:*# @@##*#********#**#*###@@ :**#@
-                       ###@@@  ::# :  #@#*#:##*##**#**#*#*@@  * :@
-                    :#@@#*: @@   :: :  :###*##:**:*#:*#*###  : *@#*
-                  :*###:   *@@@*     **   **##*##**#**#*#*:*: ##*@#@#:
-                 *#@#:      #*@@@#:   **:   *****###*#**: ::#@#:  :*@#*
-                :#@#           #@@@@#* :::   :::****:::  *#@@#**    *@#:
-                *@#@@*:         :#@@@@#####*       :  ::#@@@@#:     :###:
-                :#@@##@#**        *@#@##*:*@@@###*#@###@@@@#@*     :*@@#*
-                *@#  *#*@@#*       *@#@##*: :*#####****#@#@#@:     :###@#
-                @@      :**@#:      *@#@####*:     :*#######@      #@# :@*
-                @@     ::  **@@*     *@###***########**##*#@@     *@*   *@
-                #@*    ::****#@##*    *@#####**:*:::*###:##@#    #@* :   @*
-                *@#*       :*#######*  #@##**########*  ###@:   #@#*#:   *@*
-                 @#*#    :::*###***####:#@##*: :*##*#*#@@##@**:#*@#*  :   #@*
-                 #@##:       #@#*******##@##@@####*:  *#@*  :*###@####*::  *@:
-                  @@#     :**#*#@####***##*::      *:   *#:****#@#####***   @#
-                  #@@@:       *##*@#::              :    #@@##*      :**::  #@
-                  *@*@@:     *#: #* ::              ** ::@#            :    #@:
-                   ##*@@*    :  **                **##*@@#    ::            @#
-                    *  #@@                     :#@@@@@#** :                @@:
-                        *@@#*              :##@@@@@@@@@########********###@@:
-                          *@@@#: :::*###@@@###*:    :***##*#####@@@@@#####*
-                            *#@@##@@@@@#**</pre>
-<figcaption>The Couillon — do not repaint</figcaption></figure>
+<pre>   ##*#*##* ::
+   *@:*****#@##* :
+    #@*:::**@# #@#:
+    :@#**::*##  #:@*
+      #@@##::*#*  *##:
+      :**##:: :## *@##        :::::::::
+         :*##*  ####:@: :*###############*
+          :##****##  #@##**:            *#@:
+            :#@#* ##*#@:*                :#@
+              *@#**###@::   ::*************@#
+              #@#@#####*##******:::     :*#*@#
+              ##**#@@@@#*:        :::***:*###@*:::**:::
+              #@#@@**@@********#***################@@@@#####*:
+              #@#@@###@######**#######****###@@@@@@@@@@@@###@@
+          ::**#@#@@@@##****:  ::*:           :*@@@@@@#**#@@@#:
+      :*###@@@@@@@@#:::*#####:   ::   ::  :#@@##@#####@@@#*:
+  :*#@@@@@@@@@@@#:    ##*  *#@@#*: *: : *#@#: ::@#@####*
+:##@@@@@@@@@@@@::::***#**######@@@@#**#@@@######@###
+@@##@####@@@@@@@###@#@@*#@@@@@#*::#####*@@@@@#*:####
+:##@@@@@#@@*##**   **#@@##@@@@@#####: #@@@@@@@@*#@@
+     ::::*@ *#         *##@@@@@@@@@: ::*#@@@@#@###*#:
+          ##***  **** ::#***######:#*  :*###****:*:*@
+            :@# :****@@@##***:   : ::***:  :*#@@@:# @
+         :  :@* ::#:*# @@##*#********#**#*###@@ :**#@
+         ###@@@  ::# :  #@#*#:##*##**#**#*#*@@  * :@
+      :#@@#*: @@   :: :  :###*##:**:*#:*#*###  : *@#*
+    :*###:   *@@@*     **   **##*##**#**#*#*:*: ##*@#@#:
+   *#@#:      #*@@@#:   **:   *****###*#**: ::#@#:  :*@#*
+  :#@#           #@@@@#* :::   :::****:::  *#@@#**    *@#:
+  *@#@@*:         :#@@@@#####*       :  ::#@@@@#:     :###:
+  :#@@##@#**        *@#@##*:*@@@###*#@###@@@@#@*     :*@@#*
+  *@#  *#*@@#*       *@#@##*: :*#####****#@#@#@:     :###@#
+  @@      :**@#:      *@#@####*:     :*#######@      #@# :@*
+  @@     ::  **@@*     *@###***########**##*#@@     *@*   *@
+  #@*    ::****#@##*    *@#####**:*:::*###:##@#    #@* :   @*
+  *@#*       :*#######*  #@##**########*  ###@:   #@#*#:   *@*
+   @#*#    :::*###***####:#@##*: :*##*#*#@@##@**:#*@#*  :   #@*
+   #@##:       #@#*******##@##@@####*:  *#@*  :*###@####*::  *@:
+    @@#     :**#*#@####***##*::      *:   *#:****#@#####***   @#
+    #@@@:       *##*@#::              :    #@@##*      :**::  #@
+    *@*@@:     *#: #* ::              ** ::@#            :    #@:
+     ##*@@*    :  **                **##*@@#    ::            @#
+      *  #@@                     :#@@@@@#** :                @@:
+          *@@#*              :##@@@@@@@@@########********###@@:
+            *@@@#: :::*###@@@###*:    :***##*#####@@@@@#####*
+              *#@@##@@@@@#**</pre>
+<figcaption>N T L G N T B N G</figcaption></figure>
 </div>
 <div class="ticker" aria-label="Bench status">
 <span>DX-9 · FACTORY CROSSOVERS (CLEANED + REPAIRED) <b>IN SERVICE</b></span><span>DX-9 TOWERS <b>NOT YET IN SERVICE</b> · fuse call open</span>
