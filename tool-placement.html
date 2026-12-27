@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat &amp; Speaker Placement Decider — The Bench Tools — ntlgntbng</title>
+<meta name="description" content="Room modes, SBIR and seat nulls on one to-scale room plan. Axial mode frequencies, seat pressure per mode, SBIR first-null overlay, Welti multi-sub layouts with tape-measure coordinates, and a ranked list of moves generated from your room's actual overlaps. Works fully offline.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* tool-local */
+.lede{font-size:19px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 22px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.field label{display:block;font-size:14px;margin-bottom:4px}
+.field input,.field select{width:100%}
+.field .hint{font-size:13px;font-weight:400;color:#4a4234;margin-top:3px}
+fieldset{border:3px solid #16120c;padding:14px 16px;margin:0 0 16px;background:#fffdf4}
+legend{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#16120c;color:#f2e8d5;padding:4px 9px}
+.banner{border:3px solid #16120c;background:var(--tq-yellow-soft);padding:12px 16px;margin:16px 0;font-weight:600}
+.banner.red{background:#fbd9d3;border-color:#b42318}
+.err{background:#fbd9d3;border:3px solid #b42318;padding:10px 14px;margin:12px 0;font-weight:600;display:none}
+.verdict{border:3px solid #16120c;padding:14px 16px;margin:14px 0;background:#fff}
+.verdict h3{margin:0 0 6px;font-size:17px;text-transform:uppercase}
+.verdict.bad{border-color:#b42318;background:#fdf0ec}
+.verdict.warn{border-color:#9a6200;background:#fff6dd}
+.verdict.ok{border-color:#0c7a78;background:#eefaf5}
+.tag{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:2px 7px;border:2px solid #16120c;margin:1px 2px 1px 0;background:#fff}
+.tag.red{background:var(--tq-red);color:#fff;border-color:#16120c}
+.tag.amber{background:var(--tq-yellow);color:#16120c}
+.tag.teal{background:var(--tq-teal);color:#fff}
+.tag.sbir{background:#16120c;color:var(--tq-yellow-soft)}
+tr.sbir-row td{background:#16120c;color:#f2e8d5;font-weight:700}
+tr.coincident td{background:#fbd9d3}
+.pbar{display:flex;align-items:center;gap:10px;margin:5px 0}
+.pbar .plabel{flex:0 0 168px;font-size:14px;font-weight:600}
+.pbar .ptrack{flex:1;height:16px;border:2px solid #16120c;background:#fff;position:relative}
+.pbar .pfill{position:absolute;top:0;left:0;bottom:0;background:var(--tq-teal)}
+.pbar .pfill.low{background:var(--tq-red)}
+.pbar .pfill.mid{background:var(--tq-orange)}
+.pbar .pval{flex:0 0 118px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.planwrap{background:#fff;border:3px solid #16120c;padding:10px;overflow-x:auto}
+.planwrap svg{display:block;width:100%;height:auto;min-width:300px}
+.moves ol{margin:8px 0 0;padding-left:22px}
+.moves li{margin:0 0 12px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.small{font-size:14px}
+.stamp{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.05em}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+@media print{.noprint{display:none!important}.planwrap{border:2px solid #000}}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
+<h1>Seat &amp; Speaker Placement Decider</h1>
+<p class="lede">One bass note booms, the next one vanishes, and every calculator on the internet explains exactly one third of why. This tool puts all three causes — axial room modes, speaker-boundary interference (SBIR), and your seat sitting in a modal null — on one to-scale room plan, then ranks the furniture moves that actually fix your room, with tape-measure numbers. I built it because I got tired of translating a list of frequencies into chair positions by hand.</p>
+
+<div class="banner" role="note"><strong>Read this first — what this math assumes:</strong> a rectangular room with rigid walls. If your room is open-plan, L-shaped, or has a vaulted ceiling, set the room-shape field below to match and treat every number here as a first guess, not a prediction. Closed-form mode math cannot solve a non-rectangular room — anyone's calculator that claims otherwise is guessing with better graphics.</div>
+
+<section class="card" aria-label="Placement tool">
+<h2 style="margin-top:0">Your room</h2>
+
+<div class="grid3">
+  <div class="field">
+    <label for="unit">Units</label>
+    <select id="unit">
+      <option value="ft" selected>Feet (ft)</option>
+      <option value="m">Metres (m)</option>
+    </select>
+    <div class="hint">Switching converts every number below. Speed of sound used: <span class="mono" id="cLabel">1125 ft/s</span>.</div>
+  </div>
+  <div class="field">
+    <label for="shape">Room shape</label>
+    <select id="shape">
+      <option value="rect" selected>Rectangular, closed</option>
+      <option value="open">Open-plan / L-shaped / opening to another room</option>
+      <option value="vault">Vaulted ceiling / non-parallel walls</option>
+    </select>
+    <div class="hint">Anything but rectangular turns on the approximation banner.</div>
+  </div>
+  <div class="field">
+    <label for="subCount">Subwoofers</label>
+    <select id="subCount">
+      <option value="0">None</option>
+      <option value="1">1 sub</option>
+      <option value="2" selected>2 subs</option>
+      <option value="4">4 subs</option>
+    </select>
+    <div class="hint">2 and 4 unlock the Welti layouts below, drawn for your room.</div>
+  </div>
+</div>
+
+<div id="approxBanner" class="banner red" style="display:none" role="alert">APPROXIMATION — FIRST GUESS ONLY. Your room is not a sealed rectangle, so the mode frequencies below are the rectangle with your dimensions, not your room. Real modes in open or vaulted rooms shift, split, and leak into the adjoining space. Use these numbers to pick a starting placement, then verify by ear or measurement. This is the honest limit of closed-form math — it is the same limit amroc's own pro documentation points to when it sends non-rectangular rooms to paid finite-element modelling.</div>
+
+<fieldset>
+<legend>Room dimensions</legend>
+<div class="grid3">
+  <div class="field"><label for="roomL">Length — front wall to rear wall (<span class="u">ft</span>)</label><input id="roomL" type="number" step="0.1" min="0" value="16"><div class="hint">The front wall is the wall behind the speakers. Length runs front to back.</div></div>
+  <div class="field"><label for="roomW">Width — side wall to side wall (<span class="u">ft</span>)</label><input id="roomW" type="number" step="0.1" min="0" value="16"></div>
+  <div class="field"><label for="roomH">Height — floor to ceiling (<span class="u">ft</span>)</label><input id="roomH" type="number" step="0.1" min="0" value="8"><div class="hint">Height only affects the height-mode list — the plan is top-down.</div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Speakers (stereo pair, placed symmetrically)</legend>
+<div class="grid2">
+  <div class="field"><label for="spkFront">Speaker distance from front wall (<span class="u">ft</span>)</label><input id="spkFront" type="number" step="0.1" min="0" value="2.5"><div class="hint">Front wall to the speaker's front baffle. This distance sets the front-wall SBIR null.</div></div>
+  <div class="field"><label for="spkSide">Speaker distance from nearest side wall (<span class="u">ft</span>)</label><input id="spkSide" type="number" step="0.1" min="0" value="3"><div class="hint">Side wall to the speaker's centre line. Left speaker mirrors to the right. This sets the side-wall SBIR null.</div></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Seat</legend>
+<div class="grid2">
+  <div class="field"><label for="seatDist">Seat distance from the FRONT wall (<span class="u">ft</span>)</label><input id="seatDist" type="number" step="0.1" min="0" value="14.5"><div class="hint">Measured from the front wall (the wall behind the speakers) to your ears. The plan labels it exactly this way. Distance from the rear wall is shown in the results. The seat is assumed centred left-to-right.</div></div>
+  <div class="field"><label for="seatMob">Can the seat move?</label>
+    <select id="seatMob">
+      <option value="fixed">Seat is fixed</option>
+      <option value="move" selected>Seat can move</option>
+    </select>
+    <div class="hint">If it can move, set how far in the next field. The ranked moves respect this limit.</div>
+  </div>
+</div>
+<div class="grid2" id="mobRow">
+  <div class="field"><label for="seatRange">Seat can move ± (<span class="u">ft</span>)</label><input id="seatRange" type="number" step="0.5" min="0" value="4"></div>
+  <div class="field"><div class="hint" style="margin-top:26px">Leave the seat fixed if the sofa genuinely cannot move — the tool will say so in its recommendations instead of prescribing a move you cannot make.</div></div>
+</div>
+</fieldset>
+
+<p class="noprint"><button class="btn" id="calcBtn" type="button">Work it out</button> <button class="btn ghost" id="exampleBtn" type="button">Reload the worked example</button> <button class="btn ghost" id="printBtn" type="button">Print the plan &amp; results</button></p>
+<div class="err" id="errBox" role="alert"></div>
+
+<div id="results" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Worked example — the 16 × 16 ft dual-sub room</h2>
+<p>The tool loads pre-filled with the room from a real Audioholics thread: a <strong>16 × 16 ft</strong> room, 8 ft ceiling, dual subs, and a seat pushed up near the rear wall — a user asking for help with extreme, uneven bass. Run it as-is and the diagnosis writes itself:</p>
+<ul>
+<li><strong>It is a square room.</strong> Length and width are both 16 ft, so every length mode lands exactly on a width mode: 35.2 Hz, 70.3 Hz, 105.5 Hz, 140.6 Hz, 175.8 Hz. Worse, the 8 ft height adds its own modes at 70.3 Hz and 140.6 Hz — so 70.3 Hz is a <em>triple</em> coincidence (2nd length + 2nd width + 1st height). One note gets three reinforcements; its neighbours get none.</li>
+<li><strong>The seat is in the boom zone.</strong> At 14.5 ft from the front wall the seat sits at 91% of the room length, where the 1st length mode's relative pressure is 0.96 of maximum — nearly the worst seat in the room for that mode.</li>
+<li><strong>Both SBIR nulls sit in the punch band.</strong> Speakers 2.5 ft off the front wall put the front-wall SBIR null at 112.5 Hz; 3 ft off the side walls put the side-wall null at 93.8 Hz. Both land in the 60–120 Hz band where kick and bass weight live.</li>
+<li><strong>The ranked moves are generated, not generic</strong> — they are computed from those overlaps, and they respect the ±4 ft seat-mobility limit set in the form.</li>
+</ul>
+<p class="small">Change any number and hit <em>Work it out</em> — the plan, the mode table, the verdicts, and the moves all rebuild from your room.</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Why this exists</h2>
+<p>Because the three tools everyone reaches for each cover one slice of this problem, and the slices interact:</p>
+<ul>
+<li><strong>amroc</strong> (amcoustics) is an excellent mode calculator — and, as a Fractal Audio forum poster put it, <em>“Amroc is a good tool to understand room modes… it does not account for SBIR, which can have a significant impact.”</em> Its own pro documentation sends non-rectangular rooms to paid, server-side finite-element modelling. No SBIR, no seat verdict, no decision. (<a href="https://forum.fractalaudio.com/threads/massive-volume-build-up-at-130-hz-c3-note-not-a-room-mode.205812/">Fractal Audio forum thread</a>; <a href="https://amcoustics.com/tools/amroc-pro/doc">amroc pro documentation</a>)</li>
+<li><strong>REW's Room Simulator</strong> does place speakers and a listener — inside REW, whose learning curve is the recurring complaint in its own user base, and which, per an Audio Science Review poster, <em>“doesn't account for the subwoofers having different filters… group delay.”</em> (<a href="https://www.audiosciencereview.com/forum/index.php?threads/help-with-2-sub-alignment-using-rew-and-avr-distances-for-delay.68356/">ASR thread</a>)</li>
+<li><strong>Standalone SBIR advice</strong> knows nothing about your modes. An active Audiogon thread trades the correct rule — 1,130 divided by four times the distance in feet — right next to the folk claim that <em>“five feet from the wall and you've eliminated it.”</em> It is not eliminated: at 5 ft the first null simply moves to 1125 ÷ (4 × 5) = <strong>56.25 Hz</strong>, squarely in subwoofer territory where it can sit on a mode. This tool does that arithmetic for your actual distances and checks the null against your actual mode list. (<a href="https://forum.audiogon.com/discussions/the-distance-from-your-speakers-to-the-front-wall-puts-a-hole-in-your-b">Audiogon SBIR thread</a>)</li>
+<li><strong>The room that started it:</strong> the Audioholics poster with the 16×16 ft room and dual subs was pointed at a mode calculator and replied he had <em>“no idea how to punch in my room dimensions with a hallway, an open room to the right and vaulted ceilings,”</em> while another poster noted calculators are <em>“generally limited to unrealistic [rectangular rooms].”</em> This tool answers that honestly: rectangular math, plainly labelled, with an approximation banner the moment your room is not a rectangle — instead of pretending. (<a href="https://forums.audioholics.com/forums/threads/need-help-extreme-bass.117472/">Audioholics thread</a>)</li>
+<li><strong>Welti's multi-sub layouts</strong> (Harman research, Todd Welti) exist as papers and summaries — wall midpoints, front-wall quarter points — that every reader has to convert to their own room's tape-measure numbers by hand. Here they are drawn to scale in your room, with the coordinates printed. (Summaries: <a href="https://www.htpartpicker.com/guides/subwoofer-placement">HT Part Picker placement guide</a>)</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Data &amp; limits</h2>
+<p><strong>There is no dataset in this tool.</strong> Every number is computed live from your inputs with textbook formulas — nothing is compiled in, fetched, or looked up. <span class="stamp">FORMULAS AS IMPLEMENTED · 2026-12-27 · NO DATA FILES</span></p>
+<div class="tscroll"><table>
+<tr><th>Quantity</th><th>Formula</th><th>Notes</th></tr>
+<tr><td>Axial mode frequency</td><td class="mono">f = n · c / (2 · d)</td><td>n = 1, 2, 3… per axis (length, width, height), listed up to 200 Hz. c = 1125 ft/s in feet mode, 343 m/s in metres mode — the constant in use is printed under the unit selector.</td></tr>
+<tr><td>Coincident modes</td><td class="mono">|f₁ − f₂| ≤ 5 Hz, different axes</td><td>Flagged as boom risks. The 5 Hz window is stated here and in the results, not hidden.</td></tr>
+<tr><td>Seat pressure (relative)</td><td class="mono">p ∝ cos(nπx / L)</td><td>x = seat distance from the front wall, L = room length. 1.00 = pressure maximum, 0.00 = null. Shown for length modes; width modes use the centred-seat position (x = W/2). Height modes carry no seat figure — ear height is not an input and is not modelled.</td></tr>
+<tr><td>SBIR first null</td><td class="mono">f = c / (4 · d)</td><td>d = speaker distance from that wall. Computed for the front wall and the nearest side wall. The quarter-wavelength null is the first and deepest; higher nulls at 3f, 5f… are not listed.</td></tr>
+<tr><td>Punch band</td><td class="mono">60–120 Hz</td><td>The band this tool warns about when an SBIR null lands in it. A stated convention of this tool, printed wherever it is used.</td></tr>
+<tr><td>Welti sub layouts</td><td class="mono">positions at ¼, ½, ¾ fractions of L and W</td><td>Cancellation figures are computed, not quoted: for each layout the tool sums cos(nπ·position) across subs (equal level, in phase) per axis and reports which modes that sum suppresses. Change the room and the verdict is recomputed.</td></tr>
+<tr><td>38% seat guide</td><td class="mono">x = 0.38 · L (and 0.62 · L)</td><td>The common starting point from the mode-calculator literature: a seat fraction that lands in no null of the first three length modes. The tool shows the actual pressure numbers at 38% next to yours — check them, do not take the rule on faith.</td></tr>
+</table></div>
+<p><strong>Known limitations, stated plainly:</strong></p>
+<ul>
+<li><strong>Rectangular rooms, rigid walls.</strong> Real walls flex, doorways leak, and open plans couple to the next room. Non-rectangular selections trigger the approximation banner, and even a rectangular result is a prediction, not a measurement.</li>
+<li><strong>Axial modes only.</strong> Tangential and oblique modes exist; they carry less energy and are not listed. Above ~200 Hz modal behaviour gives way to ray behaviour and this tool stops at 200 Hz.</li>
+<li><strong>Seat assumed centred left-to-right</strong>, and the stereo pair assumed symmetric. Off-centre seats change the width-mode pressures.</li>
+<li><strong>SBIR here is the single-bounce, first-null model</strong> for the front and side walls. Floor, ceiling, and rear-wall reflections also interfere; they are not modelled.</li>
+<li><strong>Sub layouts assume equal level and in-phase subs.</strong> Different filters or delays per sub change the sums — the same caveat ASR posters raise about REW's simulator.</li>
+<li><strong>Nothing here replaces a measurement.</strong> If you own a microphone and REW, measure. This tool's job is to get the furniture to the right starting positions before you do — and to stop the three classic unforced errors: seat in a null, seat against the rear wall, and an SBIR null parked on a mode.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Take it offline</h2>
+<p>This page <em>is</em> the tool. The download below is this exact file — same code, no server, no account, no tracking, nothing fetched. Save it, put it on a laptop, open it in a cabin with the network off: the plan, the math, and the moves all still work, because everything lives in the one file.</p>
+<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-placement.html" download>Download tool-placement.html</a> <a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/placement.md">Read the repo notes</a></p>
+</section>
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var FIELDS=["roomL","roomW","roomH","spkFront","spkSide","seatDist","seatRange"];
+var DEFAULTS_FT={unit:"ft",roomL:16,roomW:16,roomH:8,spkFront:2.5,spkSide:3,seatDist:14.5,seatRange:4,subCount:"2",seatMob:"move",shape:"rect"};
+var state={unit:"ft"};
+
+function cSound(){return state.unit==="ft"?1125:343}
+function uLabel(){return state.unit==="ft"?"ft":"m"}
+function fmt(v,dp){return (Math.round(v*Math.pow(10,dp))/Math.pow(10,dp)).toFixed(dp)}
+function dist(v){
+  if(state.unit==="ft"){
+    var tin=v*12, f=Math.floor(tin/12), inch=tin-f*12;
+    var inchR=Math.round(inch*4)/4;
+    if(inchR>=12){f+=1;inchR=0}
+    var inchTxt=(inchR%1===0)?String(inchR):fmt(inchR,2).replace(/0+$/,"").replace(/\.$/,"");
+    return fmt(v,2)+" ft ("+f+"\u2032 "+inchTxt+"\u2033)";
+  }
+  return fmt(v,2)+" m";
+}
+function distShort(v){return state.unit==="ft"?fmt(v,1)+" ft":fmt(v,2)+" m"}
+function pressure(n,frac){return Math.cos(n*Math.PI*frac)}
+function seatPenalty(frac){
+  var pen=0;
+  for(var n=1;n<=3;n++){
+    var p=Math.abs(pressure(n,frac));
+    if(p<0.30)pen+=(0.30-p)*3;
+    if(p>0.85)pen+=(p-0.85)*2;
+  }
+  return pen;
+}
+function excitation(fracs,n){
+  var s=0;
+  for(var i=0;i<fracs.length;i++)s+=Math.cos(n*Math.PI*fracs[i]);
+  return Math.abs(s)/fracs.length;
+}
+function exLabel(e){return e<=0.25?"Suppressed":(e>=0.75?"Fully driven":"Partial")}
+
+var LAYOUTS={
+ "2":[
+  {id:"2A",name:"Layout A — Opposite wall midpoints (Welti)",subs:[[0.5,0],[0.5,1]]},
+  {id:"2B",name:"Layout B — Front-wall quarter points (Welti)",subs:[[0.25,0],[0.75,0]]}
+ ],
+ "4":[
+  {id:"4A",name:"Layout A — Four wall midpoints (Welti)",subs:[[0.5,0],[0.5,1],[0,0.5],[1,0.5]]},
+  {id:"4B",name:"Layout B — Four corners",subs:[[0,0],[1,0],[0,1],[1,1]]},
+  {id:"4C",name:"Layout C — Front + rear quarter points",subs:[[0.25,0],[0.75,0],[0.25,1],[0.75,1]]}
+ ]
+};
+function primarySubs(count){
+  if(count===1)return [{x:0,y:0,assumed:true}];
+  if(count===2)return LAYOUTS["2"][0].subs.map(function(s){return {x:s[0],y:s[1]}});
+  if(count===4)return LAYOUTS["4"][0].subs.map(function(s){return {x:s[0],y:s[1]}});
+  return [];
+}
+
+function planSVG(o){
+  var padL=70,padR=86,padT=36,padB=44;
+  var scale=Math.min(700/o.W,400/o.L);
+  var rw=o.W*scale, rh=o.L*scale;
+  var vw=padL+rw+padR, vh=padT+rh+padB;
+  var X=function(fx){return padL+fx*rw}, Y=function(fy){return padT+fy*rh};
+  var s="";
+  s+='<svg viewBox="0 0 '+fmt(vw,0)+" "+fmt(vh,0)+'" role="img" aria-label="To-scale top-down room plan">';
+  s+='<rect x="'+padL+'" y="'+padT+'" width="'+fmt(rw,1)+'" height="'+fmt(rh,1)+'" fill="#fff8e8" stroke="#16120c" stroke-width="3"/>';
+  s+='<line x1="'+padL+'" y1="'+padT+'" x2="'+(padL+rw)+'" y2="'+padT+'" stroke="#16120c" stroke-width="9"/>';
+  s+='<text x="'+(padL+rw/2)+'" y="'+(padT-14)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">FRONT WALL \u2014 BEHIND THE SPEAKERS</text>';
+  s+='<text x="'+(padL+rw/2)+'" y="'+(padT+rh+30)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12">REAR WALL</text>';
+  // guide lines: 50% null, 38% and 62%
+  function guide(frac,color,label){
+    var y=Y(frac);
+    return '<line x1="'+padL+'" y1="'+fmt(y,1)+'" x2="'+(padL+rw)+'" y2="'+fmt(y,1)+'" stroke="'+color+'" stroke-width="1.6" stroke-dasharray="7 5"/>'+
+    '<text x="'+(padL+rw+6)+'" y="'+fmt(y+4,1)+'" font-family="JetBrains Mono,monospace" font-size="10.5" fill="'+color+'">'+label+"</text>";
+  }
+  s+=guide(0.38,"#0c7a78","38% guide");
+  s+=guide(0.5,"#e43d2b","mode-1 null (50%)");
+  s+=guide(0.62,"#0c7a78","62% guide");
+  // subs
+  for(var i=0;i<o.subs.length;i++){
+    var sb=o.subs[i], sx=X(sb.x), sy=Y(sb.y);
+    s+='<rect x="'+fmt(sx-10,1)+'" y="'+fmt(sy-10,1)+'" width="20" height="20" fill="#0c7a78" stroke="#16120c" stroke-width="2"/>';
+    s+='<text x="'+fmt(sx,1)+'" y="'+fmt(sy+4,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="#fff">S</text>';
+    s+='<text x="'+fmt(sx,1)+'" y="'+fmt(sy+26,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10">sub '+(i+1)+"</text>";
+  }
+  // speakers
+  function spk(fx,label){
+    var sx=X(fx), sy=Y(o.spkFrontFrac);
+    return '<rect x="'+fmt(sx-11,1)+'" y="'+fmt(sy-7,1)+'" width="22" height="14" fill="#16120c"/>'+
+    '<text x="'+fmt(sx,1)+'" y="'+fmt(sy-13,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="700">'+label+"</text>";
+  }
+  s+=spk(o.spkSideFrac,"L SPK");
+  s+=spk(1-o.spkSideFrac,"R SPK");
+  // seat
+  var ex=X(0.5), ey=Y(o.seatFrac);
+  s+='<rect x="'+fmt(ex-15,1)+'" y="'+fmt(ey-6,1)+'" width="30" height="16" fill="#ffc928" stroke="#16120c" stroke-width="2.5"/>';
+  s+='<circle cx="'+fmt(ex,1)+'" cy="'+fmt(ey+2,1)+'" r="5.5" fill="#16120c"/>';
+  s+='<text x="'+fmt(ex,1)+'" y="'+fmt(ey-14,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700">SEAT</text>';
+  // dimension: seat distance from front wall (left)
+  var dx=padL-34;
+  s+='<line x1="'+dx+'" y1="'+padT+'" x2="'+dx+'" y2="'+fmt(ey,1)+'" stroke="#16120c" stroke-width="1.6"/>';
+  s+='<line x1="'+(dx-5)+'" y1="'+padT+'" x2="'+(dx+5)+'" y2="'+padT+'" stroke="#16120c" stroke-width="1.6"/>';
+  s+='<line x1="'+(dx-5)+'" y1="'+fmt(ey,1)+'" x2="'+(dx+5)+'" y2="'+fmt(ey,1)+'" stroke="#16120c" stroke-width="1.6"/>';
+  s+='<text x="'+(dx-8)+'" y="'+fmt((padT+ey)/2,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 '+ (dx-8) +" "+fmt((padT+ey)/2,1)+')">seat '+o.seatDistTxt+' from front wall</text>';
+  // dimension: speaker distance from front wall (right, inside pad)
+  var dx2=padL+rw+34;
+  var sy2=Y(o.spkFrontFrac);
+  s+='<line x1="'+dx2+'" y1="'+padT+'" x2="'+dx2+'" y2="'+fmt(sy2,1)+'" stroke="#16120c" stroke-width="1.6"/>';
+  s+='<line x1="'+(dx2-5)+'" y1="'+padT+'" x2="'+(dx2+5)+'" y2="'+padT+'" stroke="#16120c" stroke-width="1.6"/>';
+  s+='<line x1="'+(dx2-5)+'" y1="'+fmt(sy2,1)+'" x2="'+(dx2+5)+'" y2="'+fmt(sy2,1)+'" stroke="#16120c" stroke-width="1.6"/>';
+  s+='<text x="'+(dx2+14)+'" y="'+fmt((padT+sy2)/2,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 '+(dx2+14)+" "+fmt((padT+sy2)/2,1)+')">spk '+o.spkFrontTxt+' from front wall</text>';
+  // width dimension (bottom)
+  var dy=padT+rh+16;
+  s+='<text x="'+(padL+rw/2)+'" y="'+fmt(dy+2,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">width '+o.widthTxt+" \u00B7 length "+o.lengthTxt+"</text>";
+  s+="</svg>";
+  return s;
+}
+
+function readNum(id){var v=parseFloat($(id).value);return isNaN(v)?null:v}
+
+function compute(){
+  var err=$("errBox"); err.style.display="none"; err.textContent="";
+  var L=readNum("roomL"),W=readNum("roomW"),H=readNum("roomH"),
+      dF=readNum("spkFront"),dS=readNum("spkSide"),seat=readNum("seatDist"),
+      range=readNum("seatRange");
+  var subs=parseInt($("subCount").value,10);
+  var movable=$("seatMob").value==="move";
+  var problems=[];
+  if(!(L>0)||!(W>0)||!(H>0))problems.push("Room length, width and height must all be numbers greater than zero.");
+  if(L>0&&!(dF>0&&dF<L))problems.push("Speaker distance from the front wall must be greater than zero and less than the room length.");
+  if(W>0&&!(dS>0&&dS<W/2))problems.push("Speaker distance from the side wall must be greater than zero and less than half the room width ("+distShort(W/2)+") — past that, the pair crosses the centre line.");
+  if(L>0&&!(seat>0&&seat<L))problems.push("Seat distance must be greater than zero and less than the room length.");
+  if(movable&&!(range>=0))problems.push("Seat movement range must be zero or more.");
+  if(problems.length){
+    err.innerHTML=problems.join("<br>"); err.style.display="block";
+    $("results").innerHTML=""; return;
+  }
+  if(!movable)range=0;
+  var c=cSound(), u=uLabel();
+  var seatFrac=seat/L;
+
+  /* ---- axial modes ---- */
+  var axes=[
+    {name:"Length",d:L,frac:seatFrac},
+    {name:"Width",d:W,frac:0.5},
+    {name:"Height",d:H,frac:null}
+  ];
+  var modes=[];
+  axes.forEach(function(ax){
+    for(var n=1;;n++){
+      var f=n*c/(2*ax.d);
+      if(f>200)break;
+      modes.push({axis:ax.name,n:n,f:f,p:(ax.frac===null?null:pressure(n,ax.frac)),group:-1});
+    }
+  });
+  modes.sort(function(a,b){return a.f-b.f});
+  /* coincidence groups: different axes within 5 Hz */
+  var gNext=0, gLabels="ABCDEFGH";
+  for(var i=0;i<modes.length;i++){
+    for(var j=i+1;j<modes.length;j++){
+      if(Math.abs(modes[j].f-modes[i].f)<=5&&modes[j].axis!==modes[i].axis){
+        if(modes[i].group<0&&modes[j].group<0){modes[i].group=gNext;modes[j].group=gNext;gNext++;}
+        else if(modes[i].group>=0&&modes[j].group<0){modes[j].group=modes[i].group;}
+        else if(modes[j].group>=0&&modes[i].group<0){modes[i].group=modes[j].group;}
+      }
+    }
+  }
+  var groups={};
+  modes.forEach(function(m){if(m.group>=0){(groups[m.group]=groups[m.group]||[]).push(m)}});
+  var groupList=Object.keys(groups).map(function(k){return {key:+k,modes:groups[k]}}).filter(function(g){return g.modes.length>=2});
+
+  /* ---- SBIR ---- */
+  var sbirF=c/(4*dF), sbirS=c/(4*dS);
+  function nearestMode(f){
+    var best=null,bd=1e9;
+    modes.forEach(function(m){var d=Math.abs(m.f-f);if(d<bd){bd=d;best=m}});
+    return {mode:best,diff:bd};
+  }
+  var nearF=nearestMode(sbirF), nearS=nearestMode(sbirS);
+  var inBand=function(f){return f>=60&&f<=120};
+  var dClose=c/(4*200), dFar60=c/(4*60), dFar80=c/(4*80);
+
+  /* ---- seat analysis ---- */
+  var lenModes=modes.filter(function(m){return m.axis==="Length"});
+  var worstNull=null;
+  lenModes.forEach(function(m){if(m.n<=3&&Math.abs(m.p)<0.30&&(!worstNull||Math.abs(m.p)<Math.abs(worstNull.p)))worstNull=m});
+  var p1=lenModes.length?Math.abs(lenModes[0].p):0;
+  var rearSeat=seatFrac>=0.88;
+  /* candidate seat positions within mobility */
+  var lo=Math.max(0.5,seat-range), hi=Math.min(L-0.5,seat+range);
+  var candFracs=[seatFrac];
+  [0.38,0.62].forEach(function(cf){var d=cf*L;if(d>=lo&&d<=hi)candFracs.push(cf)});
+  if(movable){candFracs.push(lo/L);candFracs.push(hi/L)}
+  var bestFrac=seatFrac,bestPen=seatPenalty(seatFrac);
+  candFracs.forEach(function(cf){var pn=seatPenalty(cf);if(pn<bestPen-0.02){bestPen=pn;bestFrac=cf}});
+  var seatCanImprove=movable&&bestFrac!==seatFrac;
+
+  /* ---- ranked moves (generated from the overlaps above) ---- */
+  var moves=[];
+  function pressList(frac){
+    var out=[];
+    for(var n=1;n<=3;n++){var f=n*c/(2*L);if(f<=200)out.push("mode "+n+" ("+fmt(f,1)+" Hz): "+fmt(Math.abs(pressure(n,frac)),2))}
+    return out.join(" · ");
+  }
+  if(worstNull||rearSeat||p1>0.93){
+    if(seatCanImprove){
+      var why=[];
+      if(worstNull)why.push("your seat sits in the null of the "+fmt(worstNull.f,1)+" Hz  length mode (relative pressure "+fmt(Math.abs(worstNull.p),2)+" of maximum — that note is being cancelled at your ears)");
+      if(rearSeat||p1>0.93)why.push("your seat is at "+fmt(seatFrac*100,0)+"% of the room length, hard against the rear-wall pressure zone (1st length mode pressure "+fmt(p1,2)+" of maximum — every length mode peaks at the wall, so bass piles up)");
+      moves.push({score:100,html:"<strong>Move the seat from "+dist(seat)+" to "+dist(bestFrac*L)+" from the front wall</strong> ("+fmt(bestFrac*100,0)+"% of room length"+(Math.abs(bestFrac-0.38)<0.01?" — the 38% guide position":(Math.abs(bestFrac-0.62)<0.01?" — the 62% guide position":" — the best position inside your ±"+distShort(range)+" movement limit"))+"). Reason: "+why.join("; ")+". Seat pressure after the move — "+pressList(bestFrac)+". Before: "+pressList(seatFrac)+"."});
+    }else if(worstNull){
+      moves.push({score:86,html:"<strong>Your seat sits inside the null of the "+fmt(worstNull.f,1)+" Hz length mode</strong> (relative pressure "+fmt(Math.abs(worstNull.p),2)+" of maximum)"+(movable?", and no position inside your ±"+distShort(range)+" movement range improves the first three length modes overall — the guide positions ("+dist(0.38*L)+" and "+dist(0.62*L)+" from the front wall) sit outside it. Widening that range is the biggest lever in this room.":" and you marked the seat as not movable.")+" Be clear about the physics either way: EQ boost cannot fill a true modal null — the room cancels the added energy at that spot and the amplifier just works harder. The working lever you have is subwoofer placement — the layouts below put sub energy where it is not cancelled at the seat."});
+    }else{
+      moves.push({score:86,html:"<strong>Your seat is at "+fmt(seatFrac*100,0)+"% of the room length</strong>, in the rear-wall pressure zone (1st length mode at "+fmt(p1,2)+" of maximum)"+(movable?", and no position inside your ±"+distShort(range)+" movement range improves the first three length modes overall — the nearest guide position, "+dist(0.62*L)+" from the front wall (62%), sits just outside it. Widening the range to reach it is the single biggest lever in this room.":".")+" Until then, expect boosted, uneven bass at the seat; subwoofer placement and level are your levers — the layouts below are the starting points."});
+    }
+  }
+  function sbirMove(f,d,which,near,scoreCoinc,scoreBand){
+    var coinc=near.diff<=5, band=inBand(f);
+    if(!coinc&&!band)return;
+    var closeD=Math.max(0.25,dClose*0.85), farD=dFar60*1.05;
+    var closeF=c/(4*closeD), farF=c/(4*farD);
+    var feasFar=(which==="front")?(farD<L*0.6):(farD<W/2);
+    var txt="<strong>Fix the "+which+"-wall speaker distance — the "+which+"-wall SBIR null is at "+fmt(f,1)+" Hz</strong>";
+    if(coinc)txt+=" and lands within "+fmt(near.diff,1)+" Hz of the "+fmt(near.mode.f,1)+" Hz "+near.mode.axis.toLowerCase()+" mode (order "+near.mode.n+") — a boundary cancellation stacked on a room resonance";
+    else txt+=" inside the 60–120 Hz punch band, where it hollows out kick and bass weight";
+    txt+=". Two sane zones: <em>close in</em> — "+dist(closeD)+" or less from the "+which+" wall pushes the null to "+fmt(closeF,1)+" Hz, above the band that matters; or <em>far out</em> — "+dist(farD)+" or more drops the null to "+fmt(farF,1)+" Hz, at the bottom of the punch band (the null reaches 60 Hz at "+dist(dFar60)+", and a typical 80 Hz crossover hands off to the subs at "+dist(dFar80)+")";
+    if(!feasFar)txt+=". Note: the far-out distance does not fit this room's "+(which==="front"?"length":"width")+", so the close-in zone is your option";
+    txt+=".";
+    moves.push({score:coinc?scoreCoinc:scoreBand,html:txt});
+  }
+  sbirMove(sbirF,dF,"front",nearF,92,72);
+  sbirMove(sbirS,dS,"side",nearS,90,66);
+  groupList.forEach(function(g){
+    var axesIn={};g.modes.forEach(function(m){axesIn[m.axis]=1});
+    var names=g.modes.map(function(m){return m.axis+" "+m.n}).join(" + ");
+    var fAvg=g.modes.reduce(function(a,m){return a+m.f},0)/g.modes.length;
+    moves.push({score:g.modes.length>=3?70:62,html:"<strong>Coincident modes at ~"+fmt(fAvg,1)+" Hz ("+names+").</strong> "+(Object.keys(axesIn).length>=2?"Two or three room axes resonate at the same frequency, so that note gets stacked reinforcement while its neighbours get none.":"")+" Placement cannot separate axes that share a frequency — what works is not exciting the mode evenly and not sitting in its null: the sub layouts below are scored for exactly this, and a peak (unlike a null) can be cut with EQ once placement is done."});
+  });
+  if(subs===2||subs===4){
+    var lay=LAYOUTS[String(subs)][0];
+    var coords=lay.subs.map(function(s,ix){return "sub "+(ix+1)+": "+dist(s[0]*W)+" from the left wall, "+dist(s[1]*L)+" from the front wall"}).join("; ");
+    moves.push({score:52,html:"<strong>Place your "+subs+" subs on "+lay.name+":</strong> "+coords+". Per-layout mode suppression is computed in the Welti section below — check which of your flagged modes it suppresses before you move anything heavy."});
+  }
+  if(subs===1){
+    moves.push({score:46,html:"<strong>Single sub: try the front-wall midpoint — "+dist(W/2)+" from either side wall, on the front wall.</strong> A sub at a wall midpoint does not excite that wall's odd-order modes (its position is their null), which is free modal cleanup. The plan currently shows the sub in the front-left corner, which excites every mode at full strength — corners are maximum output and maximum boom at the same time."});
+  }
+  if(subs===0){
+    moves.push({score:40,html:"<strong>No subwoofer in this setup:</strong> the mains carry the modal band alone, so the seat and SBIR moves above are the whole game. If a sub joins later, the front-wall midpoint ("+dist(W/2)+" from a side wall) is the first spot to try — it does not excite the odd-order width modes."});
+  }
+  moves.sort(function(a,b){return b.score-a.score});
+  var topMoves=moves.slice(0,3);
+
+  /* ---- render ---- */
+  var h="";
+  h+='<h2>Your plan — to scale, top-down</h2>';
+  h+='<div class="planwrap">'+planSVG({L:L,W:W,subs:primarySubs(subs),seatFrac:seatFrac,spkFrontFrac:dF/L,spkSideFrac:dS/W,seatDistTxt:distShort(seat),spkFrontTxt:distShort(dF),widthTxt:distShort(W),lengthTxt:distShort(L)})+"</div>";
+  h+='<p class="small">Room '+dist(L)+" long (front to rear) × "+dist(W)+" wide × "+dist(H)+' high. Speakers: '+dist(dF)+" off the front wall, "+dist(dS)+' off each side wall. Seat: '+dist(seat)+" from the front wall, "+dist(L-seat)+" from the rear wall ("+fmt(seatFrac*100,0)+"% of the length).";
+  if(subs===1)h+=" The single sub is drawn in the front-left corner — an assumption, since no sub position is entered; see the moves below.";
+  if(subs===2||subs===4)h+=" Subs are drawn at the primary Welti layout for this room (Layout A below); alternates follow.";
+  h+="</p>";
+
+  /* verdicts */
+  h+="<h2>Verdicts</h2>";
+  var seatClass=(worstNull||rearSeat)?"bad":"ok";
+  var seatTxt="";
+  if(worstNull)seatTxt+="Your seat sits in the null of the "+fmt(worstNull.f,1)+" Hz length mode (order "+worstNull.n+"): relative pressure "+fmt(Math.abs(worstNull.p),2)+" of maximum. Bass at that frequency is cancelled at your ears no matter how loud the system plays it.";
+  if(rearSeat)seatTxt+=(seatTxt?" ":"")+"Your seat is at "+fmt(seatFrac*100,0)+"% of the room length — the rear-wall zone where every length mode is near its pressure maximum, so bass is boosted and lumpy rather than missing.";
+  if(!seatTxt)seatTxt="No length-mode null or rear-wall pile-up at your seat. 1st length mode ("+fmt(lenModes[0].f,1)+" Hz) pressure at the seat: "+fmt(p1,2)+" of maximum. Pressures for every length mode are charted below.";
+  h+='<div class="verdict '+seatClass+'"><h3>Seat verdict</h3><p>'+seatTxt+"</p>";
+  h+='<p class="small">For reference, the 38% guide position is '+dist(0.38*L)+" from the front wall (62%: "+dist(0.62*L)+"). Pressures there — "+pressList(0.38)+". Compare with yours — "+pressList(seatFrac)+". The 38% figure is a starting point that avoids the nulls of the first three length modes; the numbers, not the rule, are the verdict.</p></div>";
+
+  var sbirBad=(nearF.diff<=5||nearS.diff<=5), sbirWarn=(inBand(sbirF)||inBand(sbirS));
+  var sbirClass=sbirBad?"bad":(sbirWarn?"warn":"ok");
+  var sbirTxt="Front-wall SBIR first null: <strong>"+fmt(sbirF,1)+" Hz</strong> (speakers "+dist(dF)+" off the front wall). Side-wall SBIR first null: <strong>"+fmt(sbirS,1)+" Hz</strong> (speakers "+dist(dS)+" off the side walls). ";
+  if(nearF.diff<=5)sbirTxt+="The front-wall null lands on the "+fmt(nearF.mode.f,1)+" Hz "+nearF.mode.axis.toLowerCase()+" mode — cancellation stacked on resonance. ";
+  if(nearS.diff<=5)sbirTxt+="The side-wall null lands on the "+fmt(nearS.mode.f,1)+" Hz "+nearS.mode.axis.toLowerCase()+" mode. ";
+  if(inBand(sbirF))sbirTxt+="The front-wall null sits in the 60–120 Hz punch band. ";
+  if(inBand(sbirS))sbirTxt+="The side-wall null sits in the 60–120 Hz punch band. ";
+  if(!sbirBad&&!sbirWarn)sbirTxt+="Neither null coincides with a mode (within 5 Hz) or lands in the 60–120 Hz punch band. ";
+  sbirTxt+="The two sane placement zones, for either wall: very close — "+dist(dClose)+" or less, pushing the null to 200 Hz or above — or far enough out that the null falls to the bottom of the band: "+dist(dFar60)+" puts it at 60 Hz, "+dist(dFar80)+" at 80 Hz. The folk version — \u201Cfive feet eliminates it\u201D — is wrong: at 5 ft the null is at "+fmt(c/(4*(state.unit==="ft"?5:1.524)),1)+" Hz, moved, not eliminated.";
+  h+='<div class="verdict '+sbirClass+'"><h3>SBIR verdict</h3><p>'+sbirTxt+"</p></div>";
+
+  var modeClass=groupList.length?"warn":"ok";
+  var modeTxt=groupList.length?("Coincident modes found (axes within 5 Hz of each other): "+groupList.map(function(g){var fa=g.modes.reduce(function(a,m){return a+m.f},0)/g.modes.length;return "~"+fmt(fa,1)+" Hz ("+g.modes.map(function(m){return m.axis+" "+m.n}).join(" + ")+")"}).join("; ")+". Coincidences stack reinforcement on one note — the classic one-note-bass signature."):("No coincident axial modes within 5 Hz below 200 Hz — your three room dimensions spread the modes out, which is the outcome mode calculators exist to check for.");
+  if(Math.abs(L-W)<0.01)modeTxt+=" Note: this room is square in plan (length = width), the worst case for coincidences — every length mode has a width twin.";
+  h+='<div class="verdict '+modeClass+'"><h3>Mode verdict</h3><p>'+modeTxt+"</p></div>";
+
+  /* seat pressure bars */
+  h+="<h2>Seat pressure by length mode</h2>";
+  h+='<p class="small">Relative pressure at your seat, p \u221D cos(n\u03C0x/L), x = '+dist(seat)+", L = "+dist(L)+". 1.00 = pressure maximum (wall behaviour), 0.00 = complete null at the seat.</p>";
+  lenModes.forEach(function(m){
+    var ap=Math.abs(m.p), cls=ap<0.30?"low":(ap<0.70?"mid":"");
+    var word=ap<0.30?"NULL at your seat":(ap>0.85?"near PEAK at your seat":"workable");
+    h+='<div class="pbar"><span class="plabel">Mode '+m.n+" \u00B7 "+fmt(m.f,1)+' Hz</span><span class="ptrack"><span class="pfill '+cls+'" style="width:'+fmt(ap*100,0)+'%"></span></span><span class="pval">'+fmt(ap,2)+" \u00B7 "+word+"</span></div>";
+  });
+
+  /* mode table with SBIR rows overlaid */
+  h+="<h2>Axial modes &amp; SBIR nulls — one list</h2>";
+  h+='<p class="small">Axial modes on all three axes up to 200 Hz (f = n\u00B7c/2d, c = '+c+" "+u+"/s). Rows shaded red are coincident modes (another axis within 5 Hz). The two black rows are your SBIR first nulls, sorted into the same list — that overlay is the whole point: a null is only a problem when you can see what it lands on.</p>";
+  var rows=modes.map(function(m){return {f:m.f,mode:m}});
+  rows.push({f:sbirF,sbir:"SBIR \u2014 front wall ("+distShort(dF)+")"});
+  rows.push({f:sbirS,sbir:"SBIR \u2014 side wall ("+distShort(dS)+")"});
+  rows.sort(function(a,b){return a.f-b.f});
+  h+='<div class="tscroll"><table><tr><th>Freq (Hz)</th><th>What</th><th>Order</th><th>Seat pressure</th><th>Flags</th></tr>';
+  rows.forEach(function(r){
+    if(r.sbir){
+      var fl=[];
+      if(r.sbir.indexOf("front")>=0){if(nearF.diff<=5)fl.push("ON A MODE");if(inBand(sbirF))fl.push("PUNCH BAND")}
+      else{if(nearS.diff<=5)fl.push("ON A MODE");if(inBand(sbirS))fl.push("PUNCH BAND")}
+      h+='<tr class="sbir-row"><td>'+fmt(r.f,1)+"</td><td>"+r.sbir+'</td><td>1st null</td><td>\u2014</td><td>'+(fl.length?fl.join(" \u00B7 "):"clear")+"</td></tr>";
+      return;
+    }
+    var m=r.mode, flags=[];
+    if(m.group>=0)flags.push('<span class="tag red">COINCIDENT '+gLabels[m.group]+"</span>");
+    if(Math.abs(m.f-sbirF)<=5)flags.push('<span class="tag sbir">SBIR FRONT NULL HERE</span>');
+    if(Math.abs(m.f-sbirS)<=5)flags.push('<span class="tag sbir">SBIR SIDE NULL HERE</span>');
+    var pTxt=m.p===null?"\u2014 (ear height not modelled)":fmt(Math.abs(m.p),2)+(Math.abs(m.p)<0.30?" \u00B7 null at seat":(Math.abs(m.p)>0.85?" \u00B7 peak at seat":""));
+    h+='<tr'+(m.group>=0?' class="coincident"':"")+'><td>'+fmt(m.f,1)+"</td><td>"+m.axis+" mode</td><td>"+m.n+"</td><td>"+pTxt+"</td><td>"+(flags.length?flags.join(" "):"\u2014")+"</td></tr>";
+  });
+  h+="</table></div>";
+
+  /* Welti section */
+  if(subs===2||subs===4){
+    h+="<h2>Welti sub layouts for this room</h2>";
+    h+='<p class="small">Drawn to scale in your room, with tape-measure coordinates. Suppression is computed for your dimensions: for each mode order, the tool sums cos(n\u03C0\u00D7position) across all subs (equal level, in phase) on each axis — a sum near zero means the layout does not excite that mode; near full means it drives it at full strength. Positions on a wall are given as on that wall.</p>';
+    LAYOUTS[String(subs)].forEach(function(lay){
+      var planSubs=lay.subs.map(function(s){return {x:s[0],y:s[1]}});
+      h+="<h3>"+lay.name+"</h3>";
+      h+='<div class="planwrap">'+planSVG({L:L,W:W,subs:planSubs,seatFrac:seatFrac,spkFrontFrac:dF/L,spkSideFrac:dS/W,seatDistTxt:distShort(seat),spkFrontTxt:distShort(dF),widthTxt:distShort(W),lengthTxt:distShort(L)})+"</div>";
+      h+='<div class="tscroll"><table><tr><th>Sub</th><th>From left wall</th><th>From front wall</th></tr>';
+      lay.subs.forEach(function(s,ix){
+        h+="<tr><td>Sub "+(ix+1)+"</td><td>"+dist(s[0]*W)+"</td><td>"+dist(s[1]*L)+"</td></tr>";
+      });
+      h+="</table></div>";
+      var xs=lay.subs.map(function(s){return s[0]}), ys=lay.subs.map(function(s){return s[1]});
+      h+='<div class="tscroll"><table><tr><th>Mode order</th><th>Length-axis excitation</th><th>Width-axis excitation</th></tr>';
+      for(var n=1;n<=4;n++){
+        var fLn=n*c/(2*L), fWn=n*c/(2*W);
+        if(fLn>200&&fWn>200)break;
+        var eL=excitation(ys,n), eW=excitation(xs,n);
+        h+="<tr><td>"+n+"</td><td>"+(fLn<=200?fmt(eL,2)+" \u00B7 "+exLabel(eL)+(eL<=0.25?' <span class="tag teal">CANCELLED</span>':""):"\u2014 above 200 Hz")+"</td><td>"+(fWn<=200?fmt(eW,2)+" \u00B7 "+exLabel(eW)+(eW<=0.25?' <span class="tag teal">CANCELLED</span>':""):"\u2014 above 200 Hz")+"</td></tr>";
+      }
+      h+="</table></div>";
+    });
+  }else if(subs===1){
+    h+="<h2>Single sub</h2><p>One sub gets no Welti layout — there is nothing to array. The plan draws it in the front-left corner as an explicit assumption. First alternative to try: the front-wall midpoint, "+dist(W/2)+" from either side wall — a midpoint sub does not excite the odd-order width modes (orders 1, 3, 5\u2026), which you can verify against the width-mode rows in the table above.</p>";
+  }else{
+    h+="<h2>Subwoofers</h2><p>No subs in this setup, so no layouts are drawn. Set the sub count to 2 or 4 and this section draws the Welti layouts to scale in your room, with coordinates and per-mode suppression computed for your dimensions.</p>";
+  }
+
+  /* moves */
+  h+='<div class="card moves" style="margin-top:26px"><h2 style="margin-top:0">Try these moves first</h2>';
+  if(topMoves.length){
+    h+="<p class='small'>Ranked from your room's actual overlaps — coincident modes, SBIR collisions, and seat position — not generic advice. Every distance is a tape-measure number for your room.</p><ol>";
+    topMoves.forEach(function(mv){h+="<li>"+mv.html+"</li>"});
+    h+="</ol>";
+  }else{
+    h+="<p>No red flags: no seat null or rear-wall pile-up in the first three length modes, no SBIR null on a mode or in the punch band, and no coincident modes below 200 Hz. If the bass still misbehaves, the cause is outside what placement math models — measure the room.</p>";
+  }
+  h+="</div>";
+
+  $("results").innerHTML=h;
+}
+
+/* ---- wiring ---- */
+function refreshUnitLabels(){
+  var spans=document.querySelectorAll(".u");
+  for(var i=0;i<spans.length;i++)spans[i].textContent=uLabel();
+  $("cLabel").textContent=state.unit==="ft"?"1125 ft/s":"343 m/s";
+}
+$("unit").addEventListener("change",function(){
+  var to=this.value; if(to===state.unit)return;
+  var factor=(state.unit==="ft"&&to==="m")?0.3048:1/0.3048;
+  FIELDS.forEach(function(id){var v=parseFloat($(id).value);if(!isNaN(v))$(id).value=fmt(v*factor,2)});
+  state.unit=to; refreshUnitLabels(); compute();
+});
+$("shape").addEventListener("change",function(){
+  $("approxBanner").style.display=(this.value==="rect")?"none":"block";
+});
+$("seatMob").addEventListener("change",function(){
+  $("mobRow").style.display=(this.value==="move")?"":"none";
+});
+$("calcBtn").addEventListener("click",compute);
+$("printBtn").addEventListener("click",function(){window.print()});
+$("exampleBtn").addEventListener("click",function(){
+  if(state.unit!=="ft"){$("unit").value="ft";state.unit="ft"}
+  FIELDS.forEach(function(id){$(id).value=DEFAULTS_FT[id]});
+  $("subCount").value=DEFAULTS_FT.subCount;
+  $("seatMob").value=DEFAULTS_FT.seatMob;
+  $("shape").value=DEFAULTS_FT.shape;
+  $("approxBanner").style.display="none";
+  $("mobRow").style.display="";
+  refreshUnitLabels(); compute();
+});
+["roomL","roomW","roomH","spkFront","spkSide","seatDist","seatRange","subCount"].forEach(function(id){
+  $(id).addEventListener("change",compute);
+});
+refreshUnitLabels();
+compute();
+})();
+</script>
+</body>
+</html>
