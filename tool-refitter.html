@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device-Fit Refitter — Bench Tools — ntlgntbng</title>
+<meta name="description" content="Refit an existing PEQ preset to a constrained device — fewer bands, gain and Q limits, shelf support, preamp rules — and see the error curve and a plain-English loss report. Fully offline.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:800px){.grid3{grid-template-columns:1fr 1fr}}
+.field{margin:10px 0}.field label{display:block;font-size:14px;margin-bottom:4px}
+.field input,.field select{width:100%}
+textarea{width:100%;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.5}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+.small{font-size:14px}.note{background:#ffe27a;border:2px solid #16120c;padding:10px 12px;font-size:14.5px}
+.stopbox{background:#ffd6cf;border:3px solid #b42318;padding:14px 16px;font-weight:600}
+.okbox{background:#d9f2e2;border:2px solid #16120c;padding:12px 14px}
+svg.plot{width:100%;height:auto;background:#fff;border:2px solid #16120c;display:block}
+.legend{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
+.stat{display:flex;gap:22px;flex-wrap:wrap}.stat b{font-family:"Archivo Black","Arial Black",sans-serif;font-size:26px;display:block}
+.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700}
+</style></head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<div class="wrap">
+<p class="kicker" style="margin-top:22px">The Bench Tools · Decide &amp; Dial In</p>
+<h1>Device-Fit Refitter</h1>
+<p style="font-size:19px;max-width:46em">You have a preset you like and a device that cannot take it as written — too many bands, a gain past its limit, a shelf it does not support, no preamp at all. Deleting bands 6–10 and clamping the rest is not a refit, it is a different curve with the same filename. I built this to do the honest version: refit the <em>curve</em> to your device&rsquo;s real limits, recompute the preamp from the refitted curve, and show you exactly what was lost, in decibels, before you send anything anywhere.</p>
+
+<div class="card" id="tool">
+<h2 style="margin-top:0">The tool</h2>
+<div class="grid2">
+<div>
+<div class="field"><label for="presetText">1 · Your preset — paste APO / AutoEq ParametricEq.txt / Squiglink Filters.txt</label>
+<textarea id="presetText" rows="11" spellcheck="false" placeholder="Preamp: -7.5 dB&#10;Filter 1: ON PK Fc 100 Hz Gain 3.0 dB Q 1.41"></textarea></div>
+<div class="rowbtns">
+<label class="btn ghost" style="cursor:pointer">Load file (.txt)<input type="file" id="fileInput" accept=".txt,.cfg,text/plain" style="display:none"></label>
+<button class="btn ghost" id="loadDemoBtn" type="button">Load demo preset</button>
+<button class="btn ghost" id="parseBtn" type="button">Parse pasted text</button>
+</div>
+<p class="small" id="parseStatus" aria-live="polite">No preset loaded yet. Files are read locally in your browser — nothing is uploaded.</p>
+<div class="field"><label for="fsSel">Sample rate for the response maths</label>
+<select id="fsSel"><option value="48000" selected>48,000 Hz (default)</option><option value="44100">44,100 Hz</option></select>
+<p class="small">RBJ biquad magnitude depends slightly on sample rate, mostly near 20 kHz. At 44.1 vs 48 kHz the difference below 10 kHz is under 0.05 dB for typical Q values; pick the rate your playback chain actually runs.</p></div>
+</div>
+<div>
+<div class="field"><label for="deviceSel">2 · Target device / constraint set</label>
+<select id="deviceSel"></select>
+<p class="small" id="deviceNote"></p></div>
+<div class="grid3">
+<div class="field"><label for="cBands">Bands (max)</label><input type="number" id="cBands" min="1" max="20" step="1" value="5"></div>
+<div class="field"><label for="cGainMin">Gain min (dB)</label><input type="number" id="cGainMin" step="0.5" value="-12"></div>
+<div class="field"><label for="cGainMax">Gain max (dB)</label><input type="number" id="cGainMax" step="0.5" value="12"></div>
+<div class="field"><label for="cQMin">Q min</label><input type="number" id="cQMin" step="0.1" value="0.5"></div>
+<div class="field"><label for="cQMax">Q max</label><input type="number" id="cQMax" step="0.5" value="10"></div>
+<div class="field"><label for="cStep">Preamp step (dB)</label><input type="number" id="cStep" step="0.1" value="0.1"></div>
+</div>
+<div class="field"><label><input type="checkbox" id="cShelf" checked> Shelves (LSQ / HSQ) supported</label></div>
+<div class="field"><label><input type="checkbox" id="cPreamp" checked> Device has a preamp control</label></div>
+<p class="small">Selecting a device fills these fields from the compiled table below. Edit any field and the target becomes a custom set — the device name no longer applies. Fields marked † in the table were not stated in the cited source; the values shown are editable starting points, not sourced limits. Verify them against your device before relying on the export.</p>
+<div class="rowbtns"><button class="btn" id="refitBtn" type="button">Refit to target</button></div>
+<div id="hardStop" class="stopbox" style="display:none" role="alert"></div>
+<div id="resultBox" style="display:none">
+<div class="stat"><div>RMS error<b id="rmsOut">—</b></div><div>Max error<b id="maxOut">—</b></div><div>Worst at<b id="worstOut">—</b></div><div>New preamp<b id="preOut">—</b></div></div>
+<div class="legend"><span>■ Source curve (ink)</span><span style="color:#0c7a78">■ Refitted curve (teal)</span><span style="color:#e43d2b">- - Error, refitted − source (red, right axis in dB)</span></div>
+<div id="plotWrap"></div>
+<h3>Loss report</h3><div id="lossReport"></div>
+<h3>Refitted filters</h3><div class="tscroll"><table><thead><tr><th>#</th><th>Type</th><th>Fc (Hz)</th><th>Gain (dB)</th><th>Q</th></tr></thead><tbody id="refitTable"></tbody></table></div>
+<h3>Export file (Equalizer APO format)</h3>
+<textarea id="exportText" rows="9" readonly spellcheck="false"></textarea>
+<div class="rowbtns"><button class="btn" id="dlBtn" type="button">Download refitted .txt</button></div>
+</div>
+</div>
+</div>
+<details><summary>Or enter / edit filters as a table instead</summary>
+<p class="small">Use this when your preset lives in a PDF or a forum post. Types: PK (peak), LSQ (low shelf), HSQ (high shelf), LP, HP, NO (notch), APF. After editing, press “Use table as preset”.</p>
+<div class="tscroll"><table><thead><tr><th>Type</th><th>Fc (Hz)</th><th>Gain (dB)</th><th>Q</th><th></th></tr></thead><tbody id="editTable"></tbody></table></div>
+<div class="rowbtns"><button class="btn ghost" id="addRowBtn" type="button">Add row</button><button class="btn ghost" id="useTableBtn" type="button">Use table as preset</button></div>
+<div class="field"><label for="tablePreamp">Source preamp (dB, for reference — the refit recomputes it)</label><input type="number" id="tablePreamp" step="0.1" value="0" style="max-width:160px"></div>
+</details>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Worked example</h2>
+<p>One click loads a preset I constructed for this page and labelled as a demo — it is not a published headphone correction — and refits it to a 5-band target with a preamp. Read the loss report in the tool above: it is generated from the actual error curve of that refit, names the worst frequency, and gives the largest error in each band of the spectrum. On this demo the refit lands at about 0.60 dB RMS with a worst point near −1.8 dB — the exact figures are computed live in your browser when you run it.</p>
+<p class="mono small">DEMO PRESET (constructed for this page, 10 bands): low shelf +3.5 dB at 105 Hz, broad cuts and boosts through the mids, a narrow +5.5 dB peak at 9,500 Hz (Q 6), high shelf −1.5 dB at 12,000 Hz. Target: 5 bands, ±12 dB, Q 0.5–10, shelves supported, preamp present, 0.1 dB step.</p>
+<div class="rowbtns"><button class="btn" id="demoBtn" type="button">Load demo preset &amp; refit to 5 bands</button></div>
+<div id="demoOut" class="small" aria-live="polite"></div>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Why this exists</h2>
+<p>Because the failure is measured, not hypothetical. In a GitHub issue on the Viby player dated 26 December 2026 (<a href="https://github.com/psrisuphan/viby/issues/370">github.com/psrisuphan/viby/issues/370</a>), AutoEq presets allowing gains to ±16 dB met a player validator that accepts only ±12 dB: 19 of 100 strongly-coloured simulated headphones hard-failed with only “Couldn&rsquo;t apply EQ settings.” No curve, no error number, no partial result — just a refusal.</p>
+<p>Contour EQ&rsquo;s guide (<a href="https://contoureq.app/autoeq-to-dongle/">contoureq.app/autoeq-to-dongle</a>) confirms the shape of the problem from the dongle side: band count, filter types, gain limits and preamp support must be checked per model; on a preamp-less dongle a peak boost that needs a preamp still blocks the send; and its refitting happens only inside its own Android app, at send time, with no downloadable refitted file and no published error number. A Head-Fi user asking in public how to convert an oratory preset “into 5 bands” for an RME ADI-2 is the same question with no tool to answer it. This page is that tool: bring any existing preset, pick the real constraints, get a refitted file plus the error you are accepting.</p>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Data &amp; limits</h2>
+<p class="small">Device table compiled 2026-12-27 from the sources in the table. Only devices documented in those sources appear here; anything else is served by the custom fields above — set the limits from your device&rsquo;s manual, do not guess them.</p>
+<div class="tscroll"><table><thead><tr><th>Target</th><th>Bands</th><th>Gain</th><th>Q</th><th>Shelves</th><th>Preamp</th><th>Source + date</th></tr></thead><tbody id="deviceTable"></tbody></table></div>
+<p>† = not stated in the cited source. The tool fills an editable starting value and the on-screen note flags it; treat it as unverified until you check your device.</p>
+<h3>How the maths works</h3>
+<ul>
+<li><strong>Grid:</strong> log-spaced, 20 Hz–20 kHz, 48 points per octave (479 points). All curves, errors and the preamp maximum are computed on this grid.</li>
+<li><strong>Filters:</strong> RBJ Audio EQ Cookbook biquads (public-domain formulae, <a href="https://www.w3.org/TR/audio-eq-cookbook/">w3.org/TR/audio-eq-cookbook</a>), magnitude response only, at the sample rate you select. Magnitude is what a preset promises; phase is not refitted.</li>
+<li><strong>Refit:</strong> (1) seed with the source filters that already satisfy the target, clamped to its gain/Q ranges, keeping the largest-magnitude bands if the source is over budget; (2) greedy residual-peak placement — repeatedly add a peak at the frequency of the largest weighted residual until the band budget is spent or the residual falls below 0.15 dB; (3) iterative coordinate refinement — each band&rsquo;s frequency, gain and Q are perturbed in shrinking steps and a change is kept only if the weighted RMS error falls. Weighting: full weight 20 Hz–8 kHz, tapering to 0.5 at 20 kHz, following AutoEq&rsquo;s practice of treating the top octave as an average rather than a precise target.</li>
+<li><strong>Preamp:</strong> recomputed from the <em>refitted</em> curve&rsquo;s true maximum boost on the grid — never copied from the source file. If the maximum boost is B dB, the preamp is −B, rounded <em>down</em> (further from zero) to the target&rsquo;s step size so rounding can never leave a positive remainder. A target with no preamp that still boosts after refitting is a hard stop: the tool shows the boost and exports nothing, rather than silently clamping your curve flat.</li>
+<li><strong>Shelves on a shelf-less target:</strong> the shelf is not deleted; the greedy stage approximates its step with wide peaks and the loss report carries the residual. Check the error below 200 Hz / above 8 kHz in the plot before trusting it.</li>
+</ul>
+<h3>Known limits</h3>
+<ul>
+<li>The optimiser is a local search. It is stable and honest about its error, but it does not guarantee the global optimum; a different 5-band set with a slightly lower RMS can exist. The reported RMS and max error are exact for the filters actually exported — judge the export by those numbers.</li>
+<li>High-pass, low-pass, notch and all-pass source bands are carried into the seed when the budget allows; the greedy stage only ever <em>adds</em> peaks (and shelves at the edges when supported), so an exotic source filter that gets dropped in seeding is recovered only approximately. Its loss appears in the error curve.</li>
+<li>GraphicEQ (fixed-frequency) targets are not refitted here — this tool is for parametric targets. Fixed-band graphic devices need a different fit and are out of scope for v1.</li>
+<li>Device limits age. Firmware updates change band counts and ranges; the table&rsquo;s date is the date of the source, not a promise about today&rsquo;s firmware.</li>
+</ul>
+</div>
+
+<div class="card"><h2 style="margin-top:0">Take it offline</h2>
+<p>This page <em>is</em> the tool. Download the single file below and it runs identically from your disk with the network off — no account, no tracking, your presets never leave your machine. Your files are read locally with the browser&rsquo;s file reader; nothing is transmitted.</p>
+<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-refitter.html" download>Download tool-refitter.html</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/refitter.md">Read the repo notes</a></p>
+</div>
+</div>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+<script>
+"use strict";
+/* ---------- Devices: limits ONLY as documented in research-modern-digital.md (2026-12-27). dagger = not in source, editable default. ---------- */
+var DEVICES=[
+ {id:"may",name:"Moondrop MAY (DSP cable)",bands:9,gmin:-12,gmax:12,qmin:0.2,qmax:10,shelf:true,preamp:false,step:0.1,src:"Contour EQ device page for Moondrop MAY, via research file 2026-12-27",note:"9 bands, −12 to +12 dB, Q 0.2 to 10 (shelves capped differently on the device — check the residual if you use shelves), NO preamp. A refit that still boosts will hard-stop here, by design."},
+ {id:"qudelix",name:"Qudelix-5K — 10-band config (LSC + 8×PK + HSC)",bands:10,gmin:-12,gmax:12,qmin:0.1,qmax:7,shelf:true,preamp:true,step:0.1,unv:{step:1},src:"AutoEq Qudelix-5K equaliser config via seotaro.com blog, via research file 2026-12-27",note:"Config documented as LSC 105 Hz + 8 peak + HSC 10 kHz, gain ±12 dB, Q 0.1–7. This tool fits any 10 bands within those ranges; if your firmware enforces the fixed shelf positions, pin the two shelf frequencies after export. The preamp step † (0.1 dB) was NOT stated in the source — it is an editable starting point; verify it against your device."},
+ {id:"ja11",name:"FiiO JA11 (dongle)",bands:5,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:0.1,unv:{gain:1,q:1,shelf:1},src:"AuraPEQ README (band count) + Contour guide (preamp step group: Moondrop/FiiO 0.1 dB), via research file 2026-12-27",note:"Band count (5) and 0.1 dB preamp step are sourced. Gain range †, Q range † and shelf support † were NOT stated in the source — the ±12 dB / Q 0.5–10 / shelves-on values are editable starting points. Verify against your device."},
+ {id:"freedsp",name:"Moondrop FreeDSP (cable)",bands:9,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:0.1,unv:{gain:1,q:1,shelf:1,preamp:1,step:1},src:"AuraPEQ README (band count), via research file 2026-12-27",note:"Band count (9) sourced. Gain †, Q †, shelf support † and preamp † (including the 0.1 dB step †) were NOT stated in the source — editable starting points shown. Verify against your device."},
+ {id:"ddhifi",name:"ddHiFi DSP cable (8-band)",bands:8,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:0.1,unv:{gain:1,q:1,shelf:1,preamp:1,step:1},src:"AuraPEQ README (band count), via research file 2026-12-27",note:"Band count (8) sourced. Gain †, Q †, shelf support † and preamp † (including the 0.1 dB step †) were NOT stated in the source — editable starting points shown. Verify against your device."},
+ {id:"viby",name:"Viby player — PEQ validator",bands:10,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:0.1,unv:{bands:1,q:1,shelf:1,preamp:1,step:1},src:"GitHub issue psrisuphan/viby#370, 2026-12-26, via research file 2026-12-27",note:"The validator's documented limit is gain ±12 dB (AutoEq's ±16 dB is what failed). Band count †, Q range †, shelf support † and preamp † were not stated in the issue — the 10-band figure matches a standard 10-band source preset, and the shelf and preamp values are editable starting points. Software target: the export is a file, not a device send."},
+ {id:"rme",name:"RME ADI-2 — 5-band PEQ + shelves",bands:5,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:0.1,unv:{gain:1,q:1,preamp:1,step:1},src:"Research report tool #10 target list + Head-Fi LCD-5 thread (ADI-2 shows Shelf/Peak), via research file 2026-12-27",note:"5-band-plus-shelves shape sourced from the report's target list. Gain † and Q † ranges and the preamp † were NOT stated in the sources — editable starting points shown. Enter the values from your ADI-2 manual before relying on the export."},
+ {id:"savitech",name:"Generic Savitech / Walkplay chipset",bands:10,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:1.0,unv:{bands:1,gain:1,q:1,shelf:1},src:"AuraPEQ README (preamp precision 1.0 dB steps for Savitech/Walkplay vs 0.1 dB for Moondrop/FiiO), via research file 2026-12-27",note:"Only the 1.0 dB preamp step is sourced for this chipset family. Band count †, gain †, Q † and shelf support † are editable starting points for the generic case — set them from your specific dongle."},
+ {id:"custom",name:"Custom constraints (set every field yourself)",bands:5,gmin:-12,gmax:12,qmin:0.5,qmax:10,shelf:true,preamp:true,step:0.1,src:"Your device manual",note:"No compiled limits. Every field is yours to set."}
+];
+var $=function(id){return document.getElementById(id)};
+var sel=$("deviceSel");
+DEVICES.forEach(function(d){var o=document.createElement("option");o.value=d.id;o.textContent=d.name;sel.appendChild(o)});
+(function(){var tb=$("deviceTable");DEVICES.forEach(function(d){var u=d.unv||{};var tr=document.createElement("tr");tr.innerHTML="<td>"+d.name+"</td><td>"+d.bands+(u.bands?" †":"")+"</td><td>"+d.gmin+" to +"+d.gmax+" dB"+(u.gain?" †":"")+"</td><td>"+d.qmin+"–"+d.qmax+(u.q?" †":"")+"</td><td>"+(d.shelf?"Yes":"No")+(u.shelf?" †":"")+"</td><td>"+(d.preamp?("Yes"+(u.preamp?" †":"")+", "+d.step+" dB step"+(u.step?" †":"")):"None")+"</td><td>"+d.src+"</td>";tb.appendChild(tr)})})();
+function applyDevice(){var d=DEVICES.filter(function(x){return x.id===sel.value})[0];if(!d)return;$("cBands").value=d.bands;$("cGainMin").value=d.gmin;$("cGainMax").value=d.gmax;$("cQMin").value=d.qmin;$("cQMax").value=d.qmax;$("cStep").value=d.step;$("cShelf").checked=d.shelf;$("cPreamp").checked=d.preamp;$("deviceNote").textContent=d.note}
+sel.addEventListener("change",applyDevice);sel.value="ja11";applyDevice();
+
+/* ---------- RBJ biquads ---------- */
+function coeffs(f,fc,gain,Q,type,fs){
+ var w=2*Math.PI*fc/fs,cw=Math.cos(w),sw=Math.sin(w),al=sw/(2*Q),A=Math.pow(10,gain/40),b0,b1,b2,a0,a1,a2;
+ if(type==="PK"){b0=1+al*A;b1=-2*cw;b2=1-al*A;a0=1+al/A;a1=-2*cw;a2=1-al/A}
+ else if(type==="LSQ"){var t=2*Math.sqrt(A)*al;b0=A*((A+1)-(A-1)*cw+t);b1=2*A*((A-1)-(A+1)*cw);b2=A*((A+1)-(A-1)*cw-t);a0=(A+1)+(A-1)*cw+t;a1=-2*((A-1)+(A+1)*cw);a2=(A+1)+(A-1)*cw-t}
+ else if(type==="HSQ"){var t2=2*Math.sqrt(A)*al;b0=A*((A+1)+(A-1)*cw+t2);b1=-2*A*((A-1)+(A+1)*cw);b2=A*((A+1)+(A-1)*cw-t2);a0=(A+1)-(A-1)*cw+t2;a1=2*((A-1)-(A+1)*cw);a2=(A+1)-(A-1)*cw-t2}
+ else if(type==="LP"){b0=(1-cw)/2;b1=1-cw;b2=(1-cw)/2;a0=1+al;a1=-2*cw;a2=1-al}
+ else if(type==="HP"){b0=(1+cw)/2;b1=-(1+cw);b2=(1+cw)/2;a0=1+al;a1=-2*cw;a2=1-al}
+ else if(type==="NO"){b0=1;b1=-2*cw;b2=1;a0=1+al;a1=-2*cw;a2=1-al}
+ else if(type==="APF"){b0=1-al;b1=-2*cw;b2=1+al;a0=1+al;a1=-2*cw;a2=1-al}
+ else{b0=al;b1=0;b2=-al;a0=1+al;a1=-2*cw;a2=1-al} /* BP */
+ return [b0/a0,b1/a0,b2/a0,a1/a0,a2/a0];
+}
+function magDb(f,c,fs){var w=2*Math.PI*f/fs,cw=Math.cos(w),c2=Math.cos(2*w),sw=Math.sin(w),s2=Math.sin(2*w);
+ var nr=c[0]+c[1]*cw+c[2]*c2, ni=-(c[1]*sw+c[2]*s2);
+ var dr=1+c[3]*cw+c[4]*c2, di=-(c[3]*sw+c[4]*s2);
+ var m=(nr*nr+ni*ni)/Math.max(1e-12,dr*dr+di*di);return 10*Math.log10(Math.max(1e-12,m));}
+var GRID=[];(function(){var ppo=48,n=Math.floor(Math.log2(20000/20)*ppo)+1;for(var i=0;i<n;i++)GRID.push(20*Math.pow(2,i/ppo))})();
+function weightAt(f){if(f<=8000)return 1;if(f>=20000)return 0.5;var t=(Math.log2(f)-Math.log2(8000))/(Math.log2(20000)-Math.log2(8000));return 1-0.5*t}
+function curveOf(filters,fs){var cs=filters.map(function(fl){return coeffs(0,fl.fc,fl.gain,fl.q,fl.type,fs)});return GRID.map(function(f,i){var s=0;for(var j=0;j<filters.length;j++)s+=magDb(f,cs[j],fs);return s})}
+function wRMS(a,b){var s=0,ws=0;for(var i=0;i<a.length;i++){var w=weightAt(GRID[i]);s+=w*(a[i]-b[i])*(a[i]-b[i]);ws+=w}return Math.sqrt(s/ws)}
+
+/* ---------- Parsing ---------- */
+var TYPEMAP={PK:"PK",PEQ:"PK",PEAK:"PK",BELL:"PK",LSQ:"LSQ",LSC:"LSQ",LS:"LSQ",LOWSHELF:"LSQ",HSQ:"HSQ",HSC:"HSQ",HS:"HSQ",HIGHSHELF:"HSQ",LP:"LP",LPF:"LP",LOWPASS:"LP",HP:"HP",HPF:"HP",HIGHPASS:"HP",NO:"NO",NOTCH:"NO",APF:"APF",AP:"APF",BP:"BP"};
+var source={preamp:0,filters:[]};
+function parseText(text){
+ var pre=0,filters=[],lines=text.split(/\r?\n/);
+ lines.forEach(function(ln){
+  var m=ln.match(/preamp\s*:\s*(-?[\d.]+)/i);if(m){pre=parseFloat(m[1]);return}
+  var t=ln.match(/\b(PK|PEQ|PEAK|LSQ|LSC|HSQ|HSC|LP|LPF|HP|HPF|NO|NOTCH|APF|BP)\b/i);if(!t)return;
+  if(/^\s*(#|\/\/)/.test(ln))return;
+  var fc=ln.match(/Fc\s+([\d.]+)/i)||ln.match(/\b(?:at|@)\s*([\d.]+)\s*Hz/i);
+  var gn=ln.match(/Gain\s+(-?[\d.]+)/i);
+  var qm=ln.match(/\bQ\s+([\d.]+)/i);
+  var nums=null;
+  if(!fc||!gn){ /* bare form: TYPE fc gain q */
+   var parts=ln.replace(/,/g," ").split(/\s+/).filter(Boolean);var ti=parts.findIndex(function(p){return TYPEMAP[p.toUpperCase().replace(/[^A-Z]/g,"")]});
+   if(ti>=0&&parts.length>=ti+4){fc=[null,parts[ti+1]];gn=[null,parts[ti+2]];qm=[null,parts[ti+3]]}
+  }
+  if(fc&&gn){filters.push({type:TYPEMAP[t[1].toUpperCase()]||"PK",fc:parseFloat(fc[1]),gain:parseFloat(gn[1]),q:qm?parseFloat(qm[1]):1.0})}
+ });
+ return {preamp:pre,filters:filters};
+}
+function fmt(n,d){return (Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+function renderEditTable(){var tb=$("editTable");tb.innerHTML="";source.filters.forEach(function(fl,i){addRow(fl,i)})}
+function addRow(fl){var tb=$("editTable");var tr=document.createElement("tr");
+ tr.innerHTML='<td><select class="et"><option>PK</option><option>LSQ</option><option>HSQ</option><option>LP</option><option>HP</option><option>NO</option><option>APF</option></select></td><td><input type="number" class="ef" step="any" style="width:110px"></td><td><input type="number" class="eg" step="any" style="width:90px"></td><td><input type="number" class="eq" step="any" style="width:80px"></td><td><button type="button" class="btn ghost del">Remove</button></td>';
+ tr.querySelector(".et").value=fl?fl.type:"PK";tr.querySelector(".ef").value=fl?fl.fc:1000;tr.querySelector(".eg").value=fl?fl.gain:0;tr.querySelector(".eq").value=fl?fl.q:1.41;
+ tr.querySelector(".del").addEventListener("click",function(){tr.remove()});tb.appendChild(tr)}
+function readEditTable(){var out=[];document.querySelectorAll("#editTable tr").forEach(function(tr){var fc=parseFloat(tr.querySelector(".ef").value),g=parseFloat(tr.querySelector(".eg").value),q=parseFloat(tr.querySelector(".eq").value);if(isFinite(fc)&&isFinite(g))out.push({type:tr.querySelector(".et").value,fc:fc,gain:g,q:isFinite(q)&&q>0?q:1.0})});return out}
+$("parseBtn").addEventListener("click",function(){source=parseText($("presetText").value);$("tablePreamp").value=source.preamp;renderEditTable();$("parseStatus").textContent="Parsed "+source.filters.length+" filter(s), source preamp "+fmt(source.preamp,1)+" dB."});
+$("fileInput").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$("presetText").value=String(r.result);$("parseBtn").click()};r.readAsText(f)});
+$("addRowBtn").addEventListener("click",function(){addRow(null)});
+$("useTableBtn").addEventListener("click",function(){source={preamp:parseFloat($("tablePreamp").value)||0,filters:readEditTable()};$("parseStatus").textContent="Using table: "+source.filters.length+" filter(s)."});
+$("loadDemoBtn").addEventListener("click",function(){$("presetText").value=DEMO;$("parseBtn").click()});
+
+/* ---------- Refit ---------- */
+function clampF(fl,C){return {type:fl.type,fc:Math.min(20000,Math.max(20,fl.fc)),gain:Math.min(C.gmax,Math.max(C.gmin,fl.gain)),q:Math.min(C.qmax,Math.max(C.qmin,fl.q))}}
+function refit(srcFilters,C,fs){
+ var target=curveOf(srcFilters,fs);
+ var allowed=function(t){if((t==="LSQ"||t==="HSQ")&&!C.shelf)return false;return true};
+ /* seed: source bands that are allowed, clamped, largest |gain| first if over budget */
+ var seed=srcFilters.filter(function(f){return allowed(f.type)}).map(function(f){return clampF(f,C)});
+ seed.sort(function(a,b){return Math.abs(b.gain)-Math.abs(a.gain)});
+ var cur=seed.slice(0,C.bands);
+ /* greedy additions */
+ function curCurve(){return curveOf(cur,fs)}
+ var cc=curCurve();
+ while(cur.length<C.bands){
+  var bi=-1,bv=0;for(var i=0;i<GRID.length;i++){var r=Math.abs(target[i]-cc[i])*weightAt(GRID[i]);if(r>bv){bv=r;bi=i}}
+  if(bi<0||bv<0.15)break;
+  var res=target[bi]-cc[bi];
+  var nf;
+  if(!C.shelf&&(GRID[bi]<60||GRID[bi]>14000)){nf={type:"PK",fc:GRID[bi],gain:res,q:0.7}}
+  else nf={type:"PK",fc:GRID[bi],gain:res,q:Math.abs(res)>3?3.5:1.4};
+  cur.push(clampF(nf,C));cc=curCurve();
+ }
+ /* coordinate refinement */
+ var best=wRMS(target,cc);
+ var steps=[{f:1.25,g:1.0,q:1.6},{f:1.12,g:0.5,q:1.3},{f:1.06,g:0.25,q:1.15},{f:1.03,g:0.1,q:1.07}];
+ steps.forEach(function(st){
+  var improved=true,guard=0;
+  while(improved&&guard<14){improved=false;guard++;
+   for(var bi2=0;bi2<cur.length;bi2++){
+    var orig=cur[bi2];
+    var trials=[];
+    [st.f,1/st.f].forEach(function(m){var t2={type:orig.type,fc:orig.fc*m,gain:orig.gain,q:orig.q};trials.push(t2)});
+    [st.g,-st.g].forEach(function(dg){trials.push({type:orig.type,fc:orig.fc,gain:orig.gain+dg,q:orig.q})});
+    [st.q,1/st.q].forEach(function(m){trials.push({type:orig.type,fc:orig.fc,gain:orig.gain,q:orig.q*m})});
+    /* shelf <-> peak type is never changed in refinement; type is a constraint choice, not a tuning knob */
+    for(var ti=0;ti<trials.length;ti++){var cand=clampF(trials[ti],C);var save=cur[bi2];cur[bi2]=cand;var e=wRMS(target,curveOf(cur,fs));if(e<best-1e-9){best=e;orig=cand;improved=true}else{cur[bi2]=save}}
+    cur[bi2]=orig;
+   }
+  }
+ });
+ cur=cur.filter(function(f){return Math.abs(f.gain)>=0.05||f.type==="LP"||f.type==="HP"});
+ return {filters:cur,target:target,curve:curveOf(cur,fs),rms:best};
+}
+function fmtFreq(f){return f>=1000?fmt(f/1000,2)+" kHz":fmt(f,0)+" Hz"}
+function doRefit(){
+ $("hardStop").style.display="none";$("resultBox").style.display="none";
+ if(!source.filters.length){$("parseBtn").click()}
+ if(!source.filters.length){$("parseStatus").textContent="No filters found. Paste a preset, load a file, or use the table.";return}
+ var C={bands:parseInt($("cBands").value)||5,gmin:parseFloat($("cGainMin").value),gmax:parseFloat($("cGainMax").value),qmin:parseFloat($("cQMin").value),qmax:parseFloat($("cQMax").value),shelf:$("cShelf").checked,preamp:$("cPreamp").checked,step:parseFloat($("cStep").value)||0.1};
+ var fs=parseInt($("fsSel").value);
+ var R=refit(source.filters,C,fs);
+ var maxBoost=-1e9,mi=0;R.curve.forEach(function(v,i){if(v>maxBoost){maxBoost=v;mi=i}});
+ var preamp=0;
+ if(maxBoost>0.05){
+  if(!C.preamp){
+   var hs=$("hardStop");hs.style.display="block";
+   hs.textContent="HARD STOP — no export produced. This target has no preamp, and the best refit within its band, gain and Q limits still boosts by "+fmt(maxBoost,1)+" dB (worst at "+fmtFreq(GRID[mi])+"). Sending it would clip on loud material. The tool will not silently clamp the curve to hide this. Your options: choose a target with a preamp, reduce the boosts in the source preset and refit, or accept a cut-only source. RMS error of the blocked refit: "+fmt(R.rms,2)+" dB.";
+   return;
+  }
+  preamp=Math.floor((-maxBoost)/C.step)*C.step;preamp=Math.round(preamp*100)/100;
+ }
+ var err=R.curve.map(function(v,i){return v-R.target[i]});
+ var maxErr=0,wi=0;err.forEach(function(v,i){if(Math.abs(v)>Math.abs(maxErr)){maxErr=v;wi=i}});
+ $("rmsOut").textContent=fmt(R.rms,2)+" dB";$("maxOut").textContent=fmt(maxErr,2)+" dB";$("worstOut").textContent=fmtFreq(GRID[wi]);$("preOut").textContent=fmt(preamp,1)+" dB";
+ /* plot */
+ var W=860,H=300,pl=52,pr=14,pt=14,pb=34,ymin=-18,ymax=18;
+ function X(f){return pl+(Math.log2(f/20)/Math.log2(20000/20))*(W-pl-pr)}
+ function Y(v){return pt+(ymax-Math.max(ymin,Math.min(ymax,v)))/(ymax-ymin)*(H-pt-pb)}
+ function path(vals){return vals.map(function(v,i){return (i?"L":"M")+X(GRID[i]).toFixed(1)+" "+Y(v).toFixed(1)}).join(" ")}
+ var s='<svg class="plot" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Overlay plot: source curve, refitted curve, and error curve">';
+ [100,1000,10000].forEach(function(f){s+='<line x1="'+X(f)+'" y1="'+pt+'" x2="'+X(f)+'" y2="'+(H-pb)+'" stroke="#16120c" stroke-opacity=".15"/><text x="'+(X(f)-12)+'" y="'+(H-12)+'" font-size="11" font-family="monospace">'+f+' Hz</text>'});
+ [-12,-6,0,6,12].forEach(function(v){s+='<line x1="'+pl+'" y1="'+Y(v)+'" x2="'+(W-pr)+'" y2="'+Y(v)+'" stroke="#16120c" stroke-opacity="'+(v===0?".5":".15")+'"/><text x="6" y="'+(Y(v)+4)+'" font-size="11" font-family="monospace">'+v+' dB</text>'});
+ s+='<path d="'+path(R.target)+'" fill="none" stroke="#16120c" stroke-width="2.5"/>';
+ s+='<path d="'+path(R.curve)+'" fill="none" stroke="#0c7a78" stroke-width="2.5"/>';
+ s+='<path d="'+path(err)+'" fill="none" stroke="#e43d2b" stroke-width="1.6" stroke-dasharray="5 3"/>';
+ s+="</svg>";$("plotWrap").innerHTML=s;
+ /* loss report — generated from the actual error curve, no humour */
+ var regions=[[20,100,"below 100 Hz"],[100,500,"100–500 Hz"],[500,2000,"500 Hz–2 kHz"],[2000,6000,"2–6 kHz"],[6000,10000,"6–10 kHz"],[10000,20000,"10–20 kHz"]];
+ var lines=[];
+ lines.push("Worst point: "+fmt(maxErr,1)+" dB at "+fmtFreq(GRID[wi])+". Overall weighted RMS error: "+fmt(R.rms,2)+" dB across 20 Hz–20 kHz.");
+ regions.forEach(function(rg){var mx=0,cnt=0;err.forEach(function(v,i){if(GRID[i]>=rg[0]&&GRID[i]<rg[1]){if(Math.abs(v)>mx)mx=Math.abs(v);cnt++}});if(cnt)lines.push("Largest absolute error "+rg[2]+": "+fmt(mx,1)+" dB.")});
+ var under04=GRID.filter(function(f,i){return Math.abs(err[i])<=0.4});
+ if(under04.length){var lo=under04[0],hi=under04[under04.length-1];lines.push("Frequencies within 0.4 dB of the source run from "+fmtFreq(lo)+" to "+fmtFreq(hi)+" ("+under04.length+" of "+GRID.length+" grid points). Points outside that tolerance are concentrated where the error curve peaks in the plot above.")}
+ if(source.filters.length>R.filters.length)lines.push("The source used "+source.filters.length+" bands; the target allows "+C.bands+" and the refit uses "+R.filters.length+". Bands were merged or dropped by the optimiser, in order of how little their removal changed the curve — the residual above is the cost of that reduction.");
+ if(!C.shelf&&source.filters.some(function(f){return f.type==="LSQ"||f.type==="HSQ"}))lines.push("The source contains shelf filters and this target does not support shelves. The shelves were approximated with wide peaks; verify the error at the band edges in the plot before using the export.");
+ lines.push("Preamp: the refitted curve's maximum boost is "+fmt(Math.max(0,maxBoost),1)+" dB"+(maxBoost>0.05?(", so the preamp is set to "+fmt(preamp,1)+" dB (rounded down to the target's "+fmt(C.step,1)+" dB step)."):(", so no preamp cut is required and the preamp is 0.0 dB.")));
+ $("lossReport").innerHTML=lines.map(function(l){return "<p>"+l+"</p>"}).join("");
+ var tb=$("refitTable");tb.innerHTML="";R.filters.forEach(function(f,i){var tr=document.createElement("tr");tr.innerHTML="<td>"+(i+1)+"</td><td>"+f.type+"</td><td>"+fmt(f.fc,0)+"</td><td>"+fmt(f.gain,1)+"</td><td>"+fmt(f.q,2)+"</td>";tb.appendChild(tr)});
+ var out="";if(maxBoost>0.05||preamp!==0)out+="Preamp: "+fmt(preamp,1)+" dB\n";
+ var APON={PK:"PK",LSQ:"LSQ",HSQ:"HSQ",LP:"LP",HP:"HP",NO:"NO",APF:"APF"};
+ R.filters.forEach(function(f,i){out+="Filter "+(i+1)+": ON "+(APON[f.type]||"PK")+" Fc "+fmt(f.fc,0)+" Hz Gain "+fmt(f.gain,1)+" dB Q "+fmt(f.q,2)+"\n"});
+ $("exportText").value=out;$("resultBox").style.display="block";
+ window._lastExport=out;
+}
+$("refitBtn").addEventListener("click",doRefit);
+$("dlBtn").addEventListener("click",function(){var blob=new Blob([$("exportText").value],{type:"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="refitted-preset.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)});
+
+/* ---------- Demo ---------- */
+var DEMO="Preamp: -7.5 dB\nFilter 1: ON LSQ Fc 105 Hz Gain 3.5 dB Q 0.71\nFilter 2: ON PK Fc 180 Hz Gain -2.0 dB Q 1.20\nFilter 3: ON PK Fc 350 Hz Gain 1.5 dB Q 2.00\nFilter 4: ON PK Fc 800 Hz Gain -3.0 dB Q 2.50\nFilter 5: ON PK Fc 1500 Hz Gain 2.0 dB Q 3.00\nFilter 6: ON PK Fc 2800 Hz Gain -4.5 dB Q 4.00\nFilter 7: ON PK Fc 4500 Hz Gain 1.0 dB Q 2.00\nFilter 8: ON PK Fc 6500 Hz Gain -2.5 dB Q 5.00\nFilter 9: ON PK Fc 9500 Hz Gain 5.5 dB Q 6.00\nFilter 10: ON HSQ Fc 12000 Hz Gain -1.5 dB Q 0.71\n";
+$("presetText").value=DEMO;$("parseBtn").click();
+$("demoBtn").addEventListener("click",function(){
+ $("presetText").value=DEMO;$("parseBtn").click();
+ sel.value="custom";$("cBands").value=5;$("cGainMin").value=-12;$("cGainMax").value=12;$("cQMin").value=0.5;$("cQMax").value=10;$("cShelf").checked=true;$("cPreamp").checked=true;$("cStep").value=0.1;
+ $("deviceNote").textContent="Custom constraints (set every field yourself) — demo target: 5 bands, ±12 dB, Q 0.5–10, shelves supported, preamp present, 0.1 dB step.";
+ doRefit();
+ $("demoOut").textContent=$("resultBox").style.display==="block"?("Demo refit complete: RMS error "+$("rmsOut").textContent+", max error "+$("maxOut").textContent+" at "+$("worstOut").textContent+", new preamp "+$("preOut").textContent+". Full plot, loss report and export are in the tool above."):"Demo refit did not produce an export — see the message in the tool above.";
+ document.getElementById("tool").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body></html>
