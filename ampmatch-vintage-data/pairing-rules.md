@@ -7,8 +7,12 @@ overview explaining why. All math reuses the existing AmpMatch model in
 peaks cost 100× the average power, i.e. +20 dB crest factor).
 
 Data inputs come from `amps.json` and `speakers.json` in this folder. Every spec
-there carries a source; fields that could not be verified are `null` and the
-entry is flagged `"verified": false`. **The rules below never invent a number:**
+there carries a source; fields that could not be verified are `null`. Most
+entries flagged `"verified": false` carry full figures anyway (the TFM-45,
+the Phonic MAX 1500 and the Snell Type E II among them) — the engine runs
+verdicts on those figures with a "flagged unverified — treat as provisional"
+warning; only entries whose figures could not be verified at all (e.g. the
+KLH Model Twenty-Three) hold nulls across the board. **The rules below never invent a number:**
 when a needed spec is null, the overview must say the data isn't published
 rather than guessing, and the verdict leans on the specs that do exist.
 
@@ -20,7 +24,7 @@ rather than guessing, and the verdict leans on the specs that do exist.
 |---|---|
 | 1 pair | Speaker nominal impedance (use published minimum impedance instead, if one exists, for the amp-capability check — amps fail at the minimum, not the nominal) |
 | 2 pairs, parallel (A+B on most receivers/amps) | Nominal ÷ 2 (e.g. two 8 Ω pairs = 4 Ω; two 4 Ω pairs = 2 Ω; two pairs of a speaker whose minimum is 3.2 Ω can dip near 1.6 Ω) |
-| 2 pairs, series (e.g. Carver MXR-130 A+B, which is factory-wired in series — verified from the Carver service manual schematic, SP-508) | Nominal × 2. Safer for the amp, but the pairs share voltage, so dissimilar pairs won't level-match and each pair gets half the voltage (−6 dB). The overview must state which wiring the chosen amp actually uses if it's a known case (MXR-130 = series); otherwise default to parallel and mention series as the safer alternative. |
+| 2 pairs, series (e.g. Carver MXR-130 A+B, which is factory-wired in series — verified from the Carver service manual schematic, SP-508) | Nominal × 2. Safer for the amp, but the pairs share voltage, so dissimilar pairs won't level-match and each pair gets half the voltage (−6 dB). The overview must state which wiring the chosen amp actually uses if it's a known case (MXR-130 = series); otherwise the engine defaults to parallel. (The engine does not offer series as an alternative for other amps — that advice lives in this document only.) |
 
 Quantity in the app means **pairs**. Two pairs on one stereo amp is the only
 multi-pair case; do not model 3+ pairs.
@@ -41,13 +45,17 @@ power at that impedance:
   notes field saying so) → not Wrong, but the overview must flag that the
   maker never rated it there.
 - **Amp is rated for the load but with restrictions** (many Japanese
-  receivers: "4 Ω OK for one pair only, not A+B") → **Bad** when the
-  selection violates the restriction, with the restriction quoted in the
-  overview.
-- Tube amps with output taps (Fisher, Scott, Quad II, McIntosh MC275): match
-  the tap to the load; a 4 Ω speaker on the 8 Ω tap is **Bad** (lost power,
-  higher distortion), not Wrong, and the overview tells the user to move the
-  leads to the correct tap.
+  receivers: "4 Ω OK for one pair only, not A+B") → the catalogue holds
+  no A+B restriction field, so the engine implements this as a **warning
+  only** on two-pair verdicts (see Correction 7), not as a Bad verdict;
+  the restriction is quoted in the overview where the entry records one.
+- Tube amps with output taps (in this catalogue: Fisher, Scott and the
+  McIntosh MC275 — the Quad II is not a catalogue entry): the engine has
+  no tap selection; it assumes the correct tap and emits a callout naming
+  the tap the verdict assumes (see Correction 7). A wrong-tap pairing
+  therefore cannot be Bad on tap grounds in the engine; on the bench, a
+  4 Ω speaker on the 8 Ω tap loses power and gains distortion, and the
+  fix is to move the leads to the correct tap.
 
 ## Step 2 — Power delivered per pair vs the speaker's power window
 
@@ -103,7 +111,15 @@ crest):
 
 ## Step 4 — Special-requirement overrides (checked before the final verdict)
 
-These override or cap the verdict no matter how good Steps 1–3 look:
+These override or cap the verdict no matter how good Steps 1–3 look.
+Implementation note (Dec 27, 2026, aligned to the shipped engine): dedicated
+engine code exists for the Bose 901 series handling (item 1), the ESL-57 /
+ESL-63 voltage gates (item 3) and the MXR-130 series wiring (Step 0). The
+Kappa 9 outcome (item 2) emerges from the generic Step 1 load gate running
+on its published impedance minimum — there is no Kappa-specific code. The
+Magnepan outcome (item 4) emerges from the Step 3 headroom gate. Item 6
+(amplifier stability into capacitive loads) is a warning, never a gate: the
+engine does not Bad a pairing on stability grounds.
 
 1. **Bose 901 (any series) — the Active Equalizer is MANDATORY.** The 901
    is not a complete speaker without its dedicated series-matched Active
@@ -126,13 +142,18 @@ These override or cap the verdict no matter how good Steps 1–3 look:
    the owner's files (searched Dec 11, 2026), so it is kept only as the
    owner's conservative engine floor against that EQ tax, not presented as
    verified Hirsch period advice or a Bose figure.
-2. **Infinity Kappa 9** — published impedance dips near 1 Ω in Extended
+2. **Infinity Kappa 9** — published impedance dips to about 0.8 Ω in Extended
    mode. Only genuinely high-current amps pass Step 1; most receivers are
    **Just Plain Wrong** here. The overview must name the dip.
 3. **Quad ESL-57** — capacitive load, impedance swings roughly 1.8 Ω–30 Ω+
-   across the band, and a hard input-voltage ceiling. Big high-voltage
-   solid-state amps are **Bad/Wrong**; the Quad 303/405 (designed for it,
-   current-limited) and modest tube amps are the documented Good answers.
+   across the band, and a hard input-voltage ceiling of 33 V peak. The
+   engine's voltage gate (added to this document Dec 27, 2026 — it was
+   previously implemented but undocumented): peak swing at or under 33 V
+   passes; over 33 V is **Bad**; over **66 V peak — double the ceiling —
+   is Just Plain Wrong** outright. That doubling rule alone makes 7 of the
+   102 catalogue amps Just Plain Wrong on the ESL-57 at one pair. The
+   Quad 303/405 (designed for it, current-limited) and modest tube amps
+   are the documented Good answers.
 4. **Magnepan (all)** — near-pure 4–5 Ω resistive load, low sensitivity
    (~85–86 dB). Needs real 4 Ω current and watts; most receivers are
    **Bad** on Step 3 headroom even when they survive Step 1.
@@ -226,7 +247,8 @@ blueprint files):
   is rated 450 W/ch into 4 Ω → Step 1 passes cleanly.
 - Power per pair: 450 ÷ 2 = **225 W per pair**, against Bose's Series I
   window of 25–270 W → inside the window, near the top. Step 2 passes; no
-  2× over-power trip (450 < 540).
+  2× over-power trip (225 < 540 — the Step 2 test runs on per-pair watts,
+  not channel watts).
 - Headroom: Bose never published a Series I sensitivity, so Step 3 cannot
   be computed honestly — the overview must say so, then apply the EQ tax
   qualitatively: the mandatory Active EQ's 18 dB maximum gain at 35 Hz (service-manual spec point) means
@@ -273,7 +295,7 @@ blueprint files):
    voltage only, with the protection-shorts-the-output warning printed.
 4. **No published minimum load + a load under 4 Ω caps at BAD.** Five amps
    with no published minimum previously stamped GOOD on a 0.8 Ω Kappa 9.
-   Kappa 9, one pair, is now 94 JUST PLAIN WRONG and 7 BAD of 101.
+   Kappa 9, one pair, is now 93 JUST PLAIN WRONG and 9 BAD of 102.
 5. **Crown PT-3 minimum load is 4 Ω in this catalogue.** Its own entry said
    4–8 Ω stereo, 8–16 Ω bridge-mono, 2–4 Ω parallel-mono, while the field
    carried 2. AmpMatch models stereo. The TFM-45 entry also now carries the
@@ -295,12 +317,15 @@ blueprint files):
    It now reports the clean average level under a 20 dB crest.
 
 Still unverified / not modelled, named rather than hidden: several sub-4 Ω
-minimum-load fields rest on dynamic, clipping or lab figures rather than
-continuous factory ratings (NAD 3020/2200PE/2600 IHF dynamic, Hafler
-DH-200/DH-500 lab tests, Carver TFM-35 where the 2 Ω figure is from later
-TFM-35x sheets, XL-600 1 Ω clipping rating) — the notes say so on each entry,
-but the gate treats the field as a rating. The Denon POA-2200 carries a 6 Ω
-minimum and a DIN 4 Ω wattage; the Yamaha CR-2020's 105 W is a 1 kHz figure
+minimum-load fields rest on dynamic or clipping figures rather than
+continuous factory ratings (NAD 3020/2200PE/2600 IHF dynamic, XL-600 1 Ω
+clipping rating) — the notes say so on each entry,
+but the gate treats the field as a rating. Two fields in that class were
+corrected on Dec 27, 2026: the Hafler DH-200's minimum load is now 4 Ω
+(its 2 Ω figure was a fuse-limited lab excursion, not a rating) and the
+Carver TFM-35's is now 4 Ω (its 2 Ω figure came from later TFM-35x
+sheets, not the original whose watts the entry carries). The Denon POA-2200 carries a 6 Ω
+minimum and a DIN 4 Ω wattage in its notes (no 4 Ω wattage in its fields); the Yamaha CR-2020's 105 W is a 1 kHz figure
 against a 100 W full-band rating. Headroom is one speaker at 3 m, no room
 gain, no second-speaker addition, and delivered watts at unrated loads use
 the nearest published rating per Step 2 — all conservative or stated, none
