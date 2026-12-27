@@ -86,6 +86,23 @@ An earlier version of this README described a "10-hop" living-room processing ra
 
 ---
 
+## The Bench Tools
+
+Ten single-file tools, grouped on the [Bench Tools landing page](tools.html) — **every tool works offline, no account, no tracking, your data never leaves your machine.** Each tool's page file *is* its offline download (the same file, from the site, from GitHub, or from a local disk with the network off), and each ships with full repo notes: what it does, its data sources with dates, its known limits, and its version.
+
+* **BenchLog** — designator-level restoration tracker with a hard "not yet verified" state, so "looked at" never gets mistaken for "cleared." [Page](tool-benchlog.html) · [Notes](tools-notes/benchlog.md)
+* **SpecLedger** — spec reconciliation with unit-trap detection: every claimant for a disputed value lined up with provenance, a governing value crowned or the item left honestly UNRESOLVED. [Page](tool-specledger.html) · [Notes](tools-notes/specledger.md)
+* **SubRight** — known-bad and context-aware transistor substitution finder, with pinout, gain-rank and current-rating traps by circuit position. [Page](tool-subright.html) · [Notes](tools-notes/subright.md)
+* **Bench Verdict** — ESR, capacitance and leakage interpreter that returns a keep / suspect / replace verdict for the cap's size, voltage and circuit role. [Page](tool-bench-verdict.html) · [Notes](tools-notes/bench-verdict.md)
+* **Swap Consequence Checker** — what actually changes if you put this tube in that socket: heater load, B+ shift, dissipation at your bias, and pinout hard stops. [Page](tool-swap-checker.html) · [Notes](tools-notes/swap-checker.md)
+* **Multimeter-Only T/S Wizard** — Thiele-Small parameters from a multimeter and an amp, no DATS and no soundcard jig, with sanity gates on the readings. [Page](tool-ts-wizard.html) · [Notes](tools-notes/ts-wizard.md)
+* **Full-Chain Gain-Staging Checker** — the whole chain in one set of units: which interface clips first, and how much excess gain is hissing. [Page](tool-gain-staging.html) · [Notes](tools-notes/gain-staging.md)
+* **Seat & Speaker Placement Decider** — room modes, SBIR and seat nulls on one to-scale plan, with the moves to try first ranked. [Page](tool-placement.html) · [Notes](tools-notes/placement.md)
+* **Restoration Decision Calculator** — fix vs. sell vs. buy-restored math around prices you enter; it never quotes a live value. [Page](tool-resto-calc.html) · [Notes](tools-notes/resto-calc.md)
+* **Device-Fit Refitter** — refits an existing EQ preset to hardware that can't take it verbatim, and shows exactly what curve you lost. [Page](tool-refitter.html) · [Notes](tools-notes/refitter.md)
+
+---
+
 ### **The fourteen pages**
 
 * **Home** — the one system, a live AmpMatch module running the same engine and data as the full console, a WebAudio tone / pink-noise generator, the DX-9 open flags, and the current bench tickets (Carver TFM-45 off and charged; two MXR-130s under repair; Bose 301 binding-post plan).
