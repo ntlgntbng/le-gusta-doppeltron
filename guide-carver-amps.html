@@ -92,7 +92,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 .guide p,.guide li{line-height:1.55}.guide table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
 .guide th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#16120c;color:#f2e8d5;text-align:left}
 .guide th,.guide td{border:2px solid #16120c;padding:7px 9px;display:table-cell}
-.guide blockquote{border-left:5px solid #e43d2b;background:#fff8e8;padding:10px 16px;margin:16px 0}
+.guide blockquote{border-left:5px solid var(--tq-red);background:#fff8e8;padding:10px 16px;margin:16px 0}
 .guide code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:#fff8e8;padding:0 3px}
 .guide .tscroll{overflow-x:auto}
 .guide .tscroll table{min-width:760px}
@@ -104,35 +104,823 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 .guide .tscroll th:first-child,.guide .tscroll td:first-child{position:sticky;left:0;z-index:2}
 .guide .tscroll td:first-child{background:var(--paper);font-weight:700}
 .guide .tscroll th:first-child{background:#16120c}
-</style></head><body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a><a href="gear-breakdowns.html">Gear Breakdowns</a></nav></div></header><main class="wrap"><div class="page-head">
+</style><style id="theme-q-proof">/* ================================================================
+   THEME Q — "Bench Drawing" — CANONICAL THEME STYLESHEET
+   Kit file: theme-q.css — Theme Kit Coordinator S (canonical CSS extracted
+   and reconciled by Worker S1; KIT-NEW appendix by Workers S5/S6,
+   adopted by the coordinator)
+   ----------------------------------------------------------------
+   WHAT THIS FILE IS
+   The single canonical copy of the Theme Q proof stylesheet for
+   ntlgntbng.com, reconciled from the two proof pages
+   (theme-proof/index.html and theme-proof/guide-mxr-130.html).
+   It is the rollout source of truth for the "Bench Drawing" theme:
+   one token set, one spacing rhythm, shared plate / band / card /
+   figure / table components.
+
+   HOW IT SHIPS
+   This site ships self-contained pages. This stylesheet is NOT
+   linked as an external file in production: its contents are
+   inlined verbatim into each page inside
+   [style id="theme-q-proof"] element, exactly as in the two
+   proof pages. Edit here, then inline; never edit one page's
+   inlined copy alone or the pages will drift again.
+
+   WHAT IT DOES NOT DO
+   It changes NO content. No copy, facts, wording, order, photos,
+   or markup are touched by this file — presentation only. Every
+   selector, property, and value below is taken unchanged from the
+   proof blocks; the only additions in this draft are comments
+   (this header, the section banners, and the closing log /
+   inventory). Rule order is the proof order, unchanged, so the
+   cascade is identical to the guide proof page.
+
+   SOURCES
+   - theme-proof/index.html          <style id="theme-q-proof">
+   - theme-proof/guide-mxr-130.html  <style id="theme-q-proof">
+   - design-q-rationale.md, worker-q1-type-color.md,
+     worker-q2-components.md, worker-q3-hero-bands.md,
+     worker-q4-figures-tables.md (same theme-proof folder)
+   ================================================================ */
+
+/* ============================================================
+   01 · TOKENS — the --tq-* custom properties (colour, borders,
+   shadows, spacing rhythm, type stacks). Scoped --tq-* names
+   neutralise the legacy --paper/--cream name swap (Rationale;
+   Worker Q1 §4, §7).
+   ============================================================ */
+:root{
+  --tq-paper:#f2e8d5; --tq-cream:#fff8e8; --tq-ink:#16120c;
+  --tq-bench:#171209; --tq-bench-2:#251c10; --tq-yellow:#ffc928;
+  --tq-yellow-soft:#ffe27a; --tq-red:#e43d2b; --tq-orange:#ff7a1a;
+  --tq-teal:#0c7a78; --tq-green:#25c05e;
+  --tq-border:3px solid var(--tq-ink); --tq-border-thick:4px solid var(--tq-ink);
+  --tq-shadow-s:5px 5px 0 var(--tq-ink); --tq-shadow:8px 8px 0 var(--tq-ink);
+  --tq-shadow-lg:12px 12px 0 var(--tq-ink);
+  --tq-space-1:4px; --tq-space-2:8px; --tq-space-3:12px; --tq-space-4:16px;
+  --tq-space-5:24px; --tq-space-6:32px; --tq-space-7:48px; --tq-space-8:64px;
+  --tq-display:"Archivo Black",system-ui,sans-serif;
+  --tq-body:"Space Grotesk",system-ui,sans-serif;
+  --tq-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+/* ============================================================
+   02 · BASE — page ground, selection, focus, small-text colour
+   fixes, and the shared shell. Small-text red #b42318 and guide
+   link teal #083f3e are the AA-safe derivatives (Worker Q1 §4.3);
+   brand hexes themselves do not change.
+   ============================================================ */
+html{scrollbar-color:var(--tq-red) var(--tq-paper)}
+body.tq-theme{
+  font-family:var(--tq-body); font-size:17px; line-height:1.58; color:var(--tq-ink);
+  background-color:var(--tq-paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),
+    linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);
+  background-size:18px 18px, 36px 36px, 36px 36px;
+}
+body.tq-theme ::selection{background:var(--tq-yellow); color:var(--tq-ink)}
+body.tq-theme a:focus-visible, body.tq-theme button:focus-visible{
+  outline:3px solid var(--tq-ink); outline-offset:2px; box-shadow:0 0 0 7px var(--tq-yellow);
+}
+body.tq-theme .kicker{color:#b42318}
+body.tq-theme .dark .kicker{color:var(--tq-yellow)}
+body.tq-theme .red .kicker{color:var(--tq-yellow)}
+body.tq-theme .tq-chip.red{background:#b42318; color:#fff}
+body.tq-theme .tq-guide-hero .kicker{color:var(--tq-yellow)}
+.tq-shell{max-width:1240px; padding-inline:clamp(14px,3vw,36px)}
+/* Shared chrome: the same black instrument rail on every page. */
+/* ============================================================
+   03 · CHROME OVERRIDES — topbar. The same black instrument rail
+   on every page, themed over the shared .qa-* chrome
+   (Rationale; Worker Q2 §2.3). Footer override is §14 below,
+   in its original proof position.
+   ============================================================ */
+body.tq-theme .qa-topbar{
+  background:linear-gradient(180deg,#261d11 0%,var(--tq-bench) 72%);
+  border-bottom:4px solid var(--tq-red);
+  box-shadow:0 4px 0 var(--tq-yellow), 0 12px 28px rgba(22,18,12,.22);
+}
+body.tq-theme .qa-topbar-in{max-width:1240px; padding-inline:clamp(14px,3vw,36px)}
+body.tq-theme .qa-logo{color:var(--tq-yellow); text-shadow:2px 2px 0 rgba(228,61,43,.72); transition:transform .16s ease}
+body.tq-theme .qa-logo:hover{transform:translate(-1px,-1px)}
+body.tq-theme .qa-topbar nav a{transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease}
+body.tq-theme .qa-topbar nav a:hover{transform:translate(-1px,-1px)}
+/* Shared primitives */
+/* ============================================================
+   04 · PRIMITIVES — plate. Dashed inner frame + corner
+   registration tick; marks a surface as a drawing sheet
+   (Rationale; Worker Q3 §2 plate).
+   ============================================================ */
+.tq-plate{position:relative; isolation:isolate}
+.tq-plate::before{
+  content:""; position:absolute; inset:10px; z-index:0; pointer-events:none;
+  border:2px dashed rgba(22,18,12,.34);
+}
+.tq-plate::after{
+  content:""; position:absolute; right:12px; bottom:12px; z-index:0; pointer-events:none;
+  width:22px; height:22px; border-right:4px solid currentColor; border-bottom:4px solid currentColor; opacity:.55;
+}
+/* ============================================================
+   05 · CARDS / CHIPS / BUTTONS — one mono chip, one button, one
+   cream graph-paper card; shared lift-on-hover and press states
+   (Rationale; Worker Q1 §4.5, Worker Q2 §8–§9).
+   ============================================================ */
+.tq-chip{
+  border:2px solid var(--tq-ink)!important; box-shadow:3px 3px 0 var(--tq-ink);
+  font-family:var(--tq-mono); letter-spacing:.13em;
+}
+.tq-button{
+  transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+  box-shadow:5px 5px 0 var(--tq-red);
+}
+.tq-button:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--tq-red)}
+.tq-button:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--tq-red)}
+.tq-card{
+  background-color:var(--tq-cream);
+  background-image:linear-gradient(rgba(22,18,12,.028) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.028) 1px, transparent 1px);
+  background-size:28px 28px;
+  border:var(--tq-border); box-shadow:7px 7px 0 var(--tq-ink);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.tq-card:hover{transform:translate(-2px,-2px); box-shadow:10px 10px 0 var(--tq-ink)}
+/* ============================================================
+   06 · FIGURES — figure plate. Every photo: black bench mat,
+   thick border, hard shadow, mono caption under a dashed rule
+   (Rationale; Worker Q4 §3, Worker Q2 §6.1).
+   ============================================================ */
+.tq-figure{
+  background:var(--tq-bench); border:var(--tq-border-thick); box-shadow:var(--tq-shadow);
+  padding:10px; margin-block:var(--tq-space-5);
+}
+.tq-figure img{border:2px solid rgba(242,232,213,.48); background:#0d0a06}
+.tq-figure figcaption{
+  color:var(--tq-paper); border-top:2px dashed rgba(242,232,213,.46);
+  font-family:var(--tq-mono); font-size:12px; line-height:1.55;
+  margin-top:10px; padding:12px 4px 3px;
+}
+/* ============================================================
+   07 · TABLES — table frame. Cream frame, ink border, hard
+   shadow, styled scrollbar; the frame scrolls on phones,
+   columns never crush (Rationale; Worker Q4 §5).
+   ============================================================ */
+.tq-tablewrap{
+  background:var(--tq-cream); border:var(--tq-border); box-shadow:7px 7px 0 var(--tq-ink);
+  margin:var(--tq-space-5) 0 var(--tq-space-6); overflow-x:auto; overflow-y:hidden;
+  overscroll-behavior-inline:contain; scrollbar-color:var(--tq-red) var(--tq-paper);
+}
+.tq-tablewrap::-webkit-scrollbar{height:12px}
+.tq-tablewrap::-webkit-scrollbar-track{background:var(--tq-paper); border-top:2px solid var(--tq-ink)}
+.tq-tablewrap::-webkit-scrollbar-thumb{background:var(--tq-red); border:2px solid var(--tq-ink)}
+/* Index hero: a yellow drawing sheet with a hazard datum and a dark specimen plate. */
+/* ============================================================
+   08 · HERO — index hero. Yellow drawing sheet with hazard-
+   stripe top datum, red dot grid and faint graph lines
+   (Rationale; Worker Q3 §3).
+   ============================================================ */
+.tq-hero{
+  border:var(--tq-border-thick); box-shadow:var(--tq-shadow-lg); overflow:hidden;
+  background-color:var(--tq-yellow);
+  background-image:
+    repeating-linear-gradient(-45deg, var(--tq-ink) 0 14px, var(--tq-yellow) 14px 28px),
+    radial-gradient(rgba(228,61,43,.48) 2px, transparent 2.6px),
+    linear-gradient(rgba(22,18,12,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.055) 1px, transparent 1px);
+  background-size:100% 14px, 18px 18px, 36px 36px, 36px 36px;
+  background-repeat:no-repeat, repeat, repeat, repeat; background-position:top left, 0 14px, 0 14px, 0 14px;
+}
+.tq-hero .hero-in{position:relative; z-index:1}
+.tq-hero .hero-copy{padding:clamp(30px,4.5vw,52px) clamp(22px,4vw,46px) clamp(28px,4vw,42px)}
+.tq-hero h1{font-size:clamp(46px,6.9vw,92px); letter-spacing:-.035em}
+.tq-hero .lede{
+  background:linear-gradient(180deg,#fffdf3,var(--tq-cream)); border:var(--tq-border);
+  box-shadow:7px 7px 0 var(--tq-ink); padding:18px 20px;
+}
+/* ============================================================
+   09 · MASCOT — dark specimen plate for the ASCII mascot, plus
+   the hero ticker strip that closes the hero
+   (Rationale; Worker Q3 §3.2, Worker Q2 §7.1).
+   ============================================================ */
+.tq-mascot{
+  background-color:var(--tq-bench);
+  background-image:
+    linear-gradient(rgba(242,232,213,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,232,213,.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(255,201,40,.14), transparent 55%);
+  background-size:100% 26px, 26px 100%, 100% 100%;
+  border-left:var(--tq-border-thick); box-shadow:inset 18px 0 34px rgba(0,0,0,.28), inset 0 0 0 2px rgba(255,201,40,.20);
+}
+.tq-mascot pre{
+  background-image:linear-gradient(rgba(242,232,213,.055) 1px, transparent 1px);
+  background-size:100% 1.05em; text-shadow:0 0 10px rgba(255,201,40,.18);
+}
+.tq-mascot figcaption{width:100%; color:var(--tq-yellow); border-top:2px dashed rgba(242,232,213,.42); padding-top:12px}
+.tq-ticker{position:relative; z-index:1; border-top:4px solid var(--tq-yellow); box-shadow:inset 0 1px 0 rgba(242,232,213,.25)}
+/* ============================================================
+   10 · BANDS — section bands. Black graph-paper band, yellow
+   display title with red offset, orange eyebrow, red datum
+   edge, yellow shadow (Rationale; Worker Q3 §2, §4).
+   ============================================================ */
+.tq-section{margin-top:clamp(52px,7vw,84px)}
+.tq-section .tq-band{
+  background-color:var(--tq-bench);
+  background-image:linear-gradient(rgba(242,232,213,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(242,232,213,.035) 1px, transparent 1px);
+  background-size:26px 26px; color:var(--tq-paper); border:var(--tq-border);
+  box-shadow:7px 7px 0 var(--tq-yellow); padding:18px 20px 18px 24px; margin-bottom:24px; position:relative; overflow:hidden;
+}
+.tq-section .tq-band::before{content:""; position:absolute; inset:0 auto 0 0; width:8px; background:var(--tq-red)}
+.tq-section .tq-band h2{color:var(--tq-yellow); text-shadow:3px 3px 0 var(--tq-red); font-size:clamp(30px,5vw,52px)}
+.tq-section .tq-band .kicker{color:var(--tq-orange)}
+.tq-section .tq-band .tq-chip{box-shadow:4px 4px 0 var(--tq-red)}
+.tq-section .panel h2{text-shadow:2px 2px 0 rgba(255,201,40,.75)}
+body.tq-theme .sticker{transition:transform .16s ease, box-shadow .16s ease}
+body.tq-theme .sticker:hover{transform:translate(-2px,-2px) rotate(0deg)!important}
+/* Guide hero: same yellow sheet language, compressed for a technical document. */
+/* ============================================================
+   11 · HERO — guide hero. Same yellow sheet language as §08,
+   compressed for a technical document (Rationale;
+   Worker Q3 §5.1).
+   ============================================================ */
+.tq-guide-hero{
+  background-color:var(--tq-yellow);
+  background-image:
+    repeating-linear-gradient(-45deg, var(--tq-ink) 0 14px, var(--tq-yellow) 14px 28px),
+    radial-gradient(rgba(228,61,43,.48) 2px, transparent 2.6px),
+    linear-gradient(rgba(22,18,12,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.055) 1px, transparent 1px);
+  background-size:100% 14px, 18px 18px, 36px 36px, 36px 36px;
+  background-repeat:no-repeat, repeat, repeat, repeat; background-position:top left, 0 14px, 0 14px, 0 14px;
+  border:var(--tq-border-thick); box-shadow:var(--tq-shadow-lg);
+  padding:clamp(28px,4.5vw,48px); margin-top:10px; overflow:hidden;
+}
+.tq-guide-hero>*{position:relative; z-index:1}
+.tq-guide-hero .kicker{
+  display:inline-block; background:var(--tq-ink); color:var(--tq-yellow);
+  border:2px solid var(--tq-ink); box-shadow:4px 4px 0 var(--tq-red);
+  padding:7px 11px; transform:rotate(-1deg);
+}
+.tq-guide-hero h1{font-size:clamp(40px,6.4vw,76px); max-width:980px}
+.tq-guide-hero .lede{
+  display:inline-block; max-width:850px; background:linear-gradient(180deg,#fffdf3,var(--tq-cream));
+  border:var(--tq-border); box-shadow:6px 6px 0 var(--tq-ink); padding:16px 18px;
+  font-size:clamp(19px,2.25vw,24px); line-height:1.42;
+}
+.tq-guide-hero a{font-weight:800; color:#083f3e}
+/* Guide body: one paper instrument panel, centered under the hero. */
+/* ============================================================
+   12 · GUIDE PANEL — one centred paper instrument panel under
+   the guide hero: bench-density bands, section-number chips,
+   subheadings, callouts, lists and ruler dividers
+   (Rationale; Worker Q3 §5.2, Worker Q2 §3.4).
+   ============================================================ */
+.tq-guide{
+  max-width:920px; margin:30px auto 0; padding:clamp(22px,4vw,46px);
+  background:linear-gradient(180deg, rgba(255,248,232,.84), rgba(255,248,232,.58));
+  border:var(--tq-border); box-shadow:9px 9px 0 var(--tq-ink);
+}
+.tq-guide h2.tq-band{
+  background-color:var(--tq-bench);
+  background-image:linear-gradient(rgba(242,232,213,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(242,232,213,.035) 1px, transparent 1px);
+  background-size:26px 26px; color:var(--tq-yellow); border:var(--tq-border);
+  box-shadow:6px 6px 0 var(--tq-ink), inset 0 -4px 0 var(--tq-red);
+  padding:15px 18px 13px; margin:56px -6px 20px;
+  font-size:clamp(25px,4vw,38px); line-height:.98; text-shadow:3px 3px 0 rgba(228,61,43,.85);
+  scroll-margin-top:124px;
+}
+.tq-guide h2.tq-band:first-child{margin-top:4px}
+.tq-guide #quarantine h2.tq-band{background-color:#9e2113; color:var(--tq-cream); box-shadow:6px 6px 0 var(--tq-ink), inset 0 -4px 0 var(--tq-yellow); text-shadow:3px 3px 0 var(--tq-ink)}
+.tq-section-no{
+  display:inline-block; background:var(--tq-yellow); color:var(--tq-ink);
+  border:var(--tq-border); box-shadow:4px 4px 0 var(--tq-red);
+  font-family:var(--tq-display); font-size:20px; line-height:1; padding:7px 11px 5px;
+  margin:52px 0 10px; transform:rotate(-2deg);
+}
+.tq-section-no + h2.tq-band{margin-top:0}
+.tq-guide h3{
+  font-size:clamp(20px,2.6vw,25px); margin-top:38px; padding-bottom:7px;
+  border-bottom:var(--tq-border); box-shadow:inset 0 -7px 0 rgba(255,201,40,.48);
+}
+.tq-guide h4{
+  background:#ffe9a8; border-left:7px solid var(--tq-red); padding:7px 10px;
+  width:fit-content; max-width:100%;
+}
+.tq-guide blockquote{background:var(--tq-cream); border-left:8px solid var(--tq-red); box-shadow:5px 5px 0 rgba(22,18,12,.82)}
+.tq-guide li{margin-block:3px}
+.tq-guide li::marker{color:var(--tq-red); font-weight:800}
+.tq-guide hr{border:0; height:12px; margin:36px 0; opacity:.48; background:repeating-linear-gradient(90deg, var(--tq-ink) 0 2px, transparent 2px 26px)}
+/* ============================================================
+   13 · TABLES — guide tables. Guide-panel table styling: bench
+   header row, zebra rows, hover wash; width floors live in
+   §07's frame and §15's phone rules (Worker Q4 §5).
+   ============================================================ */
+.tq-guide table{
+  width:100%; min-width:680px; margin:0; border-collapse:separate; border-spacing:0;
+  font-size:14.5px; line-height:1.45;
+}
+.tq-guide th{
+  background:var(--tq-bench); color:var(--tq-yellow); border-color:var(--tq-ink);
+  font-family:var(--tq-mono); padding:11px 12px;
+}
+.tq-guide td{border:1px solid rgba(22,18,12,.58); padding:10px 12px; vertical-align:top}
+.tq-guide table tr:nth-child(even) td{background:#f7ecd2}
+.tq-guide table tr:hover td{background:#ffedb0}
+.tq-chapter{scroll-margin-top:124px}
+/* ============================================================
+   14 · CHROME OVERRIDES — footer. Red top rule with inset
+   yellow line, over the shared .qa-* chrome (Worker Q2 §2.4).
+   ============================================================ */
+body.tq-theme .qa-footer{border-top:5px solid var(--tq-red); box-shadow:inset 0 4px 0 var(--tq-yellow)}
+/* ============================================================
+   15 · RESPONSIVE — single phone breakpoint (max-width:700px):
+   tighter shell/hero/guide padding, smaller hard shadows,
+   table column floors so columns scroll, never crush
+   (Worker Q4 §5.4, Worker Q2 §12).
+   ============================================================ */
+@media (max-width:700px){
+  .tq-shell{padding-inline:12px}
+  .tq-hero,.tq-guide-hero{box-shadow:7px 7px 0 var(--tq-ink)}
+  .tq-hero .hero-copy{padding:28px 18px 24px}
+  .tq-guide-hero{padding:26px 18px 24px}
+  .tq-guide{padding:20px 14px 28px; box-shadow:6px 6px 0 var(--tq-ink)}
+  .tq-guide h2.tq-band{margin-inline:0; padding:13px 14px 11px; font-size:clamp(24px,8vw,34px)}
+  .tq-section-no{margin-top:42px}
+  .tq-figure{padding:7px; box-shadow:6px 6px 0 var(--tq-ink)}
+  .tq-guide table{min-width:640px}
+  .tq-guide th,.tq-guide td{min-width:150px; padding:9px 10px}
+  .tq-guide th:first-child,.tq-guide td:first-child{min-width:180px}
+}
+/* ============================================================
+   16 · REDUCED MOTION — all transitions off and smooth scroll
+   disabled when the visitor prefers reduced motion
+   (Worker Q1 §6, Worker Q2 §10.4).
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  body.tq-theme *, body.tq-theme *::before, body.tq-theme *::after{transition:none!important; scroll-behavior:auto!important}
+}
+
+/* ================================================================
+   CLOSING LOG — RECONCILIATIONS + SELECTOR INVENTORY
+   ================================================================
+   RECONCILIATIONS BETWEEN THE TWO PROOF BLOCKS
+   Method: both <style id="theme-q-proof"> blocks extracted and
+   diffed line by line. The blocks were identical except for the
+   two differences below — no other diffs were found. Canonical
+   rule: UNION of both blocks; where they differed, the guide
+   block (the later, denser application) wins.
+
+   R1. ADDED (guide only -> canonical):
+       body.tq-theme .tq-guide-hero .kicker{color:var(--tq-yellow)}
+       Present only in guide-mxr-130.html. Absent from index.html.
+       Kept in §02, in its guide position after
+       body.tq-theme .tq-chip.red. It restates the yellow already
+       set by .tq-guide-hero .kicker in §11; kept verbatim because
+       removing it would change the proof cascade.
+   R2. MERGED (guide fuller -> canonical):
+       .tq-guide-hero a
+       index.html:  {font-weight:800}
+       guide:       {font-weight:800; color:#083f3e}
+       Canonical takes the guide version (§11). #083f3e is the
+       deep-teal AA-safe link colour for text on the yellow hero
+       (Rationale; Worker Q1 §4: brand teal fails AA at text size).
+   R3. NO OTHER DIFFERENCES. All remaining 84 rule blocks,
+       including every token, value, and both @media blocks, were
+       byte-identical between the two proof blocks. Nothing was
+       invented, renamed, reordered, or "improved" in this draft;
+       annotations (header, section banners, this log) are the
+       only additions.
+
+   COUNTS
+   Canonical file: 86 style rules in 88 blocks (86 rules + 2
+   @media containers), 92 individual selectors (comma groups
+   counted separately; repeated selectors inside @media counted
+   at each occurrence). Index proof block: 85 rules. Guide proof
+   block: 86 rules. 85 shared + R1 added + R2 merged = canonical.
+
+   ------------------------------------------------------------
+   SELECTOR INVENTORY — one line per selector, in file order.
+   Purpose in 12 words or fewer, inferred from
+   design-q-rationale.md and worker-q1..q4 specs.
+   ------------------------------------------------------------
+   §01 TOKENS
+   :root — Defines all tokens: colour, borders, shadows, spacing, fonts
+   §02 BASE
+   html — Colours page scrollbar red on paper
+   body.tq-theme — Sets body type and layered paper graph background
+   body.tq-theme ::selection — Yellow selection highlight with ink text
+   body.tq-theme a:focus-visible — Dual-ring keyboard focus for links
+   body.tq-theme button:focus-visible — Dual-ring keyboard focus for buttons
+   body.tq-theme .kicker — Deepens kicker red for AA small text
+   body.tq-theme .tq-chip.red — Deep-red chip fill, AA with white text
+   body.tq-theme .tq-guide-hero .kicker — Forces yellow kicker text inside guide hero [R1]
+   .tq-shell — One 1240px shell with fluid side padding
+   §03 CHROME — TOPBAR
+   body.tq-theme .qa-topbar — Black instrument rail: gradient, red rule, yellow shadow
+   body.tq-theme .qa-topbar-in — Aligns topbar content to the 1240px shell
+   body.tq-theme .qa-logo — Yellow wordmark with red offset shadow
+   body.tq-theme .qa-logo:hover — Slight lift on wordmark hover
+   body.tq-theme .qa-topbar nav a — Smooths nav-link hover transitions
+   body.tq-theme .qa-topbar nav a:hover — Slight lift on nav-link hover
+   §04 PRIMITIVES — PLATE
+   .tq-plate — Positioning context for drawing-sheet frame overlays
+   .tq-plate::before — Dashed inner frame marking a drawing sheet
+   .tq-plate::after — Corner registration tick, bottom-right of sheet
+   §05 CARDS / CHIPS / BUTTONS
+   .tq-chip — Mono chip with ink border, hard shadow
+   .tq-button — Button base with red hard shadow, transitions
+   .tq-button:hover — Lifts button, grows red shadow
+   .tq-button:active — Presses button down, shrinks red shadow
+   .tq-card — Cream graph-paper card, ink border, hard shadow
+   .tq-card:hover — Lifts card, grows ink shadow
+   §06 FIGURES
+   .tq-figure — Black specimen plate: bench mat, thick border, shadow
+   .tq-figure img — Hairline paper border on dark image ground
+   .tq-figure figcaption — Mono paper caption under dashed rule
+   §07 TABLES — FRAME
+   .tq-tablewrap — Cream scroll frame; tables scroll inside, never crush
+   .tq-tablewrap::-webkit-scrollbar — Sizes table-frame scrollbar height
+   .tq-tablewrap::-webkit-scrollbar-track — Paper track with ink top border
+   .tq-tablewrap::-webkit-scrollbar-thumb — Red thumb with ink border
+   §08 HERO — INDEX
+   .tq-hero — Yellow drawing sheet: hazard datum, dots, graph lines
+   .tq-hero .hero-in — Keeps hero content above sheet backgrounds
+   .tq-hero .hero-copy — Fluid padding for index hero copy
+   .tq-hero h1 — Display scale for index hero headline
+   .tq-hero .lede — Cream lede card, ink border and shadow
+   §09 MASCOT
+   .tq-mascot — Dark specimen plate for ASCII mascot
+   .tq-mascot pre — Scanline ruling and glow under ASCII art
+   .tq-mascot figcaption — Yellow caption with dashed rule on bench
+   .tq-ticker — Status strip with yellow top rule
+   §10 BANDS
+   .tq-section — Fluid top spacing between index sections
+   .tq-section .tq-band — Black graph-paper band with yellow shadow
+   .tq-section .tq-band::before — Red datum edge on band's left
+   .tq-section .tq-band h2 — Yellow band title with red offset shadow
+   .tq-section .tq-band .kicker — Orange eyebrow text on dark band
+   .tq-section .tq-band .tq-chip — Red shadow for chips inside bands
+   .tq-section .panel h2 — Soft yellow shadow on panel headings
+   body.tq-theme .sticker — Smooths stat-sticker hover transitions
+   body.tq-theme .sticker:hover — Lifts sticker upright, cancelling its rotation
+   §11 HERO — GUIDE
+   .tq-guide-hero — Compressed yellow sheet hero for technical documents
+   .tq-guide-hero>* — Keeps guide-hero children above sheet backgrounds
+   .tq-guide-hero .kicker — Ink chip kicker, yellow text, slight rotation
+   .tq-guide-hero h1 — Display scale for guide hero headline
+   .tq-guide-hero .lede — Cream lede card, larger type for guides
+   .tq-guide-hero a — Bold deep-teal link, AA on yellow [R2]
+   §12 GUIDE PANEL
+   .tq-guide — Centred paper instrument panel for guide body
+   .tq-guide h2.tq-band — Bench-density band capping guide section headings
+   .tq-guide h2.tq-band:first-child — Removes excess top margin on first band
+   .tq-guide #quarantine h2.tq-band — Red variant band reserved for quarantine
+   .tq-section-no — Yellow rotated chip holding existing section numbers
+   .tq-section-no + h2.tq-band — Removes band margin after number chip
+   .tq-guide h3 — Subheading with ink rule and yellow wash
+   .tq-guide h4 — Yellow flag callout with red left edge
+   .tq-guide blockquote — Cream callout with thick red left spine
+   .tq-guide li — Tightens guide list-item vertical rhythm
+   .tq-guide li::marker — Red bold markers for guide lists
+   .tq-guide hr — Faint ruler-tick divider for guide chapters
+   §13 TABLES — GUIDE
+   .tq-guide table — Table base: floored width, separated borders
+   .tq-guide th — Bench header cells, yellow mono text
+   .tq-guide td — Body cells with muted ink borders
+   .tq-guide table tr:nth-child(even) td — Zebra wash on even table rows
+   .tq-guide table tr:hover td — Yellow hover wash on table rows
+   .tq-chapter — Anchor offset so chapters clear sticky chrome
+   §14 CHROME — FOOTER
+   body.tq-theme .qa-footer — Footer: red top rule, inset yellow line
+   §15 RESPONSIVE (max-width:700px)
+   .tq-shell — Narrows shell side padding on phones
+   .tq-hero — Reduces hero hard shadow on phones
+   .tq-guide-hero — Reduces guide-hero hard shadow on phones
+   .tq-hero .hero-copy — Tightens hero copy padding on phones
+   .tq-guide-hero — Tightens guide-hero padding on phones
+   .tq-guide — Tightens guide padding, smaller shadow on phones
+   .tq-guide h2.tq-band — Compacts guide bands on phones
+   .tq-section-no — Reduces number-chip top margin on phones
+   .tq-figure — Tightens figure padding, smaller shadow on phones
+   .tq-guide table — Lowers table width floor on phones
+   .tq-guide th — Phone header-cell width floor and padding
+   .tq-guide td — Phone body-cell width floor and padding
+   .tq-guide th:first-child — Wider floor for first header column
+   .tq-guide td:first-child — Wider floor for first body column
+   §16 REDUCED MOTION (prefers-reduced-motion:reduce)
+   body.tq-theme * — Kills transitions, restores auto scroll behaviour
+   body.tq-theme *::before — Kills transitions on before pseudo-elements
+   body.tq-theme *::after — Kills transitions on after pseudo-elements
+
+   UNDETERMINED PURPOSES: none. Every selector's purpose was
+   determinable from the rationale or worker specs. Two notes:
+   (a) R1's rule duplicates the colour already set in §11 — its
+   purpose is stated above, but it is cascade-redundant;
+   (b) tokens --tq-yellow-soft, --tq-teal, --tq-green and
+   --tq-bench-2 are defined in §01 but not referenced by any
+   rule in this file — they are palette tokens held for the
+   wider system (Worker Q1 §4.1), not page-specific rules.
+   ================================================================ */
+
+/* ================================================================
+   KIT-NEW APPENDIX — NOT FROM THE PROOF
+   ----------------------------------------------------------------
+   Everything above this banner is the reconciled proof CSS,
+   verbatim. Everything below was drafted for this kit (Workers
+   S5/S6, adopted by Coordinator S) to close gaps the proof never
+   exercised: the phone nav scroll cue (CH-04), the guide-hero
+   sub-line placement, the unified safety banner (.tq-safety,
+   W-01), and the crossover-builder .bp variable bridge (X-01).
+   These rules are UNRENDERED until a rollout worker applies them
+   and passes the render checks in rollout-kit.md §12. They are
+   CSS only: no content text is created or altered by any of them.
+   ================================================================ */
+
+/* KIT-NEW A1 — CH-04 phone nav scroll cue (Worker S6, Part 1).
+   Lives entirely inside the chrome's own 640px breakpoint;
+   desktop rendering is untouched. R1 edge-fade mask (30px right /
+   18px left — bose-301 pre-scrolls via an inline centring script,
+   so both edges need the cue). R2 snap settling + end clearance so
+   end pills rest clear of the fade. R3 links snap by leading edge.
+   R4 the current pill / a focused link snaps centred, never
+   edge-clipped or faded. */
+@media (max-width:640px){
+  body.tq-theme .qa-topbar nav{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+  }
+  body.tq-theme .qa-topbar nav{
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:20px 32px;
+    padding-inline:20px 32px;
+    overscroll-behavior-inline:contain;
+  }
+  body.tq-theme .qa-topbar nav a{scroll-snap-align:start}
+  body.tq-theme .qa-topbar nav a[aria-current],
+  body.tq-theme .qa-topbar nav a:focus-visible{scroll-snap-align:center}
+}
+
+/* KIT-NEW A2 — guide-hero sub-line (Worker S6, Part 2).
+   The <p class="small dim"> line under the guide hero's lede card
+   (existing text, incl. its link — never reworded) gets the class
+   tq-hero-sub added. 850px = the lede card's own measure; the 16px
+   top margin is --tq-space-4, clearing the lede's 6px hard shadow;
+   at <=700px the hero's bottom padding grows to 36px and the line
+   keeps 34px clear of the plate's corner tick. */
+body.tq-theme .tq-guide-hero .tq-hero-sub{
+  display:block; position:relative; z-index:1;
+  max-width:850px;
+  margin:var(--tq-space-4) 0 0;
+}
+@media (max-width:700px){
+  body.tq-theme .tq-guide-hero{padding-bottom:36px}
+  body.tq-theme .tq-guide-hero .tq-hero-sub{padding-right:34px}
+}
+
+/* KIT-NEW A3 — .tq-safety, the ONE safety-banner treatment
+   (Worker S6, Part 3). Design source: guide-carver-amps' existing
+   dark banner, re-tokenised — bench panel, red hard shadow,
+   yellow Archivo head. Each page keeps its OWN existing safety
+   text verbatim and its OWN existing placement; only the
+   treatment unifies. Applies on guide-carver-amps,
+   guide-mxr-2000, guide-mxr-130 only — guide-bose-102 and the
+   restoration page carry no safety text and get NO banner
+   (no text may be created). The head rule's resets exempt the
+   safety H2 on guide-mxr-130 from tq-band. */
+body.tq-theme .tq-safety{
+  background:var(--tq-bench); color:var(--tq-cream);
+  border:var(--tq-border); box-shadow:6px 6px 0 var(--tq-red);
+  padding:var(--tq-space-4) 18px; margin:0 0 var(--tq-space-5);
+  position:relative; z-index:1;
+}
+body.tq-theme .tq-safety .tq-safety-head,
+body.tq-theme .tq-safety .sb-head{
+  font-family:var(--tq-display); font-size:20px; line-height:1.1;
+  text-transform:uppercase; color:var(--tq-yellow);
+  margin:0 0 var(--tq-space-2); padding:0;
+  background:none; border:0; box-shadow:none; text-shadow:none;
+}
+body.tq-theme .tq-safety strong.tq-safety-head{display:block}
+body.tq-theme .tq-safety p{margin:7px 0}
+body.tq-theme .tq-safety ul,
+body.tq-theme .tq-safety ol{margin:var(--tq-space-2) 0 0; padding-left:22px}
+body.tq-theme .tq-safety li{margin-block:3px}
+body.tq-theme .tq-safety li::marker{color:var(--tq-yellow); font-weight:800}
+body.tq-theme .tq-safety a{color:var(--tq-yellow); font-weight:700}
+
+/* KIT-NEW A4 — crossover-builder .bp variable bridge
+   (Worker S5, rules N-3/N-4). Re-declaring the .bp scope vars
+   inside the theme block re-themes the whole embedded blueprint
+   system at one point, because every .bp component consumes the
+   vars. --ink is re-declared INSIDE .bp scope — never rely on
+   :root (the two systems collide on that name). --wire-* are
+   deliberately NOT re-declared: conductor identity colours,
+   preserved verbatim. --ok-bg is not re-declared (no mapping was
+   established). --ink-soft / --line-soft are kit-derived ink-alpha
+   values (no tq token exists); they are hairline/muted roles
+   only. Component geometry for .bp (3px borders, shadows, type)
+   is specified in rollout-kit.md §9 — this block is the colour
+   bridge only. */
+body.tq-theme .bp{
+  --bg:#f2e8d5; --bg2:#f2e8d5;
+  --panel:#fff8e8; --panel2:#f2e8d5;
+  --ink:#16120c; --ink-soft:rgba(22,18,12,.72);
+  --line:#16120c; --line-soft:rgba(22,18,12,.35);
+  --accent:#0c7a78; --accent-ink:#083f3e;
+  --grid:rgba(22,18,12,.14);
+  --amber-bg:#ffe27a; --amber-line:#16120c; --amber-ink:#16120c;
+  --red-bg:#ffd6cf; --red-line:#b42318; --red-ink:#b42318;
+  --ok-line:#25c05e; --ok-ink:#14532d;
+  --chip:#16120c; --chip-ink:#fff8e8;
+}
+
+/* KIT-NEW A5 — ampmatch structural-token bridge (Worker S5, M-1).
+   ampmatch builds everything on --bd/--sh/--sh-sm. Re-pointing
+   them joins the page to the tq shadow scale (6px->8px,
+   4px->5px). Scoped to ampmatch's page-ID body class so the
+   block stays identical on all 14 pages and simply never matches
+   elsewhere. WARNING: the shadow change alters ampmatch's press
+   physics — the companion .btn hover/active geometry rules in
+   rollout-kit.md §10 (M-4) MUST ship in the same edit, and no
+   rollout step may set html{font-size} on ampmatch (its rem
+   components would rescale +6.25%). */
+body.tq-ampmatch{
+  --bd:var(--tq-border);
+  --sh:var(--tq-shadow);
+  --sh-sm:var(--tq-shadow-s);
+}
+
+/* T4 AMENDMENT — guide-hero outline-word stroke (Coordinator T4,
+   Dec 27, 2026). Cluster heroes carry h1 .outline words whose only
+   ink-stroke source was the legacy .hero.t/.hero.y variant rules;
+   with those variant classes retired by the §8.4 conversion, the
+   base rule's currentColor resolves to transparent (its own color
+   is transparent). This restores the ink stroke — the 901-eq
+   precedent form — inside tq-guide-hero. */
+body.tq-theme .tq-guide-hero h1 .outline{-webkit-text-stroke-color:var(--tq-ink)}
+
+/* AMENDMENT V — kicker contrast (Coordinator V, Dec 27, 2026).
+   Found by Propagation U's render pass and a full 39-kicker census
+   (kit-v-work/census-v1..v4.json): the §02 kicker rules scope by
+   legacy ground classes, and three component shapes fall through.
+   Scoped by component instead; palette values only.
+   1. CARD — a kicker inside a tq-card sits on the card's cream
+      ground whatever legacy classes the card also carries (index's
+      .panel.dark renders cream under tq-card, so the .dark rule's
+      yellow misfired onto cream at 1.46:1). Small-text red on
+      cream is 6.21:1. This rule ties .dark .kicker on specificity
+      and wins by source order; every other tq-card kicker in the
+      census already computes #b42318, so it changes nothing else.
+   2. HERO — ampmatch's hero kicker is a self-filled ink pill whose
+      text the base rule dragged to #b42318 (2.84:1 on its own ink
+      ground). Yellow on ink is 12.11:1. Guide-hero kickers inside
+      .hero already compute yellow, so this is a no-op for them.
+   3. BENCH-PAIR PAGE-HEAD PILL — signal-chains/telemetry page-head
+      kickers are self-filled bright-red pills (legacy .kicker
+      background:var(--red), white text) whose text the base rule
+      dragged to #b42318: 1.57:1. No palette text colour reaches
+      4.5:1 on #e43d2b (best is ink at 4.44:1), so per the kit
+      amendment authorisation the pill's own ground deepens to the
+      palette's deep red #9e2113 and the text takes cream — the
+      palette's white, the pill's original text colour — at 7.40:1.
+      Scoped to the two bench pages' page-ID body classes (the A5
+      pattern) so the block stays identical on all 14 pages; the
+      component exists only there. Border, shadow and rotation are
+      the legacy pill's own and stay untouched.
+   NOT fixed here: kickers inside section.red on bose-301 and
+   bose-901-eq (yellow on #e43d2b, 2.73:1). Their ground is the
+   section's, not a self-filled pill, so the deepening
+   authorisation does not reach it, and no palette text colour
+   passes on #e43d2b — left at the owner's ruling (kit-amendment-v
+   report carries the options). */
+body.tq-theme .tq-card .kicker{color:#b42318}
+body.tq-theme .hero .kicker{color:var(--tq-yellow)}
+body.tq-signal_chains .page-head .kicker,
+body.tq-telemetry .page-head .kicker{background:#9e2113; color:var(--tq-cream)}
+
+/* ================================================================
+   AMENDMENT X6 — Wave-3 fix round, design division (Coordinator
+   X6, Dec 27, 2026). Authority: wave3-c-design.md defects D-01,
+   D-03, D-05, D-13. Worker specs + before-measurements:
+   audit-dec27/x6-work/w1-d01-spec.md, w2-d03-spec.md,
+   w3-d05-census.md, w4-d13-spec.md. Palette values only; each
+   rule is component-scoped in the Amendment V style.
+   1. D-01 (HIGH) — index's embedded AmpMatch panel
+      (.panel.dark.tq-card): the theme's .tq-card won the ground
+      tie over legacy .dark, so the panel renders on cream
+      #fff8e8, but no theme rule recoloured its dark-panel text
+      layer — body copy, labels and reason bullets measured
+      1.15:1, warning bullets 1.34:1, H2 (legacy .dark h2
+      yellow) 1.46:1. Amendment V already adjudicated this
+      panel's ground as cream (its kicker fix); this flips the
+      text layer to ink on that cream, the layer every sibling
+      cream card uses. Colour-only: ground, border, shadow,
+      hover and the passing kicker/selects/verdict colours are
+      untouched. The compound selector and #hReason exist only
+      in index.html, so the rules are inert on the other 13
+      pages. Predicted: body/labels/reasons/H2 17.62:1,
+      warnings (#ffd28a legacy) to small-text red 6.21:1.
+   2. D-03 (MAJOR) — crossover-builder .bp table headers: a
+      split cascade. The legacy global th rule (0,0,1) supplies
+      yellow #ffc928 text; the page-local bp-css rules
+      .bp table.wire th / .bp table.cmp th (0,2,2, AFTER the
+      theme block in the page) supply the cream ground via the
+      A4-bridged --panel2 #f2e8d5. Result: 1.27:1 across all 42
+      th (38 wire + 4 cmp; plain text nodes only). The override
+      below is scoped to exactly those two table classes at
+      (0,3,3) — the margin is required, since a (0,2,2) tie
+      would lose the background on source order. It copies
+      .tq-guide th's own pairing (bench ground, yellow text,
+      live-measured 12.10:1) and declares only background +
+      color, so borders/padding/typography stand. At 390 the
+      theads are display:none (td cards label via data-l), so
+      the phone reflow cannot be disturbed. Re-pointing
+      --panel2 instead was rejected: it also feeds progress
+      tracks, callouts, .spec, .math and .svg-box.
+   3. D-05 — .ticket .meta / .lab small labels: census of all
+      132 .meta/.lab instances site-wide (both widths; grounds
+      identical) found exactly 14 failing, all #e43d2b on cream
+      at 3.97:1 and all inside .ticket.tq-card (signal-chains
+      .meta x3, telemetry .meta x1, ampmatch .ticket .meta x2,
+      crossover-builder .meta x1, bose-301 .lab x1, bose-901-eq
+      .lab x6). .ticket is the only ancestor all 14 share; the
+      full .ticket-scoped population is 32 — the other 18
+      (projects) already compute #b42318, a disclosed no-op
+      overlap. The wider .tq-card scope was rejected on census
+      evidence: it would recolour ampmatch's ink .ro-cell .lab
+      readouts inside .ro-grid.tq-card. Dark-ground instances
+      (.ro-cell .lab, .switch .lab, .ro .lab) have no .ticket
+      ancestor and are untouched. Predicted: 6.21:1 for all 14
+      (every set-A ground is cream).
+   4. D-13 (MINOR) — .tq-tablewrap scroll hint at phone width:
+      the named pages' 15 wraps all overflow +314px at 390
+      (326 -> 640 floor) with the continuation cut mid-word and
+      no visible cue. Variant B, right-edge-only 30px mask —
+      A1's left fade exists because the nav pre-scrolls under a
+      centring script; no table rests pre-scrolled (all 55
+      site-wide wraps measured scrollLeft = 0), so a left fade
+      would only bleach the first column and left border on
+      every first view. Breakpoint is section 15's own 700px,
+      not A1's chrome-derived 640px, because section 15's 640px
+      table floor is what creates the scroll. Priced-in costs,
+      observed in renders, not hidden: the mask also fades the
+      frame's right border and the shadow's right tip inside
+      the zone (painted rendering only; computed values
+      unchanged); the static mask keeps fading at scroll-end;
+      and the 21 fitting wraps site-wide (all gear-breakdowns)
+      get a phantom fade on their right frame edge — CSS has
+      no overflow-state selector, so a mask-only fix cannot
+      exempt them. Text is never faded on a fitting table.
+   NOT fixed here (owner ruling pending, held by order): D-02
+   section.red kickers (2.73:1) and the whole D-04 family —
+   white on bright red #e43d2b at 4.20:1 (gear gate chips,
+   AmpMatch primary button / VS badge, Bose stickers/labels,
+   the bose-901-eq "Mandatory" .lab, and the WRONG-state
+   verdict text #hWord/#hSub inside the D-01 panel). No
+   palette text colour passes on #e43d2b (ceiling 4.44:1).
+   ================================================================ */
+body.tq-theme .panel.dark.tq-card{color:var(--tq-ink)}
+body.tq-theme .panel.dark.tq-card h2{color:var(--tq-ink)}
+body.tq-theme #hReason li.warn{color:#b42318}
+body.tq-theme .bp table.wire th,
+body.tq-theme .bp table.cmp th{
+  background:var(--tq-bench); color:var(--tq-yellow);
+}
+body.tq-theme .ticket .meta,
+body.tq-theme .ticket .lab{color:#b42318}
+@media (max-width:700px){
+  .tq-tablewrap{
+    -webkit-mask-image:linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+            mask-image:linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+  }
+}
+</style></head><body class="tq-theme tq-guide_carver_amps">
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Telemetry</a><a href="projects.html">Projects</a><a href="gear-breakdowns.html">Gear Breakdowns</a></nav></div></header><main class="wrap tq-shell"><div class="page-head tq-guide-hero tq-plate">
 <div class="kicker">Projects · Repair guide · Carver</div>
 <h1>Carver TFM-45 Repair Guide</h1>
 <p class="lede">The TFM-45 power amp only — off, safety-gated — with its full issue list, ordered steps, and consolidated parts. The two MXR-130 receivers moved to their own guide on Dec 25, 2026: <a href="guide-mxr-130.html">MXR-130 Walkthrough &amp; Blueprint</a>, §10 Issue cards.</p>
-<p class="small dim">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+<p class="small dim tq-hero-sub">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
 </div>
-<div class="guide">
+<div class="guide tq-guide">
 <div class="caution" style="margin:22px 0 0" aria-hidden="true"></div>
-<div class="safety-banner">
+<div class="safety-banner tq-safety">
 <p class="sb-head">Safety gate — this amp stays off</p>
-<p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until every cold check is done and the manual's own Test Procedure (Issue 8) is followed step by step.</p>
+<p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</p>
 <p><strong>The supply caps hold charge for WEEKS.</strong> A shorted output device can park up to ~118 V on the speaker terminals. Discharge every cap with the 1 kΩ 25 W resistor assembly and meter-verify under 1 V before touching anything.</p>
 <p><strong>NO speaker relay, NO DC disconnect, NO rail fuses.</strong> The only protection is the MDA 12 A slo-blo line fuse — never upsize it.</p>
 <p><strong>A cold-test pass is NOT power-up clearance.</strong></p>
 </div>
 <p class="small"><strong>Jump to:</strong> <a href="#safety-gate">Safety gate</a> · <a href="#issues">Issues 1–8</a> · <a href="#parts">Consolidated parts list</a> · <a href="#flags">Unverified flags</a></p>
-<h2>Unit: Carver TFM-45 Power Amplifier</h2>
+<h2 class="tq-band">Unit: Carver TFM-45 Power Amplifier</h2>
 <ul>
 <li><strong>Serial:</strong> Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read.</li>
 <li><strong>Status:</strong> OFF — do not power</li>
-<li><strong>Fault summary:</strong> Confirmed first-hand Dec 5, 2026: on power-on both meters swing left-to-right and vibrate rapidly, loud mechanical hum like a fridge compressor, and probing the speaker terminals shot sparks through the meter. Off since. By the manual's own Fault 3 note, a both-channels fault points at the shared power supply and its control loop — not at either amp board. Issues are in the audit's ranked order.</li>
+<li><strong>Fault summary:</strong> Confirmed first-hand Dec 5, 2026: on power-on both meters swing left-to-right and vibrate rapidly, loud mechanical hum like a fridge compressor, and probing the speaker terminals shot sparks through the meter. Shut off about two weeks before Dec 5, 2026 and not powered since; Dec 5 was the first-hand fault confirmation. By the manual's own Fault 3 note, a both-channels fault points at the shared power supply and its control loop — not at either amp board. Issues are in the audit's ranked order.</li>
 </ul>
 <h3 id="safety-gate">Safety gate — clear every line before hands go in</h3>
 <ol>
-<li>Unit stays OFF. No speakers connected, nothing on the outputs, no input cables, no live probing — until all cold work is done and the manual's own Test Procedure (Issue 8) is followed step by step.</li>
+<li>Unit stays OFF. No speakers connected, nothing on the outputs, no input cables, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</li>
 <li>The supply caps hold charge for WEEKS. Discharge each of the six main caps individually with a 1 kΩ 25 W wirewound resistor assembly on insulated leads — never a plain wire, clip lead, or screwdriver short.</li>
 <li>Meter-verify under 1 V across every cap, wait 1–2 minutes, and re-check for voltage rebound (dielectric absorption). A parked discharge lead means the complete resistor assembly across one single cap — pull it before any Ω / diode test.</li>
-<li>NO dim-bulb tester on this amp, ever. The triac supply self-regulates against a sagging line and the bulb's behaviour is misleading. A variac is used only as the manual's Test Procedure prescribes — it does not proportionally lower the rails.</li>
+<li>NO dim-bulb tester on this amp, ever. The triac supply self-regulates against a sagging line and the bulb's behaviour is misleading. A variac does not proportionally lower the rails, so it is not a soft-start safety measure on this amp — its only appearance in this guide is inside the manual's Test Procedure (Issue 8), which is reference only and not to be run.</li>
 <li>This amp has NO speaker relay, NO DC disconnect, and NO rail fuses. A shorted output device can park up to ~118 V on the speaker terminals. The only protection is the MDA 12 A slo-blo line fuse — never upsize it.</li>
 <li>A cold-test pass is NOT power-up clearance. Cap leakage (including the trimmer-side suspect), the driver chain, the ±11.4 V supply, and triac pumping are all untested by cold checks.</li>
 <li>Meter discipline, every probe, every time: dial on V⎓ (DC volts), red lead physically in the VΩ jack, black in COM. The spark incident is what the current jack or a resistance range does across a live output. Start on autoranging or a range above the rail voltage; step down only if the first reading is in millivolts.</li>
@@ -217,7 +1005,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <ul>
 <li><strong>Board:</strong> PSU board bank, under C14–C21 silkscreen</li>
 <li><strong>Symptom:</strong> The ±31 V rails feed the ±11.4 V regulators — and the manual states any +11.4 V supply fault causes DC offset at the outputs.</li>
-<li><strong>Evidence:</strong> Parts list specifies C14/C15 = 3300 µF 35 V (205-00079-00). My fitted pair reads 3900 µF “TYPE LP” with voltage and brand illegible — a value deviation (prior replacement or undocumented variant) of unknown rating and health. The companion pair reads Sprague 2200 µF: the TFM schematic reads C20/C21 as 2200 µF 80 V while the parts list says 200 µF 80 V — the manual contradicts itself there, so no deviation is charged on that pair; read the fitted parts. Fault 3's both-channels lists include C14–C17, D14–D17, D22/D23 on this board.</li>
+<li><strong>Evidence:</strong> Parts list specifies C14/C15 = 3300 µF 35 V (205-00079-00). My fitted pair reads 3900 µF “TYPE LP” with voltage and brand illegible — a value deviation (prior replacement or undocumented variant) of unknown rating and health. The companion pair reads Sprague 2200 µF: the TFM schematic reads C20 = 2200 µF 80 V, C21 = 2200 µF 50 V while the parts list says 200 µF 80 V — the manual contradicts itself there, so no deviation is charged on that pair; read the fitted parts. Fault 3's both-channels lists include C14–C17, D14–D17, D22/D23 on this board.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>SAFETY</strong> — Discharge the ±31 V bank individually and verify &lt;1 V per cap before testing (the bank holds charge independently of the big cans).</li>
 <li><strong>DO</strong> — Read the fitted 3900 µF pair's voltage rating and brand in hand. A 3900 µF part is only acceptable here if its voltage rating meets the ±31 V rail with margin — the photos could not verify that.</li>
@@ -232,7 +1020,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 <li><strong>REPLACE</strong> — Replace indicted parts only. If the 3900 µF pair fails or its rating can't be verified, fit the specified C14/C15 value: 3300 µF 35 V (205-00079-00).<ul>
-<li><em>Expect:</em> Part details: C14/C15 = 3300 µF 35 V, Carver P/N 205-00079-00, qty 2 (pair) · mid-tier C20/C21 if indicted = match the fitted part I remove (the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; my fitted pair reads Sprague 2200 µF; Carver P/N 205-00080-00) · ±11.4 V parts as indicted: Q9 = 2SC3423, Q10 = 2SA1360, D22/D23 = 1N4742 (12 V zener), C16/C17 as indicted.</li>
+<li><em>Expect:</em> Part details: C14/C15 = 3300 µF 35 V, Carver P/N 205-00079-00, qty 2 (pair) · mid-tier C20/C21 if indicted = match the fitted part I remove (the manual conflicts with itself: parts list 200 µF 80 V vs schematic C20 = 2200 µF 80 V, C21 = 2200 µF 50 V; my fitted pair reads Sprague 2200 µF; Carver P/N 205-00080-00) · ±11.4 V parts as indicted: Q9 = 2SC3423, Q10 = 2SA1360, D22/D23 = 1N4742 (12 V zener), C16/C17 as indicted.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B3, B4, B9</li>
 </ul>
 </li>
@@ -272,7 +1060,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Part IDs (see consolidated parts list below):</em> A9</li>
 </ul>
 </li>
-<li><strong>CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in my notes. Causality (victim vs cause) is settled only by the Issue 8 power-up measurements.</li>
+<li><strong>CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in my notes. Causality (victim vs cause) is NOT settled by the Issue 8 procedure — Issue 8 is reference only, it is not power-up clearance, and it is not to be run. The cold evidence is what can be had while the unit stays off: the winding and insulation tests in this issue can indict the transformer outright, or clear it of gross opens and winding-to-frame shorts — the only faults cold continuity and resistance tests can see — read alongside the power-supply cold checks in Issues 1 and 7. If the cold evidence clears it on those terms, the wrap damage still stands as a defect to repair. Ordering victim versus cause waits for a verified bench procedure — until one exists, the question stays open.</li>
 </ul>
 <h4 id="issue-7">Issue 7 — Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</h4>
 <ul>
@@ -290,7 +1078,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 <li><strong>TEST</strong> — Measure both red-X'd emitter resistors in circuit (lift one leg if the reading is ambiguous): R94/R95 class, 0.05 Ω 5 W.<ul>
-<li><em>Expect:</em> ≈0.05 Ω each. An open or drifted sense resistor also breaks the idle-current setting in Issue 8.</li>
+<li><em>Expect:</em> ≈0.05 Ω each. An open or drifted sense resistor also breaks the idle-current setting documented in Issue 8.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B11</li>
 </ul>
 </li>
@@ -305,11 +1093,12 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </ul>
 </li>
 </ul>
-<h4 id="issue-8">Issue 8 — First power-up — the manual's own Test Procedure, exactly</h4>
+<h4 id="issue-8">Issue 8 — The manual's own Test Procedure, exactly — reference only, do not run</h4>
 <ul>
-<li><strong>Board:</strong> Whole unit — only after T1–T7 cold work is complete</li>
+<li><strong>STOP — DO NOT RUN THIS PROCEDURE.</strong> Unit stays OFF — no speakers connected, no live probing. Issue 8 is reference only: it reproduces the manual's factory Test Procedure so its values are on record. It is not power-up clearance, no step below is to be executed, and a cold-test pass is not clearance either. The unit stays off until a verified bench procedure exists.</li>
+<li><strong>Board:</strong> Whole unit</li>
 <li><strong>Symptom:</strong> This is the gate, not a repair. Every value below is the service manual's Test Procedure (Section 5) as transcribed in the digest — reproduced exactly, under its specified presets and loads.</li>
-<li><strong>Evidence:</strong> Required equipment per the manual: variac (20–30 A), AC line current monitor, AC line voltage monitor, digital voltmeter, two 8 Ω 500 W load resistors, distortion analyzer / signal source, oscilloscope (an isolated scope for any primary waveform). No speakers at any point in this procedure. A cold-test pass was not clearance — this procedure is.</li>
+<li><strong>Evidence:</strong> Required equipment per the manual: variac (20–30 A), AC line current monitor, AC line voltage monitor, digital voltmeter, two 8 Ω 500 W load resistors, distortion analyzer / signal source, oscilloscope (an isolated scope for any primary waveform). No speakers at any point in this procedure. A cold-test pass was not clearance, and neither is this procedure — Issue 8 reproduces the manual's factory Test Procedure for reference only, it is not power-up clearance, and the unit stays OFF until a verified bench procedure exists.</li>
 <li><strong>Steps (9), in order:</strong></li>
 <li><strong>SAFETY</strong> — Presets, exactly as printed: input cable to each channel from the signal source set to 2 kHz; variac at minimum; RP1 on the Power Supply Board set for minimum VDC (fully counter-clockwise); RP1 on both Amplifier Boards set for minimum idle current (fully clockwise); audio generator at minimum. Verify the fitted line fuse is MDA 12 A slo-blo — read the unit's own panel marking; never upsize.<ul>
 <li><em>Part IDs (see consolidated parts list below):</em> A4</li>
@@ -341,11 +1130,11 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <li><em>Expect:</em> Do NOT follow the manual's Step 6E note about temporarily fitting a 15 A fuse for full-power tests — this guide does not authorise full-power testing, and no fuse in any unit is ever upsized.</li>
 </ul>
 </li>
-<li><strong>SAFETY</strong> — After any power-off to work on the unit: discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer — if I don't have one, the unit goes to a bench that does before it returns to service.</li>
+<li><strong>SAFETY</strong> — After any power-off to work on the unit: discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer. They stand on the same terms as the rest of this card — reference only, not steps to run — and nothing in this card returns the unit to service.</li>
 </ul>
-<h2 id="parts">Consolidated Parts List</h2>
+<h2 id="parts" class="tq-band">Consolidated Parts List</h2>
 <p class="scrollcue">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
-<div class="tscroll"><table>
+<div class="tscroll tq-tablewrap"><table>
 <thead>
 <tr>
 <th>ID</th>
@@ -430,7 +1219,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>B4</td>
 <td>B</td>
 <td>Mid-tier caps C20 / C21</td>
-<td>VERIFY FROM THE PHYSICAL PART / MANUAL — the manual conflicts with itself: parts list 200 µF 80 V vs schematic 2200 µF 80 V; my fitted pair reads Sprague 2200 µF</td>
+<td>VERIFY FROM THE PHYSICAL PART / MANUAL — the manual conflicts with itself: parts list 200 µF 80 V vs schematic C20 = 2200 µF 80 V, C21 = 2200 µF 50 V; my fitted pair reads Sprague 2200 µF</td>
 <td>205-00080-00</td>
 <td>2 (pair)</td>
 <td>TFM-45</td>
@@ -441,17 +1230,17 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>B5</td>
 <td>B</td>
 <td>Triac</td>
-<td>35 A 600 V TO-3 — the manual prints NO generic part number; do not substitute a Q6040K7 alternistor (wrong gate class)</td>
+<td>35 A 600 V TO-3 — the manual prints NO generic part number; the correct generic substitute class is Q6035P5 (standard-gate); do not substitute a Q6040K7 alternistor (wrong gate class), a Q6035P2 (logic-level), or an SM16JZ41 (16 A, under-spec M-500t part)</td>
 <td>319-00063-00</td>
 <td>1</td>
 <td>TFM-45</td>
 <td>Issue 2</td>
-<td>Supersedes the 25 A part (318-00077-00) per ECO 1151. Buy only if the fitted triac tests shorted/failed in Issue 2.</td>
+<td>Supersedes the 25 A part (318-00077-00) per ECO 1151. The triac is not established faulty and has never been seen in any photo; buy only on a failed cold test in Issue 2 — i.e. only if the fitted triac tests shorted/failed in Issue 2.</td>
 </tr>
 <tr>
 <td>B6</td>
 <td>B</td>
-<td>Optocoupler U1 (regulator board)</td>
+<td>Optocoupler U1 (regulator board 602-00580-00)</td>
 <td>CNY17-2</td>
 <td>330-40002-00</td>
 <td>1</td>
@@ -462,7 +1251,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <tr>
 <td>B7</td>
 <td>B</td>
-<td>Regulator steering transistors Q1–Q4</td>
+<td>Regulator steering transistors Q1–Q4 (regulator board 602-00580-00)</td>
 <td>Q1/Q3 = MPSA06 · Q2/Q4 = MPSA56 · D1–D6 = 1N4004 if indicted</td>
 <td>—</td>
 <td>As indicted</td>
@@ -479,7 +1268,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>1 each</td>
 <td>TFM-45</td>
 <td>Issue 4 / Issue 8</td>
-<td>Buy only if the Test Procedure measurements indict the control loop after caps and drive chain pass.</td>
+<td>Buy only if the cold evidence indicts the control loop. The Test Procedure values in Issue 8 are reference figures, not a planned measurement stage — any decision that would need powered measurements waits for a verified bench procedure.</td>
 </tr>
 <tr>
 <td>B9</td>
@@ -512,7 +1301,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 <td>2 per affected board</td>
 <td>TFM-45</td>
 <td>Issue 7</td>
-<td>Buy only if a red-X'd resistor measures open or drifted. An open sense resistor also breaks the Issue 8 idle setting.</td>
+<td>Buy only if a red-X'd resistor measures open or drifted. An open sense resistor also breaks the idle setting documented in Issue 8.</td>
 </tr>
 <tr>
 <td>B12</td>
@@ -527,15 +1316,16 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 </tr>
 </tbody>
 </table></div>
-<h2 id="flags">Manual-internal contradictions / unverified flags</h2>
+<h2 id="flags" class="tq-band">Manual-internal contradictions / unverified flags</h2>
 <p>Collected from the issue evidence and step text above:</p>
 <ul>
 <li><strong>TFM-45 serial:</strong> "Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read." (Unit serial field, Issues 1–8 gate context)</li>
 <li><strong>Issue 1 — EVS cap:</strong> value/voltage illegible — sleeve reads only “EVS −40+85 °C”; do not order from a guessed value.</li>
+<li><strong>Issue 2 — AZ14 device:</strong> AZ14-marked relay-form device under the regulator board — in no manual parts list or wiring diagram, function unknown.</li>
 <li><strong>Issue 3 — C26/C27:</strong> sleeves entirely illegible; deposits cannot be distinguished photo-only as weepage vs flux/glue.</li>
-<li><strong>Issue 4:</strong> fitted 3900 µF vs specified 3300 µF 35 V (205-00079-00); companion C20/C21 manual self-conflict — parts list 200 µF 80 V vs schematic 2200 µF 80 V.</li>
+<li><strong>Issue 4:</strong> fitted 3900 µF vs specified 3300 µF 35 V (205-00079-00); companion C20/C21 manual self-conflict — parts list 200 µF 80 V vs schematic C20 = 2200 µF 80 V, C21 = 2200 µF 50 V.</li>
 <li><strong>Issue 7:</strong> Bulletin TFM-45-4 (RP2 → 500 Ω + R9 750 Ω) is serial-gated (header S/N 02760) and serial is unrecorded.</li>
-<li><strong>Issue 7 — C5:</strong> Bulletin TFM-45-6 prints C5 as 470 µF/16 V and the parts list prints 470 µF/10 V; my fitted caps read 470 µF/40 V.</li>
+<li><strong>Issue 7 — C5:</strong> Bulletin TFM-45-6 prints C5 as 470 µF/16 V; the 470 µF/10 V reading comes from the M-4.0t/TFM-4.0 amp-board parts list, while the TFM-42/45 amp-board list prints 470 µF/16 V, agreeing with Bulletin TFM-45-6; my fitted caps read 470 µF/40 V.</li>
 <li><strong>MXR-130 units:</strong> their issue cards and parts rows now live in the MXR-130 guide (guide-mxr-130.html, §10 Issue cards) — their conflicts are preserved there, not merged here.</li>
 </ul>
 <hr />
