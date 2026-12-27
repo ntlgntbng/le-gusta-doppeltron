@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amplification — ntlgntbng · LE GUSTA AUDIO LAB</title>
+<meta name="description" content="A fundamentals lesson on amplification: what the amp stage does, and the three decisions under every spec sheet — power and headroom, load and minimum-load ratings, and gain staging in actual volts — taught against the Crown Power-Tech 3, with ten dataset alternatives and their estimated used costs as of Dec 27, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start}
+</style>
+<style id="theme-q-proof">/* ================================================================
+   THEME Q — "Bench Drawing" — CANONICAL THEME STYLESHEET
+   Kit file: theme-q.css — Theme Kit Coordinator S (canonical CSS extracted
+   and reconciled by Worker S1; KIT-NEW appendix by Workers S5/S6,
+   adopted by the coordinator)
+   ----------------------------------------------------------------
+   WHAT THIS FILE IS
+   The single canonical copy of the Theme Q proof stylesheet for
+   ntlgntbng.com, reconciled from the two proof pages
+   (theme-proof/index.html and theme-proof/guide-mxr-130.html).
+   It is the rollout source of truth for the "Bench Drawing" theme:
+   one token set, one spacing rhythm, shared plate / band / card /
+   figure / table components.
+
+   HOW IT SHIPS
+   This site ships self-contained pages. This stylesheet is NOT
+   linked as an external file in production: its contents are
+   inlined verbatim into each page inside
+   [style id="theme-q-proof"] element, exactly as in the two
+   proof pages. Edit here, then inline; never edit one page's
+   inlined copy alone or the pages will drift again.
+
+   WHAT IT DOES NOT DO
+   It changes NO content. No copy, facts, wording, order, photos,
+   or markup are touched by this file — presentation only. Every
+   selector, property, and value below is taken unchanged from the
+   proof blocks; the only additions in this draft are comments
+   (this header, the section banners, and the closing log /
+   inventory). Rule order is the proof order, unchanged, so the
+   cascade is identical to the guide proof page.
+
+   SOURCES
+   - theme-proof/index.html          <style id="theme-q-proof">
+   - theme-proof/guide-mxr-130.html  <style id="theme-q-proof">
+   - design-q-rationale.md, worker-q1-type-color.md,
+     worker-q2-components.md, worker-q3-hero-bands.md,
+     worker-q4-figures-tables.md (same theme-proof folder)
+   ================================================================ */
+
+/* ============================================================
+   01 · TOKENS — the --tq-* custom properties (colour, borders,
+   shadows, spacing rhythm, type stacks). Scoped --tq-* names
+   neutralise the legacy --paper/--cream name swap (Rationale;
+   Worker Q1 §4, §7).
+   ============================================================ */
+:root{
+  --tq-paper:#f2e8d5; --tq-cream:#fff8e8; --tq-ink:#16120c;
+  --tq-bench:#171209; --tq-bench-2:#251c10; --tq-yellow:#ffc928;
+  --tq-yellow-soft:#ffe27a; --tq-red:#e43d2b; --tq-orange:#ff7a1a;
+  --tq-teal:#0c7a78; --tq-green:#25c05e;
+  --tq-border:3px solid var(--tq-ink); --tq-border-thick:4px solid var(--tq-ink);
+  --tq-shadow-s:5px 5px 0 var(--tq-ink); --tq-shadow:8px 8px 0 var(--tq-ink);
+  --tq-shadow-lg:12px 12px 0 var(--tq-ink);
+  --tq-space-1:4px; --tq-space-2:8px; --tq-space-3:12px; --tq-space-4:16px;
+  --tq-space-5:24px; --tq-space-6:32px; --tq-space-7:48px; --tq-space-8:64px;
+  --tq-display:"Archivo Black",system-ui,sans-serif;
+  --tq-body:"Space Grotesk",system-ui,sans-serif;
+  --tq-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+/* ============================================================
+   02 · BASE — page ground, selection, focus, small-text colour
+   fixes, and the shared shell. Small-text red #b42318 and guide
+   link teal #083f3e are the AA-safe derivatives (Worker Q1 §4.3);
+   brand hexes themselves do not change.
+   ============================================================ */
+html{scrollbar-color:var(--tq-red) var(--tq-paper)}
+body.tq-theme{
+  font-family:var(--tq-body); font-size:17px; line-height:1.58; color:var(--tq-ink);
+  background-color:var(--tq-paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),
+    linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);
+  background-size:18px 18px, 36px 36px, 36px 36px;
+}
+body.tq-theme ::selection{background:var(--tq-yellow); color:var(--tq-ink)}
+body.tq-theme a:focus-visible, body.tq-theme button:focus-visible{
+  outline:3px solid var(--tq-ink); outline-offset:2px; box-shadow:0 0 0 7px var(--tq-yellow);
+}
+body.tq-theme .kicker{color:#b42318}
+body.tq-theme .dark .kicker{color:var(--tq-yellow)}
+body.tq-theme .red .kicker{color:var(--tq-yellow)}
+body.tq-theme .tq-chip.red{background:#b42318; color:#fff}
+body.tq-theme .tq-guide-hero .kicker{color:var(--tq-yellow)}
+.tq-shell{max-width:1240px; padding-inline:clamp(14px,3vw,36px)}
+/* Shared chrome: the same black instrument rail on every page. */
+/* ============================================================
+   03 · CHROME OVERRIDES — topbar. The same black instrument rail
+   on every page, themed over the shared .qa-* chrome
+   (Rationale; Worker Q2 §2.3). Footer override is §14 below,
+   in its original proof position.
+   ============================================================ */
+body.tq-theme .qa-topbar{
+  background:linear-gradient(180deg,#261d11 0%,var(--tq-bench) 72%);
+  border-bottom:4px solid var(--tq-red);
+  box-shadow:0 4px 0 var(--tq-yellow), 0 12px 28px rgba(22,18,12,.22);
+}
+body.tq-theme .qa-topbar-in{max-width:1240px; padding-inline:clamp(14px,3vw,36px)}
+body.tq-theme .qa-logo{color:var(--tq-yellow); text-shadow:2px 2px 0 rgba(228,61,43,.72); transition:transform .16s ease}
+body.tq-theme .qa-logo:hover{transform:translate(-1px,-1px)}
+body.tq-theme .qa-topbar nav a{transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease}
+body.tq-theme .qa-topbar nav a:hover{transform:translate(-1px,-1px)}
+/* Shared primitives */
+/* ============================================================
+   04 · PRIMITIVES — plate. Dashed inner frame + corner
+   registration tick; marks a surface as a drawing sheet
+   (Rationale; Worker Q3 §2 plate).
+   ============================================================ */
+.tq-plate{position:relative; isolation:isolate}
+.tq-plate::before{
+  content:""; position:absolute; inset:10px; z-index:0; pointer-events:none;
+  border:2px dashed rgba(22,18,12,.34);
+}
+.tq-plate::after{
+  content:""; position:absolute; right:12px; bottom:12px; z-index:0; pointer-events:none;
+  width:22px; height:22px; border-right:4px solid currentColor; border-bottom:4px solid currentColor; opacity:.55;
+}
+/* ============================================================
+   05 · CARDS / CHIPS / BUTTONS — one mono chip, one button, one
+   cream graph-paper card; shared lift-on-hover and press states
+   (Rationale; Worker Q1 §4.5, Worker Q2 §8–§9).
+   ============================================================ */
+.tq-chip{
+  border:2px solid var(--tq-ink)!important; box-shadow:3px 3px 0 var(--tq-ink);
+  font-family:var(--tq-mono); letter-spacing:.13em;
+}
+.tq-button{
+  transition:transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+  box-shadow:5px 5px 0 var(--tq-red);
+}
+.tq-button:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--tq-red)}
+.tq-button:active{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--tq-red)}
+.tq-card{
+  background-color:var(--tq-cream);
+  background-image:linear-gradient(rgba(22,18,12,.028) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.028) 1px, transparent 1px);
+  background-size:28px 28px;
+  border:var(--tq-border); box-shadow:7px 7px 0 var(--tq-ink);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.tq-card:hover{transform:translate(-2px,-2px); box-shadow:10px 10px 0 var(--tq-ink)}
+/* ============================================================
+   06 · FIGURES — figure plate. Every photo: black bench mat,
+   thick border, hard shadow, mono caption under a dashed rule
+   (Rationale; Worker Q4 §3, Worker Q2 §6.1).
+   ============================================================ */
+.tq-figure{
+  background:var(--tq-bench); border:var(--tq-border-thick); box-shadow:var(--tq-shadow);
+  padding:10px; margin-block:var(--tq-space-5);
+}
+.tq-figure img{border:2px solid rgba(242,232,213,.48); background:#0d0a06}
+.tq-figure figcaption{
+  color:var(--tq-paper); border-top:2px dashed rgba(242,232,213,.46);
+  font-family:var(--tq-mono); font-size:12px; line-height:1.55;
+  margin-top:10px; padding:12px 4px 3px;
+}
+/* ============================================================
+   07 · TABLES — table frame. Cream frame, ink border, hard
+   shadow, styled scrollbar; the frame scrolls on phones,
+   columns never crush (Rationale; Worker Q4 §5).
+   ============================================================ */
+.tq-tablewrap{
+  background:var(--tq-cream); border:var(--tq-border); box-shadow:7px 7px 0 var(--tq-ink);
+  margin:var(--tq-space-5) 0 var(--tq-space-6); overflow-x:auto; overflow-y:hidden;
+  overscroll-behavior-inline:contain; scrollbar-color:var(--tq-red) var(--tq-paper);
+}
+.tq-tablewrap::-webkit-scrollbar{height:12px}
+.tq-tablewrap::-webkit-scrollbar-track{background:var(--tq-paper); border-top:2px solid var(--tq-ink)}
+.tq-tablewrap::-webkit-scrollbar-thumb{background:var(--tq-red); border:2px solid var(--tq-ink)}
+/* Index hero: a yellow drawing sheet with a hazard datum and a dark specimen plate. */
+/* ============================================================
+   08 · HERO — index hero. Yellow drawing sheet with hazard-
+   stripe top datum, red dot grid and faint graph lines
+   (Rationale; Worker Q3 §3).
+   ============================================================ */
+.tq-hero{
+  border:var(--tq-border-thick); box-shadow:var(--tq-shadow-lg); overflow:hidden;
+  background-color:var(--tq-yellow);
+  background-image:
+    repeating-linear-gradient(-45deg, var(--tq-ink) 0 14px, var(--tq-yellow) 14px 28px),
+    radial-gradient(rgba(228,61,43,.48) 2px, transparent 2.6px),
+    linear-gradient(rgba(22,18,12,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.055) 1px, transparent 1px);
+  background-size:100% 14px, 18px 18px, 36px 36px, 36px 36px;
+  background-repeat:no-repeat, repeat, repeat, repeat; background-position:top left, 0 14px, 0 14px, 0 14px;
+}
+.tq-hero .hero-in{position:relative; z-index:1}
+.tq-hero .hero-copy{padding:clamp(30px,4.5vw,52px) clamp(22px,4vw,46px) clamp(28px,4vw,42px)}
+.tq-hero h1{font-size:clamp(46px,6.9vw,92px); letter-spacing:-.035em}
+.tq-hero .lede{
+  background:linear-gradient(180deg,#fffdf3,var(--tq-cream)); border:var(--tq-border);
+  box-shadow:7px 7px 0 var(--tq-ink); padding:18px 20px;
+}
+/* ============================================================
+   09 · MASCOT — dark specimen plate for the ASCII mascot, plus
+   the hero ticker strip that closes the hero
+   (Rationale; Worker Q3 §3.2, Worker Q2 §7.1).
+   ============================================================ */
+.tq-mascot{
+  background-color:var(--tq-bench);
+  background-image:
+    linear-gradient(rgba(242,232,213,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242,232,213,.035) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(255,201,40,.14), transparent 55%);
+  background-size:100% 26px, 26px 100%, 100% 100%;
+  border-left:var(--tq-border-thick); box-shadow:inset 18px 0 34px rgba(0,0,0,.28), inset 0 0 0 2px rgba(255,201,40,.20);
+}
+.tq-mascot pre{
+  background-image:linear-gradient(rgba(242,232,213,.055) 1px, transparent 1px);
+  background-size:100% 1.05em; text-shadow:0 0 10px rgba(255,201,40,.18);
+}
+.tq-mascot figcaption{width:100%; color:var(--tq-yellow); border-top:2px dashed rgba(242,232,213,.42); padding-top:12px}
+.tq-ticker{position:relative; z-index:1; border-top:4px solid var(--tq-yellow); box-shadow:inset 0 1px 0 rgba(242,232,213,.25)}
+/* ============================================================
+   10 · BANDS — section bands. Black graph-paper band, yellow
+   display title with red offset, orange eyebrow, red datum
+   edge, yellow shadow (Rationale; Worker Q3 §2, §4).
+   ============================================================ */
+.tq-section{margin-top:clamp(52px,7vw,84px)}
+.tq-section .tq-band{
+  background-color:var(--tq-bench);
+  background-image:linear-gradient(rgba(242,232,213,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(242,232,213,.035) 1px, transparent 1px);
+  background-size:26px 26px; color:var(--tq-paper); border:var(--tq-border);
+  box-shadow:7px 7px 0 var(--tq-yellow); padding:18px 20px 18px 24px; margin-bottom:24px; position:relative; overflow:hidden;
+}
+.tq-section .tq-band::before{content:""; position:absolute; inset:0 auto 0 0; width:8px; background:var(--tq-red)}
+.tq-section .tq-band h2{color:var(--tq-yellow); text-shadow:3px 3px 0 var(--tq-red); font-size:clamp(30px,5vw,52px)}
+.tq-section .tq-band .kicker{color:var(--tq-orange)}
+.tq-section .tq-band .tq-chip{box-shadow:4px 4px 0 var(--tq-red)}
+.tq-section .panel h2{text-shadow:2px 2px 0 rgba(255,201,40,.75)}
+body.tq-theme .sticker{transition:transform .16s ease, box-shadow .16s ease}
+body.tq-theme .sticker:hover{transform:translate(-2px,-2px) rotate(0deg)!important}
+/* Guide hero: same yellow sheet language, compressed for a technical document. */
+/* ============================================================
+   11 · HERO — guide hero. Same yellow sheet language as §08,
+   compressed for a technical document (Rationale;
+   Worker Q3 §5.1).
+   ============================================================ */
+.tq-guide-hero{
+  background-color:var(--tq-yellow);
+  background-image:
+    repeating-linear-gradient(-45deg, var(--tq-ink) 0 14px, var(--tq-yellow) 14px 28px),
+    radial-gradient(rgba(228,61,43,.48) 2px, transparent 2.6px),
+    linear-gradient(rgba(22,18,12,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.055) 1px, transparent 1px);
+  background-size:100% 14px, 18px 18px, 36px 36px, 36px 36px;
+  background-repeat:no-repeat, repeat, repeat, repeat; background-position:top left, 0 14px, 0 14px, 0 14px;
+  border:var(--tq-border-thick); box-shadow:var(--tq-shadow-lg);
+  padding:clamp(28px,4.5vw,48px); margin-top:10px; overflow:hidden;
+}
+.tq-guide-hero>*{position:relative; z-index:1}
+.tq-guide-hero .kicker{
+  display:inline-block; background:var(--tq-ink); color:var(--tq-yellow);
+  border:2px solid var(--tq-ink); box-shadow:4px 4px 0 var(--tq-red);
+  padding:7px 11px; transform:rotate(-1deg);
+}
+.tq-guide-hero h1{font-size:clamp(40px,6.4vw,76px); max-width:980px}
+.tq-guide-hero .lede{
+  display:inline-block; max-width:850px; background:linear-gradient(180deg,#fffdf3,var(--tq-cream));
+  border:var(--tq-border); box-shadow:6px 6px 0 var(--tq-ink); padding:16px 18px;
+  font-size:clamp(19px,2.25vw,24px); line-height:1.42;
+}
+.tq-guide-hero a{font-weight:800; color:#083f3e}
+/* Guide body: one paper instrument panel, centered under the hero. */
+/* ============================================================
+   12 · GUIDE PANEL — one centred paper instrument panel under
+   the guide hero: bench-density bands, section-number chips,
+   subheadings, callouts, lists and ruler dividers
+   (Rationale; Worker Q3 §5.2, Worker Q2 §3.4).
+   ============================================================ */
+.tq-guide{
+  max-width:920px; margin:30px auto 0; padding:clamp(22px,4vw,46px);
+  background:linear-gradient(180deg, rgba(255,248,232,.84), rgba(255,248,232,.58));
+  border:var(--tq-border); box-shadow:9px 9px 0 var(--tq-ink);
+}
+.tq-guide h2.tq-band{
+  background-color:var(--tq-bench);
+  background-image:linear-gradient(rgba(242,232,213,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(242,232,213,.035) 1px, transparent 1px);
+  background-size:26px 26px; color:var(--tq-yellow); border:var(--tq-border);
+  box-shadow:6px 6px 0 var(--tq-ink), inset 0 -4px 0 var(--tq-red);
+  padding:15px 18px 13px; margin:56px -6px 20px;
+  font-size:clamp(25px,4vw,38px); line-height:.98; text-shadow:3px 3px 0 rgba(228,61,43,.85);
+  scroll-margin-top:124px;
+}
+.tq-guide h2.tq-band:first-child{margin-top:4px}
+.tq-guide #quarantine h2.tq-band{background-color:#9e2113; color:var(--tq-cream); box-shadow:6px 6px 0 var(--tq-ink), inset 0 -4px 0 var(--tq-yellow); text-shadow:3px 3px 0 var(--tq-ink)}
+.tq-section-no{
+  display:inline-block; background:var(--tq-yellow); color:var(--tq-ink);
+  border:var(--tq-border); box-shadow:4px 4px 0 var(--tq-red);
+  font-family:var(--tq-display); font-size:20px; line-height:1; padding:7px 11px 5px;
+  margin:52px 0 10px; transform:rotate(-2deg);
+}
+.tq-section-no + h2.tq-band{margin-top:0}
+.tq-guide h3{
+  font-size:clamp(20px,2.6vw,25px); margin-top:38px; padding-bottom:7px;
+  border-bottom:var(--tq-border); box-shadow:inset 0 -7px 0 rgba(255,201,40,.48);
+}
+.tq-guide h4{
+  background:#ffe9a8; border-left:7px solid var(--tq-red); padding:7px 10px;
+  width:fit-content; max-width:100%;
+}
+.tq-guide blockquote{background:var(--tq-cream); border-left:8px solid var(--tq-red); box-shadow:5px 5px 0 rgba(22,18,12,.82)}
+.tq-guide li{margin-block:3px}
+.tq-guide li::marker{color:var(--tq-red); font-weight:800}
+.tq-guide hr{border:0; height:12px; margin:36px 0; opacity:.48; background:repeating-linear-gradient(90deg, var(--tq-ink) 0 2px, transparent 2px 26px)}
+/* ============================================================
+   13 · TABLES — guide tables. Guide-panel table styling: bench
+   header row, zebra rows, hover wash; width floors live in
+   §07's frame and §15's phone rules (Worker Q4 §5).
+   ============================================================ */
+.tq-guide table{
+  width:100%; min-width:680px; margin:0; border-collapse:separate; border-spacing:0;
+  font-size:14.5px; line-height:1.45;
+}
+.tq-guide th{
+  background:var(--tq-bench); color:var(--tq-yellow); border-color:var(--tq-ink);
+  font-family:var(--tq-mono); padding:11px 12px;
+}
+.tq-guide td{border:1px solid rgba(22,18,12,.58); padding:10px 12px; vertical-align:top}
+.tq-guide table tr:nth-child(even) td{background:#f7ecd2}
+.tq-guide table tr:hover td{background:#ffedb0}
+.tq-chapter{scroll-margin-top:124px}
+/* ============================================================
+   14 · CHROME OVERRIDES — footer. Red top rule with inset
+   yellow line, over the shared .qa-* chrome (Worker Q2 §2.4).
+   ============================================================ */
+body.tq-theme .qa-footer{border-top:5px solid var(--tq-red); box-shadow:inset 0 4px 0 var(--tq-yellow)}
+/* ============================================================
+   15 · RESPONSIVE — single phone breakpoint (max-width:700px):
+   tighter shell/hero/guide padding, smaller hard shadows,
+   table column floors so columns scroll, never crush
+   (Worker Q4 §5.4, Worker Q2 §12).
+   ============================================================ */
+@media (max-width:700px){
+  .tq-shell{padding-inline:12px}
+  .tq-hero,.tq-guide-hero{box-shadow:7px 7px 0 var(--tq-ink)}
+  .tq-hero .hero-copy{padding:28px 18px 24px}
+  .tq-guide-hero{padding:26px 18px 24px}
+  .tq-guide{padding:20px 14px 28px; box-shadow:6px 6px 0 var(--tq-ink)}
+  .tq-guide h2.tq-band{margin-inline:0; padding:13px 14px 11px; font-size:clamp(24px,8vw,34px)}
+  .tq-section-no{margin-top:42px}
+  .tq-figure{padding:7px; box-shadow:6px 6px 0 var(--tq-ink)}
+  .tq-guide table{min-width:640px}
+  .tq-guide th,.tq-guide td{min-width:150px; padding:9px 10px}
+  .tq-guide th:first-child,.tq-guide td:first-child{min-width:180px}
+}
+/* ============================================================
+   16 · REDUCED MOTION — all transitions off and smooth scroll
+   disabled when the visitor prefers reduced motion
+   (Worker Q1 §6, Worker Q2 §10.4).
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  body.tq-theme *, body.tq-theme *::before, body.tq-theme *::after{transition:none!important; scroll-behavior:auto!important}
+}
+
+/* ================================================================
+   CLOSING LOG — RECONCILIATIONS + SELECTOR INVENTORY
+   ================================================================
+   RECONCILIATIONS BETWEEN THE TWO PROOF BLOCKS
+   Method: both <style id="theme-q-proof"> blocks extracted and
+   diffed line by line. The blocks were identical except for the
+   two differences below — no other diffs were found. Canonical
+   rule: UNION of both blocks; where they differed, the guide
+   block (the later, denser application) wins.
+
+   R1. ADDED (guide only -> canonical):
+       body.tq-theme .tq-guide-hero .kicker{color:var(--tq-yellow)}
+       Present only in guide-mxr-130.html. Absent from index.html.
+       Kept in §02, in its guide position after
+       body.tq-theme .tq-chip.red. It restates the yellow already
+       set by .tq-guide-hero .kicker in §11; kept verbatim because
+       removing it would change the proof cascade.
+   R2. MERGED (guide fuller -> canonical):
+       .tq-guide-hero a
+       index.html:  {font-weight:800}
+       guide:       {font-weight:800; color:#083f3e}
+       Canonical takes the guide version (§11). #083f3e is the
+       deep-teal AA-safe link colour for text on the yellow hero
+       (Rationale; Worker Q1 §4: brand teal fails AA at text size).
+   R3. NO OTHER DIFFERENCES. All remaining 84 rule blocks,
+       including every token, value, and both @media blocks, were
+       byte-identical between the two proof blocks. Nothing was
+       invented, renamed, reordered, or "improved" in this draft;
+       annotations (header, section banners, this log) are the
+       only additions.
+
+   COUNTS
+   Canonical file: 86 style rules in 88 blocks (86 rules + 2
+   @media containers), 92 individual selectors (comma groups
+   counted separately; repeated selectors inside @media counted
+   at each occurrence). Index proof block: 85 rules. Guide proof
+   block: 86 rules. 85 shared + R1 added + R2 merged = canonical.
+
+   ------------------------------------------------------------
+   SELECTOR INVENTORY — one line per selector, in file order.
+   Purpose in 12 words or fewer, inferred from
+   design-q-rationale.md and worker-q1..q4 specs.
+   ------------------------------------------------------------
+   §01 TOKENS
+   :root — Defines all tokens: colour, borders, shadows, spacing, fonts
+   §02 BASE
+   html — Colours page scrollbar red on paper
+   body.tq-theme — Sets body type and layered paper graph background
+   body.tq-theme ::selection — Yellow selection highlight with ink text
+   body.tq-theme a:focus-visible — Dual-ring keyboard focus for links
+   body.tq-theme button:focus-visible — Dual-ring keyboard focus for buttons
+   body.tq-theme .kicker — Deepens kicker red for AA small text
+   body.tq-theme .tq-chip.red — Deep-red chip fill, AA with white text
+   body.tq-theme .tq-guide-hero .kicker — Forces yellow kicker text inside guide hero [R1]
+   .tq-shell — One 1240px shell with fluid side padding
+   §03 CHROME — TOPBAR
+   body.tq-theme .qa-topbar — Black instrument rail: gradient, red rule, yellow shadow
+   body.tq-theme .qa-topbar-in — Aligns topbar content to the 1240px shell
+   body.tq-theme .qa-logo — Yellow wordmark with red offset shadow
+   body.tq-theme .qa-logo:hover — Slight lift on wordmark hover
+   body.tq-theme .qa-topbar nav a — Smooths nav-link hover transitions
+   body.tq-theme .qa-topbar nav a:hover — Slight lift on nav-link hover
+   §04 PRIMITIVES — PLATE
+   .tq-plate — Positioning context for drawing-sheet frame overlays
+   .tq-plate::before — Dashed inner frame marking a drawing sheet
+   .tq-plate::after — Corner registration tick, bottom-right of sheet
+   §05 CARDS / CHIPS / BUTTONS
+   .tq-chip — Mono chip with ink border, hard shadow
+   .tq-button — Button base with red hard shadow, transitions
+   .tq-button:hover — Lifts button, grows red shadow
+   .tq-button:active — Presses button down, shrinks red shadow
+   .tq-card — Cream graph-paper card, ink border, hard shadow
+   .tq-card:hover — Lifts card, grows ink shadow
+   §06 FIGURES
+   .tq-figure — Black specimen plate: bench mat, thick border, shadow
+   .tq-figure img — Hairline paper border on dark image ground
+   .tq-figure figcaption — Mono paper caption under dashed rule
+   §07 TABLES — FRAME
+   .tq-tablewrap — Cream scroll frame; tables scroll inside, never crush
+   .tq-tablewrap::-webkit-scrollbar — Sizes table-frame scrollbar height
+   .tq-tablewrap::-webkit-scrollbar-track — Paper track with ink top border
+   .tq-tablewrap::-webkit-scrollbar-thumb — Red thumb with ink border
+   §08 HERO — INDEX
+   .tq-hero — Yellow drawing sheet: hazard datum, dots, graph lines
+   .tq-hero .hero-in — Keeps hero content above sheet backgrounds
+   .tq-hero .hero-copy — Fluid padding for index hero copy
+   .tq-hero h1 — Display scale for index hero headline
+   .tq-hero .lede — Cream lede card, ink border and shadow
+   §09 MASCOT
+   .tq-mascot — Dark specimen plate for ASCII mascot
+   .tq-mascot pre — Scanline ruling and glow under ASCII art
+   .tq-mascot figcaption — Yellow caption with dashed rule on bench
+   .tq-ticker — Status strip with yellow top rule
+   §10 BANDS
+   .tq-section — Fluid top spacing between index sections
+   .tq-section .tq-band — Black graph-paper band with yellow shadow
+   .tq-section .tq-band::before — Red datum edge on band's left
+   .tq-section .tq-band h2 — Yellow band title with red offset shadow
+   .tq-section .tq-band .kicker — Orange eyebrow text on dark band
+   .tq-section .tq-band .tq-chip — Red shadow for chips inside bands
+   .tq-section .panel h2 — Soft yellow shadow on panel headings
+   body.tq-theme .sticker — Smooths stat-sticker hover transitions
+   body.tq-theme .sticker:hover — Lifts sticker upright, cancelling its rotation
+   §11 HERO — GUIDE
+   .tq-guide-hero — Compressed yellow sheet hero for technical documents
+   .tq-guide-hero>* — Keeps guide-hero children above sheet backgrounds
+   .tq-guide-hero .kicker — Ink chip kicker, yellow text, slight rotation
+   .tq-guide-hero h1 — Display scale for guide hero headline
+   .tq-guide-hero .lede — Cream lede card, larger type for guides
+   .tq-guide-hero a — Bold deep-teal link, AA on yellow [R2]
+   §12 GUIDE PANEL
+   .tq-guide — Centred paper instrument panel for guide body
+   .tq-guide h2.tq-band — Bench-density band capping guide section headings
+   .tq-guide h2.tq-band:first-child — Removes excess top margin on first band
+   .tq-guide #quarantine h2.tq-band — Red variant band reserved for quarantine
+   .tq-section-no — Yellow rotated chip holding existing section numbers
+   .tq-section-no + h2.tq-band — Removes band margin after number chip
+   .tq-guide h3 — Subheading with ink rule and yellow wash
+   .tq-guide h4 — Yellow flag callout with red left edge
+   .tq-guide blockquote — Cream callout with thick red left spine
+   .tq-guide li — Tightens guide list-item vertical rhythm
+   .tq-guide li::marker — Red bold markers for guide lists
+   .tq-guide hr — Faint ruler-tick divider for guide chapters
+   §13 TABLES — GUIDE
+   .tq-guide table — Table base: floored width, separated borders
+   .tq-guide th — Bench header cells, yellow mono text
+   .tq-guide td — Body cells with muted ink borders
+   .tq-guide table tr:nth-child(even) td — Zebra wash on even table rows
+   .tq-guide table tr:hover td — Yellow hover wash on table rows
+   .tq-chapter — Anchor offset so chapters clear sticky chrome
+   §14 CHROME — FOOTER
+   body.tq-theme .qa-footer — Footer: red top rule, inset yellow line
+   §15 RESPONSIVE (max-width:700px)
+   .tq-shell — Narrows shell side padding on phones
+   .tq-hero — Reduces hero hard shadow on phones
+   .tq-guide-hero — Reduces guide-hero hard shadow on phones
+   .tq-hero .hero-copy — Tightens hero copy padding on phones
+   .tq-guide-hero — Tightens guide-hero padding on phones
+   .tq-guide — Tightens guide padding, smaller shadow on phones
+   .tq-guide h2.tq-band — Compacts guide bands on phones
+   .tq-section-no — Reduces number-chip top margin on phones
+   .tq-figure — Tightens figure padding, smaller shadow on phones
+   .tq-guide table — Lowers table width floor on phones
+   .tq-guide th — Phone header-cell width floor and padding
+   .tq-guide td — Phone body-cell width floor and padding
+   .tq-guide th:first-child — Wider floor for first header column
+   .tq-guide td:first-child — Wider floor for first body column
+   §16 REDUCED MOTION (prefers-reduced-motion:reduce)
+   body.tq-theme * — Kills transitions, restores auto scroll behaviour
+   body.tq-theme *::before — Kills transitions on before pseudo-elements
+   body.tq-theme *::after — Kills transitions on after pseudo-elements
+
+   UNDETERMINED PURPOSES: none. Every selector's purpose was
+   determinable from the rationale or worker specs. Two notes:
+   (a) R1's rule duplicates the colour already set in §11 — its
+   purpose is stated above, but it is cascade-redundant;
+   (b) tokens --tq-yellow-soft, --tq-teal, --tq-green and
+   --tq-bench-2 are defined in §01 but not referenced by any
+   rule in this file — they are palette tokens held for the
+   wider system (Worker Q1 §4.1), not page-specific rules.
+   ================================================================ */
+
+/* ================================================================
+   KIT-NEW APPENDIX — NOT FROM THE PROOF
+   ----------------------------------------------------------------
+   Everything above this banner is the reconciled proof CSS,
+   verbatim. Everything below was drafted for this kit (Workers
+   S5/S6, adopted by Coordinator S) to close gaps the proof never
+   exercised: the phone nav scroll cue (CH-04), the guide-hero
+   sub-line placement, the unified safety banner (.tq-safety,
+   W-01), and the crossover-builder .bp variable bridge (X-01).
+   These rules are UNRENDERED until a rollout worker applies them
+   and passes the render checks in rollout-kit.md §12. They are
+   CSS only: no content text is created or altered by any of them.
+   ================================================================ */
+
+/* KIT-NEW A1 — CH-04 phone nav scroll cue (Worker S6, Part 1).
+   Lives entirely inside the chrome's own 640px breakpoint;
+   desktop rendering is untouched. R1 edge-fade mask (30px right /
+   18px left — bose-301 pre-scrolls via an inline centring script,
+   so both edges need the cue). R2 snap settling + end clearance so
+   end pills rest clear of the fade. R3 links snap by leading edge.
+   R4 the current pill / a focused link snaps centred, never
+   edge-clipped or faded. */
+@media (max-width:640px){
+  body.tq-theme .qa-topbar nav{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 30px), transparent 100%);
+  }
+  body.tq-theme .qa-topbar nav{
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:20px 32px;
+    padding-inline:20px 32px;
+    overscroll-behavior-inline:contain;
+  }
+  body.tq-theme .qa-topbar nav a{scroll-snap-align:start}
+  body.tq-theme .qa-topbar nav a[aria-current],
+  body.tq-theme .qa-topbar nav a:focus-visible{scroll-snap-align:center}
+}
+
+/* KIT-NEW A2 — guide-hero sub-line (Worker S6, Part 2).
+   The <p class="small dim"> line under the guide hero's lede card
+   (existing text, incl. its link — never reworded) gets the class
+   tq-hero-sub added. 850px = the lede card's own measure; the 16px
+   top margin is --tq-space-4, clearing the lede's 6px hard shadow;
+   at <=700px the hero's bottom padding grows to 36px and the line
+   keeps 34px clear of the plate's corner tick. */
+body.tq-theme .tq-guide-hero .tq-hero-sub{
+  display:block; position:relative; z-index:1;
+  max-width:850px;
+  margin:var(--tq-space-4) 0 0;
+}
+@media (max-width:700px){
+  body.tq-theme .tq-guide-hero{padding-bottom:36px}
+  body.tq-theme .tq-guide-hero .tq-hero-sub{padding-right:34px}
+}
+
+/* KIT-NEW A3 — .tq-safety, the ONE safety-banner treatment
+   (Worker S6, Part 3). Design source: guide-carver-amps' existing
+   dark banner, re-tokenised — bench panel, red hard shadow,
+   yellow Archivo head. Each page keeps its OWN existing safety
+   text verbatim and its OWN existing placement; only the
+   treatment unifies. Applies on guide-carver-amps,
+   guide-mxr-2000, guide-mxr-130 only — guide-bose-102 and the
+   restoration page carry no safety text and get NO banner
+   (no text may be created). The head rule's resets exempt the
+   safety H2 on guide-mxr-130 from tq-band. */
+body.tq-theme .tq-safety{
+  background:var(--tq-bench); color:var(--tq-cream);
+  border:var(--tq-border); box-shadow:6px 6px 0 var(--tq-red);
+  padding:var(--tq-space-4) 18px; margin:0 0 var(--tq-space-5);
+  position:relative; z-index:1;
+}
+body.tq-theme .tq-safety .tq-safety-head,
+body.tq-theme .tq-safety .sb-head{
+  font-family:var(--tq-display); font-size:20px; line-height:1.1;
+  text-transform:uppercase; color:var(--tq-yellow);
+  margin:0 0 var(--tq-space-2); padding:0;
+  background:none; border:0; box-shadow:none; text-shadow:none;
+}
+body.tq-theme .tq-safety strong.tq-safety-head{display:block}
+body.tq-theme .tq-safety p{margin:7px 0}
+body.tq-theme .tq-safety ul,
+body.tq-theme .tq-safety ol{margin:var(--tq-space-2) 0 0; padding-left:22px}
+body.tq-theme .tq-safety li{margin-block:3px}
+body.tq-theme .tq-safety li::marker{color:var(--tq-yellow); font-weight:800}
+body.tq-theme .tq-safety a{color:var(--tq-yellow); font-weight:700}
+
+/* KIT-NEW A4 — crossover-builder .bp variable bridge
+   (Worker S5, rules N-3/N-4). Re-declaring the .bp scope vars
+   inside the theme block re-themes the whole embedded blueprint
+   system at one point, because every .bp component consumes the
+   vars. --ink is re-declared INSIDE .bp scope — never rely on
+   :root (the two systems collide on that name). --wire-* are
+   deliberately NOT re-declared: conductor identity colours,
+   preserved verbatim. --ok-bg is not re-declared (no mapping was
+   established). --ink-soft / --line-soft are kit-derived ink-alpha
+   values (no tq token exists); they are hairline/muted roles
+   only. Component geometry for .bp (3px borders, shadows, type)
+   is specified in rollout-kit.md §9 — this block is the colour
+   bridge only. */
+body.tq-theme .bp{
+  --bg:#f2e8d5; --bg2:#f2e8d5;
+  --panel:#fff8e8; --panel2:#f2e8d5;
+  --ink:#16120c; --ink-soft:rgba(22,18,12,.72);
+  --line:#16120c; --line-soft:rgba(22,18,12,.35);
+  --accent:#0c7a78; --accent-ink:#083f3e;
+  --grid:rgba(22,18,12,.14);
+  --amber-bg:#ffe27a; --amber-line:#16120c; --amber-ink:#16120c;
+  --red-bg:#ffd6cf; --red-line:#b42318; --red-ink:#b42318;
+  --ok-line:#25c05e; --ok-ink:#14532d;
+  --chip:#16120c; --chip-ink:#fff8e8;
+}
+
+/* KIT-NEW A5 — ampmatch structural-token bridge (Worker S5, M-1).
+   ampmatch builds everything on --bd/--sh/--sh-sm. Re-pointing
+   them joins the page to the tq shadow scale (6px->8px,
+   4px->5px). Scoped to ampmatch's page-ID body class so the
+   block stays identical on all 14 pages and simply never matches
+   elsewhere. WARNING: the shadow change alters ampmatch's press
+   physics — the companion .btn hover/active geometry rules in
+   rollout-kit.md §10 (M-4) MUST ship in the same edit, and no
+   rollout step may set html{font-size} on ampmatch (its rem
+   components would rescale +6.25%). */
+body.tq-ampmatch{
+  --bd:var(--tq-border);
+  --sh:var(--tq-shadow);
+  --sh-sm:var(--tq-shadow-s);
+}
+
+/* T4 AMENDMENT — guide-hero outline-word stroke (Coordinator T4,
+   Dec 27, 2026). Cluster heroes carry h1 .outline words whose only
+   ink-stroke source was the legacy .hero.t/.hero.y variant rules;
+   with those variant classes retired by the §8.4 conversion, the
+   base rule's currentColor resolves to transparent (its own color
+   is transparent). This restores the ink stroke — the 901-eq
+   precedent form — inside tq-guide-hero. */
+body.tq-theme .tq-guide-hero h1 .outline{-webkit-text-stroke-color:var(--tq-ink)}
+
+/* AMENDMENT V — kicker contrast (Coordinator V, Dec 27, 2026).
+   Found by Propagation U's render pass and a full 39-kicker census
+   (kit-v-work/census-v1..v4.json): the §02 kicker rules scope by
+   legacy ground classes, and three component shapes fall through.
+   Scoped by component instead; palette values only.
+   1. CARD — a kicker inside a tq-card sits on the card's cream
+      ground whatever legacy classes the card also carries (index's
+      .panel.dark renders cream under tq-card, so the .dark rule's
+      yellow misfired onto cream at 1.46:1). Small-text red on
+      cream is 6.21:1. This rule ties .dark .kicker on specificity
+      and wins by source order; every other tq-card kicker in the
+      census already computes #b42318, so it changes nothing else.
+   2. HERO — ampmatch's hero kicker is a self-filled ink pill whose
+      text the base rule dragged to #b42318 (2.84:1 on its own ink
+      ground). Yellow on ink is 12.11:1. Guide-hero kickers inside
+      .hero already compute yellow, so this is a no-op for them.
+   3. BENCH-PAIR PAGE-HEAD PILL — signal-chains/telemetry page-head
+      kickers are self-filled bright-red pills (legacy .kicker
+      background:var(--red), white text) whose text the base rule
+      dragged to #b42318: 1.57:1. No palette text colour reaches
+      4.5:1 on #e43d2b (best is ink at 4.44:1), so per the kit
+      amendment authorisation the pill's own ground deepens to the
+      palette's deep red #9e2113 and the text takes cream — the
+      palette's white, the pill's original text colour — at 7.40:1.
+      Scoped to the two bench pages' page-ID body classes (the A5
+      pattern) so the block stays identical on all 14 pages; the
+      component exists only there. Border, shadow and rotation are
+      the legacy pill's own and stay untouched.
+   NOT fixed here: kickers inside section.red on bose-301 and
+   bose-901-eq (yellow on #e43d2b, 2.73:1). Their ground is the
+   section's, not a self-filled pill, so the deepening
+   authorisation does not reach it, and no palette text colour
+   passes on #e43d2b — left at the owner's ruling (kit-amendment-v
+   report carries the options). */
+body.tq-theme .tq-card .kicker{color:#b42318}
+body.tq-theme .hero .kicker{color:var(--tq-yellow)}
+body.tq-signal_chains .page-head .kicker,
+body.tq-telemetry .page-head .kicker{background:#9e2113; color:var(--tq-cream)}
+
+/* ================================================================
+   AMENDMENT X6 — Wave-3 fix round, design division (Coordinator
+   X6, Dec 27, 2026). Authority: wave3-c-design.md defects D-01,
+   D-03, D-05, D-13. Worker specs + before-measurements:
+   audit-dec27/x6-work/w1-d01-spec.md, w2-d03-spec.md,
+   w3-d05-census.md, w4-d13-spec.md. Palette values only; each
+   rule is component-scoped in the Amendment V style.
+   1. D-01 (HIGH) — index's embedded AmpMatch panel
+      (.panel.dark.tq-card): the theme's .tq-card won the ground
+      tie over legacy .dark, so the panel renders on cream
+      #fff8e8, but no theme rule recoloured its dark-panel text
+      layer — body copy, labels and reason bullets measured
+      1.15:1, warning bullets 1.34:1, H2 (legacy .dark h2
+      yellow) 1.46:1. Amendment V already adjudicated this
+      panel's ground as cream (its kicker fix); this flips the
+      text layer to ink on that cream, the layer every sibling
+      cream card uses. Colour-only: ground, border, shadow,
+      hover and the passing kicker/selects/verdict colours are
+      untouched. The compound selector and #hReason exist only
+      in index.html, so the rules are inert on the other 13
+      pages. Predicted: body/labels/reasons/H2 17.62:1,
+      warnings (#ffd28a legacy) to small-text red 6.21:1.
+   2. D-03 (MAJOR) — crossover-builder .bp table headers: a
+      split cascade. The legacy global th rule (0,0,1) supplies
+      yellow #ffc928 text; the page-local bp-css rules
+      .bp table.wire th / .bp table.cmp th (0,2,2, AFTER the
+      theme block in the page) supply the cream ground via the
+      A4-bridged --panel2 #f2e8d5. Result: 1.27:1 across all 42
+      th (38 wire + 4 cmp; plain text nodes only). The override
+      below is scoped to exactly those two table classes at
+      (0,3,3) — the margin is required, since a (0,2,2) tie
+      would lose the background on source order. It copies
+      .tq-guide th's own pairing (bench ground, yellow text,
+      live-measured 12.10:1) and declares only background +
+      color, so borders/padding/typography stand. At 390 the
+      theads are display:none (td cards label via data-l), so
+      the phone reflow cannot be disturbed. Re-pointing
+      --panel2 instead was rejected: it also feeds progress
+      tracks, callouts, .spec, .math and .svg-box.
+   3. D-05 — .ticket .meta / .lab small labels: census of all
+      132 .meta/.lab instances site-wide (both widths; grounds
+      identical) found exactly 14 failing, all #e43d2b on cream
+      at 3.97:1 and all inside .ticket.tq-card (signal-chains
+      .meta x3, telemetry .meta x1, ampmatch .ticket .meta x2,
+      crossover-builder .meta x1, bose-301 .lab x1, bose-901-eq
+      .lab x6). .ticket is the only ancestor all 14 share; the
+      full .ticket-scoped population is 32 — the other 18
+      (projects) already compute #b42318, a disclosed no-op
+      overlap. The wider .tq-card scope was rejected on census
+      evidence: it would recolour ampmatch's ink .ro-cell .lab
+      readouts inside .ro-grid.tq-card. Dark-ground instances
+      (.ro-cell .lab, .switch .lab, .ro .lab) have no .ticket
+      ancestor and are untouched. Predicted: 6.21:1 for all 14
+      (every set-A ground is cream).
+   4. D-13 (MINOR) — .tq-tablewrap scroll hint at phone width:
+      the named pages' 15 wraps all overflow +314px at 390
+      (326 -> 640 floor) with the continuation cut mid-word and
+      no visible cue. Variant B, right-edge-only 30px mask —
+      A1's left fade exists because the nav pre-scrolls under a
+      centring script; no table rests pre-scrolled (all 55
+      site-wide wraps measured scrollLeft = 0), so a left fade
+      would only bleach the first column and left border on
+      every first view. Breakpoint is section 15's own 700px,
+      not A1's chrome-derived 640px, because section 15's 640px
+      table floor is what creates the scroll. Priced-in costs,
+      observed in renders, not hidden: the mask also fades the
+      frame's right border and the shadow's right tip inside
+      the zone (painted rendering only; computed values
+      unchanged); the static mask keeps fading at scroll-end;
+      and the 21 fitting wraps site-wide (all gear-breakdowns)
+      get a phantom fade on their right frame edge — CSS has
+      no overflow-state selector, so a mask-only fix cannot
+      exempt them. Text is never faded on a fitting table.
+   NOT fixed here (owner ruling pending, held by order): D-02
+   section.red kickers (2.73:1) and the whole D-04 family —
+   white on bright red #e43d2b at 4.20:1 (gear gate chips,
+   AmpMatch primary button / VS badge, Bose stickers/labels,
+   the bose-901-eq "Mandatory" .lab, and the WRONG-state
+   verdict text #hWord/#hSub inside the D-01 panel). No
+   palette text colour passes on #e43d2b (ceiling 4.44:1).
+   ================================================================ */
+body.tq-theme .panel.dark.tq-card{color:var(--tq-ink)}
+body.tq-theme .panel.dark.tq-card h2{color:var(--tq-ink)}
+body.tq-theme #hReason li.warn{color:#b42318}
+body.tq-theme .bp table.wire th,
+body.tq-theme .bp table.cmp th{
+  background:var(--tq-bench); color:var(--tq-yellow);
+}
+body.tq-theme .ticket .meta,
+body.tq-theme .ticket .lab{color:#b42318}
+@media (max-width:700px){
+  .tq-tablewrap{
+    -webkit-mask-image:linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+            mask-image:linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+  }
+}
+</style>
+<style>
+.guide{max-width:860px}.guide h2{margin-top:44px}.guide h3{margin-top:30px;font-size:22px}.guide h4{font-family:"Archivo Black",sans-serif;font-size:16px;text-transform:uppercase;margin:22px 0 6px}
+.guide p,.guide li{line-height:1.55}.guide table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+.guide th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#16120c;color:#f2e8d5;text-align:left}
+.guide th,.guide td{border:2px solid #16120c;padding:7px 9px;display:table-cell}
+.guide blockquote{border-left:5px solid var(--tq-red);background:#fff8e8;padding:10px 16px;margin:16px 0}
+.guide code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:#fff8e8;padding:0 3px}
+.guide .tscroll{overflow-x:auto}
+.guide .takeaways{padding:18px 20px;margin:22px 0}.guide .takeaways h3{margin-top:0}.guide .takeaways ul{margin:8px 0 4px;padding-left:22px}
+.guide blockquote.why{border-left:8px solid var(--tq-teal)}
+.guide .mythfact{padding:16px 18px;margin:22px 0}.guide .mythfact p{margin:6px 0}
+.guide .rig-pointer{padding:16px 18px;margin:22px 0}.guide .rig-pointer p{margin:4px 0}
+.guide p.table-note{font-size:14px;line-height:1.55}
+.path-strip{max-width:920px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.path-strip .tq-chip{display:inline-block;background:var(--tq-cream);color:var(--tq-ink);padding:6px 11px;font-size:11px;text-decoration:none}
+.path-strip .tq-chip.on{background:var(--tq-ink);color:var(--tq-yellow)}
+.path-line{max-width:920px;margin:10px auto 0;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em}
+.alt-block{padding:16px 18px;margin:18px 0}.alt-block p{margin:5px 0}.alt-block .pos{font-weight:700}
+.path-footer{max-width:920px;margin:26px auto 0;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7}
+
+</style>
+</head>
+<body class="tq-theme tq-learn_amplification">
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker qa-active">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2" aria-current="page">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear & Valuation</a></nav></div></header>
+<main class="wrap tq-shell">
+<div class="page-head tq-guide-hero tq-plate">
+<div class="kicker">THE GUIDE · LESSON 3</div>
+<h1>Amplification</h1>
+<p class="lede">What the amp stage does in a rig, why it exists, and the three decisions underneath every amplifier spec sheet: power, load, and gain staging. I teach it against the amp in my own living room — a Crown Power-Tech 3, rated 540 W/ch into 8 ohms — because a number you can check beats a number you just admire.</p>
+<p class="small dim tq-hero-sub">Learn · Stage 2 · Amplification — Read before: <a href="learn-preamp-processing.html">Preamps &amp; Processing</a> · Read next: <a href="learn-speakers.html">Speakers</a>. Every model spec on this page comes from my AmpMatch dataset; every price comes from sold-listing research dated Dec 27, 2026, and is labelled as an estimate where it appears.</p>
+</div>
+<div class="path-strip" aria-label="Learning path stage">
+<a class="tq-chip" href="learn-start-here.html">Start Here</a>
+<a class="tq-chip" href="learn-fundamentals.html">Fundamentals</a>
+<span class="tq-chip on" aria-current="true">Design &amp; Build</span>
+<a class="tq-chip" href="learn-bench-skills.html">Bench Skills</a>
+</div>
+<p class="path-line">Before: Preamps &amp; Processing · Next: Speakers</p>
+<div class="guide tq-guide">
+
+
+<span class="tq-section-no">01</span>
+<h2 class="tq-band">What the amp stage does</h2>
+<p>Every rig is a hand-off. A source hands a small electrical signal to the controls — selection, volume, tone — and something at the end of the chain has to turn that signal into enough electrical power to move a speaker. That last job is the <strong>amplification stage</strong>, and it is why the amp exists: nothing upstream of it is built to deliver power to a load, and the speaker cannot use a signal that arrives without power behind it.</p>
+<p>The stage can live in three kinds of box. My dataset sorts every model in it into three types — <em>power</em>, <em>integrated</em>, and <em>receiver</em> — and the distinctions are about what shares the chassis. A separate power amp does the one job: signal in, power out. An integrated amp puts the control stage and the power stage in one chassis. A receiver is a preamp, a power amp, and a tuner that agreed to share one chassis and one power cord — which is why my MXR-130 receiver has exactly three inputs to argue about: VIDEO/DAD, AUX, and PHONO.</p>
+<p>I own that receiver twice — one stock, one upgraded, different units — plus a third Carver sitting on the bench, so when this lesson says the amp stage is where a rig's money and mistakes both end up, that is a confession, not a figure of speech.</p>
+<p>Three decisions decide whether an amp stage is right for a rig, and the rest of this page takes them in order: how much <strong>power</strong> it can deliver, what <strong>load</strong> it is rated to deliver that power into, and how its <strong>gain</strong> is staged against the gear feeding it.</p>
+
+<span class="tq-section-no">02</span>
+<h2 class="tq-band">Power — watts are not loudness</h2>
+<p>Watts are the number this hobby quotes the way fishermen quote fish. The number itself is honest — a wattage rating states how much power an amp is rated to deliver into a stated load — but the conclusion people draw from it usually is not. A rating twice as large does not make anything twice as loud.</p>
+<p>Here is the arithmetic, because the arithmetic is the whole point. Power ratios are compared in <strong>decibels (dB)</strong> — a logarithmic scale for ratios, where a power ratio converts as 10 × log<sub>10</sub> of the ratio. Doubling the power is a ratio of 2, which is about +3 dB. Ten times the power is +10 dB. So the gap between the smallest receiver in the table below (30 W/ch) and the PT-3 (540 W/ch) is a power ratio of 18 — which works out to about 12.6 dB of maximum output level. Eighteen times the watts; twelve and a bit decibels. Both numbers are true. Only one of them is the one your ears are keeping score in.</p>
+<p>That is what <strong>headroom</strong> means, and headroom is the useful way to read a power rating: headroom is rated power held in reserve above the level you are actually asking the amp to produce. An amp cruising well under its rating has reserve left for the moments the music asks for more; an amp already at its ceiling has none, whatever the brochure number was. The rating tells you where the ceiling is. It does not tell you the system plays at the ceiling, and a sane rig does not.</p>
+<blockquote class="why">
+<p><strong>Why this matters —</strong> if watts were loudness, the shopping would be simple and the PT-3's 540 W/ch would end every argument. It doesn't. Read a power rating as a ceiling and a reserve — headroom — and the same spec sheet starts telling you something true about how an amp will behave in a rig instead of how it will sound in an advertisement.</p>
+</blockquote>
+<p>One more discipline the dataset itself enforces, because it decides what goes in the power columns below: a <em>continuous</em> rating is not a <em>dynamic</em> figure. Short-term IHF dynamic power, lab measurements taken at clipping, and figures quoted at a single frequency are different measurements from a continuous rating, and my dataset refuses to promote them into the continuous columns. You will see that refusal at work in the NAD 3020's row, and in my own Hafler DH-500's record: the factory published no 4-ohm rating for it, so its 4-ohm column is null — the 452 W/ch a magazine lab measured into 4 ohms at clipping is a measurement, not a rating, and it does not get to sit in the rating's chair.</p>
+
+<span class="tq-section-no">03</span>
+<h2 class="tq-band">Load — impedance and the minimum-load gate</h2>
+<p><strong>Impedance</strong> is the opposition an alternating-current circuit presents to the signal, measured in ohms (Ω). A speaker, seen from the amp's terminals, is an impedance — an electrical load. The lower the load's impedance, the more the amp is being asked to deliver into it, which is why every serious spec sheet states power <em>at a load</em>: watts into 8 ohms and watts into 4 ohms are two different claims, and neither means anything without the load attached.</p>
+<p>That is exactly what the three columns in my dataset — and in the table below — are telling you:</p>
+<ul>
+<li><strong>Power 8Ω (<code>watts_8</code>)</strong> — the rated power per channel into an 8-ohm load.</li>
+<li><strong>Power 4Ω (<code>watts_4</code>)</strong> — the rated power per channel into a 4-ohm load, where the factory published one.</li>
+<li><strong>Min load (<code>min_load_ohms</code>)</strong> — the lowest load impedance the amp is rated to drive. Below that figure, you are outside the factory's rating, full stop.</li>
+</ul>
+<p>Now the part that surprises people: there is no single rule for what power does when the load drops from 8 ohms to 4. Across the ten alternatives below, the dataset shows <strong>three different 4-ohm behaviours</strong>, and they must not be conflated:</p>
+<ul>
+<li><strong>Power rises into 4 ohms</strong> — the PT-3 (540 → 760 W/ch), the Pioneer SX-1250 (160 → 200), the Hafler DH-200 (100 → 150), the Krell KSA-50 (50 → 100), and the Phonic MAX 1500 (280 → 450).</li>
+<li><strong>Power stays flat into 4 ohms</strong> — the Marantz 2230 (30 W/ch at both), the Pioneer SX-780 (45 at both), and the Dynaco ST-70 (35 at both — a tube design with separate 4, 8 and 16 ohm output taps, rated 35 W/ch on each tap).</li>
+<li><strong>No factory 4-ohm rating at all</strong> — the column is null for the Sansui AU-717, the NAD 3020, and the Scott 299, for three different reasons stated in their own records: the AU-717's factory load range starts at 8 ohms; the 3020's continuous rating is 8 ohms only, its dynamic figures being short-term; and the Scott's power is quoted per output tap, so a single 4-ohm wattage does not describe it.</li>
+</ul>
+<div class="panel ticket tq-card mythfact">
+<p><strong>Myth:</strong> an amplifier always makes more power into a 4-ohm load than into an 8-ohm load.</p>
+<p><strong>Fact:</strong> not in this dataset. Five of the models here do rise into 4 ohms — but three are rated exactly flat, and three more carry no factory 4-ohm rating to rise from. Expecting power to rise into 4 ohms is a design-specific assumption, not a universal rule. Check the record for the amp in front of you.</p>
+</div>
+<p>Minimum loads in this set span the whole argument by themselves: from 1 ohm (the Krell KSA-50, whose rating doubles with each halving of load impedance down to 1 ohm) to 8 ohms (the AU-717, which is not rated for a 4-ohm load at all). And ratings are mode-specific: the PT-3's minimum load in the dataset is its <strong>4-ohm stereo</strong> rating — its 2-ohm figure belongs to parallel-mono operation only, and it is never presented on this page as a 2-ohm stereo amp. Its full rated-load picture, from its dataset record: 4–8 ohms stereo, 8–16 ohms bridge-mono, 2–4 ohms parallel-mono.</p>
+<blockquote class="why">
+<p><strong>Why this matters —</strong> the minimum-load column is the one that decides whether a pairing is legitimate before power enters into it. A speaker that sits comfortably inside the Crown's 4-ohm stereo rating is outside the AU-717's factory load range entirely — same speaker, same room, and the answer changed because the gate is the load rating, not the wattage. Read the min-load column first and the watts columns second, and a spec sheet stops being able to sell you a mismatch.</p>
+</blockquote>
+
+<span class="tq-section-no">04</span>
+<h2 class="tq-band">Gain staging — sensitivity, in actual volts</h2>
+<p><strong>Input sensitivity</strong> is the input voltage an amp needs at its input to reach its full rated power. It is the hinge between everything upstream and the amp stage: feed the amp less than its sensitivity voltage and it cannot reach full power; the staging question is always <em>what voltage actually arrives</em>, not what a dial upstream says it sent.</p>
+<p>Levels are usually written in decibel units, so two definitions before the example. <strong>dBu</strong> expresses a voltage level against a reference of 0.775 V — 0.775 V is approximately 0 dBu. <strong>dBV</strong> expresses a voltage level against a reference of 1 V. The references differ, so a level stated in one unit is not the same voltage as the same number stated in the other, and gear that can switch its operating level between them changes what its own meters and dials mean.</p>
+<p>The worked example is my own chain — a dbx 1066 processor feeding the Crown PT-3 — and every figure in it is from my rig records. The PT-3's factory input sensitivity setting is <strong>0.775 V</strong>: that is the voltage at its input for full power. Its sensitivity switch is inside the rear access cover — unplug the AC before touching it; the factory setting is 0.775 V.</p>
+<p>The 1066's rear Operating Level switch, in, puts it in <strong>−10 dBV</strong> mode. In that mode — per its manual, as recorded in my rig notes — the 1066 boosts its input and attenuates its output by <strong>11.8 dB</strong>, and its I/O meter reads about 12 dB above the actual output level. So the numbers on the processor are offset by that 11.8 dB from the actual volts delivered to the Crown. On the limiter side, my rig notes work it through: a PeakStopPlus dial setting of +16 corresponds to about +4.2 dBu, a 1.26 V actual ceiling — above the Crown's 0.775 V full-power sensitivity — while a dial setting of about +12 puts the ceiling at roughly 0.775 V.</p>
+<p>One caveat, kept because it belongs to the figures: the 11.8 dB offset behaviour is stated in the dbx manual for the I/O meter; its application to the limiter dial numbers is <strong>derived, not stated for the limiter in the manual</strong>. The lesson survives the caveat either way — gain staging has to be done in actual volts at the amp, against its sensitivity figure, not by reading a processor's dial at face value.</p>
+
+<span class="tq-section-no">05</span>
+<h2 class="tq-band">The reference — and two cautionary records</h2>
+<p>The reference class for this lesson is the <strong>Crown Power-Tech 3 (PT-3)</strong> — a pro power amp, 1990s, rated 540 W/ch into 8 ohms and 760 W/ch into 4 ohms in stereo, minimum load 4 ohms in stereo, with ODEP protection named in its record. It is the reference because it is the amp in the rig this site is built around: the living-room system runs on it, so every alternative below is measured against a unit whose job I can describe from my own chain instead of from a catalogue.</p>
+<div class="panel ticket tq-card rig-pointer">
+<p><strong>See it applied — the rig section.</strong> The PT-3 at work in the standing living-room system, in chain order with the gear that feeds it and the speakers it drives: <a href="signal-chains.html">Signal Chains</a> · the PT-3's home in the showcase: <a href="rig.html">The Rig</a> · run pairings against it in the deep-dive: <a href="ampmatch.html">AmpMatch</a>.</p>
+</div>
+<p>My dataset also carries two of my own amplifiers as cautionary records, and the lesson uses them the way the bench does — as examples of a record stating a status, not just a spec:</p>
+<div class="tq-safety">
+<p class="tq-safety-head">Cautionary records — stated straight</p>
+<p><strong>Carver TFM-45</strong> — faulted, confirmed Dec 5, 2026 (hum, sparks at the speaker terminals). It stays OFF — no speakers connected, no live probing — until a verified bench procedure exists. Its dataset record is flagged <em>verified: false</em>; its manual recommends loads of 4–16 ohms, and its 2-ohm figure is dynamic only and unverified in my files, so it is not taught anywhere on this page as a rating.</p>
+<p><strong>Carver MXR-2000</strong> — do not power up. Heat damage at R832 is unresolved, and this unit does not get powered until that damage is understood; its power button (SW601) does not latch. The Receiver 2000 manual rates it at 200 W/ch RMS into 8 ohms only; no factory 4-ohm wattage and no factory minimum-load figure are published in the manual record, so both stay null in the dataset — and blank on this page.</p>
+</div>
+
+<span class="tq-section-no">06</span>
+<h2 class="tq-band">Ten alternatives, read against the reference</h2>
+<p>Ten models from the dataset, in ascending order of rated 8-ohm power — every one of them rated below the PT-3's 540 W/ch, which is the lesson, not a ranking of worth. Specs are copied from the dataset exactly; a dash means the dataset carries no factory figure for that column. Each block carries its working-used estimated cost from the pricing research — <strong>estimated, as of Dec 27, 2026</strong>. None of these is &ldquo;the one that ends the search,&rdquo; by the way. Around here that sentence has a poor track record, starting with mine.</p>
+<p class="table-note"><strong>Reading the blanks:</strong> an em dash means the dataset carries no factory figure for that column — not zero, and not a number anyone gets to fill in. &ldquo;Not in dataset&rdquo; is stated where the field itself is null.</p>
+<p class="table-note"><strong>Restored tier:</strong> where the pricing research broke out a restored / serviced range separately (estimated, as of Dec 27, 2026): Marantz 2230 $1,039–$1,318 · Pioneer SX-780 $835–$1,065 · Pioneer SX-1250 $3,700–$6,578 · NAD 3020 $709–$769 · Dynaco ST-70 $760–$1,322 · Sansui AU-717 ~$1,400 (single sale) · Scott 299 restored examples ask $900–$1,600 (asks, not sold medians) · Hafler DH-200 recapped examples ask $485–$709 (asks, not sold medians). No separate restored split was found for the Krell KSA-50 or the Phonic MAX 1500.</p>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: tube-era integrated, power quoted per output tap.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Scott 299 — Integrated · 1958–1966</a> · 17 W/ch at 8 Ω · 4 Ω power: — · min load 4 Ω</p>
+<p><strong>What you'd gain:</strong> the tap-based tube design position — separate 4/8/16-ohm output taps, power quoted per tap.</p>
+<p><strong>What you'd give up:</strong> a single unambiguous spec: one model name covers four materially different versions, rated 17–34 W/ch in the dataset note; the figure here is the original 299/299A. There is no single 4-ohm figure for the column.</p>
+<p><strong>Estimated cost:</strong> Est. used $500–$950 — estimate, Dec 2026 †</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: low continuous power, honestly separated from dynamic figures.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">NAD 3020 — Integrated · 1978–c.1988</a> · 20 W/ch at 8 Ω · 4 Ω power: — · min load 2 Ω</p>
+<p><strong>What you'd gain:</strong> the headline-number lesson in one record: the dataset refuses to promote the short-term IHF dynamic figures (40/58/72 W into 8/4/2 Ω) into the continuous 4-ohm column.</p>
+<p><strong>What you'd give up:</strong> continuous power — 20 W/ch against the PT-3's 540 W/ch, and no continuous 4-ohm rating to quote at all.</p>
+<p><strong>Estimated cost:</strong> Est. used $222–$396 — estimate, Dec 2026</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the low-power vintage receiver — preamp, power amp and tuner in one chassis.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Marantz 2230 — Receiver · 1972–1974</a> · 30 W/ch at 8 Ω · 30 W/ch at 4 Ω · min load 4 Ω</p>
+<p><strong>What you'd gain:</strong> the receiver form factor at the same 4-ohm minimum load as the PT-3, factory rated for loads of 4–16 ohms.</p>
+<p><strong>What you'd give up:</strong> rated power — flat 30 W/ch at both 4 and 8 ohms against the PT-3's 540 / 760 W/ch.</p>
+<p><strong>Estimated cost:</strong> Est. used $609–$802 — estimate, Dec 2026</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the separate tube power amp — same job as the PT-3, opposite power behaviour.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Dynaco ST-70 — Power · 1959</a> · 35 W/ch at 8 Ω · 35 W/ch at 4 Ω · min load 4 Ω</p>
+<p><strong>What you'd gain:</strong> a tap-based design that delivers the same 35 W/ch on each tap.</p>
+<p><strong>What you'd give up:</strong> the solid-state rise into 4 ohms and the power itself — 35 W/ch flat, where the PT-3's rating rises from 540 W to 760 W.</p>
+<p><strong>Estimated cost:</strong> Est. used $840–$1,026 — estimate, Dec 2026</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the mid-power receiver, one step up the flat pattern.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Pioneer SX-780 — Receiver · 1978–1980</a> · 45 W/ch at 8 Ω · 45 W/ch at 4 Ω · min load 4 Ω</p>
+<p><strong>What you'd gain:</strong> 45 W/ch into 4 or 8 ohms in the receiver form factor.</p>
+<p><strong>What you'd give up:</strong> power against the reference, and a construction the dataset names without verdict: its note records STK Darlington power packs; the dataset records the construction, not a verdict on it.</p>
+<p><strong>Estimated cost:</strong> Est. used $470–$625 — estimate, Dec 2026</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: low headline watts, extreme load tolerance — Pure Class A.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Krell KSA-50 — Power · 1982–c.1989</a> · 50 W/ch at 8 Ω · 100 W/ch at 4 Ω · min load 1 Ω</p>
+<p><strong>What you'd gain:</strong> a rating that doubles with each halving of load impedance, down to a 1-ohm minimum — against the PT-3's 4-ohm stereo minimum.</p>
+<p><strong>What you'd give up:</strong> headline power — 50 W/ch at 8 ohms against the PT-3's 540 W/ch.</p>
+<p><strong>Estimated cost:</strong> Est. used $1,200–$2,100 — estimate, Dec 2026 †</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the integrated amp with an 8-ohm floor.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Sansui AU-717 — Integrated · 1977–1979</a> · 85 W/ch at 8 Ω · 4 Ω power: — · min load 8 Ω</p>
+<p><strong>What you'd gain:</strong> 85 W/ch of integrated-amp design within its factory load range.</p>
+<p><strong>What you'd give up:</strong> load flexibility, not just watts: an 8-ohm minimum and no factory 4-ohm rating at all. A speaker that is fine on the Crown is outside this amp's factory load range.</p>
+<p><strong>Estimated cost:</strong> Est. used $965–$1,149 — estimate, Dec 2026 †</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the conventional separate power amp — a middle path on loads and power.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Hafler DH-200 — Power · 1979–1982</a> · 100 W/ch at 8 Ω · 150 W/ch at 4 Ω · min load 2 Ω</p>
+<p><strong>What you'd gain:</strong> a 2-ohm minimum load — tighter loads than the PT-3's 4-ohm stereo rating.</p>
+<p><strong>What you'd give up:</strong> power — 100 / 150 W/ch against 540 / 760 W/ch — and rating simplicity: its note separates the full-band FTC rating (8 ohms) from a 1 kHz manufacturer figure (4 ohms). Rating bandwidths are not interchangeable.</p>
+<p><strong>Estimated cost:</strong> Est. used $190–$305 — estimate, Dec 2026</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the high-power vintage receiver at the top of its class.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Pioneer SX-1250 — Receiver · 1976–1978</a> · 160 W/ch at 8 Ω · 200 W/ch at 4 Ω · min load 4 Ω</p>
+<p><strong>What you'd gain:</strong> the most rated power the vintage receiver class in this set offers.</p>
+<p><strong>What you'd give up:</strong> still most of the reference's power — 160 / 200 W/ch against the PT-3's 540 / 760 W/ch, same 4-ohm minimum. Its dataset record carries no notes field, so none is invented here.</p>
+<p><strong>Estimated cost:</strong> Est. used $2,999–$3,250 — estimate, Dec 2026</p>
+</div>
+
+<div class="panel ticket tq-card alt-block">
+<p class="pos">Design position: the pro-style power amp — closest watt class to the PT-3 in this set.</p>
+<p><strong>Model:</strong> <a href="ampmatch.html">Phonic MAX 1500 — Power · years not in dataset</a> · 280 W/ch at 8 Ω · 450 W/ch at 4 Ω · min load not in dataset</p>
+<p><strong>What you'd gain:</strong> 280 / 450 W/ch — the nearest approach to the reference's ratings in this set.</p>
+<p><strong>What you'd give up:</strong> a verified record. This is the set's cautionary record: flagged <em>verified: false</em> in the dataset, years and minimum load null, and its figures come from the MAX 1500 Plus manual while the reference rig's unit is recorded only as &ldquo;MAX 1500.&rdquo; Check which exact variant a spec sheet describes before quoting it.</p>
+<p><strong>Estimated cost:</strong> Est. used $79–$150 — estimate, Dec 2026 †</p>
+<p><strong>In the Rig?</strong> The class is — the reference rig's own MAX 1500 (with its silent-fan modification, a rig fact, not a factory feature) is in <a href="rig.html#register">the Rig register</a>.</p>
+</div>
+
+<p class="table-note"><strong>† Thin evidence</strong> (pricing research, Dec 27, 2026): Sansui AU-717 — 7 sales on record total, and the source itself calls its figures a rough guide. Scott 299 — listings conflate the 299 / 299A / 299B / 299C / 299D variants, so the range is for the 299 family as listed, not the 299A alone. Krell KSA-50 — 4 recorded transactions only. Phonic MAX 1500 — few US comps; the band rests mostly on current asking prices.</p>
+
+<div class="panel ticket tq-card takeaways">
+<h3>Key takeaways</h3>
+<ul>
+<li><strong>Power:</strong> watts are a capacity rating, not a loudness score. What you can actually use is headroom — rated power held in reserve above the level you are asking for.</li>
+<li><strong>Load:</strong> a speaker is an electrical load measured in ohms. An amp's minimum-load rating is a gate, not a suggestion, and the dataset's 4-ohm column shows three different behaviours — power that rises, power that stays flat, and no factory 4-ohm rating at all.</li>
+<li><strong>Gain staging:</strong> input sensitivity is the input voltage an amp needs to reach full rated power. Do the maths in actual volts at the amp — a processor's dial may be offset from the level it is really delivering.</li>
+<li><strong>Nulls are facts:</strong> where the dataset carries no factory figure, this page shows a dash or says &ldquo;not in dataset.&rdquo; A blank is never filled in with a plausible number.</li>
+<li><strong>The reference:</strong> every comparison on this page is made against the Crown Power-Tech 3 (PT-3) — 540 W/ch at 8 ohms, 760 W/ch at 4 ohms, minimum load 4 ohms in stereo.</li>
+</ul>
+</div>
+
+<span class="tq-section-no">07</span>
+<h2 class="tq-band">What to carry to the next spec sheet</h2>
+<p>Four questions, in order, for any amplifier you meet from here on. What is it rated to deliver, into what load — and is that figure continuous, or a dynamic, single-frequency, or at-clipping number wearing a rating's clothes? What is the lowest load it is rated to drive, in the mode you would actually run it? What input voltage does it need for full power, and what voltage will your chain actually hand it — in volts, not dial markings? And where a column is blank, is it blank because the factory never published the figure — in which case the honest answer is the blank, and anyone who fills it in for you is selling something.</p>
+<p>Ask those four and the sheet starts working for you instead of on you. Then the next &ldquo;last one, I swear&rdquo; — and there is always a next one, cher — at least gets bought with its eyes open.</p>
+
+
+</div>
+<div class="path-footer">
+<p>Previous lesson: <a href="learn-preamp-processing.html">Preamps &amp; Processing</a> · Next lesson: <a href="learn-speakers.html">Speakers</a> · Rig case study for this stage: <a href="rig.html">The Rig</a> · Deep-dive: <a href="ampmatch.html">AmpMatch</a></p>
+</div>
+
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+</body>
+</html>
