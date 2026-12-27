@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Telemetry Bench — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The Le Gusta Audio Lab bench instruments: signal generator, scope, RTA, filter maths, room modes, DMM audit, and WS28 pinout. No fake live data.">
+<title>Instruments Lab — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The Le Gusta Audio Lab bench instruments: signal generator, scope, RTA, filter maths, room modes, DMM audit, and WS28 pinout. No fake live data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,7 @@ body.bench table{color:var(--ink)}body.bench .lamp{color:var(--ink)}
  .tscroll{overflow:visible;border:none;box-shadow:none}table,tbody,tr,td{display:block;width:100%}thead{display:none}
  tr{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin-bottom:13px;background:#fff}
  td{border-bottom:1.5px solid #d8c9a8;overflow-wrap:anywhere}td:last-child{border:none}
- td::before{content:attr(data-l);display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:3px}
+ td::before{content:attr(data-l);display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b42318;font-weight:700;margin-bottom:3px}
  .mascot-sm pre{font-size:4.3px}.lede{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -89,6 +89,10 @@ body.bench table{color:var(--ink)}body.bench .lamp{color:var(--ink)}
 .photo{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--dark);margin:18px 0}
 .photo img{display:block;width:100%;height:auto}
 .photo figcaption{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--paper);padding:9px 12px;line-height:1.5}
+.path-strip{max-width:920px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.path-strip .tq-chip{display:inline-block;background:var(--tq-cream);color:var(--tq-ink);padding:6px 11px;font-size:11px;text-decoration:none}
+.path-strip .tq-chip.on{background:var(--tq-ink);color:var(--tq-yellow)}
+.path-line{max-width:920px;margin:10px auto 0;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
 <style id="qa-unified-chrome">
 html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
@@ -104,6 +108,7 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 .qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
 .qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
 @media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start}
 </style><style id="theme-q-proof">/* ================================================================
    THEME Q — "Bench Drawing" — CANONICAL THEME STYLESHEET
    Kit file: theme-q.css — Theme Kit Coordinator S (canonical CSS extracted
@@ -894,23 +899,34 @@ body.tq-theme .ticket .lab{color:#b42318}
 }
 </style>
 </head><body class="bench tq-theme tq-telemetry">
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a href="index.html">Home</a><a href="signal-chains.html">Signal Chains</a><a href="crossover-builder.html">Crossover</a><a href="bose-901-eq.html">901 EQ</a><a href="bose-301.html">301</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html" aria-current="page">Telemetry</a><a href="projects.html">Projects</a><a href="gear-breakdowns.html">Gear Breakdowns</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker qa-active">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html" aria-current="page">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear & Valuation</a></nav></div></header>
 <main class="wrap tq-shell"><div class="page-head">
-  <div class="kicker">Issue 06 · Telemetry Bench · No fake live data</div>
-  <h1>Instruments</h1>
+  <div class="kicker">LEARN · STAGE 3 · INSTRUMENTS LAB · No fake live data</div>
+  <h1>Instruments Lab</h1>
   <p class="lede">Working bench instruments, rebuilt for this site: a signal generator with scope and RTA, the
   one sourced 901 EQ spec point, a Linkwitz-Riley summation plot, a filter maths lab, a room-mode calculator, the
   DMM pre-power audit from the repair notes, and the WS28 pinout explorer. The device cards at the bottom cover
   only the gear in the one current system.</p>
+  <p class="lede" style="font-size:15px">Learn · Stage 3 — Bench &amp; Restoration Skills. Before the instruments:
+  <a href="learn-fundamentals.html">Fundamentals →</a> · the bench method behind them:
+  <a href="learn-bench-skills.html">Bench &amp; Restoration Skills →</a> The DMM pre-power audit below is the bridge between the two.</p>
   <div class="readout"><span class="k">BENCH CLOCK</span> <span id="clock">--:--:--</span> · <span class="info">CALCULATORS COMPUTE · STATICS LABELED</span></div>
-</div><div class="console-strip"><svg width="190" height="105" viewBox="0 0 190 105" role="img" aria-label="Decorative VU meter at rest"><rect x="3" y="3" width="184" height="99" fill="#ffc928" stroke="#000" stroke-width="4"/><path d="M25 72 A78 78 0 0 1 165 72" fill="none" stroke="#16120c" stroke-width="3"/><path d="M132 38 A78 78 0 0 1 165 72" fill="none" stroke="#e43d2b" stroke-width="7"/><text x="95" y="62" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="20">VU</text><path d="M95 92 L35 55" stroke="#16120c" stroke-width="3"/><circle cx="95" cy="92" r="7" fill="#16120c"/></svg>
+</div>
+<div class="path-strip" aria-label="Learning path stage">
+<a class="tq-chip" href="learn-start-here.html">Start Here</a>
+<a class="tq-chip" href="learn-fundamentals.html">Fundamentals</a>
+<a class="tq-chip" href="learn.html#stage-2">Design &amp; Build</a>
+<span class="tq-chip on" aria-current="true">Bench Skills</span>
+</div>
+<p class="path-line">Before: Bench &amp; Restoration Skills · Next: The Rig — the case study</p>
+<div class="console-strip"><svg width="190" height="105" viewBox="0 0 190 105" role="img" aria-label="Decorative VU meter at rest"><rect x="3" y="3" width="184" height="99" fill="#ffc928" stroke="#000" stroke-width="4"/><path d="M25 72 A78 78 0 0 1 165 72" fill="none" stroke="#16120c" stroke-width="3"/><path d="M132 38 A78 78 0 0 1 165 72" fill="none" stroke="#e43d2b" stroke-width="7"/><text x="95" y="62" text-anchor="middle" font-family="Archivo Black, Arial Black, sans-serif" font-size="20">VU</text><path d="M95 92 L35 55" stroke="#16120c" stroke-width="3"/><circle cx="95" cy="92" r="7" fill="#16120c"/></svg>
 <p><strong style="color:#ffc928">CONSOLE FACEPLATE — STATIC, AT REST.</strong><br>This needle is artwork, not a measurement. The generator, scope, RTA, curves and calculators below actually compute from your inputs; documented curves say so, and nothing invents a live reading.</p></div><section class="bay">
   <div class="bay-head"><h2>Signal Generator · Oscilloscope · RTA</h2><span class="tag">WebAudio — one graph</span></div>
   <div class="ctl-grid">
     <div><label class="ctl" for="tFreq">Frequency <span class="fader-val" id="tFreqV">439 Hz</span></label>
       <input type="range" id="tFreq" min="0" max="1000" value="447"></div>
-    <div><label class="ctl" for="tGain">Level <span class="fader-val" id="tGainV">−12 dB</span></label>
-      <input type="range" id="tGain" min="-40" max="0" value="-12"></div>
+    <div><label class="ctl" for="tGain">Level <span class="fader-val" id="tGainV">−30 dB</span></label>
+      <input type="range" id="tGain" min="-40" max="0" value="-30"></div>
   </div>
   <div class="lamp-row">
     <button class="btn tq-button" id="tGo">Start tone</button>
@@ -980,6 +996,8 @@ body.tq-theme .ticket .lab{color:#b42318}
   <div class="bay-head"><h2>DMM Pre-Power Audit</h2><span class="tag">From the repair notes — expectations, not hopes</span></div>
   <p class="small dim">Hold the probe button for the continuity beeper. Tick each check only when the meter —
   the real one — has said it.</p>
+  <p class="small dim">The bridge lesson: this audit is where <a href="learn-fundamentals.html">Fundamentals</a> meets
+  <a href="learn-bench-skills.html">Bench &amp; Restoration Skills</a> — meter first, power last.</p>
   <div class="lamp-row"><button class="btn tq-button" id="beepBtn">Hold to beep — continuity</button></div>
   <div id="dmmList"></div>
   <div class="ticket tq-card"><div class="meta">Excluded · safety</div>
@@ -992,7 +1010,7 @@ body.tq-theme .ticket .lab{color:#b42318}
   <div class="lamp-row"><span class="lamp amber"><i></i>Provisional until the Phase 0 DMM continuity map exists</span></div>
   <div class="pin-grid" id="pinGrid"></div>
   <div class="readout" id="pinOut">Select a pin. FLAG — Provisional / unverified against my records: every readout detail in this pin entry — wire colours, polarity, stud and bus landings, the Pin 2 shield drain, turret names, and twist rates — is provisional and unverified; none of those details appears in my records. Woofer-pair twist: documented disagreement, no winner picked — 0.5 TPI in the Bible wiring matrix vs 1.5 TPI in its harness text.</div>
-  <p class="small dim">The recorded conflict is narrower than a set of competing schemes: a re-audit puts the woofer on pins 7-8 against the web app's pins 4-5, and the tweeter return has no pin in the web app. Every assignment in the explorer above is flagged provisional; the meter settles it, and until then every pin assignment on this site carries this flag.</p>
+  <p class="small dim">The Bible settles the pinout the explorer above follows: 1 Crown +, 2 Crown −, 3 woofer +, 4 woofer −, 5 mid − (post-Klixon 5 A), 6 mid +, 7 tweeter − (post-fuse, 1.25 A), 8 tweeter +. The older Dec 5 conflict — a re-audit putting the woofer on pins 7–8 against the web app's pins 4–5, with the tweeter return having no pin in the web app — is superseded by that Bible pinout and does not match the explorer. Every assignment in the explorer above is still flagged Scheme A — provisional until the Phase 0 DMM continuity map exists; the meter settles the as-built wiring, and until then every pin assignment on this site carries this flag.</p>
 </section>
 
 <section class="bay">
@@ -1008,14 +1026,15 @@ body.tq-theme .ticket .lab{color:#b42318}
       <tr><td data-l="Device">Angels Horn turntable (the HP-H002 designation appears in no bench record — unconfirmed)</td><td data-l="Role">Turntable</td><td data-l="Key settings / facts">Which cartridge is fitted is unconfirmed, so no tracking force is stated as set: AT3600L stock is 3.0–4.0 g (3.5 g standard, cartridge manual) vs AT-VM95E swap at 2.0 g — the figures must not be mixed · phono/RIAA path open · no turntable manual found in the bench database</td></tr>
       <tr><td data-l="Device">Fosi ZD3</td><td data-l="Role">DAC</td><td data-l="Key settings / facts">Bypass ON, fixed 0 dB · USB / optical · no filter menu exists (Fosi support; the seven-filter claim in an older rig doc is wrong) · XLR 5 Vrms + RCA 2.5 Vrms, both live at once — figures recorded in the blueprint, unverified leads, not bench-verified</td></tr>
       <tr><td data-l="Device">Fosi ZP3</td><td data-l="Role">Preamp</td><td data-l="Key settings / facts">ZD3 link — ZD3 XLR outputs feed the ZP3 (verified Dec 5 and Dec 16, 2026; the blueprint's RCA 1 wiring for this feed was superseded) · turntable phono path into the ZP3 is OPEN (LINE vs raw MM undecided) · Tone Bypass engaged · HPF dead in Bypass (Fosi support — the ZP3 manual omits this) · master volume</td></tr>
-      <tr><td data-l="Device">dbx 1066</td><td data-l="Role">Gate / comp</td><td data-l="Key settings / facts">Before the Aphex in this chain · current positions on the Chains page · Config A/B are reference configs, unpicked</td></tr>
-      <tr><td data-l="Device">Aphex 104</td><td data-l="Role">Exciter + Big Bottom</td><td data-l="Key settings / facts">Rear −10 dBV is the blueprint starting setup · Harmonics Normal/High switch <strong>not readable in the bench photos — unresolved</strong>, straight-on close-up still owed · Big Bottom 20–120 Hz per the Aphex data sheet vs 50–200 Hz (ManualsLib-derived figure in older notes) — unresolved · knob positions are approximate photo reads on the Chains page</td></tr>
+      <tr><td data-l="Device">dbx 1066</td><td data-l="Role">Gate / comp</td><td data-l="Key settings / facts">Processor order contested in my records — dictated Dec 8, 2026 as dbx 1066 → Aphex 104, but my Dec 18, 2026 record reads Aphex 104 → dbx 1066; no winner picked here · <strong>bypassed in the temporary Dec 25, 2026 swap configuration</strong> · current positions on the Chains page · Config A/B are reference configs, unpicked</td></tr>
+      <tr><td data-l="Device">Aphex 104</td><td data-l="Role">Exciter + Big Bottom</td><td data-l="Key settings / facts"><strong>Bypassed in the temporary Dec 25, 2026 swap configuration</strong> · Rear −10 dBV is the blueprint starting setup · Harmonics Normal/High switch <strong>not readable in the bench photos — unresolved</strong>, straight-on close-up still owed · Big Bottom 20–120 Hz per the Aphex data sheet vs 50–200 Hz (ManualsLib-derived figure in older notes) — unresolved · knob positions are approximate photo reads on the Chains page</td></tr>
       
       
       
       <tr><td data-l="Device">Crown Power-Tech 3</td><td data-l="Role">Power amp, living-room system</td><td data-l="Key settings / facts">STEREO · <strong>sensitivity switch position NOT verified</strong> — 0.775 V is the domestic factory setting (1.4 V international / 26 dB options on the internal switch), and nobody has read the switch on the unit; do not build gain staging on either figure · 540 W/ch @ 8 Ω / 760 W/ch @ 4 Ω (Crown manual §4, guaranteed 1 kHz minimums; 4–8 Ω stereo, the 2 Ω figure is parallel-mono only) · ODEP + DC + thermal + short-circuit + transient protection, no clip limiter · no clean-signal cap</td></tr>
-    <tr><td data-l="Device">Cerwin-Vega DX-9</td><td data-l="Role">Speakers, living-room system</td><td data-l="Key settings / facts">Factory crossovers — DISPLACED FOR THE SEASON, not currently in service: the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (Dec 25 swap, until the tree comes down); the DX-9 chain is the standing configuration and goes back in when the tree comes down — 250 Hz / 5,000 Hz, 12 dB/oct · cleaned up, original components left in place, pads repaired · new fuses · stock rear jack plates upgraded to banana-plug / binding-post terminals · wire: custom-built 10-gauge SKAR Audio, Nakamichi banana plugs · external Rev O towers built, NOT yet in service</td></tr>
-      <tr><td data-l="Device">MartinLogan Dynamo</td><td data-l="Role">Subwoofer, living-room system</td><td data-l="Key settings / facts">2004 original · 10&#8243; aluminum cone · 200 W RMS · 25–120 Hz ±3 dB · sealed · paired with the DX-9s, filling in underneath · behind the couch on the left</td></tr>
+    <tr><td data-l="Device">Cerwin-Vega DX-9</td><td data-l="Role">Speakers — standing living-room system (displaced for the season)</td><td data-l="Key settings / facts">Factory crossovers — DISPLACED FOR THE SEASON, not currently in service: the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (Dec 25 swap, until the tree comes down); the DX-9 chain is the standing configuration and goes back in when the tree comes down — 250 Hz / 5,000 Hz, 12 dB/oct · cleaned up, original components left in place, pads repaired · new fuses · stock rear jack plates upgraded to banana-plug / binding-post terminals · wire: custom-built 10-gauge SKAR Audio, Nakamichi banana plugs · external Rev O towers built, NOT yet in service</td></tr>
+      <tr><td data-l="Device">Bose 10.2 Series II</td><td data-l="Role">Speakers — temporary swap configuration</td><td data-l="Key settings / facts">Standing in for the DX-9s in the dated Dec 25, 2026 swap: Mac Mini → ZD3 → ZP3 → PT-3 → 10.2s, Dynamo in, both processors (dbx 1066, Aphex 104) bypassed — in place until the tree comes down · photo state: IMG_0627 shows the finished pair disconnected — that is the photograph's state, not the swap state · veneer replaced, then painted black to match the DX-9s · <a href="guide-bose-102.html">The 10.2 record →</a></td></tr>
+    <tr><td data-l="Device">MartinLogan Dynamo</td><td data-l="Role">Subwoofer, living-room system</td><td data-l="Key settings / facts">2004 original · 10&#8243; aluminum cone · 200 W RMS · 25–120 Hz ±3 dB · sealed · paired with the DX-9s on the standing chain; in the Dec 25, 2026 swap it fills in underneath the Bose 10.2s · behind the couch on the left</td></tr>
     </tbody></table></div>
 </section>
 
@@ -1360,7 +1379,10 @@ body.tq-theme .ticket .lab{color:#b42318}
     var g = ctx.createGain(); g.gain.value = 0.05; beepOsc.frequency.value = 2093; beepOsc.connect(g); g.connect(ctx.destination); beepOsc.start(); beepOsc._g = g; }
   function beepOff() { if (beepOsc) { try { beepOsc.stop(); } catch (e) {} beepOsc = null; } }
   beepBtn.addEventListener('mousedown', beepOn); beepBtn.addEventListener('mouseup', beepOff);
-  beepBtn.addEventListener('mouseleave', beepOff); beepBtn.addEventListener('touchstart', function (e) { e.preventDefault(); beepOn(); });
+  beepBtn.addEventListener('mouseleave', beepOff);
+  beepBtn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); beepOn(); } });
+  beepBtn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { beepOff(); } });
+  beepBtn.addEventListener('touchstart', function (e) { e.preventDefault(); beepOn(); });
   beepBtn.addEventListener('touchend', beepOff);
 
   /* ---- WS28 pinout ---- */
@@ -1369,9 +1391,9 @@ body.tq-theme .ticket .lab{color:#b42318}
     2: 'Pin 2 · BROWN — Amp − return. Lands on Bus B1; also the Tier 4 copper-foil shield drain.',
     3: 'Pin 3 · RED — Woofer + out, from Turret Woofer-1. Twisted with Pin 4 at 0.5 TPI.',
     4: 'Pin 4 · BLACK — Woofer − return to Bus B2.',
-    5: 'Pin 5 · GREEN — Mid − out (inverted). Cabinet side: Pin 5 → Klixon MS26574-5 (5 A thermal) → DXM6 −. Twisted with Pin 6 at 1.5 TPI.',
+    5: 'Pin 5 · GREEN — Mid − out. Post-Klixon per the Bible: cabinet side: Klixon MS26574-5 (5 A thermal) → Pin 5 → mid driver − (driver name open: DXM6 vs DXM7 — flagged, no winner picked here). Twisted with Pin 6 at 1.5 TPI.',
     6: 'Pin 6 · YELLOW — Mid + return to Bus B4.',
-    7: 'Pin 7 · BLUE — Tweeter − out (inverted). Cabinet side: Pin 7 → fuse holder → HF7 −. Fuse TYPE is the open call: MDA-1-1/4-R slow-blow vs the documents\' fast-acting ABC. Twisted with Pin 8 at 1.5 TPI.',
+    7: 'Pin 7 · BLUE — Tweeter − out. Post-fuse per the Bible: cabinet side: fuse holder (1.25 A) → Pin 7 → HF7 −. Fuse TYPE is the open call: MDA-1-1/4-R slow-blow vs the documents\' fast-acting ABC. Twisted with Pin 8 at 1.5 TPI.',
     8: 'Pin 8 · WHITE — Tweeter + return to Bus B6.'
   };
   var grid = document.getElementById('pinGrid'), pout = document.getElementById('pinOut');
