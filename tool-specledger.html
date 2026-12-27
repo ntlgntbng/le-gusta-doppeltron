@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecLedger — Bench Tools — ntlgntbng</title>
+<meta name="description" content="SpecLedger lines up every conflicting claim for one disputed value — parts list, schematic, bulletin, fitted part, forum — normalises the units, flags the traps, and records which value governs, or leaves it UNRESOLVED in red. Fully offline.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+.btn.danger{background:var(--tq-red);color:#fff}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* SpecLedger local styles */
+.lede{font-size:19px;max-width:46em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.field label{display:block;font-size:14px;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%}
+.claim{border:2px solid #16120c;background:#fff;padding:14px 16px;margin:14px 0}
+.claim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.claim-head strong{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.claim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
+@media(max-width:760px){.claim-grid{grid-template-columns:1fr}}
+.rowflex{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.stamp{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;border:2px solid #16120c;background:var(--tq-yellow-soft);padding:6px 10px;display:inline-block}
+.small{font-size:14px}
+.banner{border:3px solid #16120c;padding:14px 16px;margin:16px 0;font-weight:700}
+.banner .big{font-family:"Archivo Black","Arial Black",sans-serif;font-size:22px;text-transform:uppercase;display:block;line-height:1.15}
+.banner.agree{background:#d9f5e3}
+.banner.rounding{background:var(--tq-yellow-soft)}
+.banner.conflict{background:#ffd9d2}
+.banner.rating{background:#ffe3c2}
+.banner.unknown{background:#eee6d2}
+.unresolved{color:#fff;background:var(--tq-red);border:3px solid #16120c;padding:12px 16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.governing-ok{background:#d9f5e3;border:3px solid #16120c;padding:12px 16px;font-weight:700}
+.flaglist{margin:8px 0 8px 1.1em;padding:0}
+.flaglist li{margin:6px 0}
+.safety{border:3px solid #16120c;background:#fff;padding:14px 16px;margin:16px 0}
+.pill{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:3px 8px;border:2px solid #16120c;background:var(--tq-yellow-soft)}
+.pill.red{background:var(--tq-red);color:#fff}
+.pill.green{background:#bfeccf}
+.warn{color:#b42318;font-weight:700}
+textarea{width:100%}
+.filein{font-size:14px}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+<p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
+<h1>SpecLedger</h1>
+<p class="lede">One disputed value at a time. The parts list says one thing, the schematic says another, a bulletin changed it mid-run, and the part actually fitted in the unit says a third. SpecLedger lines all of those claimants up with their provenance, normalises them into one unit, flags the traps hiding in the spread, and records which value <strong>governs</strong> and why — or leaves the item <strong>UNRESOLVED</strong>, in red, until something that can actually settle it shows up. I built this because I have had to build the same register by hand, more than once, in a single month.</p>
+
+<section class="card" aria-label="SpecLedger tool">
+<h2 style="margin-top:0">The tool</h2>
+
+<div class="grid3">
+  <div class="field"><label for="unitMake">Unit — make / model</label><input id="unitMake" type="text" placeholder="e.g. Carver MXR-130" autocomplete="off"></div>
+  <div class="field"><label for="unitSerial">Unit — serial (keeps near-identical units separate)</label><input id="unitSerial" type="text" placeholder="e.g. A00000000" autocomplete="off"></div>
+  <div class="field"><label for="unitBoard">Board / assembly (optional)</label><input id="unitBoard" type="text" placeholder="e.g. MA-508A" autocomplete="off"></div>
+</div>
+
+<div class="safety" role="note">
+<strong>Safety note.</strong> A value recorded in this tool is a claim on paper. It is not a measurement procedure and it is not clearance to power a unit. If a claim comes from measuring inside a unit, the capacitors in that unit can hold charge long after it is switched off — discharge them and meter-verify the rail is at zero before reaching in or clipping a lead on. This tool reconciles documents. It does not clear hardware.
+</div>
+
+<h3>1 · The disputed item</h3>
+<div class="grid2">
+  <div class="field"><label for="designator">Designator / item</label><input id="designator" type="text" placeholder="e.g. C622 / C623, R655, FU801, bias" autocomplete="off"></div>
+  <div class="field"><label for="quantity">Quantity type</label>
+    <select id="quantity">
+      <option value="voltage">Voltage</option>
+      <option value="resistance">Resistance</option>
+      <option value="capacitance" selected>Capacitance</option>
+      <option value="current">Current</option>
+      <option value="power">Power</option>
+      <option value="fuse">Fuse rating</option>
+      <option value="bias">Bias</option>
+      <option value="level">Level / dB</option>
+    </select></div>
+</div>
+
+<h3>2 · The claims (2–6)</h3>
+<p class="small">Every source gets a row — including the forum post and the vendor kit doc. They are claimants, not authorities. Keep the source detail honest: document name, page, revision, or where the fitted part was read.</p>
+<div id="claims"></div>
+<div class="rowflex">
+  <button class="btn ghost" id="addClaim" type="button">+ Add a claim</button>
+  <span class="small" id="claimCount"></span>
+</div>
+
+<h3>3 · Normalised comparison</h3>
+<p class="small">All comparable claims are converted to one common unit for the quantity. dBu and dBV claims are <em>computed</em> to Vrms — never compared as raw numbers against volts.</p>
+<div class="tscroll"><table id="normTable" aria-label="Normalised claims">
+<thead><tr><th>#</th><th>Claim as entered</th><th>Source</th><th>Normalised</th><th>Also computed</th></tr></thead>
+<tbody id="normBody"></tbody>
+</table></div>
+
+<div id="classBanner" class="banner unknown" aria-live="polite"></div>
+<div id="flagBox"></div>
+
+<h3>4 · Crown a governing claim — or leave it unresolved</h3>
+<div class="grid2">
+  <div class="field"><label for="governing">Governing claim</label><select id="governing"><option value="">— None: leave UNRESOLVED —</option></select></div>
+  <div class="field"><label for="govReason">Reason (required if a claim governs)</label><input id="govReason" type="text" placeholder="e.g. Schematic and fitted part agree; parts list is the older revision" autocomplete="off"></div>
+</div>
+<div id="govState" style="margin-top:14px"></div>
+<p class="warn" id="govWarn" hidden></p>
+
+<div class="rowflex">
+  <button class="btn" id="addToRegister" type="button">Add this item to the register</button>
+  <button class="btn ghost" id="newItem" type="button">Start a new item (keep the register)</button>
+  <span class="warn" id="addWarn"></span>
+</div>
+</section>
+
+<section class="card" aria-label="Discrepancy register">
+<h2 style="margin-top:0">Discrepancy Register</h2>
+<p class="small">One register per unit. Items stay in the register exactly as decided — governing value with its reason, or UNRESOLVED. Nothing here auto-resolves, and editing a claim above does not rewrite an item already entered. To change an entered item, remove it and re-enter it.</p>
+<div id="regEmpty" class="small">No items in the register yet.</div>
+<div class="tscroll"><table id="regTable" aria-label="Discrepancy register" hidden>
+<thead><tr><th>ID</th><th>Item</th><th>Quantity</th><th>Claimants</th><th>Classification</th><th>Governing value / status</th><th>Reason</th><th></th></tr></thead>
+<tbody id="regBody"></tbody>
+</table></div>
+<div class="rowflex">
+  <button class="btn" id="exportJson" type="button">Export register — JSON</button>
+  <button class="btn ghost" id="exportMd" type="button">Export register — Markdown</button>
+  <label class="small" for="importFile">Import JSON <input class="filein" id="importFile" type="file" accept=".json,application/json"></label>
+  <button class="btn danger" id="clearAll" type="button">Clear register &amp; draft</button>
+</div>
+<p class="small" id="ioMsg" aria-live="polite"></p>
+<p class="small">Your register and draft are stored only in this browser, in localStorage, on this machine. Export a file if the register matters — browser storage is not an archive.</p>
+</section>
+
+<section class="card" aria-label="Worked example">
+<p class="kicker">Worked example</p>
+<h2 style="margin-top:0">The dBu claim that was not a conversion</h2>
+<p>This example is loaded into the tool above when you first open the page, and the button below loads it again. It is labelled as an example because the two claims below are an illustrative reconstruction — but the error pattern is real: a design document on my own bench equated <strong>+14.26 dBu</strong> with <strong>1.4 Vrms</strong>, and that equivalence survived until a full review recomputed it. Recompute it here:</p>
+<div class="tscroll"><table aria-label="Worked example conversion check">
+<thead><tr><th>Stated</th><th>Computed</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>1.4 Vrms, restated as dBu</td><td>20 · log<sub>10</sub>(1.4 / 0.7746) = <strong>+5.14 dBu</strong></td><td>That is the correct restatement of 1.4 Vrms.</td></tr>
+<tr><td>+14.26 dBu, restated as Vrms</td><td>0.7746 · 10<sup>(14.26 / 20)</sup> = <strong>4.00 Vrms</strong></td><td>A different level entirely — 2.86× the voltage.</td></tr>
+<tr><td>0.316 Vrms (the −10 dBV consumer level)</td><td><strong>−10.01 dBV</strong> and <strong>−7.79 dBu</strong> (exactly −10 dBV / −7.78 dBu at 0.3162 Vrms)</td><td>dBV and dBu are different references. Mixing them is a 2.21 dB error before anything else goes wrong.</td></tr>
+</tbody></table></div>
+<p>So the two claims in the tool do not agree, and no unit trap explains them — the classification is <strong>genuine conflict</strong>. In the example as loaded, no claim is crowned: the item sits UNRESOLVED until you decide that a measured voltage, converted by formula, outranks a dB figure somebody typed. That decision, with its reason, is the whole point of the register.</p>
+<div class="rowflex"><button class="btn" id="loadExample" type="button">Load the worked example into the tool</button><span class="small">Loading it replaces the current draft (the register is not touched).</span></div>
+</section>
+
+<section class="card" aria-label="Why this exists">
+<p class="kicker">Why this exists</p>
+<h2 style="margin-top:0">The documents disagree. That is normal. Losing the disagreement is not.</h2>
+<p>HiFi Engine's own FAQ concedes the starting problem: <em>"published data in brochures, owners and service manuals can vary,"</em> and where documents state different specs, the library publishes <em>"a representative figure."</em> A representative figure is fine for browsing. On the bench it deletes exactly the information I need — which sources disagreed, by how much, and which one I decided to trust. Read it yourself: <a href="https://www.hifiengine.com/faq.shtml">HiFi Engine FAQ</a>.</p>
+<p>Allegro Sound's guide to finding and reading service manuals treats service bulletins as a separate, necessary class of document — the ones <em>"explaining why your unit differs from the schematic."</em> That is structural disagreement, built into how manufacturers shipped revisions: the schematic can be right for one serial range and wrong for yours, and the bulletin is the only claimant that knows it. <a href="https://allegrosound.com/manuals.html">Allegro Sound — service manuals and schematics</a>.</p>
+<p>And a guide to reading vintage service manuals states the working rule in prose — compare model suffix, serial range, board numbers and revision markings before measuring, and if the board and the manual disagree, find the correct revision rather than forcing the circuit to match the wrong chart: <a href="https://analogrevivalist.com/2026/07/29/how-to-read-a-vintage-audio-service-manual-what-the-specs-mean-and-how-to-use-th">Analog Revivalist — how to read a vintage audio service manual</a>. Good advice. SpecLedger is that advice with the arithmetic done and the decision written down.</p>
+<p>My own bench records are the less polite evidence: a capacitor position where the parts list, the schematic and a digest disagree and no fitted part has ever been meter-read; a forum resistor value a factor of ten under the schematic, caught only by cross-checking; a fuse a manual contradicts itself on between its own pages; a vendor kit whose two copies give two different bias currents. In December 2026 alone I ended up hand-building a 29-item discrepancy register for one kit. This tool is that register, generalised, with the unit math built in so the next one does not depend on me catching a conversion in review.</p>
+</section>
+
+<section class="card" aria-label="Data and limits">
+<p class="kicker">Data &amp; limits</p>
+<h2 style="margin-top:0">Trap &amp; conversion library</h2>
+<p><span class="stamp">Compiled 2026-12-27 from standard references — SI prefix definitions, the dBu/dBV voltage references, and fuse acting-speed conventions. These rules are textbook-stable; no model-specific values are compiled in.</span></p>
+<div class="tscroll"><table aria-label="Trap and conversion library">
+<thead><tr><th>#</th><th>Rule</th><th>What the tool does with it</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>SI prefixes step by 1000×: V / mV / µV, A / mA / µA, Ω / kΩ / MΩ (1000× per step), W / mW.</td><td>Normalises every claim to the quantity's base unit and shows the converted column side by side.</td></tr>
+<tr><td>T2</td><td>Capacitance prefixes step by 1000× per step: pF → nF → µF → mF → F. A value can look 1000× or 1,000,000× apart on paper and be the same part.</td><td>Normalises to µF. If raw numbers differ by a power of ten but the normalised values agree, the flag says the trap was in the reading, not the value.</td></tr>
+<tr><td>T3</td><td>Power-of-ten value-class errors: a dropped or added digit — 68 Ω written for 680 Ω, 100 for 1000 — survives casual reading because the digits look familiar.</td><td>If two normalised values differ by almost exactly 10×, 100× or 1000×, the pair is flagged as a suspected digit / value-class error. The tool never averages them.</td></tr>
+<tr><td>T4</td><td>A capacitor carries two numbers: its value (µF) and its voltage rating (V / WVDC). The rating is a limit the part must not exceed, not a second value. The same confusion runs the other way: a filter cap's 125 V rating is not a 125 V rail.</td><td>Capacitance and fuse items accept a "V (rating)" unit entry precisely so this claim can be recorded as made — and it is classified rating-vs-value confusion, never silently compared against values.</td></tr>
+<tr><td>T5</td><td>A fuse carries two numbers too: a current rating (A) and a voltage rating (V — 250 V is common). It also carries an acting speed: fast-acting and slow-blow / time-delay fuses at the same current are not the same fuse.</td><td>Current claims normalise to A; a V entry is flagged as a rating. If the source details name different acting speeds (fast / AGC against slow-blow / time-delay / MDL) the item cannot classify as Agree, even at identical amps.</td></tr>
+<tr><td>T6</td><td>Level references: 0 dBu = 0.7746 Vrms; 0 dBV = 1.000 Vrms; the references differ by 2.21 dB. dBu = 20 · log<sub>10</sub>(V / 0.7746); dBV = 20 · log<sub>10</sub>(V / 1.000).</td><td>All level claims are computed to Vrms, dBu and dBV. dB figures are never compared as raw numbers against volts.</td></tr>
+<tr><td>T7</td><td>Reference levels worth recognising: consumer −10 dBV = 0.3162 Vrms = −7.78 dBu; pro +4 dBu = 1.228 Vrms = +1.78 dBV.</td><td>Shown in the computed column so a claim can be recognised as a standard level, or as neither standard.</td></tr>
+<tr><td>T8</td><td>dBm is a power unit (0 dBm = 1 mW). It equals 0.7746 Vrms only into 600 Ω. Into any other impedance, the same dBm is a different voltage.</td><td>dBm is deliberately <em>not</em> offered as a claim unit. A dBm claim needs its impedance before it can enter this ledger as a voltage.</td></tr>
+<tr><td>T9</td><td>Bias is stated two ways in the wild: as a current (mA through a leg or across a fuse) and as a voltage (mV across an emitter resistor). Converting between them requires that resistor's value: I = V / R.</td><td>Current-family and voltage-family bias claims normalise separately (to mA and to mV) and are flagged as not directly comparable. The tool does not assume a resistor value to force them together.</td></tr>
+</tbody></table></div>
+
+<h3>Classification bands — this tool's stated convention</h3>
+<p>These bands are SpecLedger's working convention, stated here so a classification can be argued with — they are not an industry standard. Spread is the ratio of the largest to the smallest comparable normalised value: <strong>Agree</strong> at 1.01× or less; <strong>Rounding</strong> at 1.10× or less; beyond that, <strong>Genuine conflict</strong>. A rating-vs-value claim overrides the bands and classifies as <strong>Rating-vs-value confusion</strong>. A fuse acting-speed mismatch also overrides Agree/Rounding. Where fewer than two claims are comparable, the tool says it cannot classify yet instead of guessing.</p>
+
+<h3>Known limitations, plainly</h3>
+<ul>
+<li>SpecLedger reconciles claims you type in. It has no model database and fetches nothing — that is why it works for obscure gear, and why a claim entered with the wrong unit selected will be flagged by its consequences, not by magic.</li>
+<li>Trap detection is arithmetic, not mind-reading. A power-of-ten flag means the spread matches the shape of a digit or unit error; it does not prove which claim carries the error. That judgement — schematic over forum, fitted part over both — stays with you, and the register records it as yours.</li>
+<li>Source-detail keyword checks (fuse acting speed) only see what you wrote in the detail field. "Slo-blo" unmentioned is a speed this tool cannot know about.</li>
+<li>localStorage persists on this machine and browser only, and browsers can clear it. Export the register as a file for anything you need to keep.</li>
+<li>Nothing in a register entry certifies a unit, a part, or a value as safe or correct. It records what was claimed, what the arithmetic shows, and what you decided.</li>
+</ul>
+</section>
+
+<section class="card" aria-label="Download">
+<p class="kicker">Download</p>
+<h2 style="margin-top:0">Take it offline</h2>
+<p>This page <em>is</em> the tool. The file below is the exact same single HTML file — the tool, the trap library, and your register logic in one file, with no accounts, no tracking, and no network calls. Save it, put it on the bench machine, open it from disk with the network off: it works the same. Your data never leaves your machine; the register lives in that browser's localStorage and in the JSON / Markdown files you export.</p>
+<div class="rowflex">
+<a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-specledger.html" download>Download SpecLedger (tool-specledger.html)</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/specledger.md">Read the repo notes</a>
+</div>
+</section>
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+<script>
+"use strict";
+/* === CORE (pure logic; no DOM) === */
+var DB_REF = 0.7746; /* Vrms for 0 dBu */
+var QDEFS = {
+  voltage:    {label:"Voltage", baseUnit:"V",  units:{"V":{f:1,fam:"si"},"mV":{f:0.001,fam:"si"},"µV":{f:1e-6,fam:"si"},"kV":{f:1000,fam:"si"}}},
+  resistance: {label:"Resistance", baseUnit:"Ω", units:{"Ω":{f:1,fam:"si"},"kΩ":{f:1000,fam:"si"},"MΩ":{f:1e6,fam:"si"},"mΩ":{f:0.001,fam:"si"}}},
+  capacitance:{label:"Capacitance", baseUnit:"µF", units:{"pF":{f:1e-6,fam:"si"},"nF":{f:0.001,fam:"si"},"µF":{f:1,fam:"si"},"mF":{f:1000,fam:"si"},"F":{f:1e6,fam:"si"},"V (rating)":{f:null,fam:"rating"},"WVDC (rating)":{f:null,fam:"rating"}}},
+  current:    {label:"Current", baseUnit:"A", units:{"A":{f:1,fam:"si"},"mA":{f:0.001,fam:"si"},"µA":{f:1e-6,fam:"si"}}},
+  power:      {label:"Power", baseUnit:"W", units:{"W":{f:1,fam:"si"},"mW":{f:0.001,fam:"si"},"kW":{f:1000,fam:"si"}}},
+  fuse:       {label:"Fuse rating", baseUnit:"A", units:{"A":{f:1,fam:"si"},"mA":{f:0.001,fam:"si"},"V (rating)":{f:null,fam:"rating"}}},
+  bias:       {label:"Bias", baseUnit:"mA or mV", units:{"mA":{f:1,fam:"current",base:"mA"},"A":{f:1000,fam:"current",base:"mA"},"µA":{f:0.001,fam:"current",base:"mA"},"mV":{f:1,fam:"voltage",base:"mV"},"V":{f:1000,fam:"voltage",base:"mV"}}},
+  level:      {label:"Level / dB", baseUnit:"Vrms", units:{"Vrms":{fam:"level"},"mVrms":{fam:"level"},"dBu":{fam:"level"},"dBV":{fam:"level"}}}
+};
+function vrmsToDbu(v){ return 20*Math.log10(v/DB_REF); }
+function vrmsToDbv(v){ return 20*Math.log10(v/1.0); }
+function dbuToVrms(d){ return DB_REF*Math.pow(10, d/20); }
+function dbvToVrms(d){ return Math.pow(10, d/20); }
+function levelToVrms(value, unit){
+  if(unit==="Vrms") return value;
+  if(unit==="mVrms") return value/1000;
+  if(unit==="dBu") return dbuToVrms(value);
+  if(unit==="dBV") return dbvToVrms(value);
+  return NaN;
+}
+function normalizeClaim(qkey, value, unit){
+  var q = QDEFS[qkey]; if(!q) return null;
+  var u = q.units[unit]; if(!u) return null;
+  if(typeof value !== "number" || isNaN(value)) return null;
+  if(u.fam==="rating") return {family:"rating", baseValue:null, baseUnit:null};
+  if(qkey==="level"){
+    var v = levelToVrms(value, unit);
+    return {family:"level", baseValue:v, baseUnit:"Vrms", dBu:vrmsToDbu(v), dBV:vrmsToDbv(v)};
+  }
+  if(qkey==="bias"){
+    return {family:u.fam, baseValue:value*u.f, baseUnit:u.base};
+  }
+  return {family:"si", baseValue:value*u.f, baseUnit:q.baseUnit};
+}
+function fmt(n){
+  if(n===null || n===undefined || isNaN(n)) return "—";
+  if(n===0) return "0";
+  var a = Math.abs(n);
+  if(a>=100000 || (a<0.0001)) return n.toExponential(3).replace("e+","e");
+  return String(parseFloat(n.toPrecision(6)));
+}
+function fmtDb(n){ if(n===null||n===undefined||isNaN(n)||!isFinite(n)) return "—"; var s=(n>=0?"+":"")+n.toFixed(2); return s; }
+function pow10Near(r){
+  if(!(r>1)) return 0;
+  var k = Math.round(Math.log10(r));
+  if(k<1) return 0;
+  var ratio = r/Math.pow(10,k);
+  return (ratio>=0.97 && ratio<=1.03) ? k : 0;
+}
+function fuseSpeed(text){
+  var t = (" "+(text||"")+" ").toLowerCase();
+  if(/slow|slo[-\s]?blo|time[-\s]?delay|\bmdl\b|\bmdg\b/.test(t)) return "slow";
+  if(/fast|quick[-\s]?acting|\bagc\b|\bffc\b|\bgma\b/.test(t)) return "fast";
+  return "";
+}
+function analyzeClaims(qkey, claims){
+  /* claims: [{value, unit, sourceType, sourceDetail, date}] — value may be NaN */
+  var norms = claims.map(function(c){ return normalizeClaim(qkey, c.value, c.unit); });
+  var flags = [];
+  var i, j;
+  /* rating traps */
+  var ratingIdx = [];
+  norms.forEach(function(n,idx){ if(n && n.family==="rating") ratingIdx.push(idx); });
+  ratingIdx.forEach(function(idx){
+    flags.push("Rating-vs-value: claim "+(idx+1)+" ("+claims[idx].value+" "+claims[idx].unit+") is entered with a voltage-rating unit on a "+QDEFS[qkey].label.toLowerCase()+" item. A rating is a limit, not the value — it cannot be compared against value claims.");
+  });
+  /* bias mixed families */
+  var biasFams = {};
+  if(qkey==="bias"){ norms.forEach(function(n){ if(n) biasFams[n.family]=true; }); }
+  var mixedBias = qkey==="bias" && biasFams.current && biasFams.voltage;
+  if(mixedBias){
+    flags.push("Bias unit families are mixed: some claims are currents and some are voltages across a resistor. They are normalised separately (mA and mV) and are not directly comparable — converting between them needs the resistor value (I = V / R), which this tool does not assume.");
+  }
+  /* group comparable claims by family */
+  var groups = {};
+  norms.forEach(function(n,idx){
+    if(n && n.baseValue!==null && isFinite(n.baseValue)){
+      if(!groups[n.family]) groups[n.family]=[];
+      groups[n.family].push({idx:idx, v:n.baseValue, unit:n.baseUnit});
+    }
+  });
+  var mainGroup = null;
+  Object.keys(groups).forEach(function(f){ if(!mainGroup || groups[f].length>groups[mainGroup].length) mainGroup=f; });
+  var comp = mainGroup ? groups[mainGroup] : [];
+  /* pairwise traps within the main comparable group */
+  for(i=0;i<comp.length;i++){ for(j=i+1;j<comp.length;j++){
+    var a=comp[i], b=comp[j];
+    if(a.v<=0 || b.v<=0) continue;
+    var r = Math.max(a.v,b.v)/Math.min(a.v,b.v);
+    var k = pow10Near(r);
+    if(k>=1){
+      flags.push("Power-of-ten spread: claims "+(a.idx+1)+" and "+(b.idx+1)+" differ by ~10^"+k+"× after normalisation ("+fmt(a.v)+" "+a.unit+" vs "+fmt(b.v)+" "+b.unit+"). That is the shape of a dropped/added digit or a value-class slip — e.g. 68 Ω written for 680 Ω. Do not average them; one of them is wrong.");
+    }
+    var rawA = claims[a.idx].value, rawB = claims[b.idx].value;
+    if(rawA>0 && rawB>0){
+      var rawR = Math.max(rawA,rawB)/Math.min(rawA,rawB);
+      var rk = pow10Near(rawR);
+      if(rk>=1 && r<=1.01 && claims[a.idx].unit!==claims[b.idx].unit){
+        flags.push("Unit trap, resolved by normalisation: claims "+(a.idx+1)+" and "+(b.idx+1)+" look ~10^"+rk+"× apart as written ("+rawA+" "+claims[a.idx].unit+" vs "+rawB+" "+claims[b.idx].unit+") but their units differ by the same factor — normalised, they agree.");
+      }
+    }
+    if(qkey==="level"){
+      var ua=claims[a.idx].unit, ub=claims[b.idx].unit;
+      if(ua!==ub){
+        flags.push("Level conversion applied: claim "+(a.idx+1)+" ("+rawA+" "+ua+") = "+fmt(norms[a.idx].baseValue)+" Vrms = "+fmtDb(norms[a.idx].dBu)+" dBu; claim "+(b.idx+1)+" ("+rawB+" "+ub+") = "+fmt(norms[b.idx].baseValue)+" Vrms = "+fmtDb(norms[b.idx].dBu)+" dBu. The comparison is between the computed values, never the raw numbers.");
+      }
+    }
+  }}
+  /* fuse acting speed */
+  var speedConflict = false;
+  if(qkey==="fuse"){
+    var speeds = claims.map(function(c){ return fuseSpeed((c.sourceDetail||"")+" "+(c.sourceType||"")); });
+    var seen = {};
+    speeds.forEach(function(s){ if(s) seen[s]=true; });
+    if(seen.fast && seen.slow){
+      speedConflict = true;
+      flags.push("Fuse acting-speed conflict: the source details name both fast-acting and slow-blow / time-delay types. At the same current these are different fuses — the item cannot classify as Agree until the speed is settled.");
+    }
+  }
+  /* classification */
+  var classification, classKey, spread=null;
+  if(ratingIdx.length>0){ classification="Rating-vs-value confusion"; classKey="rating"; }
+  else if(mixedBias){ classification="Cannot classify yet — mixed bias units"; classKey="unknown"; }
+  else if(comp.length<2){ classification="Cannot classify yet"; classKey="unknown"; }
+  else {
+    var vals = comp.map(function(c){return c.v;});
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+    if(mn>0){ spread = mx/mn; }
+    else { spread = null; }
+    if(spread===null){ classification="Cannot classify yet"; classKey="unknown"; }
+    else if(spread<=1.01){ classification="Agree"; classKey="agree"; }
+    else if(spread<=1.10){ classification="Rounding"; classKey="rounding"; }
+    else { classification="Genuine conflict"; classKey="conflict"; }
+    if(speedConflict && (classKey==="agree"||classKey==="rounding")){ classification="Genuine conflict"; classKey="conflict"; }
+  }
+  return {norms:norms, flags:flags, classification:classification, classKey:classKey, spread:spread, comparableCount:comp.length, ratingCount:ratingIdx.length, speedConflict:speedConflict, mixedBias:mixedBias};
+}
+/* === END CORE === */
+
+var LS_KEY = "specledger-v1";
+var SOURCE_TYPES = ["Parts list","Schematic","Service bulletin / ECO","Fitted-part read","Measured","Forum","Vendor kit","Seller","Design document","Other"];
+var state = {unit:{make:"",serial:"",board:""}, designator:"", quantity:"capacitance", claims:[], governing:-1, govReason:"", register:[]};
+var EXAMPLE = {
+  unit:{make:"EXAMPLE — worked example, not a real unit record", serial:"", board:""},
+  designator:"OUT-LEVEL (example)", quantity:"level", governing:-1, govReason:"",
+  claims:[
+    {value:1.4, unit:"Vrms", sourceType:"Measured", sourceDetail:"Example claim: the level stated in volts (RMS)", date:"2026-12-27"},
+    {value:14.26, unit:"dBu", sourceType:"Design document", sourceDetail:"Example claim: the same level restated in dBu in a document — check the conversion, do not trust it", date:"2026-12-27"}
+  ]
+};
+function blankClaim(){ return {value:"", unit:"", sourceType:"Parts list", sourceDetail:"", date:""}; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function defaultUnit(qkey){ var u=Object.keys(QDEFS[qkey].units); if(qkey==="capacitance") return "µF"; if(qkey==="level") return "Vrms"; if(qkey==="bias") return "mA"; return u[0]; }
+
+function buildClaims(){
+  var box = $("claims"); box.innerHTML="";
+  state.claims.forEach(function(c, idx){
+    var div = document.createElement("div"); div.className="claim";
+    var units = Object.keys(QDEFS[state.quantity].units);
+    var unitOpts = units.map(function(u){ return '<option value="'+esc(u)+'"'+(c.unit===u?" selected":"")+'>'+esc(u)+'</option>'; }).join("");
+    var srcOpts = SOURCE_TYPES.map(function(s){ return '<option value="'+esc(s)+'"'+(c.sourceType===s?" selected":"")+'>'+esc(s)+'</option>'; }).join("");
+    div.innerHTML =
+      '<div class="claim-head"><strong>Claim '+(idx+1)+'</strong>'+(state.claims.length>2?'<button type="button" class="btn ghost" data-remove="'+idx+'">Remove</button>':"")+'</div>'+
+      '<div class="claim-grid">'+
+      '<div class="field"><label>Value</label><input type="number" step="any" data-f="value" data-i="'+idx+'" value="'+esc(c.value)+'" placeholder="e.g. 680"></div>'+
+      '<div class="field"><label>Unit</label><select data-f="unit" data-i="'+idx+'">'+unitOpts+'</select></div>'+
+      '<div class="field"><label>Source type</label><select data-f="sourceType" data-i="'+idx+'">'+srcOpts+'</select></div>'+
+      '<div class="field"><label>Source detail</label><input type="text" data-f="sourceDetail" data-i="'+idx+'" value="'+esc(c.sourceDetail)+'" placeholder="Doc, page, revision — or where the fitted part was read"></div>'+
+      '<div class="field"><label>Date</label><input type="date" data-f="date" data-i="'+idx+'" value="'+esc(c.date)+'"></div>'+
+      '</div>';
+    box.appendChild(div);
+  });
+  box.querySelectorAll("[data-remove]").forEach(function(b){ b.addEventListener("click", function(){ state.claims.splice(parseInt(b.getAttribute("data-remove"),10),1); if(state.governing>=state.claims.length) state.governing=-1; refresh(); }); });
+  box.querySelectorAll("input,select").forEach(function(el){
+    el.addEventListener("input", function(){
+      var i=parseInt(el.getAttribute("data-i"),10), f=el.getAttribute("data-f");
+      state.claims[i][f] = (f==="value") ? (el.value===""?"":parseFloat(el.value)) : el.value;
+      refresh(false);
+    });
+    el.addEventListener("change", function(){ refresh(false); });
+  });
+  $("claimCount").textContent = state.claims.length+" of 6 claims";
+  $("addClaim").disabled = state.claims.length>=6;
+}
+
+function currentAnalysis(){
+  var claims = state.claims.map(function(c){ return {value:(c.value===""||c.value===null?NaN:parseFloat(c.value)), unit:c.unit||defaultUnit(state.quantity), sourceType:c.sourceType, sourceDetail:c.sourceDetail, date:c.date}; });
+  return {claims:claims, res:analyzeClaims(state.quantity, claims)};
+}
+
+function renderAnalysis(){
+  var a = currentAnalysis(), res = a.res;
+  var tb = $("normBody"); tb.innerHTML="";
+  a.claims.forEach(function(c, idx){
+    var n = res.norms[idx];
+    var tr = document.createElement("tr");
+    var normText, alsoText="";
+    if(isNaN(c.value)){ normText="— (no value entered)"; }
+    else if(!n){ normText="—"; }
+    else if(n.family==="rating"){ normText="Not a value — voltage rating"; alsoText="Classified as rating-vs-value confusion."; }
+    else {
+      normText = fmt(n.baseValue)+" "+n.baseUnit;
+      if(state.quantity==="level"){ alsoText = fmtDb(n.dBu)+" dBu · "+fmtDb(n.dBV)+" dBV"; }
+      else if(state.quantity==="bias"){ alsoText = n.family==="current" ? "Current-family bias claim" : "Voltage-family bias claim (across a resistor)"; }
+    }
+    tr.innerHTML = "<td>"+(idx+1)+"</td><td>"+esc(isNaN(c.value)?"—":c.value)+" "+esc(c.unit)+"</td><td>"+esc(c.sourceType)+(c.sourceDetail?" — "+esc(c.sourceDetail):"")+(c.date?" ("+esc(c.date)+")":"")+"</td><td><strong>"+esc(normText)+"</strong></td><td>"+esc(alsoText)+"</td>";
+    tb.appendChild(tr);
+  });
+  var banner = $("classBanner");
+  banner.className = "banner "+res.classKey;
+  var spreadText = res.spread!==null ? " Spread across comparable claims: "+fmt(res.spread)+"×." : "";
+  var detail = "";
+  if(res.classKey==="agree") detail="The comparable claims agree after normalisation. Agreement on paper is not proof the value is right for your serial range — it means the claimants are not fighting.";
+  if(res.classKey==="rounding") detail="The comparable claims differ by no more than this tool's rounding band (1.10×). Likely significant figures, nominal-vs-actual, or a rounded restatement — record which one you are using anyway.";
+  if(res.classKey==="conflict") detail="The comparable claims genuinely disagree after normalisation and no unit conversion reconciles them. One of them governs, or the item stays unresolved. Do not split the difference.";
+  if(res.classKey==="rating") detail="At least one claimant is a rating read as a value. Remove that claimant from the value fight — it belongs in a note about limits, not in the spread.";
+  if(res.classKey==="unknown") detail="Fewer than two comparable claims, or the claims are in unit families that cannot be compared without information the tool does not have. That is a state, not a failure — enter it in the register as unresolved if nothing can settle it yet.";
+  banner.innerHTML = '<span class="big">'+esc(res.classification)+'</span>'+esc(spreadText)+" "+esc(detail);
+  var fb = $("flagBox");
+  if(res.flags.length){
+    fb.innerHTML = "<h4>Trap flags</h4><ul class='flaglist'>"+res.flags.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+"</ul>";
+  } else { fb.innerHTML = "<p class='small'>No trap flags raised on the claims as entered.</p>"; }
+  /* governing select */
+  var gov = $("governing");
+  var prev = state.governing;
+  gov.innerHTML = '<option value="">— None: leave UNRESOLVED —</option>' + a.claims.map(function(c, idx){
+    var n=res.norms[idx];
+    var lbl = "Claim "+(idx+1)+": "+(isNaN(c.value)?"—":c.value)+" "+c.unit+(n&&n.baseValue!==null&&!isNaN(c.value)?" (= "+fmt(n.baseValue)+" "+n.baseUnit+")":"")+" — "+c.sourceType;
+    return '<option value="'+idx+'"'+(prev===idx?" selected":"")+'>'+esc(lbl)+'</option>';
+  }).join("");
+  renderGovState(a, res);
+}
+
+function renderGovState(a, res){
+  var box = $("govState"), warn = $("govWarn");
+  warn.hidden = true;
+  if(state.governing>=0 && a.claims[state.governing]){
+    var c = a.claims[state.governing], n = res.norms[state.governing];
+    var valText = (isNaN(c.value)?"—":c.value)+" "+c.unit+(n&&n.baseValue!==null&&!isNaN(c.value)?" (= "+fmt(n.baseValue)+" "+n.baseUnit+")":"");
+    box.innerHTML = '<div class="governing-ok">GOVERNING: Claim '+(state.governing+1)+' — '+esc(valText)+' ('+esc(c.sourceType)+')'+(state.govReason?'<br>Reason: '+esc(state.govReason):"")+'</div>';
+    if(!state.govReason){ warn.hidden=false; warn.textContent="A governing claim needs a written reason before this item can be added to the register."; }
+  } else {
+    box.innerHTML = '<div class="unresolved">UNRESOLVED — no governing claim. This is a legitimate end state and it stays red until a fitted-part read, a measurement, or a better document settles it.</div>';
+  }
+}
+
+function renderRegister(){
+  var has = state.register.length>0;
+  $("regEmpty").style.display = has?"none":"";
+  $("regTable").hidden = !has;
+  var tb = $("regBody"); tb.innerHTML="";
+  state.register.forEach(function(it, idx){
+    var tr = document.createElement("tr");
+    var claimText = it.claims.map(function(c,i){ return (i+1)+". "+c.valueText+" — "+c.sourceType+(c.sourceDetail?" ("+c.sourceDetail+")":"")+(c.date?" ["+c.date+"]":"")+" → "+c.normText; }).join("<br>");
+    var govCell = it.governing ? "<strong>"+esc(it.governing.valueText)+"</strong><br><span class='pill green'>Governing: claim "+(it.governing.claimIndex+1)+"</span>" : "<span class='pill red'>UNRESOLVED</span>";
+    tr.innerHTML = "<td>"+esc(it.id)+"</td><td><strong>"+esc(it.designator)+"</strong>"+(it.unitLabel?"<br>"+esc(it.unitLabel):"")+"</td><td>"+esc(it.quantityLabel)+"</td><td>"+claimText+"</td><td>"+esc(it.classification)+"</td><td>"+govCell+"</td><td>"+esc(it.governing?it.governing.reason:"—")+"</td>";
+    var td = document.createElement("td");
+    var btn = document.createElement("button"); btn.type="button"; btn.className="btn ghost"; btn.textContent="Remove";
+    btn.addEventListener("click", function(){ state.register.splice(idx,1); refresh(); });
+    td.appendChild(btn); tr.appendChild(td);
+    tb.appendChild(tr);
+  });
+}
+
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{ var raw = localStorage.getItem(LS_KEY); if(raw){ var s = JSON.parse(raw); if(s && s.claims && s.register) { state = s; return true; } } }catch(e){}
+  return false;
+}
+function refresh(rebuild){
+  if(rebuild!==false) buildClaims();
+  $("unitMake").value = state.unit.make||""; $("unitSerial").value = state.unit.serial||""; $("unitBoard").value = state.unit.board||"";
+  $("designator").value = state.designator||""; $("quantity").value = state.quantity; $("govReason").value = state.govReason||"";
+  renderAnalysis(); renderRegister(); save();
+}
+function syncHeader(){
+  state.unit.make = $("unitMake").value; state.unit.serial = $("unitSerial").value; state.unit.board = $("unitBoard").value;
+  state.designator = $("designator").value; state.govReason = $("govReason").value;
+}
+["unitMake","unitSerial","unitBoard","designator","govReason"].forEach(function(id){ $(id).addEventListener("input", function(){ syncHeader(); renderAnalysis(); renderRegister(); save(); }); });
+$("quantity").addEventListener("change", function(){
+  state.quantity = $("quantity").value;
+  state.claims.forEach(function(c){ c.unit = defaultUnit(state.quantity); });
+  state.governing = -1; refresh();
+});
+$("governing").addEventListener("change", function(){ state.governing = $("governing").value==="" ? -1 : parseInt($("governing").value,10); syncHeader(); renderAnalysis(); save(); });
+$("addClaim").addEventListener("click", function(){ if(state.claims.length<6){ state.claims.push(blankClaim()); state.claims[state.claims.length-1].unit = defaultUnit(state.quantity); refresh(); } });
+$("newItem").addEventListener("click", function(){ state.designator=""; state.claims=[blankClaim(),blankClaim()]; state.claims.forEach(function(c){c.unit=defaultUnit(state.quantity);}); state.governing=-1; state.govReason=""; $("addWarn").textContent=""; refresh(); });
+$("loadExample").addEventListener("click", function(){ applyExample(); window.scrollTo({top:0, behavior:"smooth"}); });
+function applyExample(){
+  state.unit = JSON.parse(JSON.stringify(EXAMPLE.unit));
+  state.designator = EXAMPLE.designator; state.quantity = EXAMPLE.quantity;
+  state.claims = JSON.parse(JSON.stringify(EXAMPLE.claims));
+  state.governing = EXAMPLE.governing; state.govReason = EXAMPLE.govReason;
+  refresh();
+}
+$("addToRegister").addEventListener("click", function(){
+  syncHeader();
+  var a = currentAnalysis(), res = a.res, warn = $("addWarn");
+  var entered = a.claims.filter(function(c){ return !isNaN(c.value); });
+  if(!state.designator.trim()){ warn.textContent="Give the item a designator first."; return; }
+  if(entered.length<2){ warn.textContent="Enter at least two claims with values before registering this item."; return; }
+  if(state.governing>=0 && !state.govReason.trim()){ warn.textContent="A governing claim needs a written reason — or leave the item UNRESOLVED."; return; }
+  warn.textContent="";
+  var unitLabel = (state.unit.make||"Unit not named")+(state.unit.serial?" · S/N "+state.unit.serial:"")+(state.unit.board?" · "+state.unit.board:"");
+  var claimsSnap = a.claims.map(function(c, idx){
+    var n = res.norms[idx];
+    return {valueText:(isNaN(c.value)?"—":String(c.value))+" "+c.unit, unit:c.unit, sourceType:c.sourceType, sourceDetail:c.sourceDetail, date:c.date,
+      normText: (!n||isNaN(c.value))?"—":(n.family==="rating"?"voltage rating — not a value":fmt(n.baseValue)+" "+n.baseUnit)};
+  });
+  var gov = null;
+  if(state.governing>=0 && a.claims[state.governing]){
+    var gc = a.claims[state.governing], gn = res.norms[state.governing];
+    gov = {claimIndex:state.governing, valueText:(isNaN(gc.value)?"—":String(gc.value))+" "+gc.unit+(gn&&gn.baseValue!==null&&!isNaN(gc.value)?" (= "+fmt(gn.baseValue)+" "+gn.baseUnit+")":""), reason:state.govReason.trim()};
+  }
+  var nextNum = state.register.reduce(function(m,it){ var mm=/(\d+)$/.exec(it.id||""); return mm?Math.max(m,parseInt(mm[1],10)):m; },0)+1;
+  state.register.push({id:"SL-"+String(nextNum).padStart(2,"0"), unitLabel:unitLabel, designator:state.designator.trim(), quantity:state.quantity, quantityLabel:QDEFS[state.quantity].label, claims:claimsSnap, classification:res.classification, flags:res.flags, governing:gov, entered:new Date().toISOString().slice(0,10)});
+  refresh();
+  $("ioMsg").textContent = "Item added to the register as "+state.register[state.register.length-1].id+".";
+});
+function download(name, text, type){
+  var blob = new Blob([text], {type:type}); var url = URL.createObjectURL(blob);
+  var aEl = document.createElement("a"); aEl.href=url; aEl.download=name; document.body.appendChild(aEl); aEl.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); aEl.remove(); }, 400);
+}
+$("exportJson").addEventListener("click", function(){
+  download("specledger-register.json", JSON.stringify({tool:"SpecLedger", version:"v1.0 — 2026-12-27", exported:new Date().toISOString().slice(0,10), items:state.register}, null, 2), "application/json");
+});
+$("exportMd").addEventListener("click", function(){
+  var lines = ["# SpecLedger — Discrepancy Register", "", "Exported "+new Date().toISOString().slice(0,10)+" · Tool v1.0 — 2026-12-27", ""];
+  if(!state.register.length) lines.push("_Register is empty._");
+  state.register.forEach(function(it){
+    lines.push("## "+it.id+" — "+it.designator+" ("+it.quantityLabel+")");
+    lines.push(""); lines.push("Unit: "+it.unitLabel); lines.push("");
+    lines.push("| # | Claim | Source | Normalised |");
+    lines.push("|---|-------|--------|------------|");
+    it.claims.forEach(function(c,i){ lines.push("| "+(i+1)+" | "+c.valueText+" | "+c.sourceType+(c.sourceDetail?" — "+c.sourceDetail:"")+(c.date?" ("+c.date+")":"")+" | "+c.normText+" |"); });
+    lines.push(""); lines.push("Classification: **"+it.classification+"**");
+    if(it.flags && it.flags.length){ lines.push(""); lines.push("Trap flags:"); it.flags.forEach(function(f){ lines.push("- "+f); }); }
+    lines.push("");
+    lines.push(it.governing ? ("Governing: **"+it.governing.valueText+"** (claim "+(it.governing.claimIndex+1)+") — Reason: "+it.governing.reason) : "Status: **UNRESOLVED**");
+    lines.push("");
+  });
+  download("specledger-register.md", lines.join("\n"), "text/markdown");
+});
+$("importFile").addEventListener("change", function(){
+  var f = $("importFile").files[0]; if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(String(reader.result));
+      var items = Array.isArray(data) ? data : data.items;
+      if(!Array.isArray(items)) throw new Error("no items array");
+      state.register = items; refresh(); $("ioMsg").textContent="Imported "+items.length+" register item(s).";
+    }catch(e){ $("ioMsg").textContent="Import failed: that file is not a SpecLedger JSON export."; }
+  };
+  reader.readAsText(f);
+});
+$("clearAll").addEventListener("click", function(){
+  if(!window.confirm("Clear the register and the current draft from this browser? Export first if you need them.")) return;
+  state = {unit:{make:"",serial:"",board:""}, designator:"", quantity:"capacitance", claims:[blankClaim(),blankClaim()], governing:-1, govReason:"", register:[]};
+  state.claims.forEach(function(c){ c.unit=defaultUnit(state.quantity); });
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  refresh(); $("ioMsg").textContent="Cleared.";
+});
+/* init */
+if(!load()){
+  applyExample();
+} else {
+  if(!state.claims || !state.claims.length){ state.claims=[blankClaim(),blankClaim()]; }
+  state.claims.forEach(function(c){ if(!c.unit) c.unit=defaultUnit(state.quantity); });
+  refresh();
+}
+</script>
+</body>
+</html>
