@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubRight — Known-Bad &amp; Context-Aware Transistor Substitution Finder · ntlgntbng</title>
+<meta name="description" content="SubRight: look up a vintage Japanese transistor by the marking on the part. Known-bad verdicts, community-validated modern subs with full orderable numbers, position-specific overrides, pinout warnings, Ic-downgrade flags, and construction recipes where no drop-in exists. Works fully offline.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* SubRight local styles */
+.hero{padding:26px 0 4px}
+.lede{font-size:19px;max-width:46em}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:14px 0}
+@media(max-width:640px){.toolgrid{grid-template-columns:1fr}}
+.toolgrid input,.toolgrid select{width:100%}
+.hint{font-size:14px;opacity:.85;margin:6px 0 0}
+.verdict{border:3px solid #16120c;padding:12px 16px;font-weight:700;margin:16px 0 6px;font-size:18px}
+.verdict.ros{background:#e43d2b;color:#fff}
+.verdict.faulty{background:var(--tq-yellow);color:#16120c}
+.verdict.none{background:#16120c;color:#f2e8d5}
+.verdict.recipe{background:var(--tq-teal);color:#fff}
+.warn-ic{background:#e43d2b;color:#fff;border:3px solid #16120c;padding:10px 14px;font-weight:700;margin:10px 0}
+.warn-block{background:#16120c;color:#f2e8d5;border:3px solid #16120c;padding:10px 14px;font-weight:700;margin:10px 0}
+.warn-fake{background:#fff;border:3px solid #e43d2b;padding:10px 14px;margin:10px 0}
+.override{background:var(--tq-yellow-soft);border:3px solid #16120c;padding:12px 16px;margin:12px 0}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.src{font-size:13px;opacity:.85}
+.pinrow{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0}
+.pinbox{border:2px solid #16120c;background:#fff;padding:10px 12px;min-width:170px}
+.pinbox h4{margin:0 0 6px;font-size:14px;text-transform:uppercase}
+.legs{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:20px;letter-spacing:.35em;text-align:center}
+.leglbl{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.05em;text-align:center}
+.subcard{border:2px solid #16120c;background:#fff;padding:14px 16px;margin:14px 0}
+.subcard h3{margin:0 0 4px;font-size:19px}
+.rank-ok{color:#0c7a78;font-weight:700}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+#benchcard{display:none}
+@media print{
+  body>*{display:none}
+  body>main{display:block}
+  main>*{display:none}
+  #benchcard{display:block;border:3px solid #000;padding:16px;box-shadow:none}
+  #benchcard h2{margin-top:0}
+}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<p class="kicker">The Bench Tools · At the Bench</p>
+<h1>SubRight</h1>
+<p class="lede">Type the marking off the transistor in your hand — <span class="mono">C458</span> is fine, SubRight puts the <span class="mono">2S</span> back — and get what a parametric cross-reference will not tell you: whether the part is on a replace-on-sight list, which modern substitute the community has actually validated in gear, whether that answer changes in the circuit position you are working in, and where the pinout, gain-rank, and current-rating traps are. I built this because I kept reconciling a 100-page forum thread, a brand spreadsheet, and two datasheets by hand, every single time.</p>
+</section>
+
+<section class="card" id="tool" aria-label="SubRight lookup">
+<h2 style="margin-top:0">Look up a part</h2>
+<div class="toolgrid">
+<div>
+<label for="q">Part number, as marked on the device</label>
+<input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. C458, A726, 2SC1451, STV-3H" value="C458">
+<p class="hint">Stripped Japanese markings resolve automatically: <span class="mono">C458 → 2SC458</span>, <span class="mono">A726 → 2SA726</span>, <span class="mono">B648 → 2SB648</span>, <span class="mono">K…/J…</span> FET families likewise. A trailing gain letter (<span class="mono">C458 D</span>) is read as the gain rank.</p>
+</div>
+<div>
+<label for="pos">Circuit position (optional — it can change the answer)</label>
+<select id="pos">
+<option value="general" selected>General / not sure</option>
+<option value="phono">Phono input</option>
+<option value="tone">Tone / line stage</option>
+<option value="diff">Differential pair</option>
+<option value="vas">VAS (voltage amplifier stage)</option>
+<option value="driver">Driver</option>
+<option value="output">Output</option>
+<option value="regulator">Regulator / power supply</option>
+<option value="relay">Relay driver</option>
+</select>
+<p class="hint">Where the compiled data carries a position-specific override, selecting the position brings it to the top. Try the worked example below.</p>
+</div>
+</div>
+<p><button class="btn" id="go" type="button">Look it up</button>
+<button class="btn ghost" id="all" type="button">Browse all launch records</button></p>
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section class="card" id="example">
+<h2 style="margin-top:0">Worked example — the 2SC458, twice</h2>
+<p>The lookup above is already loaded with <span class="mono">C458</span> — the marking as it appears on the device — in the general position. That is the canonical case in the research: the 2SC458 is a known noisy, failure-prone part, and the community-validated general substitute is the KSC1845FTA — with a current-rating trap attached (the sub is rated 50&nbsp;mA against the original's 100&nbsp;mA).</p>
+<p>Now change one thing — the circuit position:</p>
+<p><button class="btn" id="ex-phono" type="button">Same part, Marantz 2270 phono board</button></p>
+<p>That loads the one position override in the launch data: in a Marantz 2270 phono board, KSC1845 is reported to motorboat, and KSC1815 — rated 150&nbsp;mA, above the original — is the part reported to work there. Same original part, different right answer. That is the whole reason this tool exists.</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Why this exists</h2>
+<p>AudioKarma's datasheet-selection guide — <a href="https://audiokarma.org/forums/index.php?threads/how-to-select-transistor-replacements-using-datasheets-a-guide.757254/">“How to Select Transistor Replacements Using Datasheets”</a> — opens by conceding the problem: <em>“A lot of people ask how to find a replacement for a transistor,”</em> and <em>“no matter how complete a cross reference sheet is, it will be very hard to include every part.”</em> The <a href="https://audiokarma.org/forums/threads/marantz-transistor-diode-trimmer-sub-guide.926805/">Marantz transistor sub-guide thread</a> on the same forum is where the 2270-phono override above lives — in prose, in the middle of a long thread, where a lookup tool would never find it.</p>
+<p>And the shops know it too. The Speaker Port, a commercial repair shop, states in its <a href="https://thespeakerport.com/tech-blog/finding-the-right-replacement-transistor">replacement-transistor write-up</a> that it maintains its <em>own internal</em> validated list — <em>“pairings we've tested in real equipment”</em> — because the public sources are not sufficient. When the professionals are hoarding private lists, the public lookup is broken. SubRight is my attempt at a public one: smaller than I would like, honest about its edges, and with the source shown on every record so you can audit it yourself.</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Data &amp; limits</h2>
+<p><strong>Compiled 2026-12-27</strong> from <span class="mono">research-parts-xref.md</span> (the SubRight research file for this build) and the sources it cites and read: the AudioKarma datasheet-selection guide, the AudioKarma Marantz sub-guide thread, DC Vintage Restoration's repair-on-sight table, The Speaker Port's substitution write-up, UNC's Workshop bench blog, the Wikimedia Commons / TubeMaze / TimeRider 2SA798 construction write-ups, and the EEVblog STV-3H threads. Every record in the tool shows its own source.</p>
+<p><strong>Launch coverage: 23 original-part records.</strong> That is what the compiled research actually documents with a verdict, a sub, a recipe, or a caution — not the ~60 the research hoped for, and nowhere near the ~400 a full dataset would need. I am shipping the 23 the evidence supports and saying so, rather than padding the list with parts I cannot back. Records the research named as high-frequency but documented no substitute for say exactly that on their card.</p>
+<p><strong>What is NOT in the data, stated plainly:</strong></p>
+<ul>
+<li>Most originals have no V<sub>ceo</sub> / P<sub>c</sub> figure in the compiled sources — the research recorded full ratings for only a few parts (the KSC1845/KSA992 pair at 120&nbsp;V / 50&nbsp;mA / 500&nbsp;mW, the 2SC458's 100&nbsp;mA I<sub>c</sub>, the KSC1815's 150&nbsp;mA I<sub>c</sub>). Where a rating is not in the compiled data, the card says <em>“not in compiled sources — check the manufacturer datasheet”</em> instead of showing a number I did not verify. The hard rule is still coded in: a sub whose V<sub>ceo</sub> is known to be below the original's is never presented as a recommendation — it is shown blocked, with the reason.</li>
+<li>Pinouts are shown only where the compiled sources state them (the 2SA798's BCECB, the KSA992's ECB, the Japanese TO-92 ECB system). Everywhere else the card tells you to verify against the datasheet — because, per the AudioKarma guide, <em>“don't assume, or you may release magic smoke.”</em></li>
+<li>Only <strong>one</strong> position override is documented in the compiled research (the 2270-phono case). The position selector is real, and it will matter more as the dataset grows — today it changes exactly one record, and the tool does not pretend otherwise.</li>
+<li>Substitutes go obsolete. The KSA1220 was the community standard for the 2SA706/2SC1124 drivers and is now obsolete; the research records the move to the Toshiba TTA004B/TTC004B pair. Any offline dataset decays the same way — check current production status at your distributor before ordering.</li>
+<li>This tool cannot certify that a substitute will be stable in your specific unit. It flags the documented traps; your circuit's compensation and layout are yours.</li>
+</ul>
+<p><strong>Print:</strong> look up a part, then print the page — the print stylesheet reduces it to a one-page bench card with the verdict, the chosen sub, the spec comparison, and the warnings.</p>
+</section>
+<div id="benchcard" aria-hidden="true"></div>
+
+<section class="card">
+<h2 style="margin-top:0">Take it offline</h2>
+<p>This page <em>is</em> the tool. Download the single HTML file and it works identically from your hard drive with the network off — dataset, logic, and diagrams are all inside the file. No account, no tracking, your data never leaves your machine.</p>
+<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-subright.html" download>Download tool-subright.html</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/subright.md">Read the repo notes</a></p>
+</section>
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+<script>
+"use strict";
+/* SubRight dataset — compiled 2026-12-27 from research-parts-xref.md and its cited sources.
+   A rating of null means: not stated in the compiled sources. The UI says so; nothing is invented.
+   verdict: "ros" = REPLACE ON SIGHT, "faulty" = replace only if faulty,
+            "none" = no validated sub in compiled sources, "recipe" = no drop-in, construction recipe. */
+var SOURCES={
+ akguide:"AudioKarma, “How to Select Transistor Replacements Using Datasheets — a Guide” — audiokarma.org/forums/index.php?threads/how-to-select-transistor-replacements-using-datasheets-a-guide.757254/",
+ marantz:"AudioKarma, “Marantz Transistor/Diode/Trimmer Sub Guide” — audiokarma.org/forums/threads/marantz-transistor-diode-trimmer-sub-guide.926805/",
+ dcv:"DC Vintage Restoration, “Repair Education” repair-on-sight table — www-dcvintagerestoration-com.filesusr.com",
+ speakerport:"The Speaker Port, “Finding the Right Replacement Transistor” — thespeakerport.com/tech-blog/finding-the-right-replacement-transistor",
+ unc:"UNC's Workshop bench blog — uncsworkshop.com/blog/vintage-stereo-one-channel-crackle",
+ a798:"Wikimedia Commons 2SA798 replacement file page; TubeMaze, Sansui AU-7900 write-up; TimeRider, “Dual transistors and why they suck”",
+ stv:"EEVblog Forum, STV-3H replacement threads; Electronics-Lab Forum, STV-03H thread",
+ iwistao:"IWISTAO, “2SA970 and 2SC2240 Obsolete: Safe Modern Replacements” — iwistao.com",
+ aac:"All About Circuits Forum, “Transistor substitution suggestions (AI vs traditional parametric engines)” — forum.allaboutcircuits.com/threads/210725/",
+ pinref:"Pinout references read for the research: PartAndStock 2SC1815 FAQ; ElectricalFlux transistor pinout reference"
+};
+var DATA=[
+{id:"2SC458",markings:["C458","458"],pol:"NPN",pkg:"TO-92",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:100,pc:null},pinout:null,
+ ranks:"Gain ranks (Renesas 2SC458(K) datasheet, via the Marantz thread): B = 100–200, C = 160–320, D = 250–500.",
+ note:"Well known in restoration circles for becoming noisy or failing altogether (The Speaker Port). On DC Vintage Restoration's repair-on-sight table, for both the plain and LG variants.",
+ subs:[{pn:"KSC1845FTA",rank:"F = 300–600",vceo:120,ic:50,pc:500,pinout:null,note:"The community-validated general substitute. Full orderable number includes the F gain rank and the TA packaging suffix — order the full number, not just “KSC1845”."}],
+ overrides:[{pos:"phono",label:"Marantz 2270 — phono amp board",sub:"KSC1815",text:"In the 2270 phono board there are lots of reports of “motorboating” with KSC1845. KSC1815 is reported to work better in that spot. Current ratings tell part of the story: the 2SC458 is rated 0.1 A, KSC1845 only half that (50 mA), and KSC1815 0.15 A (150 mA) — above the original.",subspec:{vceo:null,ic:150,pc:null},subrank:"KSC1815 Y rank = 120–240 (vs KSC1845 F rank = 300–600)"}],
+ sources:["akguide","marantz","speakerport","dcv"]},
+{id:"2SC458LG",markings:["C458LG"],pol:"NPN",pkg:"TO-92",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"The LG variant is listed separately on DC Vintage Restoration's repair-on-sight table, with the same substitute as the plain 2SC458. Ratings for the LG variant specifically are not stated in the compiled sources — see the 2SC458 record and the manufacturer datasheet.",
+ subs:[{pn:"KSC1845FTA",rank:"F = 300–600",vceo:120,ic:50,pc:500,pinout:null,note:"Same validated sub as the plain 2SC458. The KSC1845's 50 mA Ic against the plain 2SC458's 100 mA is flagged on that record; the LG variant's own Ic is not in the compiled sources, so verify it on the datasheet before relying on this sub in a high-current spot."}],
+ overrides:[],sources:["dcv","speakerport"]},
+{id:"2SC871",markings:["C871"],pol:"NPN",pkg:"TO-92",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"On DC Vintage Restoration's repair-on-sight table, substituted with KSC1845. No ratings for the original are stated in the compiled sources.",
+ subs:[{pn:"KSC1845FTA",rank:"F = 300–600",vceo:120,ic:50,pc:500,pinout:null,note:"Use the full orderable number. Because the original's ratings are not in the compiled data, confirm Vceo / Ic / Pc against the original's datasheet before install."}],
+ overrides:[],sources:["dcv"]},
+{id:"2SA725",markings:["A725"],pol:"PNP",pkg:"TO-92",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"On DC Vintage Restoration's repair-on-sight table, in the 2SA725/726/750 group substituted with KSA992.",
+ subs:[{pn:"KSA992FTA",rank:"F = 300–600 (FTA = F grade; FATA = FA grade, 300–470 — the suffix is part of the spec)",vceo:120,ic:50,pc:500,pinout:"ECB",note:"A purchase specification that says only “KSA992” is incomplete — the gain-rank suffix decides the hFE bin. FBU/FBTA variants are recorded as discontinued in the research."}],
+ overrides:[],sources:["dcv","iwistao"]},
+{id:"2SA726",markings:["A726"],pol:"PNP",pkg:"TO-92",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"On DC Vintage Restoration's repair-on-sight table, in the 2SA725/726/750 group substituted with KSA992.",
+ subs:[{pn:"KSA992FTA",rank:"F = 300–600 (FTA = F grade; FATA = FA grade, 300–470)",vceo:120,ic:50,pc:500,pinout:"ECB",note:"Order the full suffixed number. Confirm the original's ratings on its datasheet — they are not in the compiled sources."}],
+ overrides:[],sources:["dcv","iwistao"]},
+{id:"2SA750",markings:["A750"],pol:"PNP",pkg:"TO-92",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"On DC Vintage Restoration's repair-on-sight table, in the 2SA725/726/750 group substituted with KSA992.",
+ subs:[{pn:"KSA992FTA",rank:"F = 300–600 (FTA = F grade; FATA = FA grade, 300–470)",vceo:120,ic:50,pc:500,pinout:"ECB",note:"Order the full suffixed number. Confirm the original's ratings on its datasheet — they are not in the compiled sources."}],
+ overrides:[],sources:["dcv","iwistao"]},
+{id:"2SC1451",markings:["C1451"],pol:"NPN",pkg:"TO-126 (as commonly fitted — verify on your unit)",verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"On DC Vintage Restoration's repair-on-sight table. The AudioKarma selection guide names the KSC3503/KSA1381 pair as “a good replacement for 2SC1451, used in pioneer, etc.”",
+ subs:[{pn:"KSC3503",rank:null,vceo:null,ic:null,pc:null,pinout:null,note:"Community-validated sub per both sources above. Its ratings are not stated in the compiled sources — verify Vceo / Ic / Pc and pinout against the current onsemi datasheet before install. The complementary KSA1381 is the pair partner where the circuit uses one."}],
+ overrides:[],sources:["dcv","akguide"]},
+{id:"2SA798",markings:["A798"],pol:"PNP dual",pkg:"5-lead dual TO-92",verdict:"recipe",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:"BCECB",ranks:null,
+ note:"A dual transistor in one 5-lead package, lead order B-C-E-C-B. There is no modern drop-in substitute — a replacement is built from two single PNP transistors.",
+ subs:[],overrides:[],
+ recipe:{title:"Build it: matched KSA992 pair",steps:[
+  "Use two KSA992 (PNP, pinout E-C-B) from the same gain rank, matched to hFE within 1–2% of each other (TimeRider's matching requirement, as compiled in the research).",
+  "First device goes in flat-face-away, second device flat-face-toward (TubeMaze's Sansui AU-7900 bench write-up).",
+  "Tie the emitters together — that common emitter is the centre leg of the original's B-C-E-C-B pattern.",
+  "Bond the two devices thermally (faces together) so the pair drifts together, as the original dual did.",
+  "Before power: map every leg against the board's B-C-E-C-B footprint twice. A leg error here puts a base where a collector belongs."]},
+ sources:["a798"]},
+{id:"2SA979",markings:["A979"],pol:"PNP dual",pkg:null,verdict:"none",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Named in the research's high-frequency starter list alongside the 2SA798, but the compiled sources document no substitute and no construction recipe for it. Do not assume the 2SA798 recipe transfers — the pinout and matching requirements are not stated for this part in the compiled data.",
+ subs:[],overrides:[],sources:["a798"]},
+{id:"2SC1312",markings:["C1312"],pol:"NPN",pkg:null,verdict:"none",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Named in the research's high-frequency starter list. The compiled sources record no validated substitute for it — this record exists so the lookup answers honestly instead of guessing one.",
+ subs:[],overrides:[],sources:["marantz"]},
+{id:"2SC1313",markings:["C1313"],pol:"NPN",pkg:null,verdict:"none",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Named in the research's high-frequency starter list. The compiled sources record no validated substitute for it.",
+ subs:[],overrides:[],sources:["marantz"]},
+{id:"2SC1344",markings:["C1344"],pol:"NPN",pkg:"TO-92",verdict:"faulty",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Recorded practice in the Marantz sub-guide thread: one restorer replaces the 2SC1344s (and 2SC1000s) with KSC1845 and the 2SC458s with KSC1815, reporting the combination “seems to be more reliable.” The thread spells the sub “KSA1845” [sic] — read as KSC1845, the NPN part. No known-bad flag for this part appears in the compiled sources, so the verdict is replace only if faulty.",
+ subs:[{pn:"KSC1845FTA",rank:"F = 300–600",vceo:120,ic:50,pc:500,pinout:null,note:"Community practice per the Marantz thread, not a repair-on-sight listing. The original's Ic is not in the compiled sources — if it exceeds 50 mA in your circuit, the KSC1845 is the wrong part regardless of this record."}],
+ overrides:[],sources:["marantz"]},
+{id:"2SC1000",markings:["C1000"],pol:"NPN",pkg:"TO-92",verdict:"faulty",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Same Marantz-thread practice as the 2SC1344: replaced with KSC1845 by the same restorer, in the same units, with the same reliability report. No known-bad flag in the compiled sources.",
+ subs:[{pn:"KSC1845FTA",rank:"F = 300–600",vceo:120,ic:50,pc:500,pinout:null,note:"Community practice per the Marantz thread. Verify the original's ratings on its datasheet — they are not in the compiled data."}],
+ overrides:[],sources:["marantz"]},
+{id:"2SC1345",markings:["C1345"],pol:"NPN",pkg:null,verdict:"none",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Named in the research as one of the part numbers restorers most often type into a lookup. The compiled sources record no validated substitute for it. It is frequently confused with the 2SC1344 above — they are different parts, and the 1344's record does not transfer.",
+ subs:[],overrides:[],sources:["marantz"]},
+{id:"2SA809",markings:["A809"],pol:"PNP",pkg:null,verdict:"none",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Named in the research's starter list paired with the 2SC1451 (“2SC1451/2SA809”). The compiled sources document a sub for the 2SC1451 (KSC3503, with KSA1381 as its complement) but record no validated sub for the 2SA809 itself. Do not assume the complement note is a validated sub for this part.",
+ subs:[],overrides:[],sources:["dcv","akguide"]},
+{id:"2SA706",markings:["A706"],pol:"PNP",pkg:null,verdict:"faulty",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"A driver transistor on AudioKarma's long-running list of failure-prone transistors (per UNC's Workshop, which worked a unit using this pair). The older community pick for these drivers was the KSA1220/KSC2690 pair — the KSA1220 is now obsolete, which is why restorers moved to the Toshiba TTA004B/TTC004B pair. That obsolescence chain is recorded here so nobody orders the dead sub.",
+ subs:[{pn:"TTA004B",rank:null,vceo:null,ic:null,pc:null,pinout:null,note:"Current community pick per UNC's Workshop (Toshiba pair partner of TTC004B). Ratings and pinout are not stated in the compiled sources — verify against the Toshiba datasheet. Do NOT order KSA1220 as this sub: it is recorded obsolete."}],
+ overrides:[],sources:["unc"]},
+{id:"2SC1124",markings:["C1124"],pol:"NPN",pkg:null,verdict:"faulty",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"The NPN partner of the 2SA706 driver pair, on the same AudioKarma failure-prone list per UNC's Workshop. Same obsolescence chain: the older KSC2690 pick's partner (KSA1220) went obsolete and the community moved to the Toshiba TTC004B/TTA004B pair.",
+ subs:[{pn:"TTC004B",rank:null,vceo:null,ic:null,pc:null,pinout:null,note:"Current community pick per UNC's Workshop (Toshiba pair partner of TTA004B). Ratings and pinout are not stated in the compiled sources — verify against the Toshiba datasheet."}],
+ overrides:[],sources:["unc"]},
+{id:"2SC632",markings:["C632"],pol:"NPN",pkg:null,verdict:"ros",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Sony's small 2SC632 is flagged for noise and static on the same AudioKarma failure-prone list, per UNC's Workshop — alongside the 2SC458. The compiled sources record the flag but no validated modern substitute for this part, so this record carries the verdict and no sub rather than an invented one.",
+ subs:[],overrides:[],sources:["unc"]},
+{id:"2SC2240",markings:["C2240"],pol:"NPN",pkg:"TO-92",verdict:"faulty",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"Toshiba's former go-to low-noise audio transistor, itself discontinued — Mouser is recorded listing the 2SC2240 “obsolete with no manufacturer replacement.” There is no official successor chain to follow. The compiled sources document the discontinuation, not a validated modern sub. Toshiba gain ranks for reference: O = 70–140, Y = 120–240, GR = 200–400, BL = 350–700.",
+ subs:[],overrides:[],sources:["iwistao"]},
+{id:"2SA970",markings:["A970"],pol:"PNP",pkg:"TO-92",verdict:"faulty",fake:true,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"The PNP partner of the 2SC2240, discontinued with it. The compiled sources document the discontinuation and the gain-rank system (Toshiba: O = 70–140, Y = 120–240, GR = 200–400, BL = 350–700), not a validated modern sub.",
+ subs:[],overrides:[],sources:["iwistao"]},
+{id:"2SB648",markings:["B648"],pol:"PNP",pkg:null,verdict:"none",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"A cautionary record, kept on purpose. In the All About Circuits substitution thread, a restorer working on a Hitachi amp used the NTE cross-reference answer for this part (NTE2520) and still had “biasing and thermal runaway issues”; a ChatGPT-suggested 2SA1220A in the same discussion produced a smoking resistor. Neither answer is validated. This tool records no sub for the 2SB648 rather than repeating either one.",
+ subs:[],overrides:[],sources:["aac"]},
+{id:"STV-3H",markings:["STV3H"],pol:"Bias diode string",pkg:"Heatsink-mounted diode pack",verdict:"recipe",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"A multi-junction bias (thermal-tracking) diode, no longer made. NTE has no replacement. The replacement is a construction, not a part number.",
+ subs:[],overrides:[],
+ recipe:{title:"Build it: series 1N4148 string",steps:[
+  "The folk answer, argued over for a decade on EEVblog, is 2 or 3 × 1N4148 in series — posters disagree on 2 vs 3 junctions, and the compiled sources do not settle it. Settle it by measurement, not by vote:",
+  "Measure the original string's forward voltage at about 10 mA if it still conducts at all. Each silicon junction drops roughly 0.7 V at that current — the junction count is Vf ÷ ~0.7 V.",
+  "A multimeter's diode-test range cannot light a multi-junction stack, so a “dead” diode-test reading proves nothing about an STV part.",
+  "Epoxy the finished string to the heatsink, in the original's mounting position — it has to track the output devices' temperature, not the room's.",
+  "Do not copy the previous-repair pattern documented in a Pioneer SPEC-2 restoration: a string built from 1N4007s in a plastic case, noted as “not ideal for good thermal tracking.”"]},
+ sources:["stv"]},
+{id:"STV-4H",markings:["STV4H"],pol:"Bias diode string",pkg:"Heatsink-mounted diode pack",verdict:"recipe",fake:false,
+ orig:{vceo:null,ic:null,pc:null},pinout:null,ranks:null,
+ note:"The 4-junction sibling of the STV-3H, grouped with it in the research. The compiled sources argue the junction count for the STV-3H (2 vs 3) and do not state a separate count for the STV-4H — so this record carries the method, not a number.",
+ subs:[],overrides:[],
+ recipe:{title:"Build it: series 1N4148 string, count by measurement",steps:[
+  "Build a series string of 1N4148 diodes, epoxied to the heatsink in the original's position for thermal tracking.",
+  "Determine the junction count by measuring the original's forward voltage at about 10 mA (≈0.7 V per junction) — do not copy the STV-3H's debated count onto this part.",
+  "A multimeter diode-test cannot light the stack; use a current-limited supply at ~10 mA for the Vf measurement.",
+  "After fitting, the bias must be set and checked per the unit's service manual before any speaker is connected. This recipe replaces a bias diode; it does not clear the unit for power."]},
+ sources:["stv"]}
+];
+var VERDICTS={ros:"REPLACE ON SIGHT — known noisy / failure-prone",faulty:"Replace only if faulty",none:"No validated sub in the compiled sources",recipe:"No drop-in exists — construction recipe"};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function fmt(v,unit){return v===null||v===undefined?"<em>not in compiled sources — check the manufacturer datasheet</em>":esc(v)+" "+unit}
+/* Prefix restoration: C458 -> 2SC458, A726 -> 2SA726, B648 -> 2SB648, D... -> 2SD..., K... -> 2SK..., J... -> 2SJ...
+   Bare digits (458) resolve to the 2SC part, per the research's search design, and the assumption is stated in the UI. */
+function resolve(raw){
+ var s=String(raw||"").toUpperCase().replace(/[\s_]+/g," ").trim();
+ var rank=null;var m=s.match(/^(.*?)\s+([A-Z])$/);
+ if(m&&/^(2S)?[ABCDKJ]?\d/.test(m[1])){rank=m[2];s=m[1]}
+ s=s.replace(/-/g,"");
+ if(/^STV\dH$/.test(s))return{id:s.slice(0,3)+"-"+s.slice(3),rank:rank,assumed:null};
+ if(/^2S[ABCDKJ]\d/.test(s))return{id:s.slice(0,7).replace(/(\d+)([A-Z]{2})$/,"$1$2"),rank:rank,assumed:null};
+ var fam=s.match(/^([ABCDKJ])(\d{2,4}[A-Z]{0,2})$/);
+ if(fam)return{id:"2S"+fam[1]+fam[2],rank:rank,assumed:null};
+ var bare=s.match(/^(\d{3,4})$/);
+ if(bare)return{id:"2SC"+bare[1],rank:rank,assumed:"A bare number was read as the 2SC part (2SC"+bare[1]+"). If your device is a different family, type the letter from its marking."};
+ return{id:s,rank:rank,assumed:null};
+}
+function findRec(id){for(var i=0;i<DATA.length;i++){if(DATA[i].id===id)return DATA[i]}return null}
+/* HARD RULE: a sub with known Vceo below the original's is never a recommendation. */
+function vceoBlocked(orig,sub){return orig.vceo!==null&&sub.vceo!==null&&sub.vceo<orig.vceo}
+function pinSVG(pinout){
+ if(!pinout)return "<p class=\"hint\">Pinout not stated in the compiled sources — verify against the manufacturer datasheet before install.</p>";
+ var legs=pinout.split("");var w=Math.max(150,legs.length*34+20);var cx=w/2;
+ var s="<svg width=\""+w+"\" height=\"86\" viewBox=\"0 0 "+w+" 86\" role=\"img\" aria-label=\"Pinout "+esc(pinout)+"\">";
+ s+="<rect x=\""+(cx-42)+"\" y=\"4\" width=\"84\" height=\"30\" rx=\"4\" fill=\"#fff8e8\" stroke=\"#16120c\" stroke-width=\"2\"/>";
+ for(var i=0;i<legs.length;i++){var x=cx+(i-(legs.length-1)/2)*34;s+="<line x1=\""+x+"\" y1=\"34\" x2=\""+x+"\" y2=\"56\" stroke=\"#16120c\" stroke-width=\"3\"/><text x=\""+x+"\" y=\"74\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"15\" font-weight=\"700\">"+esc(legs[i])+"</text>"}
+ return s+"</svg><p class=\"leglbl\">flat-face view, legs down — left to right</p>";
+}
+function specTable(rec,sub){
+ var rows="<div class=\"tscroll\"><table><tr><th>Rating</th><th>Original "+esc(rec.id)+"</th><th>Sub "+esc(sub.pn)+"</th></tr>";
+ rows+="<tr><td>V<sub>ceo</sub></td><td>"+fmt(rec.orig.vceo,"V")+"</td><td>"+fmt(sub.vceo,"V")+"</td></tr>";
+ rows+="<tr><td>I<sub>c</sub></td><td>"+fmt(rec.orig.ic,"mA")+"</td><td>"+fmt(sub.ic,"mA")+"</td></tr>";
+ rows+="<tr><td>P<sub>c</sub></td><td>"+fmt(rec.orig.pc,"mW")+"</td><td>"+fmt(sub.pc,"mW")+"</td></tr>";
+ return rows+"</table></div>";
+}
+function renderSub(rec,sub){
+ var h="";
+ if(vceoBlocked(rec.orig,sub)){
+  return "<div class=\"warn-block\">BLOCKED BY THE V<sub>ceo</sub> RULE: "+esc(sub.pn)+" is rated "+sub.vceo+" V against the original's "+rec.orig.vceo+" V. SubRight never presents a sub with V<sub>ceo</sub> below the original as a recommendation.</div>";
+ }
+ h+="<div class=\"subcard\"><h3><span class=\"mono\">"+esc(sub.pn)+"</span></h3>";
+ if(sub.rank)h+="<p class=\"rank-ok\">Gain rank: "+esc(sub.rank)+"</p>";
+ h+=specTable(rec,sub);
+ if(rec.orig.ic!==null&&sub.ic!==null&&sub.ic<rec.orig.ic){
+  h+="<div class=\"warn-ic\">Ic DOWNGRADE: this sub is rated "+sub.ic+" mA against the original's "+rec.orig.ic+" mA. It is community-validated in low-current positions — do not use it where the circuit can demand the original's full current. Check your schematic first.</div>";
+ }
+ h+="<div class=\"pinrow\"><div class=\"pinbox\"><h4>Original "+esc(rec.id)+"</h4>"+pinSVG(rec.pinout)+"</div><div class=\"pinbox\"><h4>Sub "+esc(sub.pn)+"</h4>"+pinSVG(sub.pinout)+"</div></div>";
+ if(rec.pinout&&sub.pinout){
+  h+= rec.pinout===sub.pinout
+   ? "<p><strong>Install:</strong> the compiled sources list the same leg order ("+esc(rec.pinout)+") for both parts. Still verify against the datasheet for your exact suffix before soldering — the AudioKarma guide's warning stands: most vintage Japanese TO-92 parts are collector-centred, but <em>“don't assume, or you may release magic smoke.”</em></p>"
+   : "<p><strong>Install:</strong> leg order differs — original "+esc(rec.pinout)+", sub "+esc(sub.pinout)+". Re-map every leg against the board footprint before soldering; do not install by outline alone.</p>";
+ } else {
+  h+="<p><strong>Install:</strong> at least one pinout is not stated in the compiled sources. General rule from the research: Japanese (JIS) TO-92 parts are E-C-B, US (JEDEC 2N) parts are E-B-C, and European (Pro Electron BC) parts are C-B-E — three systems, one outline. Verify both parts on their datasheets.</p>";
+ }
+ if(sub.note)h+="<p>"+esc(sub.note)+"</p>";
+ return h+"</div>";
+}
+function render(rec,pos,assumed,rank){
+ var h="";
+ if(assumed)h+="<p class=\"override\">"+esc(assumed)+"</p>";
+ h+="<h2 style=\"margin-top:.4em\"><span class=\"mono\">"+esc(rec.id)+"</span> — "+esc(rec.pol)+(rec.pkg?", "+esc(rec.pkg):"")+"</h2>";
+ h+="<div class=\"verdict "+rec.verdict+"\">"+VERDICTS[rec.verdict]+"</div>";
+ if(rank)h+="<p>Gain rank read from your marking: <strong>"+esc(rank)+"</strong>"+(rec.ranks?" — "+esc(rec.ranks):". The compiled sources do not carry a rank table for this part; check its datasheet.")+"</p>";
+ else if(rec.ranks)h+="<p>"+esc(rec.ranks)+"</p>";
+ if(rec.fake)h+="<div class=\"warn-fake\"><strong>Sourcing warning:</strong> originals of this part on auction sites — especially from China — are commonly counterfeit (AudioKarma selection guide: <em>“many available on ebay, especially from china are counterfeit”</em>). Buy the modern substitute from an authorised distributor instead of paying NOS prices for a relabel.</div>";
+ var ov=null;for(var i=0;i<rec.overrides.length;i++){if(rec.overrides[i].pos===pos)ov=rec.overrides[i]}
+ if(ov){
+  h+="<div class=\"override\"><strong>Position override — "+esc(ov.label)+":</strong> "+esc(ov.text)+"<p><strong>Use <span class=\"mono\">"+esc(ov.sub)+"</span> in this position</strong>"+(ov.subrank?" ("+esc(ov.subrank)+")":"")+".</p>";
+  h+=specTable(rec,{pn:ov.sub,vceo:ov.subspec.vceo,ic:ov.subspec.ic,pc:ov.subspec.pc})+"</div>";
+  h+="<p>The general substitute below still applies outside this position:</p>";
+ } else if(rec.overrides.length&&pos!=="general"){
+  h+="<p class=\"hint\">No override is documented for this position in the compiled sources — the general substitute below applies. (The one documented override in the launch data is the 2SC458 in a Marantz 2270 phono board.)</p>";
+ }
+ for(var j=0;j<rec.subs.length;j++)h+=renderSub(rec,rec.subs[j]);
+ if(rec.recipe){
+  h+="<div class=\"subcard\"><h3>"+esc(rec.recipe.title)+"</h3><ol>";
+  for(var k=0;k<rec.recipe.steps.length;k++)h+="<li>"+esc(rec.recipe.steps[k])+"</li>";
+  h+="</ol><div class=\"pinrow\"><div class=\"pinbox\"><h4>Original "+esc(rec.id)+"</h4>"+pinSVG(rec.pinout)+"</div></div></div>";
+ }
+ if(!rec.subs.length&&!rec.recipe)h+="<p><strong>No substitute is shown for this part, on purpose.</strong> The compiled research does not validate one, and an unvalidated sub is worse than no sub — see the 2SB648 record for what a plausible-but-wrong answer did to a Hitachi amp.</p>";
+ if(rec.note)h+="<p>"+esc(rec.note)+"</p>";
+ h+="<p class=\"src\">Source"+(rec.sources.length>1?"s":"")+": "+rec.sources.map(function(k){return esc(SOURCES[k])}).join(" · ")+"</p>";
+ document.getElementById("out").innerHTML=h;
+ var bc="<h2>Bench card — "+esc(rec.id)+"</h2><p><strong>"+VERDICTS[rec.verdict]+"</strong></p>";
+ if(ov)bc+="<p><strong>Position override ("+esc(ov.label)+"): use "+esc(ov.sub)+".</strong> "+esc(ov.text)+"</p>";
+ for(var q=0;q<rec.subs.length;q++){if(!vceoBlocked(rec.orig,rec.subs[q]))bc+="<p>Sub: <strong>"+esc(rec.subs[q].pn)+"</strong>"+(rec.orig.ic!==null&&rec.subs[q].ic!==null&&rec.subs[q].ic<rec.orig.ic?" — <strong>Ic DOWNGRADE: "+rec.subs[q].ic+" mA vs original "+rec.orig.ic+" mA.</strong>":"")+"</p>"}
+ if(rec.recipe)bc+="<p><strong>"+esc(rec.recipe.title)+":</strong> "+rec.recipe.steps.map(esc).join(" ")+"</p>";
+ if(rec.fake)bc+="<p>Sourcing warning: originals commonly counterfeit — buy the modern sub from an authorised distributor.</p>";
+ bc+="<p>Compiled 2026-12-27 · SubRight, ntlgntbng.com · Verify pinout on the manufacturer datasheet before install.</p>";
+ document.getElementById("benchcard").innerHTML=bc;
+}
+function lookup(){
+ var r=resolve(document.getElementById("q").value);
+ var pos=document.getElementById("pos").value;
+ var rec=findRec(r.id);
+ if(!rec){
+  document.getElementById("out").innerHTML="<div class=\"verdict none\">Not in the launch dataset</div><p><span class=\"mono\">"+esc(r.id)+"</span> is not one of the 23 records the compiled research supports. That is a coverage limit, not a verdict on the part. The honest next steps are the ones this tool was built from: the AudioKarma datasheet-selection guide's method (match polarity, package, pinout, V<sub>ceo</sub>, I<sub>c</sub>, P<sub>c</sub>, gain rank and f<sub>T</sub> against the manufacturer datasheet — never an aggregator's), and a search of the brand sub-guides for your unit. Do not take a parametric engine's nearest match, or an NTE number, as validation.</p>";
+  document.getElementById("benchcard").innerHTML="";
+  return;
+ }
+ render(rec,pos,r.assumed,r.rank);
+}
+function browse(){
+ var h="<h3>All 23 launch records</h3><div class=\"tscroll\"><table><tr><th>Part</th><th>Verdict</th><th>First sub / recipe</th></tr>";
+ for(var i=0;i<DATA.length;i++){var r=DATA[i];var first=r.subs.length?r.subs[0].pn:(r.recipe?r.recipe.title:"— none validated");h+="<tr><td><span class=\"mono\">"+esc(r.id)+"</span></td><td>"+VERDICTS[r.verdict]+"</td><td>"+esc(first)+"</td></tr>"}
+ document.getElementById("out").innerHTML=h+"</table></div><p class=\"hint\">Click a part by typing it in the lookup above — e.g. its stripped marking (<span class=\"mono\">A798</span>, <span class=\"mono\">C1451</span>).</p>";
+}
+document.getElementById("go").addEventListener("click",lookup);
+document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter")lookup()});
+document.getElementById("pos").addEventListener("change",lookup);
+document.getElementById("all").addEventListener("click",browse);
+document.getElementById("ex-phono").addEventListener("click",function(){document.getElementById("q").value="C458";document.getElementById("pos").value="phono";lookup();document.getElementById("tool").scrollIntoView()});
+lookup();
+</script>
+</body>
+</html>
