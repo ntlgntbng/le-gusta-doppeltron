@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-Chain Gain-Staging Checker — Bench Tools — ntlgntbng</title>
+<meta name="description" content="Lay a whole audio chain out in Vrms and dBu at once: which interface clips first, how much excess gain is raising hiss, and what to set the source to. Works fully offline.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* tool-local */
+fieldset{border:3px solid #16120c;margin:0 0 18px;padding:14px 16px;background:#fffdf4}
+legend{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#16120c;color:#f2e8d5;padding:4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 18px}
+.field label{display:block;margin-bottom:4px}
+.field .hint{font-weight:400;font-size:13.5px;line-height:1.45;margin-top:4px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.small{font-size:14.5px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{font:inherit;font-size:13.5px;font-weight:700;padding:6px 10px;border:2px solid #16120c;background:var(--tq-yellow-soft);cursor:pointer}
+.notice{border:3px solid #16120c;background:var(--tq-yellow-soft);padding:12px 16px;margin:18px 0;font-size:15.5px}
+.refuse{border:3px solid var(--tq-red);background:#fff;padding:14px 16px;margin:18px 0}
+.verdict{border:3px solid #16120c;padding:14px 16px;margin:14px 0;background:#fff}
+.verdict h3{margin:0 0 6px;font-size:19px;text-transform:uppercase;font-family:"Archivo Black","Arial Black",sans-serif}
+.verdict p{margin:6px 0}
+.tag{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;padding:2px 8px;border:2px solid #16120c;vertical-align:middle}
+.tag.red{background:var(--tq-red);color:#fff}
+.tag.amber{background:var(--tq-orange);color:#16120c}
+.tag.green{background:var(--tq-green);color:#16120c}
+.tag.est{background:var(--tq-yellow);color:#16120c}
+.neg{color:#b42318;font-weight:700}
+.pos{color:#0c7a78;font-weight:700}
+.chainflow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.chainflow .node{border:2px solid #16120c;background:#fff;padding:8px 10px;font-size:14px;flex:1 1 150px}
+.chainflow .arrow{align-self:center;font-weight:700}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
+<h1>Full-Chain Gain-Staging Checker</h1>
+<p>Put the whole chain — streamer or DAC, DSP cut, preamp, power amp, and (if you want) the speaker — into one set of units, and this tool tells you the two things every gain-staging thread argues about: <strong>which interface clips first, and at what source level</strong>, and <strong>how much excess gain you are carrying</strong>, which is the number behind hiss at the seat. Every stage is shown in Vrms <em>and</em> dBu at the same time, because half the bad advice in this hobby is just two people quoting the same level in different units at each other. I know — my own design documents once carried a “+14.26 dBu = 1.4 Vrms” error that survived until a full review caught it. 1.4 Vrms is +5.14 dBu. This tool does the arithmetic so nobody has to trust a number typed from memory.</p>
+
+<section class="card" aria-label="Gain-staging checker tool">
+<h2 style="margin-top:0">The chain</h2>
+
+<fieldset>
+<legend>Stage 1 — Source (maximum output)</legend>
+<div class="grid">
+<div class="field">
+<label for="srcMode">I know the source maximum as</label>
+<select id="srcMode">
+<option value="vrms">Vrms</option>
+<option value="dbu">dBu</option>
+<option value="dbv">dBV</option>
+<option value="dbfscal">0 dBFS calibration (0 dBFS = +X dBu)</option>
+<option value="dbfsnocal">dBFS only — no calibration published</option>
+</select>
+</div>
+<div class="field" id="srcValWrap">
+<label for="srcVal" id="srcValLabel">Source maximum output (Vrms)</label>
+<input id="srcVal" type="number" step="any" value="2">
+</div>
+<div class="field" id="srcCalWrap" hidden>
+<label for="srcCal">Calibration: 0 dBFS = + (dBu)</label>
+<input id="srcCal" type="number" step="any" value="18">
+<p class="hint">The analogue level the device produces at 0 dBFS, from its manual or a measurement review. Without this number there is no honest dBFS-to-analogue conversion.</p>
+</div>
+</div>
+<div class="presets" aria-label="Common source level presets">
+<button type="button" data-preset-vrms="2">DAC / streamer — 2 Vrms</button>
+<button type="button" data-preset-vrms="1">Streamer — 1 Vrms</button>
+<button type="button" data-preset-vrms="1.228">Pro level — +4 dBu (1.228 Vrms)</button>
+<button type="button" data-preset-vrms="0.316">Consumer level — −10 dBV (0.316 Vrms)</button>
+<button type="button" data-preset-vrms="0.7746">0 dBu (0.7746 Vrms)</button>
+<button type="button" data-preset-vrms="1.4">AVR pre-out — 1.4 Vrms</button>
+<button type="button" data-preset-vrms="1.2">AVR pre-out — 1.2 Vrms</button>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Stage 2 — DSP / digital attenuation</legend>
+<div class="grid">
+<div class="field">
+<label for="dspAtt">Attenuation you typically run (dB)</label>
+<input id="dspAtt" type="number" step="any" min="0" value="0">
+<p class="hint">Digital volume, DSP cut, or EQ headroom you normally keep in. Enter 0 if the control sits at maximum or is bypassed. Boosts inside a DSP are not modelled — see Data &amp; limits.</p>
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Stage 3 — Preamp (optional)</legend>
+<div class="grid">
+<div class="field">
+<label><input id="preOn" type="checkbox" style="max-width:none"> A preamp is in the chain</label>
+</div>
+<div class="field">
+<label for="preGain">Preamp gain (dB)</label>
+<input id="preGain" type="number" step="any" value="10">
+</div>
+<div class="field">
+<label for="preMaxVal">Preamp maximum output</label>
+<input id="preMaxVal" type="number" step="any" value="5">
+</div>
+<div class="field">
+<label for="preMaxUnit">Maximum output unit</label>
+<select id="preMaxUnit"><option value="vrms">Vrms</option><option value="dbu">dBu</option><option value="dbv">dBV</option></select>
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Stage 4 — Power amp (fill in any two of sensitivity / gain / power)</legend>
+<div class="grid">
+<div class="field">
+<label for="ampSens">Input sensitivity (Vrms) — optional</label>
+<input id="ampSens" type="number" step="any" value="1">
+<p class="hint">The input level that drives the amp to full rated power. Leave blank if it is not published.</p>
+</div>
+<div class="field">
+<label for="ampGain">Amp gain (dB) — optional</label>
+<input id="ampGain" type="number" step="any" placeholder="e.g. 29">
+</div>
+<div class="field">
+<label for="ampWatts">Rated power (W) — optional</label>
+<input id="ampWatts" type="number" step="any" value="100">
+</div>
+<div class="field">
+<label for="ampLoad">Rated load (Ω)</label>
+<input id="ampLoad" type="number" step="any" value="8">
+</div>
+</div>
+<p class="small" id="ampDerived" aria-live="polite"></p>
+</fieldset>
+
+<fieldset>
+<legend>Stage 5 — Speaker tail (optional)</legend>
+<div class="grid">
+<div class="field">
+<label><input id="spkOn" type="checkbox" checked style="max-width:none"> Estimate maximum SPL at the seat</label>
+</div>
+<div class="field">
+<label for="spkSens">Speaker sensitivity (dB)</label>
+<input id="spkSens" type="number" step="any" value="87">
+</div>
+<div class="field">
+<label for="spkBasis">Sensitivity is quoted as</label>
+<select id="spkBasis">
+<option value="w">dB at 1 W / 1 m</option>
+<option value="v">dB at 2.83 V / 1 m</option>
+</select>
+<p class="hint">These are not the same thing. 2.83 V is 1 W only into 8 Ω; into 4 Ω it is 2 W, so a 2.83 V rating on a 4 Ω speaker reads 3.01 dB higher than its 1 W rating.</p>
+</div>
+<div class="field">
+<label for="spkLoad">Speaker load for the 2.83 V conversion (Ω)</label>
+<input id="spkLoad" type="number" step="any" value="8">
+</div>
+<div class="field">
+<label for="spkDist">Listening distance (m)</label>
+<input id="spkDist" type="number" step="any" value="3">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Listening-level convention</legend>
+<div class="grid">
+<div class="field">
+<label for="nomOff">Programme nominal level, below full scale</label>
+<select id="nomOff">
+<option value="12">−12 dB</option>
+<option value="14" selected>−14 dB</option>
+<option value="18">−18 dB</option>
+<option value="20">−20 dB</option>
+</select>
+<p class="hint">Used for the “at nominal” column and the nominal SPL figure. It is a stated convention of this tool, not a property of your gear — change it and the nominal column changes with it.</p>
+</div>
+</div>
+</fieldset>
+
+<div class="notice" id="conventionBox">
+<strong>Conventions in force, on the record:</strong>
+(1) <strong>Full scale</strong> means the source at its maximum rated output (0 dBFS, for a digital source).
+(2) <strong>Programme nominal</strong> = full scale minus the offset selected above (default −14 dB).
+(3) <strong>Excess gain / hiss risk</strong> is referenced to full scale: it is the amount by which the level arriving at the amp input at full scale, through the fixed gains in the chain, exceeds the amp’s input sensitivity. That is the gain you can never use — the amp is already at full power before the source runs out — so in practice it is turned down somewhere, and the amp’s own noise is what remains at the seat.
+</div>
+
+<div class="refuse" id="refuseBox" hidden></div>
+<div class="refuse" id="ampMissingBox" hidden></div>
+
+<div id="results">
+<h2>Chain, in both units at once</h2>
+<div class="chainflow" id="chainFlow" aria-hidden="true"></div>
+<div class="tscroll">
+<table>
+<thead><tr><th>Stage</th><th>At full scale — Vrms</th><th>At full scale — dBu (dBV)</th><th>At programme nominal</th><th>Limit at this interface</th><th>Headroom at full scale</th></tr></thead>
+<tbody id="chainBody"></tbody>
+</table>
+</div>
+
+<h2>Verdicts</h2>
+<div class="verdict" id="clipVerdict"></div>
+<div class="verdict" id="hissVerdict"></div>
+<div class="verdict" id="rxVerdict"></div>
+<div class="verdict" id="splVerdict" hidden></div>
+</div>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Worked example</h2>
+<p>The case from the Audio Science Review thread below: a WiiM Ultra owner with the source switchable between 1 V and 2 V maximum output, feeding power amps of 1 V input sensitivity — and a thread full of opposite advice about which setting to use. The example below is that case, with a 100 W into 8 Ω amp (which is where the 1 V sensitivity and the 29 dB gain come from — they are the same fact stated twice) and an 87 dB / 1 W / 1 m speaker at 3 m.</p>
+<p><button class="btn" type="button" id="loadExample">Load the WiiM example</button></p>
+<p>With the source at 2 Vrms, the tool’s verdict is: the amp input is the first interface to clip, when the source reaches −6.02 dBFS (1.00 Vrms at the amp input); excess gain is 6.02 dB; and the prescriptive answer is to set the source to its 1 V output — the amp still reaches full power exactly at full scale, and the 6.02 dB of unusable gain is gone. Then change the source back to 1 Vrms yourself and watch all three verdicts move. That one switch is the whole argument in the thread, settled by laying the chain out once.</p>
+</section>
+
+<section>
+<h2>Why this exists</h2>
+<p>An Audio Science Review thread is literally titled <a href="https://www.audiosciencereview.com/forum/index.php?threads/amp-gain-input-output-sensitivities-different-advice-everywhere-help.70503/">“Amp Gain, input/output sensitivities.. Different advice everywhere.. Help!!”</a> — the WiiM Ultra owner above, told opposite things about hiss and about losing signal-to-noise ratio at the 1 V setting, with a replier having to correct the claim that maximum amp gain is “unity gain” (on that amp, maximum gain is 32×). A second ASR thread, <a href="https://www.audiosciencereview.com/forum/index.php?threads%2Fmatching-pre-amp-input-sensitivities-output-voltage.30760%2F">“Matching pre-/amp, input sensitivities, output voltage,”</a> untangles an RME interface’s +4 dBu / −10 dBV options into amps of 1.4 Vrms (or 0.775 Vrms) sensitivity, with roughly 20 dB of DSP attenuation in the chain, and has to explain that maximum output only occurs at 0 dBFS. A third, <a href="https://www.audiosciencereview.com/forum/index.php?threads/amplifier-hiss-with-denon-x3700h-preout.64506/">“Amplifier hiss with Denon x3700h preout,”</a> traces hiss to an amp whose gain was listed as 28 dB but measured 35.7 dB, with sensitivity not published at all — which is why this tool can derive sensitivity from gain and rated power, and flags that number as an estimate when it does. The one-hop converters that already exist (Sengpielaudio and its successors) convert a single level between units and conclude nothing; Sengpiel itself notes there is no dB-to-dBFS conversion without a stated converter calibration, which is why this tool refuses that conversion instead of guessing it.</p>
+</section>
+
+<section>
+<h2>Data &amp; limits</h2>
+<p><strong>Compiled 2026-12-27</strong> from the reference values cited in the project research: the gain-staging reference framing at <a href="https://cinemaconfig.com/reference/gain-staging">cinemaconfig.com/reference/gain-staging</a> and the three Audio Science Review threads linked above. No device database is compiled in — every device number in this tool is one you typed.</p>
+<div class="tscroll">
+<table>
+<thead><tr><th>Reference</th><th>Value</th><th>As Vrms</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>0 dBu</td><td>0 dBu</td><td>0.7746 Vrms</td><td>The dBu reference voltage. All dBu figures in this tool use it.</td></tr>
+<tr><td>Pro nominal</td><td>+4 dBu</td><td>1.228 Vrms</td><td>Professional equipment nominal operating level.</td></tr>
+<tr><td>Consumer nominal</td><td>−10 dBV</td><td>0.316 Vrms</td><td>Consumer equipment nominal operating level. dBV is referenced to 1.0 Vrms — a different reference from dBu, which is the whole trap.</td></tr>
+<tr><td>Conversion check</td><td>2.00 Vrms</td><td>+8.24 dBu</td><td>Computed by this tool’s formula, 20·log₁₀(V / 0.7746).</td></tr>
+<tr><td>Conversion check</td><td>1.40 Vrms</td><td>+5.14 dBu</td><td>Not +14.26 dBu. That figure appeared in my own design documents and was wrong; it is reproduced here only as the error this tool exists to prevent.</td></tr>
+<tr><td>Worked anchor</td><td>100 W into 8 Ω, 29 dB gain</td><td>Full-power output 28.28 Vrms; sensitivity 1.00 Vrms</td><td>√(100 × 8) = 28.28 V; 28.28 / 10^(29/20) = 1.00 V.</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Formulas, exactly as implemented:</strong> dBu = 20·log₁₀(Vrms / 0.7746); dBV = 20·log₁₀(Vrms / 1.0); Vrms = 0.7746 · 10^(dBu/20); gain (dB) = 20·log₁₀(Vout / Vin); full-power output voltage = √(P · R); sensitivity = √(P · R) / 10^(gain/20); SPL at distance = sensitivity (1 W basis) + 10·log₁₀(P) − 20·log₁₀(distance in m).</li>
+<li><strong>dBFS is not an analogue level.</strong> If a device publishes no 0 dBFS calibration point, this tool shows the missing input and produces no analogue numbers. It will not invent the conversion.</li>
+<li><strong>Derived sensitivity is an estimate.</strong> When sensitivity is not entered directly and is derived from gain plus rated power, the output is flagged ESTIMATE. Rated power itself depends on the maker’s test conditions (frequency, distortion, both channels driven or one), and a gain figure can be wrong on the spec sheet — the Denon thread above measured 35.7 dB against a listed 28 dB.</li>
+<li><strong>The DSP stage’s own input limit is not modelled</strong>, because the inputs for it (a DSP box’s maximum input level and where its boosts sit) are not spec-sheet numbers most owners have. DSP boosts can clip a DSP internally even while the overall level drops; a chain that shows headroom here can still clip inside a boosting DSP.</li>
+<li><strong>Headroom is a level arithmetic statement, not a sound-quality verdict.</strong> Hiss risk bands used by this tool (0–3 dB low, 3–10 dB moderate, above 10 dB high) are this tool’s stated rule of thumb, disclosed here, not an industry standard. Actual hiss at the seat also depends on the amp’s own noise, speaker sensitivity, and distance — the speaker tail shows why a high-sensitivity speaker makes the same excess gain easier to hear.</li>
+<li><strong>SPL is a single-speaker, free-field-style estimate</strong> from the standard distance law. Room gain, a second speaker, and boundary reinforcement will raise the in-room figure; nothing here measures your room.</li>
+<li><strong>Nominal is a convention, stated on screen.</strong> Programme nominal defaults to −14 dB below full scale in this tool. Other conventions (−18, −20 dB) exist and are selectable; the first-clip and excess-gain verdicts are referenced to full scale and do not move with that selector, by design, and the tool says so where they appear.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 style="margin-top:0">Take it offline</h2>
+<p>This page is the whole tool — one file, no account, no tracking, nothing loaded from anywhere else. Save it and it works from a local disk with the network off, exactly as it works here. Your numbers are computed in your browser and never leave your machine; nothing you type is stored or sent.</p>
+<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-gain-staging.html" download>Download tool-gain-staging.html</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/gain-staging.md">Read the repo notes</a></p>
+</section>
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
+<script>
+(function(){
+"use strict";
+var REF=0.7746;
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:null;}
+function dBu(v){return 20*Math.log10(v/REF);}
+function dBV(v){return 20*Math.log10(v/1.0);}
+function fromDBu(d){return REF*Math.pow(10,d/20);}
+function fromDBV(d){return Math.pow(10,d/20);}
+function fmtV(v){if(v==null||!isFinite(v))return "—";if(v<0.01)return v.toFixed(4);if(v<1)return v.toFixed(3);if(v<10)return v.toFixed(2);return v.toFixed(2);}
+function fmtD(d){if(d==null||!isFinite(d))return "—";if(Math.abs(d)<0.005)d=0;return (d>0?"+":"")+d.toFixed(2);}
+function fmtV3(v){if(v==null||!isFinite(v))return "—";return v<1?v.toFixed(3):v.toFixed(3);}
+function fmtDB(d){if(d==null||!isFinite(d))return "—";return d.toFixed(2);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var ids=["srcMode","srcVal","srcCal","dspAtt","preOn","preGain","preMaxVal","preMaxUnit","ampSens","ampGain","ampWatts","ampLoad","spkOn","spkSens","spkBasis","spkLoad","spkDist","nomOff"];
+ids.forEach(function(id){var el=$(id);el.addEventListener("input",render);el.addEventListener("change",render);});
+
+document.querySelectorAll("[data-preset-vrms]").forEach(function(b){
+ b.addEventListener("click",function(){$("srcMode").value="vrms";$("srcVal").value=b.getAttribute("data-preset-vrms");render();});
+});
+$("loadExample").addEventListener("click",function(){
+ $("srcMode").value="vrms";$("srcVal").value="2";$("dspAtt").value="0";
+ $("preOn").checked=false;$("preGain").value="10";$("preMaxVal").value="5";$("preMaxUnit").value="vrms";
+ $("ampSens").value="1";$("ampGain").value="";$("ampWatts").value="100";$("ampLoad").value="8";
+ $("spkOn").checked=true;$("spkSens").value="87";$("spkBasis").value="w";$("spkLoad").value="8";$("spkDist").value="3";
+ $("nomOff").value="14";render();
+});
+
+function sourceMax(){
+ var mode=$("srcMode").value, v=num("srcVal");
+ if(mode==="dbfsnocal")return{blocked:true};
+ if(mode==="vrms")return (v!=null&&v>0)?{v:v}:null;
+ if(mode==="dbu")return v!=null?{v:fromDBu(v)}:null;
+ if(mode==="dbv")return v!=null?{v:fromDBV(v)}:null;
+ if(mode==="dbfscal"){var c=num("srcCal");return c!=null?{v:fromDBu(c),cal:c}:null;}
+ return null;
+}
+function levelFrom(val,unit){if(val==null)return null;if(unit==="vrms")return val>0?val:null;if(unit==="dbu")return fromDBu(val);return fromDBV(val);}
+
+function render(){
+ var mode=$("srcMode").value;
+ $("srcCalWrap").hidden = mode!=="dbfscal";
+ $("srcValWrap").hidden = mode==="dbfscal"||mode==="dbfsnocal";
+ var lbl={vrms:"Source maximum output (Vrms)",dbu:"Source maximum output (dBu)",dbv:"Source maximum output (dBV)"}[mode];
+ if(lbl)$("srcValLabel").textContent=lbl;
+
+ var refuse=$("refuseBox"), ampMiss=$("ampMissingBox"), results=$("results");
+ refuse.hidden=true; ampMiss.hidden=true;
+
+ var src=sourceMax();
+ if(src&&src.blocked){
+   refuse.hidden=false;
+   refuse.innerHTML="<strong>Missing input — no conversion made.</strong> You selected “dBFS only,” and dBFS is a digital full-scale reference, not an analogue level. Two devices both playing at 0 dBFS can output completely different voltages. This tool will not invent a conversion. Enter the device’s published calibration — “0 dBFS = +X dBu,” from its manual or a measurement review — using the calibration option in Stage 1, or enter its maximum output directly in Vrms, dBu, or dBV.";
+   results.style.display="none"; $("ampDerived").textContent=""; return;
+ }
+ if(!src){refuse.hidden=false;refuse.innerHTML="<strong>Missing input.</strong> Enter the source maximum output in Stage 1.";results.style.display="none";return;}
+
+ /* ---- amp derivation ---- */
+ var sens=num("ampSens"), gain=num("ampGain"), watts=num("ampWatts"), load=num("ampLoad");
+ var sensEst=false, gainDer=false, vfull=null, derivedNote="";
+ if(load!=null&&load<=0)load=null;
+ if(sens!=null&&sens<=0)sens=null;
+ if(watts!=null&&watts<=0)watts=null;
+ if(sens!=null&&watts!=null&&load!=null){vfull=Math.sqrt(watts*load);gain=20*Math.log10(vfull/sens);gainDer=true;}
+ else if(sens!=null&&gain!=null){vfull=sens*Math.pow(10,gain/20);if(load!=null&&load>0)watts=vfull*vfull/load;}
+ else if(gain!=null&&watts!=null&&load!=null){vfull=Math.sqrt(watts*load);sens=vfull/Math.pow(10,gain/20);sensEst=true;}
+ else if(sens!=null){vfull=null;}
+ if(sens!=null){
+   var parts=[];
+   parts.push("Sensitivity used: <strong>"+fmtV3(sens)+" Vrms ("+fmtD(dBu(sens))+" dBu)</strong>"+(sensEst?" <span class='tag est'>ESTIMATE — derived from gain + rated power, not published</span>":" (entered directly)"));
+   if(gain!=null)parts.push("Gain: <strong>"+fmtDB(gain)+" dB</strong>"+(gainDer?" (derived from sensitivity + rated power)":""));
+   if(vfull!=null)parts.push("Full-power output: <strong>"+fmtV(vfull)+" Vrms ("+fmtD(dBu(vfull))+" dBu)</strong>"+(watts!=null&&load!=null?", "+watts+" W into "+load+" Ω":""));
+   $("ampDerived").innerHTML=parts.join(" · ");
+ } else {
+   $("ampDerived").textContent="";
+   ampMiss.hidden=false;
+   ampMiss.innerHTML="<strong>Missing input — no amp verdict made.</strong> The amp stage needs any two of: input sensitivity, gain, and rated power + load. With only one of them there is no honest way to derive the others, so the chain table stops at the amp input and the clip / hiss verdicts are withheld rather than guessed.";
+ }
+
+ var att=num("dspAtt")||0; if(att<0)att=0;
+ var preOn=$("preOn").checked, preGain=preOn?(num("preGain")||0):0;
+ var preMax=preOn?levelFrom(num("preMaxVal"),$("preMaxUnit").value):null;
+ var nomOff=parseFloat($("nomOff").value)||14;
+
+ var L0=dBu(src.v);
+ var afterDsp=L0-att;
+ var preOut=preOn?afterDsp+preGain:null;
+ var ampIn=preOn?preOut:afterDsp;
+ var ampOutDb=null, ampOutV=null;
+ if(sens!=null&&gain!=null){ampOutDb=ampIn+gain;ampOutV=fromDBu(ampOutDb);}
+
+ /* table rows: name, full-scale dBu, limit dBu or null, limit label */
+ var rows=[];
+ rows.push({n:"1 · Source output",d:L0,lim:L0,limLabel:fmtV(src.v)+" Vrms — the source’s own maximum"});
+ rows.push({n:"2 · After DSP / digital attenuation (−"+fmtDB(att)+" dB)",d:afterDsp,lim:null,limLabel:"Not specified — not modelled (see Data & limits)"});
+ if(preOn)rows.push({n:"3 · Preamp output ("+fmtD(preGain)+" dB gain)",d:preOut,lim:preMax!=null?dBu(preMax):null,limLabel:preMax!=null?("Preamp maximum output "+fmtV(preMax)+" Vrms ("+fmtD(dBu(preMax))+" dBu)"):"Preamp maximum output not entered"});
+ if(sens!=null)rows.push({n:(preOn?"4":"3")+" · Power amp input",d:ampIn,lim:dBu(sens),limLabel:"Amp sensitivity "+fmtV(sens)+" Vrms ("+fmtD(dBu(sens))+" dBu)"+(sensEst?" — ESTIMATE":"")});
+ else rows.push({n:(preOn?"4":"3")+" · Power amp input",d:ampIn,lim:null,limLabel:"Unknown — amp inputs incomplete"});
+ if(ampOutDb!=null)rows.push({n:(preOn?"5":"4")+" · Power amp output (speaker terminals)",d:ampOutDb,lim:vfull!=null?dBu(vfull):null,limLabel:vfull!=null?("Full-power output "+fmtV(vfull)+" Vrms ("+fmtD(dBu(vfull))+" dBu)"):"Full-power output unknown"});
+
+ var body="";
+ rows.forEach(function(r){
+   var v=fromDBu(r.d), vn=fromDBu(r.d-nomOff);
+   var hr=r.lim!=null?(r.lim-r.d):null;
+   var hrTxt=hr==null?"—":("<span class='"+(hr<0?"neg":"pos")+"'>"+fmtD(hr)+" dB</span>"+(hr<0?" — over the limit":""));
+   body+="<tr><td><strong>"+esc(r.n)+"</strong></td><td class='mono'>"+fmtV(v)+"</td><td class='mono'>"+fmtD(r.d)+" <span class='small'>("+fmtD(dBV(v))+" dBV)</span></td><td class='mono'>"+fmtV(vn)+" Vrms · "+fmtD(r.d-nomOff)+" dBu</td><td>"+esc(r.limLabel)+"</td><td>"+hrTxt+"</td></tr>";
+ });
+ $("chainBody").innerHTML=body;
+
+ var flow="";
+ rows.forEach(function(r,i){if(i>0)flow+="<span class='arrow'>→</span>";flow+="<div class='node'><strong>"+esc(r.n.split("·")[1]||r.n)+"</strong><br><span class='mono'>"+fmtV(fromDBu(r.d))+" Vrms · "+fmtD(r.d)+" dBu</span></div>";});
+ $("chainFlow").innerHTML=flow;
+
+ results.style.display = sens!=null ? "" : "none";
+ if(sens==null)return;
+
+ /* ---- first clip ---- */
+ var cands=[];
+ if(preOn&&preMax!=null)cands.push({name:"the preamp output",s:dBu(preMax)-preOut,atV:preMax,atLabel:"preamp output"});
+ cands.push({name:"the power amp input",s:dBu(sens)-ampIn,atV:sens,atLabel:"amp input"});
+ cands.sort(function(a,b){return a.s-b.s;});
+ var first=cands[0];
+ var clipHtml="<h3>First-clip verdict</h3>";
+ if(first.s<0){
+   var srcAtClipV=fromDBu(L0+first.s);
+   clipHtml+="<p><span class='tag red'>CLIPS FIRST</span> <strong>"+esc(first.name)+"</strong> clips first. It reaches its limit when the source level is at <strong>"+fmtD(first.s)+" dBFS</strong> — that is, <strong>"+fmtV(srcAtClipV)+" Vrms ("+fmtD(L0+first.s)+" dBu)</strong> at the source output, and "+fmtV(first.atV)+" Vrms at the "+esc(first.atLabel)+". Above that source level the chain is no longer clean, however the volume control is set downstream of that interface.</p>";
+ } else {
+   clipHtml+="<p><span class='tag green'>NO DOWNSTREAM CLIP AT FULL SCALE</span> No downstream interface clips at or below a full-scale source output. The first limit, <strong>"+esc(first.name)+"</strong>, sits <strong>"+fmtD(first.s)+" dB above</strong> what a full-scale source can deliver through this chain, so it cannot be reached: the source itself is the limiting stage. The practical consequence is in the hiss / shortfall verdict below — this chain cannot drive the amp to full power.</p>";
+ }
+ if(cands.length>1){var second=cands[1];clipHtml+="<p class='small'>Next limit after that: "+esc(second.name)+", at "+fmtD(second.s)+" dB relative to full scale.</p>";}
+ $("clipVerdict").innerHTML=clipHtml;
+
+ /* ---- hiss / excess ---- */
+ var excess=ampIn-dBu(sens); /* at full scale, chain as set */
+ var hissHtml="<h3>Hiss-risk verdict — excess gain</h3>";
+ if(excess>0.05){
+   var band=excess<=3?"<span class='tag green'>LOW</span>":(excess<=10?"<span class='tag amber'>MODERATE</span>":"<span class='tag red'>HIGH</span>");
+   hissHtml+="<p>"+band+" Excess gain: <strong>"+fmtDB(excess)+" dB</strong>. At a full-scale source output, the level arriving at the amp input is "+fmtV(fromDBu(ampIn))+" Vrms against a sensitivity of "+fmtV(sens)+" Vrms — the amp reaches full power "+fmtDB(excess)+" dB before the source reaches full scale. That gain cannot be used for level; it can only be turned down, and gain turned down ahead of a power amp does not turn the amp’s own noise down with it. Programme nominal (−"+fmtDB(nomOff)+" dB, as selected) sits "+fmtDB(nomOff-excess)+" dB below the amp’s full-power point at these settings, which is the peak headroom the nominal convention leaves you.</p>";
+ } else if(excess<-0.05){
+   var short=-excess;
+   var pct=Math.pow(10,-short/10)*100;
+   hissHtml+="<p><span class='tag amber'>NO EXCESS — SHORTFALL INSTEAD</span> Excess gain: <strong>"+fmtDB(excess)+" dB</strong>. There is no unused gain to raise hiss; the problem runs the other way. Even at a full-scale source output the amp input only reaches "+fmtV(fromDBu(ampIn))+" Vrms against a sensitivity of "+fmtV(sens)+" Vrms, so the amp tops out at about <strong>"+pct.toFixed(1)+"% of rated power</strong> ("+fmtDB(short)+" dB short). Recover it by reducing the DSP / digital attenuation, raising the source’s output setting, or adding preamp gain — in that order of preference, because each step earlier in that list costs no noise.</p>";
+ } else {
+   hissHtml+="<p><span class='tag green'>MATCHED</span> Excess gain: <strong>"+fmtDB(excess)+" dB</strong>. The chain as set drives the amp to exactly full power at a full-scale source output — no unusable gain, and no shortfall.</p>";
+ }
+ $("hissVerdict").innerHTML=hissHtml;
+
+ /* ---- prescriptions ---- */
+ var rx=[];
+ var idealSrcV=sens*Math.pow(10,(att-preGain)/20);
+ if(excess>0.05){
+   rx.push("Set the source maximum output to <strong>"+fmtV(idealSrcV)+" Vrms ("+fmtD(dBu(idealSrcV))+" dBu)</strong> if it has a setting at or near that figure — at the current "+fmtV(src.v)+" Vrms you carry "+fmtDB(excess)+" dB of excess gain, and at "+fmtV(idealSrcV)+" Vrms the amp still reaches full power, exactly at full scale, with the excess gone. If the source’s settings are switchable steps (1 V / 2 V is the common pair), choose the step at or just below "+fmtV(idealSrcV)+" Vrms; a step above it re-creates the excess by the difference.");
+ }
+ if(excess<-0.05){
+   rx.push("To reach full power, the source would need a maximum output of <strong>"+fmtV(idealSrcV)+" Vrms ("+fmtD(dBu(idealSrcV))+" dBu)</strong> through this chain as set, against the current "+fmtV(src.v)+" Vrms. If the source has a higher output setting, use it; if the shortfall is being eaten by the "+fmtDB(att)+" dB of DSP / digital attenuation, that attenuation — not the amp — is the first place to look.");
+ }
+ if(preOn&&preMax!=null&&(dBu(preMax)-preOut)<(sens!=null?(dBu(sens)-ampIn):Infinity)&&(dBu(preMax)-preOut)<0){
+   var maxGainOk=(dBu(preMax)-(afterDsp));
+   rx.push("The preamp is the first limit, not the amp. With this source level and DSP setting, preamp gain above <strong>"+fmtDB(maxGainOk)+" dB</strong> drives the preamp past its "+fmtV(preMax)+" Vrms maximum output. Either run the preamp at or below that gain, or the preamp — not the power amp — is the stage to change.");
+ }
+ if(att>0&&excess>0.05){
+   rx.push("Note on the "+fmtDB(att)+" dB of DSP / digital attenuation in this chain: it is already absorbing part of the excess. The structural excess with that attenuation removed would be "+fmtDB(excess+att)+" dB — which is why moving volume control from the DSP to a point after the power amp’s gain is set, where a design allows it, changes the hiss picture and the clip picture differently. This tool reports the chain as you set it; it does not move your volume control for you.");
+ }
+ if(!rx.length)rx.push("No change is indicated by these numbers. The chain as set is matched: full power at full scale, no excess gain, no stage clipping early.");
+ $("rxVerdict").innerHTML="<h3>What to set</h3><p>"+rx.join("</p><p>")+"</p>";
+
+ /* ---- speaker tail ---- */
+ var spkOn=$("spkOn").checked;
+ $("splVerdict").hidden=!spkOn;
+ if(spkOn){
+   var s=num("spkSens"), basis=$("spkBasis").value, sload=num("spkLoad"), dist=num("spkDist");
+   var splHtml="<h3>Speaker tail — maximum SPL at the seat</h3>";
+   if(s!=null&&dist!=null&&dist>0){
+     var s1w=s;
+     var convNote="Sensitivity used as entered, on a 1 W basis.";
+     if(basis==="v"){
+       if(sload!=null&&sload>0){var p283=(2.83*2.83)/sload;var adj=10*Math.log10(p283);s1w=s-adj;convNote="Converted from the 2.83 V basis: 2.83 V into "+fmtDB(sload)+" Ω is "+p283.toFixed(2)+" W, so the 1 W sensitivity is "+fmtDB(s)+" − "+fmtDB(adj)+" = <strong>"+fmtDB(s1w)+" dB at 1 W / 1 m</strong>.";}
+       else{convNote="A 2.83 V rating cannot be converted to a 1 W basis without the speaker’s load in Ω — enter it in Stage 5. The figures below use the number as entered, unconverted, and are not reliable.";}
+     }
+     if(watts!=null){
+       var splFull=s1w+10*Math.log10(watts)-20*Math.log10(dist);
+       var pNom=null;
+       if(ampOutDb!=null&&vfull!=null){var vNomOut=fromDBu(ampOutDb-nomOff);var ratio=Math.min(1,vNomOut/vfull);pNom=watts*ratio*ratio;}
+       splHtml+="<p>"+convNote+"</p><p>Maximum SPL at "+fmtDB(dist)+" m, one speaker, at full rated power ("+fmtDB(watts)+" W): <strong>"+splFull.toFixed(1)+" dB</strong>.";
+       if(pNom!=null&&pNom>0){var splNom=s1w+10*Math.log10(pNom)-20*Math.log10(dist);splHtml+=" At programme nominal (−"+fmtDB(nomOff)+" dB, chain as set) the same seat gets about <strong>"+splNom.toFixed(1)+" dB</strong>, with peaks above that up to the full-power figure.";}
+       splHtml+="</p><p class='small'>Single speaker, standard distance law, no room gain. A second speaker and the room itself will raise the in-room figure; this is the conservative arithmetic, stated as such.</p>";
+     } else {
+       splHtml+="<p>"+convNote+"</p><p>No rated power is available for the amp (enter rated watts + load, or gain + sensitivity, in Stage 4), so a maximum SPL cannot be computed. The sensitivity conversion above is the part of the answer that does not need it.</p>";
+     }
+   } else {
+     splHtml+="<p>Enter a speaker sensitivity and a listening distance in Stage 5 to get the SPL estimate.</p>";
+   }
+   $("splVerdict").innerHTML=splHtml;
+ }
+}
+render();
+})();
+</script>
+</body>
+</html>
