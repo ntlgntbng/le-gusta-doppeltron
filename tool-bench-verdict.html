@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench Verdict — ESR + Capacitance + Leakage Interpreter · ntlgntbng</title>
+<meta name="description" content="Enter a capacitor's rating, its job in the circuit, and your measured ESR, capacitance and leakage — get a plain verdict: keep, suspect, or replace, with the reason. Works fully offline.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* ---- Bench Verdict local styles ---- */
+.safety{border:3px solid #16120c;background:#f8d7d2;box-shadow:var(--tq-shadow-s);padding:16px 20px;margin:22px 0}
+.safety h2{margin:.1em 0 .35em;font-size:clamp(17px,2.4vw,22px)}
+.safety p{margin:.3em 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px;margin:6px 0 4px}
+.fgrid .f{display:flex;flex-direction:column;gap:5px}
+.fgrid .hint{font-weight:400;font-size:13.5px;line-height:1.4}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}
+.verdict-banner{border:3px solid #16120c;padding:16px 20px;margin:18px 0;box-shadow:var(--tq-shadow-s)}
+.verdict-banner .vlabel{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(22px,3.6vw,34px);line-height:1.05;text-transform:uppercase}
+.verdict-banner p{margin:.45em 0 0}
+.v-keep{background:#cdeecd}
+.v-suspect{background:var(--tq-yellow-soft)}
+.v-replace{background:#f8d7d2}
+.dot{display:inline-block;width:14px;height:14px;border:2px solid #16120c;border-radius:50%;vertical-align:-1px;margin-right:7px}
+.dot.k{background:var(--tq-green)}.dot.s{background:var(--tq-yellow)}.dot.r{background:var(--tq-red)}.dot.n{background:#fff}
+.banner-note{border:2px solid #16120c;background:#fff;padding:11px 14px;margin:12px 0;font-size:15.5px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.small{font-size:14.5px}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+@media print{
+  .no-print{display:none !important}
+  #result-card{box-shadow:none;border:3px solid #000}
+  body{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+
+  <p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
+  <h1>Bench Verdict</h1>
+  <p style="max-width:46em">An ESR + capacitance + leakage interpreter for electrolytic capacitors. You enter what the part is rated, what job it does in the circuit, and what your meters actually read — it answers the only question that matters at the bench: <strong>keep it, suspect it, or replace it</strong>, with the reason in plain language. It exists because I got tired of watching healthy 1&nbsp;µF parts get condemned against a 0.1&nbsp;Ω expectation they were never going to meet. No account, no tracking, works offline — your numbers never leave this machine.</p>
+
+  <div class="safety" role="note" aria-label="Safety">
+    <h2>Before you measure — every time</h2>
+    <p><strong>Discharge the capacitor before measuring it, every time.</strong> Discharge it through a resistor, then meter-verify that it reads under 1&nbsp;V before you connect an ESR meter, a capacitance meter, or your fingers. A capacitor that was in a powered unit can hold its charge long after the unit is switched off, and a charged capacitor can damage an ESR meter as well as the person holding the leads.</p>
+    <p>Leakage testing is done at or near the capacitor's rated voltage. That is a high-voltage test on larger parts. This page only computes the pass limit for that test — it does not make the test itself safe, and it is not a substitute for a current-limited supply and qualified hands.</p>
+    <p>A verdict from this page is a verdict about <strong>one capacitor's measurements</strong>. It is never a clearance to power up a unit.</p>
+  </div>
+
+  <!-- ================= THE TOOL ================= -->
+  <section class="card no-print" id="tool" aria-label="Bench Verdict tool">
+    <h2 style="margin-top:.1em">The measurements</h2>
+    <form id="bv-form" novalidate>
+      <div class="fgrid">
+        <div class="f">
+          <label for="in-label">Designator / label <span class="hint">(optional — used in the log and on the print strip)</span></label>
+          <input id="in-label" type="text" placeholder="e.g. C851 — MXR-2000 PSU" autocomplete="off">
+        </div>
+        <div class="f">
+          <label for="in-role">Circuit role</label>
+          <select id="in-role">
+            <option value="psu">PSU filter</option>
+            <option value="postreg">Post-regulator</option>
+            <option value="coupling">Signal coupling</option>
+            <option value="bypass">Cathode bypass</option>
+            <option value="crossover">Crossover bipolar</option>
+            <option value="timing">Timing</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="in-uf">Rated capacitance (µF)</label>
+          <input id="in-uf" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 47" required>
+        </div>
+        <div class="f">
+          <label for="in-v">Rated voltage (V)</label>
+          <input id="in-v" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 35" required>
+        </div>
+        <div class="f">
+          <label for="in-esr">Measured ESR (Ω)</label>
+          <input id="in-esr" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 6.2">
+          <span class="hint">Leave blank if not measured — the verdict will say so instead of guessing.</span>
+        </div>
+        <div class="f">
+          <label for="in-cap">Measured capacitance (µF)</label>
+          <input id="in-cap" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 41">
+          <span class="hint">Leave blank if not measured.</span>
+        </div>
+        <div class="f">
+          <label for="in-leak">Measured leakage (µA) <span class="hint">(optional)</span></label>
+          <input id="in-leak" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 12">
+        </div>
+        <div class="f">
+          <label for="in-testv">Leakage test voltage (V) <span class="hint">(optional)</span></label>
+          <input id="in-testv" type="number" inputmode="decimal" min="0" step="any" placeholder="defaults to rated V">
+          <span class="hint">The voltage the leakage reading was taken at.</span>
+        </div>
+        <div class="f">
+          <label for="in-coeff">Leakage coefficient preset</label>
+          <select id="in-coeff">
+            <option value="0.01" selected>0.01 · C · V + 3 µA — typical modern spec</option>
+            <option value="0.02">0.02 · C · V + 3 µA — looser series variant</option>
+            <option value="0.03">0.03 · C · V + 3 µA — loosest series variant</option>
+          </select>
+          <span class="hint">Typical modern spec — series vary. If you have the actual datasheet for the series in hand, its limit governs, not this preset.</span>
+        </div>
+        <div class="f">
+          <label for="in-circuit">How was it measured?</label>
+          <select id="in-circuit">
+            <option value="lifted" selected>Lifted / out of circuit</option>
+            <option value="incircuit">In circuit</option>
+          </select>
+          <span class="hint">In-circuit readings are only trustworthy when they are bad. A good one proves nothing — parallel paths hide faults.</span>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="submit">Get the verdict</button>
+        <button class="btn ghost" type="button" id="btn-example">Load the worked example</button>
+        <button class="btn ghost" type="button" id="btn-clear">Clear</button>
+      </div>
+      <p class="small" id="form-error" role="alert" style="color:#b42318;font-weight:700"></p>
+    </form>
+  </section>
+
+  <section class="card" id="result-card" aria-label="Verdict" hidden>
+    <h2 style="margin-top:.1em">Verdict</h2>
+    <p class="mono small" id="result-head"></p>
+    <div id="result-banners"></div>
+    <div class="verdict-banner" id="overall-banner">
+      <span class="vlabel" id="overall-label"></span>
+      <p id="overall-reason"></p>
+    </div>
+    <div class="tscroll">
+      <table id="result-table">
+        <thead><tr><th scope="col">Parameter</th><th scope="col">Verdict</th><th scope="col">What was measured</th><th scope="col">Why</th></tr></thead>
+        <tbody id="result-tbody"></tbody>
+      </table>
+    </div>
+    <p class="small" id="result-notes"></p>
+    <div class="btnrow no-print">
+      <button class="btn ghost" type="button" id="btn-save">Save to measurement log</button>
+      <button class="btn ghost" type="button" id="btn-print">Print result strip</button>
+    </div>
+  </section>
+
+  <section class="card no-print" id="log-card" aria-label="Measurement log">
+    <h2 style="margin-top:.1em">Measurement log</h2>
+    <p class="small">Saved verdicts live in this browser's local storage, on this machine only. Nothing is uploaded anywhere. Use it to keep a per-unit record across bench sessions — then clear it when the unit leaves the bench.</p>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th scope="col">When</th><th scope="col">Label</th><th scope="col">Part</th><th scope="col">Role</th><th scope="col">Verdict</th><th scope="col">Reason</th><th scope="col"></th></tr></thead>
+        <tbody id="log-tbody"></tbody>
+      </table>
+    </div>
+    <p class="small" id="log-empty">No saved verdicts yet.</p>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="btn-clearlog">Clear the whole log</button>
+    </div>
+  </section>
+
+  <!-- ================= WORKED EXAMPLE ================= -->
+  <section aria-label="Worked example">
+    <h2>Worked example — the healthy 1 µF part</h2>
+    <div class="card">
+      <p>A 1&nbsp;µF / 50&nbsp;V electrolytic in a signal-coupling position. Lifted and discharged, it measures:</p>
+      <div class="tscroll">
+        <table>
+          <thead><tr><th scope="col">Measurement</th><th scope="col">Reading</th></tr></thead>
+          <tbody>
+            <tr><td>ESR</td><td>4 Ω</td></tr>
+            <tr><td>Capacitance</td><td>0.94 µF (94% of rated)</td></tr>
+            <tr><td>Leakage at 50 V</td><td>0.8 µA (limit: 0.01 × 1 × 50 + 3 = 3.5 µA)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Judged against a flat 0.1&nbsp;Ω expectation — the number people carry over from big filter caps — that 4&nbsp;Ω reading looks forty times too high, and the part gets binned. That is the single most common false condemnation on the forums. Judged against what a new 1&nbsp;µF / 50&nbsp;V part actually is — an expected-new ESR of roughly 0.85–3.4&nbsp;Ω for this size and voltage — 4&nbsp;Ω is about 2.3× the typical-new estimate: inside the 3× suspect line. Capacitance is inside the ±20% band, and leakage is well under its limit. <strong>Verdict: KEEP.</strong></p>
+      <p><button class="btn" type="button" id="btn-example2">Load this example into the tool</button></p>
+    </div>
+  </section>
+
+  <!-- ================= WHY THIS EXISTS ================= -->
+  <section aria-label="Why this exists">
+    <h2>Why this exists</h2>
+    <p>Because the reference everyone actually uses cannot answer the question. The Bob Parker ESR chart printed on meter cases is one static µF × voltage grid — and its own manual states its values are <em>“generally 3 times the manufacturer's specs,”</em> which makes the chart a fail line that beginners routinely misread as a good line. It was also revised once already: in an EEVblog thread, three authorities are offered for a single 4.7&nbsp;µF reading — the Blue ESR chart (dismissed as “sucks”), the Parker Mk&nbsp;I value (~4&nbsp;Ω), and the Mk&nbsp;II value (~2&nbsp;Ω). The research pass behind this page found <strong>at least six mutually inconsistent “typical ESR” tables</strong> on the web: for 100&nbsp;µF / 25&nbsp;V, “good” runs from under 0.5&nbsp;Ω to under 2–5&nbsp;Ω depending on which page you land on.</p>
+    <p>Tube Maze Tech's recap guide states the failure plainly: <em>“half the 'bad caps' reported on forums are perfectly healthy 1&nbsp;µF parts measured against a 0.1&nbsp;Ω expectation,”</em> and gives the working rules this tool is built on — about 3× a new part's ESR is suspect, about 10× is dead; check capacitance too, because a cap can show excellent ESR while having lost 60% of its capacitance; and in-circuit readings <em>“are only trustworthy when they are bad.”</em> No static table knows the cap's job in the circuit, and none combines ESR, capacitance, and leakage into one verdict. This page does those three things, with ranges instead of fake precision.</p>
+    <p>Sources: <a href="https://tubemaze.biz/recapping-vintage-gear-when-its-necessary-when-its-vandalism/">Tube Maze Tech — Recapping Vintage Gear: When It's Necessary, When It's Vandalism</a> · <a href="https://www.eevblog.com/forum/beginners/how-to-test-if-a-capacitor-is-faulty/?action=printpage">EEVblog — How to test if a capacitor is faulty</a> · <a href="https://www.histo.cat/e/Bob-Parker-ESR">Bob Parker ESR chart, as reproduced at histo.cat</a> · <a href="https://specap.com/resources/blog/advanced-capacitor-testing-beyond-multimeter">Specap — Advanced Capacitor Testing</a> · <a href="https://www.lcr-reader.com/blog/detect-leaky-electrolytic-capacitors/">LCR-Reader — Detecting leaky electrolytic capacitors (leakage-formula worked check)</a></p>
+  </section>
+
+  <!-- ================= DATA & LIMITS ================= -->
+  <section aria-label="Data and limits">
+    <h2>Data &amp; limits</h2>
+    <div class="card">
+      <p><strong>Compiled 2026-12-27</strong> from: the Bob Parker typical-ESR grid as publicly reproduced at histo.cat; the Parker manual's own statement that the chart values are generally 3× the manufacturer's specs; Tube Maze Tech's recap guide (3× suspect / 10× dead multiplier rule; coupling and in-circuit rules; 1&nbsp;µF / 50&nbsp;V parts at 5–15&nbsp;Ω are not defective); Specap's advanced-testing guide (replace below 80% of rated capacitance); and the leakage-limit form printed across Nichicon-family datasheets, I ≤ 0.01·C·V + 3&nbsp;µA, cross-checked against LCR-Reader's worked example (470&nbsp;µF / 25&nbsp;V → 117.5&nbsp;µA).</p>
+      <p><strong>How the grid is used — read this before trusting a number.</strong> The reproduced Parker grid is stored in this page exactly as published (µF rows × voltage columns, in ohms). Because the Parker manual says those values run about 3× a new part's typical ESR, this tool takes <em>typical-new ≈ Parker value ÷ 3</em>. The suspect line (3× typical-new) therefore lands back on the Parker value itself, and the replace line (10× typical-new) lands at about 3.3× the Parker value. Between grid points the tool interpolates on a log scale and says so in the result. The expected-new ESR is always shown as a <strong>range</strong> — the typical-new estimate ×/÷ 2, reflecting the documented ~2× spread between the Parker Mk&nbsp;I and Mk&nbsp;II revisions — never as a single precise ohm figure. Any tool that gives you one exact “good ESR” number for a 40-year-old part is inventing precision that does not exist.</p>
+      <p><strong>Known limits, stated plainly:</strong></p>
+      <ul>
+        <li>The reproduced grid is irregular — it is not monotonic (its 4.7&nbsp;µF / 25&nbsp;V cell reads 6&nbsp;Ω, higher than its neighbours). That is the source as published, reproduced as-is; the range presentation and the multiplier rule are the mitigation, not a cure.</li>
+        <li>The grid predates modern low-ESR series. A modern low-ESR part can legitimately measure far below the range shown here — low readings are never condemned by this tool — and a vintage part should not be condemned for failing to match a modern low-ESR datasheet it never claimed to meet.</li>
+        <li>Grid coverage is 1–10,000&nbsp;µF and 10–250&nbsp;V, with some cells blank in the source. Outside the covered values the tool clamps to the nearest covered point and flags it in the result.</li>
+        <li>The leakage formula is a <em>typical modern spec — series vary</em>. Coefficient presets (0.01 / 0.02 / 0.03) are provided because datasheets differ; a real datasheet for the exact series in hand overrides every preset here.</li>
+        <li>Role modifiers are implemented as documented in the research: coupling foregrounds leakage and caps the ESR verdict at SUSPECT (ESR alone never condemns a coupling cap here); crossover bipolar doubles the ESR multiplier thresholds; timing tightens the capacitance band to ±10% for the suspect line. The crossover and timing factors are this tool's implementation of “relaxes” and “tightens” — the sources state the direction, not a factor.</li>
+        <li>ESR depends on measurement frequency and temperature, and in-circuit readings are corrupted by parallel paths. This tool cannot correct for any of that; it can only refuse to call a good in-circuit reading conclusive, which it does.</li>
+        <li>No verdict here clears a unit for power-up. This tool judges one capacitor's three measurements, nothing more.</li>
+      </ul>
+      <details>
+        <summary>The compiled ESR grid, as reproduced (ohms) — Parker chart values, ≈3× typical-new</summary>
+        <div class="tscroll">
+          <table id="grid-table">
+            <thead><tr><th scope="col">µF \ V</th><th scope="col">10 V</th><th scope="col">16 V</th><th scope="col">25 V</th><th scope="col">35 V</th><th scope="col">63 V</th><th scope="col">160 V</th><th scope="col">250 V</th></tr></thead>
+            <tbody id="grid-tbody"></tbody>
+          </table>
+        </div>
+        <p class="small">Blank cells are blank in the source reproduction. Source: Bob Parker ESR chart as reproduced at histo.cat, compiled 2026-12-27.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section aria-label="Download">
+    <h2>Take it offline</h2>
+    <div class="card">
+      <p>This page <em>is</em> the tool. The download below is this exact file — one self-contained HTML page with all of its data and logic inside it, no external requests, no account, no tracking. Save it to the bench computer and it works identically with the network off, forever.</p>
+      <p>
+        <a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-bench-verdict.html" download>Download Bench Verdict (single HTML file)</a>
+        <a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/bench-verdict.md">Read the repo notes</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
+<script id="bv-core">
+/* Bench Verdict — core logic (pure functions, no DOM).
+   Data: Bob Parker typical-ESR grid as reproduced at histo.cat, compiled 2026-12-27.
+   The Parker manual states the chart values are generally 3x the manufacturer's
+   specs, so typical-new ESR is estimated as Parker value / 3.
+   Rules: 3x typical-new = suspect, 10x = replace (Tube Maze Tech recap guide);
+   capacitance below 80% of rated = replace (Specap); leakage limit
+   I <= coeff*C*V + 3 uA (Nichicon-family datasheet form). */
+var BV_VOLTS = [10, 16, 25, 35, 63, 160, 250];
+var BV_GRID = [
+  [1,     [null, null, 5,    4,    6,    10,   20  ]],
+  [2.2,   [null, null, 2.5,  3,    4,    9,    14  ]],
+  [4.7,   [null, null, 6,    3,    2,    6,    5   ]],
+  [10,    [null, 1.6,  1.5,  1.7,  2,    3,    6   ]],
+  [22,    [3,    0.8,  2,    1,    0.8,  1.6,  3   ]],
+  [47,    [1,    2,    1,    1,    0.6,  1,    2   ]],
+  [100,   [0.6,  0.9,  0.5,  0.5,  0.3,  0.5,  1   ]],
+  [220,   [0.3,  0.4,  0.4,  0.2,  0.15, 0.25, 0.5 ]],
+  [470,   [0.15, 0.2,  0.25, 0.1,  0.1,  0.2,  0.3 ]],
+  [1000,  [0.1,  0.1,  0.1,  0.04, 0.04, 0.15, null]],
+  [4700,  [0.06, 0.05, 0.05, 0.05, 0.05, null, null]],
+  [10000, [0.04, 0.03, 0.03, 0.03, null, null, null]]
+];
+function bvLogInterp(x, x0, y0, x1, y1) {
+  if (x1 === x0) return y0;
+  var t = (Math.log(x) - Math.log(x0)) / (Math.log(x1) - Math.log(x0));
+  return Math.exp(Math.log(y0) + t * (Math.log(y1) - Math.log(y0)));
+}
+/* Parker chart value at (uf, v): log interpolation across the row's available
+   voltage cells, then log interpolation between uF rows. Flags clamping. */
+function bvParker(uf, v) {
+  var clamped = false;
+  function rowValue(row) {
+    var pts = [];
+    for (var i = 0; i < BV_VOLTS.length; i++) if (row[1][i] !== null) pts.push([BV_VOLTS[i], row[1][i]]);
+    if (v <= pts[0][0]) { if (v < pts[0][0]) clamped = true; return pts[0][1]; }
+    if (v >= pts[pts.length - 1][0]) { if (v > pts[pts.length - 1][0]) clamped = true; return pts[pts.length - 1][1]; }
+    for (var j = 0; j < pts.length - 1; j++) {
+      if (v >= pts[j][0] && v <= pts[j + 1][0]) return bvLogInterp(v, pts[j][0], pts[j][1], pts[j + 1][0], pts[j + 1][1]);
+    }
+    return pts[pts.length - 1][1];
+  }
+  var rows = BV_GRID;
+  if (uf <= rows[0][0]) { if (uf < rows[0][0]) clamped = true; return { parker: rowValue(rows[0]), clamped: clamped }; }
+  if (uf >= rows[rows.length - 1][0]) { if (uf > rows[rows.length - 1][0]) clamped = true; return { parker: rowValue(rows[rows.length - 1]), clamped: clamped }; }
+  for (var k = 0; k < rows.length - 1; k++) {
+    if (uf >= rows[k][0] && uf <= rows[k + 1][0]) {
+      var p = bvLogInterp(uf, rows[k][0], rowValue(rows[k]), rows[k + 1][0], rowValue(rows[k + 1]));
+      return { parker: p, clamped: clamped };
+    }
+  }
+  return { parker: rowValue(rows[rows.length - 1]), clamped: clamped };
+}
+function bvLeakageLimit(uf, v, coeff) { return coeff * uf * v + 3; }
+
+var BV_SEV = ["KEEP", "SUSPECT", "REPLACE"];
+function bvJudge(inp) {
+  /* inp: {ratedUF, ratedV, role, esr, capUF, leakUA, testV, coeff, inCircuit}
+     esr/capUF/leakUA may be null. Returns per-parameter verdicts + overall. */
+  var notes = [];
+  var out = { esr: null, cap: null, leak: null, notes: notes };
+
+  /* ---- ESR ---- */
+  if (inp.esr === null || inp.esr === undefined || isNaN(inp.esr)) {
+    out.esr = { sev: null, label: "NOT MEASURED", measured: "—",
+      reason: "ESR was not measured. No ESR verdict is given rather than a guessed one." };
+  } else {
+    var lk = bvParker(inp.ratedUF, inp.ratedV);
+    var typical = lk.parker / 3;
+    var rangeLo = typical / 2, rangeHi = typical * 2;
+    /* Round the ratio to 2 decimal places BEFORE banding: log interpolation
+       can return 0.05000000000000001 for an exact grid point in some JS
+       engines, making an exactly-3x ratio compute as 2.9999999999999996 and
+       fall in the wrong band. Banding on the rounded ratio the page reasons
+       with makes boundary values land deterministically, in every engine. */
+    var ratio = Math.round((inp.esr / typical) * 100) / 100;
+    var tSus = 3, tRep = 10;
+    if (inp.role === "crossover") { tSus = 6; tRep = 20; }
+    var sev = ratio >= tRep ? 2 : (ratio >= tSus ? 1 : 0);
+    var capped = false;
+    if (inp.role === "coupling" && sev === 2) { sev = 1; capped = true; }
+    var reason = "ESR is " + ratio.toFixed(1) + "× the typical-new estimate for " +
+      inp.ratedUF + " µF/" + inp.ratedV + " V (typical-new ≈ " + bvFmt(typical) +
+      " Ω, expected-new range " + bvFmt(rangeLo) + "–" + bvFmt(rangeHi) +
+      " Ω; suspect at " + tSus + "×, replace at " + tRep + "×).";
+    if (lk.clamped) reason += " Rating falls outside the compiled grid's covered cells, so the nearest covered point was used — treat the range as approximate.";
+    if (inp.role === "coupling") {
+      reason += " In a coupling position ESR is a weak test — leakage is the decisive one — so an ESR verdict here is capped at SUSPECT and never condemns this part on its own.";
+      if (capped) reason += " This reading is far outside the range even so; recheck it lifted before trusting it either way.";
+    }
+    if (inp.role === "crossover") reason += " Crossover bipolar position: ESR thresholds are relaxed (doubled) for this role.";
+    out.esr = { sev: sev, label: BV_SEV[sev], measured: bvFmt(inp.esr) + " Ω",
+      reason: reason, ratio: ratio, typical: typical, rangeLo: rangeLo, rangeHi: rangeHi, parker: lk.parker };
+  }
+
+  /* ---- Capacitance ---- */
+  if (inp.capUF === null || inp.capUF === undefined || isNaN(inp.capUF)) {
+    out.cap = { sev: null, label: "NOT MEASURED", measured: "—",
+      reason: "Capacitance was not measured. A capacitor can read excellent ESR and still have lost most of its capacitance — measure both." };
+  } else {
+    /* Same rounding-before-banding as ESR: a value exactly at the 80%, 90%,
+       110% or 120% band edge must not fall on the wrong side from a
+       floating-point residue. */
+    var pct = Math.round(((inp.capUF / inp.ratedUF) * 100) * 100) / 100;
+    var csev, creason;
+    if (inp.role === "timing") {
+      if (pct < 80) { csev = 2; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — below the 80% end-of-life line, and far outside the tightened ±10% band this tool applies to timing positions."; }
+      else if (pct < 90 || pct > 110) { csev = 1; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — inside the general ±20% band but outside the tightened ±10% band applied to timing positions, where the value sets the timing directly."; }
+      else { csev = 0; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — inside the tightened ±10% band applied to timing positions."; }
+    } else {
+      if (pct < 80) { csev = 2; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — below 80% of rated, the end-of-life line. This fails the ±20% band no matter what the ESR reads."; }
+      else if (pct < 90) { csev = 1; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — inside the ±20% band, but in the low drift zone (80–90% of rated): aged and heading out."; }
+      else if (pct <= 120) { csev = 0; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — inside the ±20% band."; }
+      else { csev = 1; creason = "Capacitance is " + pct.toFixed(1) + "% of rated — above the +20% edge of the band. A reading well over rated is itself a fault sign (leakage or a failing dielectric can inflate it)."; }
+    }
+    out.cap = { sev: csev, label: BV_SEV[csev], measured: bvFmt(inp.capUF) + " µF (" + pct.toFixed(1) + "% of rated)", reason: creason, pct: pct };
+  }
+
+  /* ---- Leakage ---- */
+  var vTest = (inp.testV === null || inp.testV === undefined || isNaN(inp.testV)) ? inp.ratedV : inp.testV;
+  /* Round the limit to 2 decimal places before comparison, for the same
+     reason as the ESR ratio: a limit that is mathematically 28 uA must
+     compare as 28 uA in every JS engine. */
+  var limit = Math.round(bvLeakageLimit(inp.ratedUF, vTest, inp.coeff) * 100) / 100;
+  out.leakLimit = limit; out.leakTestV = vTest;
+  if (inp.leakUA === null || inp.leakUA === undefined || isNaN(inp.leakUA)) {
+    out.leak = { sev: null, label: "NOT MEASURED", measured: "—",
+      reason: "Leakage was not measured. The pass limit for this part is " + bvFmt(limit) + " µA at " + vTest +
+        " V (I ≤ " + inp.coeff + "·C·V + 3 µA — typical modern spec, series vary)." +
+        (inp.role === "coupling" ? " For a coupling capacitor, leakage is the decisive test — the one that actually condemns this part — so an unmeasured leakage caps the overall verdict at SUSPECT." : "") };
+  } else {
+    var leakCmp = Math.round(inp.leakUA * 100) / 100;
+    var lsev = leakCmp <= limit ? 0 : 2;
+    var lreason = "Leakage is " + bvFmt(inp.leakUA) + " µA against a limit of " + bvFmt(limit) + " µA at " + vTest +
+      " V (I ≤ " + inp.coeff + "·C·V + 3 µA — typical modern spec, series vary). " +
+      (lsev === 0 ? (leakCmp === limit ? "At the limit — the limit is inclusive (I ≤ limit), so this still passes." : "Under the limit.") : "Over the limit — this part fails its leakage spec.") +
+      (inp.role === "coupling" && lsev === 2 ? " In a coupling position, excess leakage passes DC to the next stage — this is the failure this test exists to catch." : "");
+    if (vTest < inp.ratedV) lreason += " Note: the reading was taken below rated voltage, so the limit was computed at the test voltage; leakage normally rises with applied voltage.";
+    out.leak = { sev: lsev, label: BV_SEV[lsev], measured: bvFmt(inp.leakUA) + " µA (limit " + bvFmt(limit) + " µA @ " + vTest + " V)", reason: lreason };
+  }
+
+  /* ---- Overall ---- */
+  var worst = -1;
+  [out.esr, out.cap, out.leak].forEach(function (p) { if (p.sev !== null && p.sev > worst) worst = p.sev; });
+  var banners = [];
+  if (worst < 0) worst = 1;
+  var missingCore = (out.esr.sev === null || out.cap.sev === null);
+  if (missingCore && worst === 0) worst = 1;
+  if (inp.role === "coupling" && out.leak.sev === null && worst === 0) worst = 1;
+  if (inp.inCircuit) {
+    if (worst === 2) {
+      banners.push("Measured in circuit — and the reading is bad. In-circuit readings are only trustworthy when they are bad: parallel paths can hide a fault, but they do not invent one this size. This verdict can stand.");
+    } else {
+      banners.push("INCONCLUSIVE — measured in circuit. In-circuit readings are only trustworthy when they are bad: parallel paths can make a failing capacitor read good. A good in-circuit reading proves nothing. Lift a leg (after discharging) and retest before trusting a KEEP.");
+      if (worst === 0) worst = 1;
+    }
+  }
+  out.banners = banners;
+  out.overallSev = worst;
+  out.overall = worst === 2 ? "REPLACE" : (worst === 1 ? (inp.inCircuit ? "SUSPECT — RETEST LIFTED" : "SUSPECT") : "KEEP");
+  var drivers = [];
+  [ ["ESR", out.esr], ["Capacitance", out.cap], ["Leakage", out.leak] ].forEach(function (pair) {
+    if (pair[1].sev !== null && pair[1].sev === worst && worst > 0) drivers.push(pair[0].toLowerCase());
+  });
+  out.overallReason = worst === 0
+    ? "Every measured parameter is inside its limit for this part's rating and role."
+    : (worst === 2
+      ? "Driven by: " + drivers.join(", ") + ". See the per-parameter reasons below."
+      : (inp.inCircuit && out.esr.sev !== 2 && out.cap.sev !== 2 && out.leak.sev !== 2
+        ? "The readings themselves are not damning, but they were taken in circuit, where a good reading is inconclusive. Retest lifted."
+        : "Driven by: " + (drivers.length ? drivers.join(", ") : "an unmeasured parameter") + ". See the per-parameter reasons below."));
+  if (missingCore && worst === 1 && !inp.inCircuit) out.overallReason = "At least one core parameter was not measured, so this part cannot be cleared. " + out.overallReason;
+  return out;
+}
+function bvFmt(n) {
+  if (n === null || n === undefined || isNaN(n)) return "—";
+  if (n !== 0 && (Math.abs(n) >= 1000)) return String(Math.round(n));
+  if (Math.abs(n) >= 100) return String(Math.round(n * 10) / 10);
+  if (Math.abs(n) >= 10) return String(Math.round(n * 100) / 100);
+  if (Math.abs(n) >= 1) return String(Math.round(n * 100) / 100);
+  return String(Math.round(n * 1000) / 1000);
+}
+</script>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ROLE_NAMES = { psu: "PSU filter", postreg: "Post-regulator", coupling: "Signal coupling", bypass: "Cathode bypass", crossover: "Crossover bipolar", timing: "Timing" };
+  var LOG_KEY = "benchVerdictLogV1";
+  var lastResult = null, lastInput = null;
+
+  function num(id) { var v = $(id).value.trim(); if (v === "") return null; var n = parseFloat(v); return isNaN(n) ? null : n; }
+
+  function readInput() {
+    return {
+      label: $("in-label").value.trim(),
+      ratedUF: num("in-uf"), ratedV: num("in-v"), role: $("in-role").value,
+      esr: num("in-esr"), capUF: num("in-cap"), leakUA: num("in-leak"),
+      testV: num("in-testv"), coeff: parseFloat($("in-coeff").value),
+      inCircuit: $("in-circuit").value === "incircuit"
+    };
+  }
+
+  function dotClass(sev) { return sev === null ? "n" : (sev === 0 ? "k" : (sev === 1 ? "s" : "r")); }
+
+  function render(inp, res) {
+    lastInput = inp; lastResult = res;
+    $("result-card").hidden = false;
+    $("result-head").textContent =
+      (inp.label ? inp.label + " · " : "") + inp.ratedUF + " µF / " + inp.ratedV + " V · " +
+      ROLE_NAMES[inp.role] + " · measured " + (inp.inCircuit ? "in circuit" : "lifted");
+    var b = $("result-banners"); b.innerHTML = "";
+    res.banners.forEach(function (t) {
+      var d = document.createElement("div"); d.className = "banner-note"; d.textContent = t; b.appendChild(d);
+    });
+    var ob = $("overall-banner");
+    ob.className = "verdict-banner " + (res.overallSev === 0 ? "v-keep" : (res.overallSev === 1 ? "v-suspect" : "v-replace"));
+    $("overall-label").textContent = res.overall;
+    $("overall-reason").textContent = res.overallReason;
+    var tb = $("result-tbody"); tb.innerHTML = "";
+    [ ["ESR", res.esr], ["Capacitance", res.cap], ["Leakage", res.leak] ].forEach(function (pair) {
+      var tr = document.createElement("tr");
+      var td0 = document.createElement("td"); td0.textContent = pair[0];
+      var td1 = document.createElement("td");
+      var dot = document.createElement("span"); dot.className = "dot " + dotClass(pair[1].sev);
+      td1.appendChild(dot); td1.appendChild(document.createTextNode(pair[1].label));
+      var td2 = document.createElement("td"); td2.textContent = pair[1].measured;
+      var td3 = document.createElement("td"); td3.textContent = pair[1].reason;
+      tr.appendChild(td0); tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+      tb.appendChild(tr);
+    });
+    $("result-notes").textContent =
+      "Expected-new ESR is a range, not a single number: the compiled Parker grid value for this rating is " +
+      (res.esr.parker ? bvFmt(res.esr.parker) + " Ω, and the Parker manual states its chart values are generally 3× a new part's typical ESR, so typical-new is estimated at one third of the chart value, shown ×/÷2." :
+        "not available because ESR was not measured.") +
+      " Discharge the capacitor and meter-verify under 1 V before handling or re-measuring it.";
+    $("result-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function judge() {
+    var inp = readInput();
+    $("form-error").textContent = "";
+    if (!inp.ratedUF || inp.ratedUF <= 0 || !inp.ratedV || inp.ratedV <= 0) {
+      $("form-error").textContent = "Enter the rated capacitance (µF) and rated voltage (V) from the part's sleeve first — every verdict is relative to those two numbers.";
+      return null;
+    }
+    var res = bvJudge(inp);
+    render(inp, res);
+    return { inp: inp, res: res };
+  }
+
+  $("bv-form").addEventListener("submit", function (e) { e.preventDefault(); judge(); });
+
+  var EXAMPLE = { label: "Worked example — 1 µF coupling cap", ratedUF: 1, ratedV: 50, role: "coupling", esr: 4, capUF: 0.94, leakUA: 0.8, testV: 50, coeff: 0.01, inCircuit: false };
+  function loadExample() {
+    $("in-label").value = EXAMPLE.label;
+    $("in-uf").value = EXAMPLE.ratedUF; $("in-v").value = EXAMPLE.ratedV;
+    $("in-role").value = EXAMPLE.role;
+    $("in-esr").value = EXAMPLE.esr; $("in-cap").value = EXAMPLE.capUF;
+    $("in-leak").value = EXAMPLE.leakUA; $("in-testv").value = EXAMPLE.testV;
+    $("in-coeff").value = "0.01"; $("in-circuit").value = "lifted";
+    judge();
+  }
+  $("btn-example").addEventListener("click", loadExample);
+  $("btn-example2").addEventListener("click", loadExample);
+
+  $("btn-clear").addEventListener("click", function () {
+    $("bv-form").reset(); $("result-card").hidden = true; $("form-error").textContent = "";
+    lastResult = null; lastInput = null;
+  });
+
+  /* ---- log ---- */
+  function loadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch (e) { return []; } }
+  function saveLog(rows) { try { localStorage.setItem(LOG_KEY, JSON.stringify(rows)); } catch (e) {} }
+  function renderLog() {
+    var rows = loadLog();
+    var tb = $("log-tbody"); tb.innerHTML = "";
+    $("log-empty").style.display = rows.length ? "none" : "";
+    rows.forEach(function (r, i) {
+      var tr = document.createElement("tr");
+      [r.when, r.label || "—", r.part, r.role, r.verdict, r.reason].forEach(function (c) {
+        var td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
+      });
+      var td = document.createElement("td");
+      var btn = document.createElement("button"); btn.className = "btn ghost"; btn.type = "button"; btn.textContent = "Delete";
+      btn.addEventListener("click", function () { var rows2 = loadLog(); rows2.splice(i, 1); saveLog(rows2); renderLog(); });
+      td.appendChild(btn); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+  }
+  $("btn-save").addEventListener("click", function () {
+    if (!lastResult || !lastInput) return;
+    var rows = loadLog();
+    rows.unshift({
+      when: new Date().toLocaleString(),
+      label: lastInput.label,
+      part: lastInput.ratedUF + " µF / " + lastInput.ratedV + " V",
+      role: ROLE_NAMES[lastInput.role] + (lastInput.inCircuit ? " · in circuit" : " · lifted"),
+      verdict: lastResult.overall,
+      reason: lastResult.overallReason
+    });
+    saveLog(rows); renderLog();
+  });
+  $("btn-clearlog").addEventListener("click", function () { saveLog([]); renderLog(); });
+  $("btn-print").addEventListener("click", function () { window.print(); });
+  renderLog();
+
+  /* ---- compiled grid display ---- */
+  var gt = $("grid-tbody");
+  BV_GRID.forEach(function (row) {
+    var tr = document.createElement("tr");
+    var th = document.createElement("td"); th.textContent = row[0] + " µF"; tr.appendChild(th);
+    row[1].forEach(function (cell) {
+      var td = document.createElement("td"); td.textContent = cell === null ? "—" : cell; tr.appendChild(td);
+    });
+    gt.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
