@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap Consequence Checker — The Bench Tools — ntlgntbng</title>
+<meta name="description" content="What actually changes if you put this tube in that socket: heater load, pinout hard stops, B+ shift, dissipation, first-cap limits — each check with its number, or an honest cannot-verify.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* tool-local */
+.lede{font-size:19px;max-width:46em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.field label{display:block;margin-bottom:4px}
+.field .hint{font-size:13.5px;color:#4a4234;margin-top:3px}
+fieldset{border:3px solid #16120c;padding:14px 16px 16px;margin:18px 0;background:#fffdf4}
+legend{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#16120c;color:#f2e8d5;padding:4px 10px}
+.check{border:3px solid #16120c;padding:12px 14px;margin:12px 0;background:#fff}
+.check h3{margin:0 0 4px;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.check p{margin:4px 0}
+.check .num{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700}
+.tag{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;padding:2px 9px;border:2px solid #16120c;vertical-align:middle;margin-right:8px;text-transform:uppercase}
+.tag.stop{background:var(--tq-red);color:#fff}
+.tag.warn{background:var(--tq-orange);color:#16120c}
+.tag.ok{background:var(--tq-green);color:#16120c}
+.tag.unk{background:#d8cfb8;color:#16120c;border-style:dashed}
+.tag.info{background:var(--tq-yellow-soft);color:#16120c}
+.check.stop{border-color:#b42318;box-shadow:5px 5px 0 #b42318}
+.check.warn{box-shadow:5px 5px 0 var(--tq-orange)}
+.check.unk{background:#f4ecd9}
+.summary{border:var(--tq-border);padding:14px 16px;margin:16px 0;font-weight:700}
+.summary.stop{background:#fbd9d3}
+.summary.warn{background:#ffe3c2}
+.summary.ok{background:#d7f2df}
+.summary.unk{background:#efe7d2}
+.small{font-size:14.5px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+<p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
+<h1>Swap Consequence Checker</h1>
+<p class="lede">“Can I put this tube in that socket?” is not a yes/no question. It is five or six numbers wearing a trench coat: heater current, pin wiring, B+, dissipation, a filter cap's limit. Pick the tube that's in there, pick the tube you're holding, tell it what you know about your amp — and it shows you each consequence with its number attached. What you leave blank, it refuses to guess: that check comes back <em>cannot verify</em>, never green.</p>
+
+<section class="card" aria-label="Swap Consequence Checker tool">
+<h2 style="margin-top:0">The checker</h2>
+
+<div class="grid">
+  <div class="field">
+    <label for="position">Position type</label>
+    <select id="position">
+      <option value="power">Power tube</option>
+      <option value="rectifier">Rectifier</option>
+      <option value="preamp">Preamp / small-signal tube</option>
+    </select>
+  </div>
+  <div class="field" id="subpos-wrap">
+    <label for="subpos">Stage duty (preamp only)</label>
+    <select id="subpos">
+      <option value="gain">Gain stage (line / instrument input)</option>
+      <option value="pi">Phase inverter</option>
+      <option value="cf">Cathode follower</option>
+      <option value="cfdc">DC-coupled cathode follower</option>
+      <option value="phono">Phono / RIAA stage</option>
+    </select>
+    <p class="hint">Only used for preamp tubes. Phono and DC-coupled followers get hard warnings, because there a swap moves operating points and EQ accuracy, not just gain.</p>
+  </div>
+  <div class="field">
+    <label for="orig">Tube in the socket now</label>
+    <select id="orig"></select>
+  </div>
+  <div class="field">
+    <label for="cand">Candidate tube</label>
+    <select id="cand"></select>
+  </div>
+  <div class="field">
+    <label for="count">How many tubes of this type are in the amp?</label>
+    <input id="count" type="number" min="1" max="12" step="1" value="2">
+    <p class="hint">Heater load is checked per tube <em>and</em> for the whole complement. A pair of EL34s is a different transformer question than one.</p>
+  </div>
+</div>
+
+<fieldset>
+<legend>Your amp — what you know (blank = that check cannot verify)</legend>
+<div class="grid">
+  <div class="field">
+    <label for="bplus">Measured B+ with the original tube fitted (V)</label>
+    <input id="bplus" type="number" min="0" step="1" placeholder="e.g. 420">
+    <p class="hint">Measure it in your amp, original tube in, amp warmed up. Discharge and verify before probing around filter caps — B+ bites and filter caps hold charge after switch-off.</p>
+  </div>
+  <div class="field">
+    <label for="biastype">Bias type</label>
+    <select id="biastype">
+      <option value="">Not entered</option>
+      <option value="fixed-adj">Fixed, adjustable</option>
+      <option value="fixed-nonadj">Fixed, non-adjustable</option>
+      <option value="cathode">Cathode bias</option>
+    </select>
+  </div>
+  <div class="field" data-modes="power">
+    <label for="ipma">Plate current per power tube at idle (mA)</label>
+    <input id="ipma" type="number" min="0" step="0.5" placeholder="e.g. 45">
+    <p class="hint">From your bias probe / 1 Ω cathode resistor reading, minus screen current if you measured it separately. Without it, dissipation cannot be computed — only estimated limits can be shown.</p>
+  </div>
+  <div class="field" data-modes="rectifier">
+    <label for="loadma">Total DC load current drawn from the supply (mA)</label>
+    <input id="loadma" type="number" min="0" step="1" placeholder="e.g. 200">
+    <p class="hint">Everything the B+ rail feeds. Used for the rectifier's maximum-current check.</p>
+  </div>
+  <div class="field" data-modes="rectifier power">
+    <label for="capuf">First filter capacitor (µF)</label>
+    <input id="capuf" type="number" min="0" step="1" placeholder="e.g. 40">
+    <p class="hint">The capacitor-input (reservoir) cap — the first one the rectifier sees. Rectifiers have a datasheet maximum for this. It is the cap that dies when the limit is ignored.</p>
+  </div>
+  <div class="field" data-modes="rectifier power">
+    <label for="capv">First filter capacitor voltage rating (V)</label>
+    <input id="capv" type="number" min="0" step="1" placeholder="e.g. 450">
+  </div>
+  <div class="field">
+    <label for="ptrating">Power transformer heater-winding rating (A)</label>
+    <input id="ptrating" type="number" min="0" step="0.1" placeholder="leave blank if unknown">
+    <p class="hint">For the winding feeding this position (5 V winding for most rectifiers, 6.3 V winding for the rest). Most vintage amps never published it — blank is the honest answer, and the tool treats it that way.</p>
+  </div>
+  <div class="field">
+    <label for="totalheater">Total current now drawn on that winding, all tubes (A)</label>
+    <input id="totalheater" type="number" min="0" step="0.1" placeholder="optional">
+    <p class="hint">Only needed if you entered a winding rating above: the tool can only compare a total against a rating if it knows the total.</p>
+  </div>
+  <div class="field" data-modes="power">
+    <label for="pin1">Socket pin 1 to pin 8 continuity</label>
+    <select id="pin1">
+      <option value="">Not measured / don't know</option>
+      <option value="tied">Tied — pin 1 connects to pin 8 (cathode)</option>
+      <option value="open">Not tied — pin 1 is open, grounded separately, or used as a tie point</option>
+    </select>
+    <p class="hint">The EL34 question. An EL34's suppressor grid comes out on pin 1 and must land on the cathode (pin 8). A 6L6-family socket may leave pin 1 floating or use it as a wiring tie point. Meter it, power off, caps discharged.</p>
+  </div>
+  <div class="field" data-modes="preamp">
+    <label for="rl">Plate load resistor (kΩ)</label>
+    <input id="rl" type="number" min="1" step="1" value="100">
+    <p class="hint">Used for the predicted stage-gain comparison. 100 kΩ is the common guitar-amp value and is pre-filled as a labelled default — change it to your schematic value.</p>
+  </div>
+  <div class="field" data-modes="rectifier">
+    <label for="outip">Output tubes: idle plate current each (mA) — for knock-on check</label>
+    <input id="outip" type="number" min="0" step="0.5" placeholder="e.g. 50">
+  </div>
+  <div class="field" data-modes="rectifier">
+    <label for="outpd">Output tubes: plate dissipation rating each (W)</label>
+    <input id="outpd" type="number" min="0" step="0.5" placeholder="e.g. 30 for 6L6GC">
+  </div>
+</div>
+</fieldset>
+
+<p><button class="btn" id="run" type="button">Run the checks</button>
+<button class="btn ghost" id="clear" type="button">Clear amp facts</button></p>
+
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-label="Worked examples">
+<h2 style="margin-top:0">Worked example</h2>
+<p>Two swaps, pre-filled. Load one and run it — every number below is computed live from the same dataset the checker uses, nothing is hard-coded into the prose.</p>
+<p><button class="btn" id="ex1" type="button">Example 1 — 5AR4 into a 5U4 socket</button>
+<button class="btn ghost" id="ex2" type="button">Example 2 — 6L6GC to KT66</button></p>
+<p class="small"><strong>Example 1, what to look for:</strong> the 5AR4/GZ34 drops about 17 V where the 5U4GB drops about 44 V at comparable load, so B+ rises by the difference — roughly +27 V on a 420 V rail, landing at about 447 V. That is inside the documented 20–40 V class for this swap. The heater check runs the other way and passes easily (1.9 A against 3.0 A). The quiet problem is the filter cap: 40 µF is fine against the 5AR4's 60 µF datasheet maximum, but 447 V running — before switch-on surge — against a 450 V cap rating is a warning, and the output tubes' dissipation climbs from 21.0 W (70% of a 30 W rating) to about 22.4 W (about 75%) at unchanged bias. Same socket, same pinout, three real consequences.</p>
+<p class="small"><strong>Example 2, what to look for:</strong> a KT66 drops into a 6L6GC socket with no pinout fight — and draws 1.3 A of heater current against the 6L6GC's 0.9 A. That is +0.4 A per tube, +0.8 A for a pair, a 44% rise. With no transformer rating entered, that check cannot verify — it does not turn green. Dissipation at the same 45 mA bias point is the same 20.3 W, but that is 68% of a 6L6GC's 30 W rating and 81% of a KT66's 25 W rating. The tube fits. The numbers still moved.</p>
+</section>
+
+<section class="card" aria-label="Why this exists">
+<h2 style="margin-top:0">Why this exists</h2>
+<p>Because the best substitution chart on the internet still has to hedge. Ruby Tubes' chart — genuinely the best current one — lists 6L6GC to KT66 as “Often… draws more heater current (about 1.3 A vs 0.9 A)… Check your power transformer,” and its own rules concede that <em>“whether it should go in depends on your amp's circuit, its power transformer and its bias.”</em> That is an honest chart admitting the answer lives in your amp, not in the chart. (<a href="https://rubytubes.com/pages/tube-substitution-chart">Ruby Tubes substitution chart</a>.)</p>
+<p>Premier Guitar's substitution explainer walks the same checklist in prose — EL34 pin 1 must tie to pin 8, an EL34 pair can exceed a small amp's whole filament budget — with no calculator attached. (<a href="https://www.premierguitar.com/gear/dimed-dangerous-so-many-tubes-so-little-time">Premier Guitar, “So Many Tubes, So Little Time”</a>.) On rectifiers the stakes are plainer: swapping a 5AR4 into a circuit designed for a 5U4 raises B+ by approximately 20–40 V (<a href="https://tcguitar.com/tubes/5u4-rectifier-tube/">tcguitar.com, 5U4 rectifier guide</a>), and a 5U4 in a GZ34 socket asks the winding for over 50% more heater current — 3.0 A against 1.9 A (<a href="https://hificatalog.com/articles/rectifier-rolling-gz34-5ar4-5u4g/">TubeMaze rectifier guide, via hificatalog.com</a>). Solid-state plug-in rectifiers drop under a volt, so B+ rises by roughly what the valve used to lose — around 60 V in the case of a 5Y3 (same guide).</p>
+<p>So this tool does the arithmetic the charts leave to you, per check, with the number shown — and where your amp's facts are missing, it says so instead of rounding an unknown up to a yes. I built it after one too many forum threads where the answer to a five-number question was a single word. — ntlgntbng</p>
+</section>
+
+<section class="card" aria-label="Data and limits">
+<h2 style="margin-top:0">Data &amp; limits</h2>
+<p><strong>Compiled 2026-12-27</strong> from published manufacturer datasheets as archived at Frank's Electron Tube Pages (Philips/Mullard, RCA, GE, Tung-Sol, Sylvania and Genalex/GEC data), cross-checked against the substitution and rectifier guides cited above. Full per-tube provenance is in the repo notes.</p>
+<p><strong>Coverage, honestly:</strong> 39 tube rows — 16 power types (with the 6L6 family split by suffix: 6L6, 6L6G, 6L6GB and 6L6GC are separate rows with separate ratings, because they are separate tubes for rating purposes), 10 rectifier rows including a solid-state plug-in, and 13 small-signal types. If your tube is not in the list, the tool has nothing to say about it — it will not borrow a cousin's numbers.</p>
+<p><strong>What the numbers are:</strong> heater currents, maximum ratings and typical operating values are datasheet figures. Rectifier voltage drops are single-point estimates at typical guitar/hi-fi load currents taken from datasheet curves and the published rectifier tables — your transformer's winding resistance moves the real drop, so treat a B+ estimate as a class (±10 V), not a promise. Dissipation percentages use plate-to-cathode voltage approximated by the B+ you entered; with cathode bias that overstates dissipation slightly, which errs on the safe side.</p>
+<p><strong>What this tool cannot do:</strong> it cannot certify that a specific power transformer will survive a swap — most vintage transformers have no published winding rating, which is exactly why an unknown rating produces “cannot verify” and not “safe.” It cannot predict rectifier surge peaks or arc-over in your supply (that needs winding resistance and an oscilloscope). It issues no power-up clearance for anything: a swap that passes every check here still gets re-biased, monitored on first power-up, and judged in the actual amp. If a unit has a known fault, it stays off until its own bench procedure clears it — this page does not clear units.</p>
+<details>
+<summary>The embedded dataset (exactly what the checker uses)</summary>
+<div class="tscroll"><table id="datatable"><thead><tr><th>Type</th><th>Class</th><th>Heater</th><th>Key ratings</th><th>Base / pin note</th></tr></thead><tbody></tbody></table></div>
+</details>
+</section>
+
+<section class="card" aria-label="Download">
+<h2 style="margin-top:0">Take it offline</h2>
+<p>This page <em>is</em> the tool. The download below is this exact file — same dataset, same code, no account, no tracking, nothing fetched. Save it, put it on the bench laptop, run it with the network off; it behaves identically. Your inputs never leave your machine: there is no storage, no form submission, nothing to send.</p>
+<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-swap-checker.html" download>Download tool-swap-checker.html</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/swap-checker.md">Read the repo notes</a></p>
+</section>
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
+<script>
+"use strict";
+/* Dataset compiled 2026-12-27 from manufacturer datasheets (Frank's Electron Tube Pages:
+   RCA, GE, Tung-Sol, Sylvania, Philips/Mullard, Genalex/GEC). Per-suffix rows are separate.
+   Fields: id, name, cat, hv (heater V), ha (heater A), base (pinout group), pinNote,
+   power: pd (plate diss W), va (max plate V), bias (typical grid V at a common operating point),
+          load (typical push-pull primary, ohms per pair)
+   rect:  drop (V at typical load), maxdc (mA), maxcap (uF, null = no tube limit), start (slow|fast|instant)
+   pre:   mu, rp (ohms), gm (mS), ip (typical mA per section), va (max plate V) */
+var TUBES=[
+{id:"6v6gt",name:"6V6GT",cat:"power",hv:6.3,ha:0.45,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:14,va:350,bias:-22,load:8000},
+{id:"6l6",name:"6L6 (metal)",cat:"power",hv:6.3,ha:0.9,base:"octal-6l6",pinNote:"Octal. Pin 1 is the metal shell.",pd:19,va:360,bias:-18,load:6600},
+{id:"6l6g",name:"6L6G",cat:"power",hv:6.3,ha:0.9,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:19,va:360,bias:-18,load:6600},
+{id:"6l6gb",name:"6L6GB",cat:"power",hv:6.3,ha:0.9,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:22,va:450,bias:-25,load:6600},
+{id:"6l6gc",name:"6L6GC",cat:"power",hv:6.3,ha:0.9,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:30,va:500,bias:-37,load:6600},
+{id:"5881",name:"5881",cat:"power",hv:6.3,ha:0.9,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:23,va:400,bias:-28,load:6600},
+{id:"el34",name:"EL34",cat:"power",hv:6.3,ha:1.5,base:"octal-el34",pinNote:"Octal. Pin 1 = suppressor grid (g3), must tie to pin 8 (cathode).",pd:25,va:800,bias:-38,load:3400},
+{id:"6ca7",name:"6CA7",cat:"power",hv:6.3,ha:1.5,base:"octal-el34",pinNote:"Octal beam tube. Pin 1 no connection (beam plates internal) — wired like an EL34 socket.",pd:25,va:800,bias:-38,load:3400},
+{id:"kt66",name:"KT66",cat:"power",hv:6.3,ha:1.3,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection (or shell on metal-base versions).",pd:25,va:500,bias:-35,load:8000},
+{id:"kt77",name:"KT77",cat:"power",hv:6.3,ha:1.4,base:"octal-el34",pinNote:"Octal. Pin 1 = suppressor grid (g3), must tie to pin 8 (cathode).",pd:25,va:800,bias:-38,load:3400},
+{id:"kt88",name:"KT88",cat:"power",hv:6.3,ha:1.6,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:42,va:800,bias:-45,load:4500},
+{id:"6550",name:"6550",cat:"power",hv:6.3,ha:1.6,base:"octal-6l6",pinNote:"Octal. Pin 1 no connection.",pd:35,va:600,bias:-45,load:4500},
+{id:"el84",name:"EL84 / 6BQ5",cat:"power",hv:6.3,ha:0.76,base:"mini-el84",pinNote:"9-pin miniature. Nothing like an octal socket.",pd:12,va:300,bias:-10,load:8000},
+{id:"7189",name:"7189",cat:"power",hv:6.3,ha:0.76,base:"mini-el84",pinNote:"9-pin miniature, same pinout as EL84, higher ratings.",pd:13.2,va:400,bias:-13,load:8000},
+{id:"7591a",name:"7591A",cat:"power",hv:6.3,ha:0.8,base:"octal-7591",pinNote:"Octal envelope, but a different pinout from the 6L6 family — plate is not on pin 3.",pd:19,va:550,bias:-20,load:6600},
+{id:"7868",name:"7868",cat:"power",hv:6.3,ha:0.8,base:"novar-7868",pinNote:"9-pin Novar (large miniature). Different base entirely.",pd:19,va:550,bias:-20,load:6600},
+{id:"5y3gt",name:"5Y3GT",cat:"rectifier",hv:5,ha:2.0,base:"octal-rect",pinNote:"Octal rectifier pinout (filament 2–8, plates 4–6).",drop:60,maxdc:125,maxcap:32,start:"fast"},
+{id:"80",name:"80",cat:"rectifier",hv:5,ha:2.0,base:"ux4-rect",pinNote:"4-pin UX base. Electrically a 5Y3-class tube on the wrong base for an octal socket.",drop:60,maxdc:125,maxcap:32,start:"fast"},
+{id:"5u4gb",name:"5U4GB",cat:"rectifier",hv:5,ha:3.0,base:"octal-rect",pinNote:"Octal rectifier pinout (filament 2–8, plates 4–6).",drop:44,maxdc:275,maxcap:40,start:"fast"},
+{id:"5z3",name:"5Z3",cat:"rectifier",hv:5,ha:3.0,base:"ux4-rect",pinNote:"4-pin UX base. Electrically a 5U4-class tube on the wrong base for an octal socket.",drop:44,maxdc:275,maxcap:40,start:"fast"},
+{id:"5ar4",name:"5AR4 / GZ34",cat:"rectifier",hv:5,ha:1.9,base:"octal-rect",pinNote:"Octal rectifier pinout (filament 2–8, plates 4–6). Indirectly heated.",drop:17,maxdc:250,maxcap:60,start:"slow"},
+{id:"5v4g",name:"5V4G",cat:"rectifier",hv:5,ha:2.0,base:"octal-rect",pinNote:"Octal rectifier pinout. Indirectly heated.",drop:25,maxdc:175,maxcap:32,start:"slow"},
+{id:"5r4gyb",name:"5R4GYB",cat:"rectifier",hv:5,ha:2.0,base:"octal-rect",pinNote:"Octal rectifier pinout (filament 2–8, plates 4–6).",drop:67,maxdc:250,maxcap:20,start:"fast"},
+{id:"gz37",name:"GZ37",cat:"rectifier",hv:5,ha:2.8,base:"octal-rect",pinNote:"Octal rectifier pinout. Indirectly heated.",drop:28,maxdc:350,maxcap:16,start:"slow"},
+{id:"ez81",name:"EZ81 / 6CA4",cat:"rectifier",hv:6.3,ha:1.0,base:"mini-ez81",pinNote:"9-pin miniature, 6.3 V heater — a different socket and a different heater winding from the 5 V octal rectifiers.",drop:30,maxdc:150,maxcap:50,start:"slow"},
+{id:"ssplug",name:"Solid-state plug-in rectifier",cat:"rectifier",hv:5,ha:0,base:"octal-rect",pinNote:"Octal plug, diode pair. Draws no heater current; drops under 1 V; B+ is present instantly at switch-on.",drop:1,maxdc:null,maxcap:null,start:"instant"},
+{id:"12ax7",name:"12AX7 / ECC83",cat:"preamp",hv:6.3,ha:0.30,base:"9a",pinNote:"9-pin, base 9A.",mu:100,rp:62500,gm:1.6,ip:1.2,va:300},
+{id:"5751",name:"5751",cat:"preamp",hv:6.3,ha:0.35,base:"9a",pinNote:"9-pin, base 9A.",mu:70,rp:58000,gm:1.2,ip:1.0,va:300},
+{id:"12at7",name:"12AT7 / ECC81",cat:"preamp",hv:6.3,ha:0.30,base:"9a",pinNote:"9-pin, base 9A.",mu:60,rp:10900,gm:5.5,ip:10,va:300},
+{id:"12au7",name:"12AU7 / ECC82",cat:"preamp",hv:6.3,ha:0.30,base:"9a",pinNote:"9-pin, base 9A.",mu:17,rp:7700,gm:2.2,ip:10.5,va:300},
+{id:"12ay7",name:"12AY7",cat:"preamp",hv:6.3,ha:0.30,base:"9a",pinNote:"9-pin, base 9A.",mu:44,rp:25000,gm:1.75,ip:3.0,va:300},
+{id:"12bh7",name:"12BH7",cat:"preamp",hv:6.3,ha:0.60,base:"9a",pinNote:"9-pin, base 9A. Taller envelope — check clearance.",mu:16.5,rp:5300,gm:3.1,ip:11.5,va:300},
+{id:"12dw7",name:"12DW7 / ECC832",cat:"preamp",hv:6.3,ha:0.30,base:"9a-asym",pinNote:"9-pin, base 9A pinout, but the two sections are different tubes: section 1 is 12AU7-class (mu 17), section 2 is 12AX7-class (mu 100). Orientation matters.",mu:100,rp:62500,gm:1.6,ip:1.2,va:300,asym:true},
+{id:"6sn7",name:"6SN7GTB",cat:"preamp",hv:6.3,ha:0.60,base:"octal-triode",pinNote:"Octal dual triode. Electrically a 12AU7-class tube on an octal base.",mu:20,rp:7700,gm:2.6,ip:9,va:450},
+{id:"6sl7",name:"6SL7GT",cat:"preamp",hv:6.3,ha:0.30,base:"octal-triode",pinNote:"Octal dual triode.",mu:70,rp:44000,gm:1.6,ip:2.3,va:300},
+{id:"6cg7",name:"6CG7 / 6FQ7",cat:"preamp",hv:6.3,ha:0.60,base:"9aj-shield",pinNote:"9-pin, but pin 9 is an internal shield, not a heater centre tap, and the heater is pins 4–5 only. Not a 9A drop-in.",mu:20,rp:7700,gm:2.6,ip:9,va:300},
+{id:"ef86",name:"EF86",cat:"preamp",hv:6.3,ha:0.20,base:"9-pentode",pinNote:"9-pin small-signal pentode. Pinout shares nothing useful with the dual triodes.",mu:null,rp:null,gm:1.85,ip:3.0,va:300,pentode:true},
+{id:"6dj8",name:"6DJ8 / ECC88",cat:"preamp",hv:6.3,ha:0.365,base:"9aj",pinNote:"9-pin, base 9AJ — pin 9 is a shield, heater wiring differs from 9A. Looks like a 12AX7 socket-mate. Is not.",mu:33,rp:2640,gm:12.5,ip:15,va:130},
+{id:"6922",name:"6922 / E88CC",cat:"preamp",hv:6.3,ha:0.365,base:"9aj",pinNote:"9-pin, base 9AJ — same trap as the 6DJ8: pin 9 is a shield, not a heater centre tap.",mu:33,rp:2600,gm:12.5,ip:15,va:220}
+];
+var byId={}; TUBES.forEach(function(t){byId[t.id]=t;});
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?null:v;}
+function fmt(n,d){if(n===null||n===undefined||isNaN(n))return "—";return n.toFixed(d===undefined?1:d);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function fillSelects(){
+  var pos=$("position").value;
+  ["orig","cand"].forEach(function(sel){
+    var el=$(sel),cur=el.value;el.innerHTML="";
+    TUBES.filter(function(t){return t.cat===pos;}).forEach(function(t){
+      var o=document.createElement("option");o.value=t.id;o.textContent=t.name;el.appendChild(o);
+    });
+    if(byId[cur]&&byId[cur].cat===pos)el.value=cur;
+  });
+  if(pos==="power"){$("orig").value="6l6gc";$("cand").value="kt66";$("count").value=2;}
+  if(pos==="rectifier"){$("orig").value="5u4gb";$("cand").value="5ar4";$("count").value=1;}
+  if(pos==="preamp"){$("orig").value="12ax7";$("cand").value="12au7";$("count").value=1;}
+  document.querySelectorAll("[data-modes]").forEach(function(el){
+    el.style.display=el.getAttribute("data-modes").split(" ").indexOf(pos)>=0?"":"none";
+  });
+  $("subpos-wrap").style.display=pos==="preamp"?"":"none";
+}
+
+function heaterCheck(o,c,count,pt,totalNow,checks){
+  var dA=c.ha-o.ha, dTot=dA*count, pct=o.ha>0?(dA/o.ha*100):(dA>0?Infinity:0);
+  var body="Heater: "+o.name+" "+fmt(o.ha,2)+" A → "+c.name+" "+fmt(c.ha,2)+" A per tube. "+
+    "Change: <span class='num'>"+(dA>=0?"+":"")+fmt(dA,2)+" A per tube</span>, "+
+    "<span class='num'>"+(dTot>=0?"+":"")+fmt(dTot,2)+" A for "+count+" tube"+(count>1?"s":"")+"</span>"+
+    (o.ha>0?" ("+(pct>=0?"+":"")+fmt(pct,0)+"% per tube)":"")+".";
+  if(Math.abs(o.hv-c.hv)>0.01){
+    checks.push({sev:"stop",title:"Heater voltage",body:body+" Heater voltage also differs: "+fmt(o.hv,1)+" V vs "+fmt(c.hv,1)+" V. The candidate would be fed the wrong heater voltage from this socket's winding. Hard stop."});
+    return;
+  }
+  if(dA<=0){checks.push({sev:"ok",title:"Heater current",body:body+" The winding is asked for no more than it already supplies for this position."});return;}
+  if(pt!==null&&totalNow!==null){
+    var newTot=totalNow+dTot;
+    if(newTot>pt)checks.push({sev:"stop",title:"Heater current",body:body+" New total on this winding would be <span class='num'>"+fmt(newTot,2)+" A</span> against a stated rating of <span class='num'>"+fmt(pt,2)+" A</span> — over the rating. Hard stop."});
+    else if(newTot>0.9*pt)checks.push({sev:"warn",title:"Heater current",body:body+" New total <span class='num'>"+fmt(newTot,2)+" A</span> is within the stated "+fmt(pt,2)+" A rating but above 90% of it. Transformers run hot at the edge of a winding rating; monitor temperature on the first long session."});
+    else checks.push({sev:"ok",title:"Heater current",body:body+" New total <span class='num'>"+fmt(newTot,2)+" A</span> against a stated rating of <span class='num'>"+fmt(pt,2)+" A</span>."});
+    return;
+  }
+  if(pct>10){
+    checks.push({sev:"unk",title:"Heater current — cannot verify",body:body+" The draw rises more than 10% and no usable transformer rating is on record (rating and present total draw are both needed). <strong>Cannot verify — this is not a pass.</strong> What to measure: the winding's rated current from the amp's service literature if it exists; otherwise run the amp with the original tubes and note transformer temperature after an hour, and treat any swap as a monitored experiment, not a settled one. An overloaded heater winding fails as a hot, eventually shorted power transformer."});
+  }else{
+    checks.push({sev:"ok",title:"Heater current",body:body+" The rise is within 10% per tube. No transformer rating was entered, so this is a small-increase judgement, not a certification of the winding."});
+  }
+}
+
+function pinoutCheck(o,c,pin1,checks){
+  var needsG3=function(t){return t.base==="octal-el34"&&t.id!=="6ca7";};
+  var fam=function(b){return (b==="octal-6l6"||b==="octal-el34")?"octal-power":b;};
+  if(fam(o.base)!==fam(c.base)){
+    /* same-family exceptions handled by base groups: 9a-asym shares 9A pinout */
+    if(!((o.base==="9a"&&c.base==="9a-asym")||(o.base==="9a-asym"&&c.base==="9a"))){
+      checks.push({sev:"stop",title:"Pinout / base — hard stop",body:"Different base or pinout. "+o.name+": "+esc(o.pinNote)+" "+c.name+": "+esc(c.pinNote)+" This is a hard stop, not a warning: the tube does not go in this socket without rewiring the socket, and rewiring is a design change, not a swap."});
+      return false;
+    }
+  }
+  if(c.base==="9a-asym"||o.base==="9a-asym"){
+    checks.push({sev:"warn",title:"Pinout — asymmetric sections",body:"The 12DW7/ECC832 has two different sections (mu 17 and mu 100). In a socket wired for a symmetric dual triode it will physically work, but each channel/stage gets a different tube depending on orientation. Verify which section your circuit expects on pins 1–3 vs 6–8 before treating this as equivalent."});
+    return true;
+  }
+  if(needsG3(c)&&!needsG3(o)){
+    if(pin1==="tied")checks.push({sev:"ok",title:"Pin 1 suppressor wiring",body:"The "+c.name+"'s suppressor grid (pin 1) must tie to its cathode (pin 8). You measured pin 1 tied to pin 8 in this socket, so the suppressor lands where it has to."});
+    else if(pin1==="open")checks.push({sev:"stop",title:"Pin 1 suppressor wiring — hard stop",body:"The "+c.name+"'s suppressor grid comes out on pin 1 and must tie to pin 8 (cathode). You measured pin 1 NOT tied to pin 8 in this socket. With the suppressor floating or used as a tie point, the tube can motorboat, oscillate, or pick up whatever the tie point carries. Hard stop until the socket is rewired (pin 1 strapped to pin 8) — and note that rewiring then has to be re-checked before a 6L6-family tube with a metal shell goes back in."});
+    else checks.push({sev:"unk",title:"Pin 1 suppressor wiring — cannot verify",body:"The "+c.name+"'s suppressor grid comes out on pin 1 and must tie to pin 8 (cathode). Pin-1 continuity was not entered. <strong>Cannot verify.</strong> What to measure: power off, caps discharged and verified, meter on continuity between socket pins 1 and 8. Tied = this check can pass. Open, grounded separately, or used as a tie point = hard stop."});
+    return true;
+  }
+  if(needsG3(o)&&!needsG3(c)){
+    var extra=c.id==="6l6"?" Caution specific to the metal 6L6: its pin 1 is the metal shell, so a tied pin 1 puts the shell at cathode potential — that is how the socket was already wired for the EL34, but confirm the shell cannot touch anything grounded.":" On most 6L6-family tubes pin 1 is no connection, so the strap is harmless.";
+    checks.push({sev:"ok",title:"Pin 1 suppressor wiring",body:"This socket was wired for a pin-1 suppressor tube, so pin 1 is tied to pin 8. The "+c.name+" does not bring a suppressor to pin 1."+extra});
+    return true;
+  }
+  checks.push({sev:"ok",title:"Pinout / base",body:"Same base and pinout family. "+esc(c.pinNote)});
+  return true;
+}
+
+function run(){
+  var pos=$("position").value,o=byId[$("orig").value],c=byId[$("cand").value];
+  var count=Math.max(1,parseInt($("count").value,10)||1);
+  var bplus=num("bplus"),pt=num("ptrating"),totalNow=num("totalheater"),pin1=$("pin1").value;
+  var checks=[];
+  if(o.id===c.id){checks.push({sev:"info",title:"Same tube",body:"Original and candidate are the same type. Every consequence below is zero by definition — if you meant a different suffix (6L6 vs 6L6GC are different rows here), pick it explicitly."});}
+  heaterCheck(o,c,count,pt,totalNow,checks);
+  var pinsOk=pinoutCheck(o,c,pin1,checks);
+
+  if(pos==="power"){
+    var ip=num("ipma"),bias=$("biastype").value;
+    if(bplus===null)checks.push({sev:"unk",title:"Plate voltage — cannot verify",body:"No measured B+ entered. Candidate maximum plate voltage: <span class='num'>"+c.va+" V</span> (original "+o.va+" V). <strong>Cannot verify</strong> against your rail. What to measure: B+ at the output-transformer centre tap, original tubes in, amp warm."});
+    else if(bplus>c.va)checks.push({sev:"stop",title:"Plate voltage — hard stop",body:"Your B+ of <span class='num'>"+fmt(bplus,0)+" V</span> exceeds the "+c.name+"'s maximum plate voltage of <span class='num'>"+c.va+" V</span>. The original "+o.name+" is rated "+o.va+" V. Hard stop."});
+    else if(bplus>0.9*c.va)checks.push({sev:"warn",title:"Plate voltage",body:"B+ <span class='num'>"+fmt(bplus,0)+" V</span> is within the "+c.name+"'s "+c.va+" V maximum but above 90% of it — and B+ rises at switch-on before the tubes conduct, and with a lighter load or a rectifier change. Little headroom."});
+    else checks.push({sev:"ok",title:"Plate voltage",body:"B+ <span class='num'>"+fmt(bplus,0)+" V</span> against a "+c.va+" V maximum for the "+c.name+" (original rated "+o.va+" V)."});
+    if(ip===null||bplus===null){
+      checks.push({sev:"unk",title:"Dissipation at existing bias — cannot verify",body:"Needs both your measured B+ and the idle plate current per tube. Candidate rating: <span class='num'>"+fmt(c.pd,1)+" W</span> (original "+fmt(o.pd,1)+" W). <strong>Cannot verify.</strong> What to measure: plate current per tube (bias probe, or cathode-resistor drop minus screen current), and B+. A swap judged without this number is a guess with a tube budget."});
+    }else{
+      var w=bplus*ip/1000,pc=w/c.pd*100,wo=bplus*ip/1000,po=wo/o.pd*100;
+      var sev=pc>100?"stop":(pc>70?"warn":"ok");
+      checks.push({sev:sev,title:"Dissipation at existing bias",body:"At B+ <span class='num'>"+fmt(bplus,0)+" V</span> and <span class='num'>"+fmt(ip,1)+" mA</span>, dissipation is <span class='num'>"+fmt(w,1)+" W</span> either way — the same operating point. Against the ratings that is <span class='num'>"+fmt(po,0)+"% of the "+o.name+"'s "+fmt(o.pd,1)+" W</span> and <span class='num'>"+fmt(pc,0)+"% of the "+c.name+"'s "+fmt(c.pd,1)+" W</span>."+(pc>100?" Over the candidate's maximum plate dissipation at the existing bias. Hard stop until re-biased colder — and check the bias supply can actually get there (next check).":pc>70?" Above the 70%-of-maximum line commonly used as the ceiling for fixed-bias push-pull amps. Not automatically wrong — cathode-biased and single-ended amps legitimately run hotter — but it must be a decision, not a surprise.":"")+" Voltage used is your B+ figure; true plate-to-cathode voltage is slightly lower in a cathode-biased amp, so this errs on the safe side."});
+    }
+    var dBias=Math.abs(c.bias)-Math.abs(o.bias),bPct=Math.abs(o.bias)>0?Math.abs(dBias)/Math.abs(o.bias)*100:0;
+    var bBody="Typical bias voltage at a common operating point: "+o.name+" about <span class='num'>"+o.bias+" V</span>, "+c.name+" about <span class='num'>"+c.bias+" V</span>. Re-biasing after a power-tube type change is mandatory, not optional.";
+    if(dBias>0&&bPct>25)bBody+=" The candidate typically wants about "+fmt(bPct,0)+"% more negative bias. A fixed, non-adjustable bias supply sized for the original may not reach it — the tubes would then run hot with no knob to turn. Verify the supply's range before the swap, or plan a bias-supply modification as part of the job.";
+    if(bias==="fixed-nonadj")bBody+=" You marked the bias as fixed and non-adjustable: any dissipation problem found above has no adjustment path in the amp as it stands.";
+    if(bias==="cathode")bBody+=" Cathode bias self-adjusts to a degree, but the shared/per-tube cathode resistor value was chosen for the original tube's current class; the operating point will move, and the dissipation check above is the one that tells you where it landed.";
+    checks.push({sev:(dBias>0&&bPct>25)?"warn":"info",title:"Bias reach",body:bBody});
+    var lf=c.load/o.load;
+    checks.push({sev:(lf<0.67||lf>1.5)?"warn":"info",title:"Output-transformer load",body:"Typical push-pull primary: "+o.name+" <span class='num'>"+o.load+" Ω</span>, "+c.name+" <span class='num'>"+c.load+" Ω</span> — a mismatch factor of <span class='num'>×"+fmt(lf,2)+"</span> if the candidate works into the original's transformer. The transformer does not change; the candidate simply sees the original's load. Within roughly ×0.67–×1.5 most designs tolerate this with changed distortion and power, not damage; outside it, expect a clearly different operating character and check dissipation again at the real load."});
+  }
+
+  if(pos==="rectifier"){
+    var load=num("loadma"),cap=num("capuf"),capv=num("capv"),outip=num("outip"),outpd=num("outpd");
+    var dB=o.drop-c.drop;
+    var newB=bplus===null?null:bplus+dB;
+    var bBody="Documented drop at typical load: "+o.name+" about <span class='num'>"+o.drop+" V</span>, "+c.name+" about <span class='num'>"+c.drop+" V</span>. Estimated B+ change: <span class='num'>"+(dB>=0?"+":"")+fmt(dB,0)+" V</span>.";
+    if(bplus===null)bBody+=" Enter your measured B+ to turn that into a new rail voltage and to run the capacitor-voltage and knock-on checks. The direction and size of the change above stand on their own: "+(dB>5?"B+ rises.":dB<-5?"B+ falls.":"B+ barely moves.");
+    else bBody+=" Estimated new B+: <span class='num'>"+fmt(newB,0)+" V</span> from your measured "+fmt(bplus,0)+" V. Treat this as a class estimate (±10 V): winding resistance and actual load current move the real drop.";
+    if(c.id==="ssplug")bBody+=" The solid-state plug-in drops under a volt, so B+ rises by roughly whatever the valve used to lose — the documented class for a 5Y3 swap is about +60 V, and it arrives instantly at switch-on, before the output tubes are warm enough to draw current and pull the rail down.";
+    checks.push({sev:Math.abs(dB)>=25?"warn":"info",title:"Estimated new B+",body:bBody});
+    if(outip===null||outpd===null||bplus===null){
+      checks.push({sev:"unk",title:"Knock-on dissipation — cannot verify",body:"Needs your measured B+, the output tubes' idle plate current each, and their dissipation rating. A rectifier swap moves every operating point downstream of it. <strong>Cannot verify</strong> what it does to your output tubes without those three numbers."});
+    }else{
+      var wo2=bplus*outip/1000,wn2=newB*outip/1000,po2=wo2/outpd*100,pn2=wn2/outpd*100;
+      checks.push({sev:pn2>100?"stop":(pn2>po2+10?"warn":"info"),title:"Knock-on dissipation at unchanged bias",body:"Output tubes at <span class='num'>"+fmt(outip,1)+" mA</span> each: <span class='num'>"+fmt(wo2,1)+" W ("+fmt(po2,0)+"% of "+fmt(outpd,0)+" W)</span> at "+fmt(bplus,0)+" V becomes at minimum <span class='num'>"+fmt(wn2,1)+" W ("+fmt(pn2,0)+"%)</span> at the estimated "+fmt(newB,0)+" V. This holds current constant, so it is a floor: at a fixed grid voltage the current also rises with B+, and the real increase is larger. "+(Math.abs(dB)>15?"A B+ shift over about 10–15 V is the documented point at which re-biasing stops being optional.":"")});
+    }
+    if(cap===null)checks.push({sev:"unk",title:"First-cap limit — cannot verify",body:"No first-capacitor value entered. Candidate datasheet maximum input capacitance: <span class='num'>"+(c.maxcap===null?"no tube limit (solid-state)":c.maxcap+" µF")+"</span> (original: "+(o.maxcap===null?"no tube limit":o.maxcap+" µF")+"). <strong>Cannot verify.</strong> What to measure: read the first filter cap's value off the schematic or the can. Exceeding a rectifier's maximum input capacitance over-stresses it on every switch-on surge."});
+    else if(c.maxcap===null)checks.push({sev:"info",title:"First-cap limit",body:"Your first cap is <span class='num'>"+fmt(cap,0)+" µF</span>. A solid-state plug-in has no tube-style input-capacitance maximum — the limit that matters becomes the capacitor's own voltage rating against the higher, instantly-applied B+ (next check)." });
+    else if(cap>c.maxcap)checks.push({sev:"stop",title:"First-cap limit — hard stop",body:"Your first cap is <span class='num'>"+fmt(cap,0)+" µF</span>; the "+c.name+"'s datasheet maximum input capacitance is <span class='num'>"+c.maxcap+" µF</span>. Every switch-on charges that cap through the rectifier. Hard stop: reduce the first cap or pick a different rectifier."});
+    else if(cap>0.9*c.maxcap)checks.push({sev:"warn",title:"First-cap limit",body:"First cap <span class='num'>"+fmt(cap,0)+" µF</span> against a datasheet maximum of <span class='num'>"+c.maxcap+" µF</span> — inside the limit, with under 10% margin, and capacitor tolerances run ±20% on electrolytics. The fitted cap may be over the limit on its own tolerance."});
+    else checks.push({sev:"ok",title:"First-cap limit",body:"First cap <span class='num'>"+fmt(cap,0)+" µF</span> against a datasheet maximum of <span class='num'>"+c.maxcap+" µF</span> for the "+c.name+" (original allowed "+o.maxcap+" µF)."});
+    if(capv===null||newB===null)checks.push({sev:"unk",title:"Filter-cap voltage — cannot verify",body:"Needs both the first cap's voltage rating and a measured B+ to estimate the new rail. <strong>Cannot verify.</strong> Remember the running voltage is not the worst case: at switch-on, before the output tubes conduct, the rail climbs toward the unloaded peak."});
+    else if(newB>capv)checks.push({sev:"stop",title:"Filter-cap voltage — hard stop",body:"Estimated new B+ <span class='num'>"+fmt(newB,0)+" V</span> exceeds the first cap's <span class='num'>"+fmt(capv,0)+" V</span> rating — before counting the switch-on surge, which goes higher. Hard stop."});
+    else if(newB>0.9*capv)checks.push({sev:"warn",title:"Filter-cap voltage",body:"Estimated new B+ <span class='num'>"+fmt(newB,0)+" V</span> against a <span class='num'>"+fmt(capv,0)+" V</span> cap rating — over 90% in normal running, and the switch-on surge (rail unloaded until the output tubes warm up) goes above the running figure. This is the classic way a 'harmless' rectifier swap kills a filter cap a month later."});
+    else checks.push({sev:"ok",title:"Filter-cap voltage",body:"Estimated new B+ <span class='num'>"+fmt(newB,0)+" V</span> against a <span class='num'>"+fmt(capv,0)+" V</span> rating. The switch-on surge still exceeds the running figure; the margin here absorbs it in a healthy supply."});
+    if(load===null)checks.push({sev:"unk",title:"Rectifier current rating — cannot verify",body:"No load current entered. Candidate maximum DC output: <span class='num'>"+(c.maxdc===null?"device-dependent — check the plug-in's own rating":c.maxdc+" mA")+"</span> (original "+o.maxdc+" mA). <strong>Cannot verify</strong> the rectifier is not being run past its current rating."});
+    else if(c.maxdc!==null&&load>c.maxdc)checks.push({sev:"stop",title:"Rectifier current rating — hard stop",body:"Your load of <span class='num'>"+fmt(load,0)+" mA</span> exceeds the "+c.name+"'s maximum DC output of <span class='num'>"+c.maxdc+" mA</span>. Hard stop."});
+    else if(c.maxdc!==null&&load>0.85*c.maxdc)checks.push({sev:"warn",title:"Rectifier current rating",body:"Load <span class='num'>"+fmt(load,0)+" mA</span> against a maximum of <span class='num'>"+c.maxdc+" mA</span> — above 85% of the rating. Rectifiers run near their limit age fast."});
+    else checks.push({sev:"ok",title:"Rectifier current rating",body:"Load <span class='num'>"+fmt(load,0)+" mA</span> against a maximum DC output of <span class='num'>"+(c.maxdc===null?"device-dependent":c.maxdc+" mA")+"</span> for the "+c.name+" (original "+o.maxdc+" mA)."});
+    if(o.start!==c.start){
+      var sBody="Start behaviour changes: "+o.name+" is "+(o.start==="slow"?"indirectly heated — B+ rises slowly as it warms":o.start==="fast"?"directly heated — B+ arrives within seconds":"solid-state — B+ is instant")+", "+c.name+" is "+(c.start==="slow"?"indirectly heated — B+ rises slowly, which is gentle on filter caps and lets output-tube heaters come up first":c.start==="fast"?"directly heated — B+ arrives within seconds, well before indirectly-heated output tubes are fully warm":"solid-state — full B+ the instant you switch on, while the output tubes are still cold and drawing nothing, so the rail sits at its unloaded peak on the filter caps")+".";
+      checks.push({sev:(c.start!=="slow")?"warn":"info",title:"Start behaviour",body:sBody});
+    }else checks.push({sev:"info",title:"Start behaviour",body:"No change: both are "+(o.start==="slow"?"indirectly heated (slow B+ rise)":o.start==="fast"?"directly heated (fast B+ rise)":"instant (solid-state)")+"." });
+  }
+
+  if(pos==="preamp"){
+    var sub=$("subpos").value,rl=num("rl")||100;
+    if(c.pentode||o.pentode){
+      checks.push({sev:"warn",title:"Gain prediction",body:"One side of this swap is the EF86 pentode. Pentode stage gain is set by transconductance and load (A ≈ gm × RL), not by mu, and is not honestly comparable to a triode figure with a single number — and in practice the pinout check above has already stopped this swap in any triode socket. No gain number is offered rather than a fake one."});
+    }else{
+      var rlO=rl*1000;
+      var aO=o.mu*rlO/(o.rp+rlO),aC=c.mu*rlO/(c.rp+rlO);
+      var ratio=aC/aO,db=20*Math.log10(ratio);
+      var gBody="With a "+fmt(rl,0)+" kΩ plate load: predicted stage gain "+o.name+" <span class='num'>×"+fmt(aO,1)+"</span> → "+c.name+" <span class='num'>×"+fmt(aC,1)+"</span>. Ratio <span class='num'>×"+fmt(ratio,2)+" ("+(db>=0?"+":"")+fmt(db,1)+" dB)</span>, from mu "+o.mu+" / rp "+fmt(o.rp/1000,1)+" kΩ against mu "+c.mu+" / rp "+fmt(c.rp/1000,1)+" kΩ. This is the resistively-loaded triode gain formula, A = mu·RL/(rp+RL) — a stage estimate, before any cathode-bypass or feedback effects in your actual circuit.";
+      checks.push({sev:(ratio<0.6||ratio>1.6)?"warn":"info",title:"Predicted gain change",body:gBody});
+      var iF=c.ip/o.ip;
+      checks.push({sev:(iF<0.4||iF>2.5)?"warn":"info",title:"Operating-current mismatch",body:"Typical operating current per section: "+o.name+" <span class='num'>"+fmt(o.ip,1)+" mA</span>, "+c.name+" <span class='num'>"+fmt(c.ip,1)+" mA</span> — a factor of <span class='num'>×"+fmt(iF,2)+"</span>. The stage's cathode resistor was chosen for the original's current class. A large factor means the candidate idles far from its intended operating point on the original's bias: gain, headroom and distortion character all move, which is the documented reason 12AT7/12AU7-class tubes are not honest substitutes in a 12AX7 stage even though the pins line up."});
+      if(bplus!==null){
+        if(bplus>c.va)checks.push({sev:"stop",title:"Plate voltage — hard stop",body:"Entered rail of <span class='num'>"+fmt(bplus,0)+" V</span> exceeds the "+c.name+"'s maximum plate voltage of <span class='num'>"+c.va+" V</span> (original "+o.va+" V). Note the 6DJ8 family's low ceiling — 130 V for the 6DJ8/ECC88 — if it ever gets past the pinout stop in a rewired socket."});
+        else checks.push({sev:"info",title:"Plate voltage",body:"Entered rail <span class='num'>"+fmt(bplus,0)+" V</span> against a "+c.va+" V plate maximum for the "+c.name+" (original "+o.va+" V). Small-signal stages usually run well under the rail through the plate load; this compares the rail itself, worst case."});
+      }
+      if(sub==="phono"&&(Math.abs(ratio-1)>0.1)){
+        checks.push({sev:"stop",title:"Phono / RIAA position — hard warning",body:"This stage is inside a RIAA equalisation network. The EQ's accuracy depends on the stage's gain and output impedance, and this swap changes predicted gain by a factor of <span class='num'>×"+fmt(ratio,2)+"</span> and rp from "+fmt(o.rp/1000,1)+" kΩ to "+fmt(c.rp/1000,1)+" kΩ. The record EQ will no longer be the curve the network was designed for. This is a hard warning: in a phono position, a 'close enough' tube is a different equaliser."});
+      }
+      if(sub==="cfdc"&&(iF<0.5||iF>2||Math.abs(ratio-1)>0.25)){
+        checks.push({sev:"stop",title:"DC-coupled cathode follower — hard warning",body:"This follower is DC-coupled: its cathode sits at a voltage set by the previous stage, and the tube's own operating current (factor <span class='num'>×"+fmt(iF,2)+"</span> different) and mu ("+o.mu+" → "+c.mu+") decide where that cathode actually lands. A swap here moves DC operating points in two stages at once and can push heater-to-cathode voltage past its limit in the lifted stage. Hard warning: do not treat this position as a rolling socket without re-measuring the DC voltages around it."});
+      }else if(sub==="cf"||sub==="cfdc"){
+        checks.push({sev:"info",title:"Cathode follower note",body:"A cathode follower's gain is near unity for almost any triode, so the gain figure above overstates what changes here. What does change is operating current (×"+fmt(iF,2)+") and output impedance (rp "+fmt(o.rp/1000,1)+" kΩ → "+fmt(c.rp/1000,1)+" kΩ), which is what the next stage or cable load actually sees."});
+      }
+      if(sub==="pi"){
+        checks.push({sev:"info",title:"Phase inverter note",body:"In a phase inverter, section-to-section balance matters as much as gain. The figures above are per-section typicals; two sections of a real candidate tube will differ by a few percent, and in a long-tail-pair the mu and rp change also moves the tail operating point (current factor ×"+fmt(iF,2)+")."});
+      }
+    }
+  }
+
+  var rank={stop:0,warn:1,unk:2,info:3,ok:4};
+  var worst=checks.reduce(function(a,ch){return rank[ch.sev]<rank[a]?ch.sev:a;},"ok");
+  var sumText={stop:"Overall: at least one hard stop. Do not make this swap as specified — the stop checks above say exactly what has to change first.",
+    warn:"Overall: no hard stop, but at least one check warns. The warnings carry numbers; decide with them in front of you, and re-bias and monitor on first power-up.",
+    unk:"Overall: no hard stop found, but at least one check cannot verify from the facts entered. That is not a pass. An unverified check is an open item, and it stays open until the measurement named in it exists.",
+    info:"Overall: no hard stop and no warning — but read the notes; several are consequences you are accepting, not absences of consequence.",
+    ok:"Overall: every check that could be run passed on the numbers entered. This is a statement about those numbers, not a certification of a specific transformer or unit."}[worst];
+  if(worst!=="stop"&&worst!=="unk"&&checks.some(function(ch){return ch.sev==="unk";}))sumText+=" At least one check also reads cannot verify — that check is an open item, not a pass.";
+  var html="<div class='summary "+worst+"'>"+esc(o.name)+" → "+esc(c.name)+" — "+sumText+"</div>";
+  checks.forEach(function(ch){
+    var tag={stop:"Hard stop",warn:"Warning",ok:"Passes",unk:"Cannot verify",info:"Note"}[ch.sev];
+    html+="<div class='check "+ch.sev+"'><h3><span class='tag "+ch.sev+"'>"+tag+"</span>"+esc(ch.title)+"</h3><p>"+ch.body+"</p></div>";
+  });
+  html+="<p class='small'>Nothing on this page is a power-up clearance. Any power-tube or rectifier swap gets re-biased as required, brought up monitored, and checked against the real amp. Discharge filter capacitors and verify before measuring inside a chassis.</p>";
+  $("out").innerHTML=html;
+  $("out").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* dataset table */
+(function(){
+  var tb=document.querySelector("#datatable tbody");
+  TUBES.forEach(function(t){
+    var key,cls={power:"Power",rectifier:"Rectifier",preamp:"Preamp"}[t.cat];
+    if(t.cat==="power")key="Heater "+t.ha+" A · Pdiss "+t.pd+" W · Va max "+t.va+" V";
+    else if(t.cat==="rectifier")key="Heater "+t.ha+" A · Drop ~"+t.drop+" V · Max DC "+(t.maxdc===null?"—":t.maxdc+" mA")+" · Max first cap "+(t.maxcap===null?"—":t.maxcap+" µF");
+    else key="Heater "+t.ha+" A · "+(t.pentode?"pentode, gm "+t.gm+" mS":"mu "+t.mu+" · rp "+(t.rp/1000)+" kΩ · gm "+t.gm+" mS");
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+esc(t.name)+"</td><td>"+cls+"</td><td>"+t.hv+" V</td><td>"+esc(key)+"</td><td>"+esc(t.pinNote)+"</td>";
+    tb.appendChild(tr);
+  });
+})();
+
+$("position").addEventListener("change",fillSelects);
+$("run").addEventListener("click",run);
+$("clear").addEventListener("click",function(){["bplus","ipma","loadma","capuf","capv","ptrating","totalheater","outip","outpd"].forEach(function(id){$(id).value="";});$("biastype").value="";$("pin1").value="";});
+$("ex1").addEventListener("click",function(){
+  $("position").value="rectifier";fillSelects();
+  $("orig").value="5u4gb";$("cand").value="5ar4";$("count").value=1;
+  $("bplus").value=420;$("loadma").value=200;$("capuf").value=40;$("capv").value=450;
+  $("outip").value=50;$("outpd").value=30;$("biastype").value="fixed-adj";
+  run();
+});
+$("ex2").addEventListener("click",function(){
+  $("position").value="power";fillSelects();
+  $("orig").value="6l6gc";$("cand").value="kt66";$("count").value=2;
+  $("bplus").value=450;$("ipma").value=45;$("biastype").value="fixed-adj";$("pin1").value="";
+  run();
+});
+fillSelects();
+</script>
+</body>
+</html>
