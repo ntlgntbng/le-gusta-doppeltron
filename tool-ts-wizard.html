@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multimeter-Only T/S Wizard — Bench Tools — ntlgntbng</title>
+<meta name="description" content="Measure Thiele-Small parameters (Fs, Qms, Qes, Qts, Vas, Mms, Cms, Sd, Bl, EBP) with only a multimeter, an amp, and a known test resistor. Guided Elliott/Steele constant-current method with a sanity gate and an offline tone generator.">
+<style>
+:root{--tq-paper:#f2e8d5;--tq-cream:#fff8e8;--tq-ink:#16120c;--tq-bench:#171209;--tq-yellow:#ffc928;--tq-yellow-soft:#ffe27a;--tq-red:#e43d2b;--tq-orange:#ff7a1a;--tq-teal:#0c7a78;--tq-green:#25c05e;--tq-border:3px solid #16120c;--tq-shadow-s:5px 5px 0 #16120c;--tq-shadow:8px 8px 0 #16120c}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.58;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#f2e8d5}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
+.qa-footer{background:#16120c;color:#f2e8d5;border-top:5px solid #ffc928;padding:34px 18px;margin-top:54px;text-align:center}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
+.kicker{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#b42318}
+h1{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
+h2{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
+.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:20px 22px;margin:22px 0}
+.btn{display:inline-block;font-weight:700;font-size:15px;padding:9px 16px;border:3px solid #16120c;background:var(--tq-yellow);color:#16120c;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #16120c}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.ghost{background:var(--tq-cream)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #16120c;background:#fff;color:#16120c;max-width:100%}
+label{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:2px solid #16120c;padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#16120c;color:#f2e8d5}
+.tscroll{overflow-x:auto}
+:focus-visible{outline:3px solid #16120c;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
+@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
+@media print{.qa-topbar,.qa-footer{display:none}body{background:#fff}.card{box-shadow:none}}
+/* tool-local */
+.lede{font-size:19px;max-width:46em}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.progress{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.progress li{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:6px 9px;border:2px solid #16120c;background:#fff}
+.progress li.on{background:var(--tq-yellow);font-weight:700}
+.progress li.done{background:var(--tq-yellow-soft)}
+.step{display:none}
+.step.on{display:block}
+.step h3{font-family:"Archivo Black","Arial Black",sans-serif;font-size:21px;text-transform:uppercase;margin:.2em 0 .4em}
+.field{margin:14px 0}
+.field input{width:220px}
+.field .hint{display:block;font-weight:400;font-size:14px;margin-top:4px;max-width:44em}
+.live{background:#16120c;color:#f2e8d5;padding:12px 14px;margin:14px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;line-height:1.7;overflow-x:auto}
+.live b{color:var(--tq-yellow)}
+.err{display:none;border:3px solid var(--tq-red);background:#fff;padding:12px 14px;margin:14px 0;font-weight:600}
+.err.show{display:block}
+.gatefail{border:3px solid var(--tq-red);background:#fff;padding:14px 16px;margin:14px 0}
+.gatepass{border:3px solid var(--tq-teal);background:#fff;padding:14px 16px;margin:14px 0}
+.navrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.checklist li{margin:8px 0}
+.bigtarget{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:clamp(20px,4vw,30px);font-weight:700;background:var(--tq-yellow);border:3px solid #16120c;padding:12px 16px;display:inline-block;margin:8px 0}
+.tone input[type=range]{width:min(420px,100%)}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.rescell{border:2px solid #16120c;background:#fff;padding:10px 12px}
+.rescell .v{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:21px;font-weight:700;display:block}
+.rescell .n{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+textarea.copybox{width:100%;min-height:210px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.warnbox{border:3px solid var(--tq-orange);background:#fff;padding:12px 14px;margin:12px 0}
+.small{font-size:14px}
+</style>
+</head>
+<body>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+
+<main class="wrap">
+<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
+<h1>Multimeter-Only T/S Wizard</h1>
+<p class="lede">Thiele-Small parameters for a mystery or freshly refoamed driver, measured with the gear already on most benches: a multimeter, a small amp, and one known test resistor. This is the classic constant-current method from Elliott Sound Products and Brian Steele, turned into a guided flow — one reading per step, the target voltage for the f1/f2 hunt computed for you, and a sanity gate that refuses to hand you Q values when the readings do not agree with each other. No DATS, no soundcard jig, no sweep.</p>
+
+<!-- ============ TONE GENERATOR ============ -->
+<section class="card" aria-labelledby="tone-h">
+<h2 id="tone-h" style="margin-top:0">Bench tone generator</h2>
+<p>The method needs a sine oscillator whose level does not wander as you change frequency. This one runs in your browser (WebAudio) and works fully offline — put this page on a phone next to the bench, feed the phone into the amp, and the phone is your oscillator. Keep the level low and set it once; do not touch the amp volume again during a run.</p>
+<div class="field">
+<label for="tone-freq">Frequency (Hz)</label><br>
+<input type="number" id="tone-freq" min="10" max="2000" step="0.1" value="200">
+<input type="range" id="tone-slider" min="10" max="500" step="0.1" value="200" aria-label="Frequency slider, 10 to 500 Hz">
+</div>
+<div class="field">
+<label for="tone-vol">Level</label><br>
+<input type="range" id="tone-vol" min="0" max="50" step="1" value="20" aria-label="Tone level">
+</div>
+<div class="navrow">
+<button class="btn" id="tone-start" type="button">Start tone</button>
+<button class="btn ghost" id="tone-stop" type="button">Stop</button>
+<button class="btn ghost" id="tone-send" type="button">Send this frequency to the current step</button>
+</div>
+<p class="small">Sine wave only. The slider covers 10–500 Hz, where every reading in this wizard lives; type any value from 10–2,000 Hz in the number box. If your meter reads frequency, trust the meter over the dial.</p>
+</section>
+
+<!-- ============ WIZARD ============ -->
+<section class="card" aria-labelledby="wiz-h">
+<h2 id="wiz-h" style="margin-top:0">The wizard</h2>
+<ol class="progress" id="progress">
+<li data-p="0">0 · Prep</li><li data-p="1">1 · Re &amp; Rs</li><li data-p="2">2 · Drive level</li><li data-p="3">3 · Fs &amp; Zmax</li><li data-p="4">4 · f1 / f2 hunt</li><li data-p="5">5 · Sanity gate</li><li data-p="6">6 · Vas</li><li data-p="7">7 · Results</li>
+</ol>
+
+<!-- STEP 0 -->
+<div class="step on" data-step="0">
+<h3>Step 0 — Prep checklist</h3>
+<p>These are not courtesies. Each one moves the numbers if you skip it, and the wizard cannot tell afterwards which one you skipped.</p>
+<ul class="checklist">
+<li><label><input type="checkbox" class="prep"> <strong>Break the driver in first.</strong></label> A driver that has not been exercised reads a higher Fs than the one it will settle at — SB Acoustics' own technical note puts the drop at roughly 10–15% as compliance rises after break-in. Run the driver gently at moderate level near resonance for a while before measuring, or measure a driver that has already been in service.</li>
+<li><label><input type="checkbox" class="prep"> <strong>Driver vertical, in free air.</strong></label> Cone facing sideways, driver held or hung clear of the bench and walls. Elliott specifies no boundary closer than about 600&nbsp;mm (about 2&nbsp;ft).</li>
+<li><label><input type="checkbox" class="prep"> <strong>Pole vent unblocked.</strong></label> If the magnet has a vent hole, nothing sits against it — no hand, no bench, no mounting jig covering it.</li>
+<li><label><input type="checkbox" class="prep"> <strong>Measure the driver alone.</strong></label> Out of the cabinet, disconnected from any crossover. A reading taken through a crossover is a reading of the crossover.</li>
+<li><label><input type="checkbox" class="prep"> <strong>Kit on hand:</strong></label> a solid-state amp of roughly 1–10&nbsp;W with low output impedance (Elliott: under 0.1&nbsp;Ω — do not use a valve amp, its output impedance is usually far too high), a test resistor of about 10&nbsp;Ω (½&nbsp;W is enough at these levels), clip leads, and a multimeter that reads AC volts and, ideally, frequency. Flat response from 20&nbsp;Hz to at least 10&nbsp;kHz matters more than brand.</li>
+</ul>
+<div class="err" id="err0">Tick every prep item before continuing — each one changes the result if skipped.</div>
+<div class="navrow"><button class="btn" data-next type="button">Next: Re &amp; Rs →</button></div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step" data-step="1">
+<h3>Step 1 — Re and the test resistor</h3>
+<p>With the driver disconnected and the amp off, measure straight across the driver terminals. That is <span class="mono">Re</span>, the voice-coil DC resistance. Then measure the test resistor itself and enter what it actually is — not what the colour bands claim.</p>
+<div class="field"><label for="in-re">Re — driver DC resistance (Ω)</label><br><input type="number" id="in-re" step="0.01" min="0" placeholder="e.g. 6.40">
+<span class="hint">Re needs better than ±0.1&nbsp;Ω care (SB Acoustics' note is explicit about this). Short your probes together first and note the lead resistance, then subtract it. A healthy nominal-8&nbsp;Ω driver usually reads roughly 5.8–6.8&nbsp;Ω; nominal-4&nbsp;Ω roughly 2.9–3.4&nbsp;Ω. An open reading means a broken coil or lead-out wire — stop here, there is nothing to measure yet.</span></div>
+<div class="field"><label for="in-rs">Rs — test resistor, measured (Ω)</label><br><input type="number" id="in-rs" step="0.01" min="0" placeholder="e.g. 10.00">
+<span class="hint">About 10&nbsp;Ω is Elliott's suggestion. Every later number is built on this one, so a resistor that is really 10.6&nbsp;Ω entered as 10.0 poisons the whole run quietly.</span></div>
+<div class="err" id="err1">Enter both Re and Rs as positive numbers before continuing.</div>
+<div class="navrow"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Next: drive level →</button></div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" data-step="2">
+<h3>Step 2 — Set the drive level (Vs)</h3>
+<p>Wire it in this order: generator (or the tone generator above) into the amp; amp + terminal → test resistor Rs → driver + terminal; driver − terminal → amp − terminal. First, with the meter across the <em>amp's own output terminals</em> and the generator at about 100&nbsp;Hz, set the amp output to <span class="mono">Vs</span> between 0.5&nbsp;V and 1.0&nbsp;V. Then leave the volume control alone for the rest of the run.</p>
+<div class="field"><label for="in-vs">Vs — amp output voltage (V RMS)</label><br><input type="number" id="in-vs" step="0.01" min="0" placeholder="e.g. 1.00">
+<span class="hint">Stay in the linear region: these are small-signal parameters, and driving harder than about 1&nbsp;V RMS pushes the driver outside the range where the parameters are valid. With an 8&nbsp;Ω driver, a 10&nbsp;Ω resistor, and 1&nbsp;V drive, expect roughly 55&nbsp;mA of current. Move the meter to sit across Rs for every reading from here on.</span></div>
+<div class="live" id="live2">Enter Re, Rs and Vs to see the reference current Is.</div>
+<div class="err" id="err2">Enter Vs between 0.1 V and 1.0 V. Above 1.0 V you leave the linear region the method depends on.</div>
+<div class="navrow"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Next: find Fs →</button></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" data-step="3">
+<h3>Step 3 — Find Fs and Zmax</h3>
+<p>Sweep slowly through the bass with the meter across Rs. The voltage across Rs falls as impedance rises, so resonance is the <em>minimum</em> — the null. Rock the frequency back and forth until you are sure you are sitting on the bottom of it, then record both numbers without changing anything.</p>
+<div class="field"><label for="in-fs">Fs — frequency at the null (Hz)</label><br><input type="number" id="in-fs" step="0.1" min="0" placeholder="e.g. 27.0"></div>
+<div class="field"><label for="in-vm">Vm — voltage across Rs at the null (V)</label><br><input type="number" id="in-vm" step="0.001" min="0" placeholder="e.g. 0.208">
+<span class="hint">Vm must be smaller than Vs. If it is not, the meter is not across Rs or the null is not resonance — recheck the wiring before continuing.</span></div>
+<div class="live" id="live3">Enter Fs and Vm to see Im, Zmax (Rm) and r0 computed live.</div>
+<div class="err" id="err3">Enter Fs and a Vm smaller than Vs (and greater than zero) before continuing.</div>
+<div class="navrow"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Next: the f1 / f2 hunt →</button></div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" data-step="4">
+<h3>Step 4 — The f1 / f2 hunt</h3>
+<p>Do not guess at a −3&nbsp;dB point. The wizard has computed the exact meter reading to hunt for. Starting at Fs, tune <em>down</em> until the voltage across Rs rises to exactly the target; that frequency is <span class="mono">f1</span> (Elliott's Fl). Tune back up through Fs and keep going until the meter reads the same target again; that is <span class="mono">f2</span> (Fh).</p>
+<div class="live" id="live4">Complete Step 3 to see your target voltage.</div>
+<p><span class="bigtarget" id="target-v">Target Vr: —</span></p>
+<p class="small">Why this works: the target is <span class="mono">Vr = √(Im × Is) × Rs</span> — the geometric-mean current between the resonance current and the reference current. Elliott calls this the −6&nbsp;dB method and chose it because it is a workable compromise between ease of measurement and accuracy; Small's original √(r0) formulation is the same hunt expressed in impedance instead of meter volts. Either way, these two frequencies are critical — Elliott's warning is that even a small error here causes large deviations in Q. Approach the target from the same direction each time and settle on it, do not overshoot and come back.</p>
+<div class="field"><label for="in-f1">f1 — lower frequency at target Vr (Hz)</label><br><input type="number" id="in-f1" step="0.1" min="0" placeholder="e.g. 21.8"></div>
+<div class="field"><label for="in-f2">f2 — upper frequency at target Vr (Hz)</label><br><input type="number" id="in-f2" step="0.1" min="0" placeholder="e.g. 33.4">
+<span class="hint">f1 must sit below Fs and f2 above it. If either one does not, you hunted past the wrong crossing — re-hunt before the gate sees it.</span></div>
+<div class="err" id="err4">Enter f1 below Fs and f2 above Fs before continuing.</div>
+<div class="navrow"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Next: sanity gate →</button></div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" data-step="5">
+<h3>Step 5 — Sanity gate: √(f1 · f2) must ≈ Fs</h3>
+<p>This is Elliott's own check, and this wizard treats it as a gate, not a suggestion. For a clean resonance, the geometric mean of f1 and f2 lands back on Fs. If it does not, at least one of the three frequencies is wrong, and every Q value built on them would be wrong with it — so the wizard will not compute Q past a failed gate.</p>
+<div id="gate-out"></div>
+<div class="navrow"><button class="btn ghost" data-back type="button">← Back</button><button class="btn ghost" id="gate-rehunt" type="button">Back to the f1 / f2 hunt</button><button class="btn" data-next id="gate-next" type="button">Next: Vas →</button></div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step" data-step="6">
+<h3>Step 6 — Vas: added mass or test box</h3>
+<p>Pick the path you have the gear for. Both need the effective cone diameter, measured the same way: <strong>the diameter including half the surround</strong> — measure from the middle of the surround roll on one side to the middle of the roll on the other side. That convention is Elliott's, and Sd, Cms and Vas all inherit it, so a diameter taken at the cone edge alone will understate all three.</p>
+<div class="field"><label for="in-dia">Effective cone diameter, incl. half the surround (mm)</label><br><input type="number" id="in-dia" step="0.5" min="0" placeholder="e.g. 200"></div>
+<div class="field"><label for="vas-path">Vas method</label><br>
+<select id="vas-path"><option value="mass">Added mass (clay / Blu-Tack + a 0.1 g scale)</option><option value="box">Test box (known sealed volume)</option></select></div>
+<div id="path-mass">
+<div class="field"><label for="in-mass">Added mass M1 (g)</label><br><input type="number" id="in-mass" step="0.1" min="0" placeholder="e.g. 45.8">
+<span class="hint">Weigh it to 0.1&nbsp;g — Elliott is blunt that even a small mass error causes a large variation in Vas, and a precision scale is essential. REW's guidance: aim for roughly half the driver's expected moving mass, split the mass around the cone close to the voice coil, not out at the edge. Elliott's starting points: about 5&nbsp;g under 200&nbsp;mm, 10&nbsp;g at 200&nbsp;mm, 20&nbsp;g at 250&nbsp;mm and up — then add more if the resonance does not fall by at least 10%. Heavy cones can need far more; Elliott's own worked driver needed 45.8&nbsp;g.</span></div>
+<div class="field"><label for="in-fsp">Fs′ — resonance with the mass fitted (Hz)</label><br><input type="number" id="in-fsp" step="0.1" min="0" placeholder="e.g. 23.0">
+<span class="hint">Same null hunt as Step 3, mass on, drive level untouched. Fs′ must be below Fs, and a drop under 10% means the mass was too small to trust — add mass and re-measure.</span></div>
+</div>
+<div id="path-box" style="display:none">
+<div class="field"><label for="in-vb">Vb — test box volume, total (litres)</label><br><input type="number" id="in-vb" step="0.1" min="0" placeholder="e.g. 28.0">
+<span class="hint">Total volume means the box <em>plus</em> the cut-out and the volume trapped by the cone, with the driver mounted on the outside of the box for access (Elliott, Method 1). The box must be solid, sealed, and empty — no fibreglass or other filling inside. Elliott's sizing guide: a 300&nbsp;mm (12″) driver wants about 28 litres (1 cu ft).</span></div>
+<div class="field"><label for="in-fb">Fb — resonance in the box (Hz)</label><br><input type="number" id="in-fb" step="0.1" min="0" placeholder="e.g. 42.3">
+<span class="hint">Same null hunt again, driver on the box. Fb must be above Fs — a sealed box stiffens the air spring, so resonance rises. If it did not rise, the box leaks.</span></div>
+</div>
+<div class="live" id="live6">Enter the diameter and your Vas readings to see Sd, Vas and the derived mass and compliance.</div>
+<div class="err" id="err6">Complete the diameter and the chosen Vas path with valid numbers (added-mass: Fs′ below Fs; test-box: Fb above Fs) before continuing.</div>
+<div class="navrow"><button class="btn ghost" data-back type="button">← Back</button><button class="btn" data-next type="button">Next: results →</button></div>
+</div>
+
+<!-- STEP 7 -->
+<div class="step" data-step="7">
+<h3>Step 7 — Results</h3>
+<div id="results-out"></div>
+<h3 style="margin-top:1.2em">Plausibility panel</h3>
+<div id="plaus-out"></div>
+<h3 style="margin-top:1.2em">Copyable results block</h3>
+<p class="small">Paste this into a forum post as-is. It carries the formula variant with it, so whoever reads it knows exactly which numbers they are looking at.</p>
+<textarea class="copybox" id="copybox" readonly></textarea>
+<div class="navrow"><button class="btn" id="copy-btn" type="button">Copy results block</button><button class="btn ghost" data-back type="button">← Back</button><button class="btn ghost" id="restart" type="button">Start over</button></div>
+<p class="small" id="copy-msg" role="status"></p>
+</div>
+</section>
+
+<!-- ============ WORKED EXAMPLE ============ -->
+<section class="card" aria-labelledby="ex-h">
+<h2 id="ex-h" style="margin-top:0">Worked example</h2>
+<p>One full run, end to end, so you can see what a finished result looks like before you trust the wizard with a real driver. <strong>This is a clearly labelled synthetic walkthrough driver</strong> — no such physical driver was measured. Its added-mass leg uses Rod Elliott's own published example numbers verbatim (Fs 27&nbsp;Hz, 200&nbsp;mm effective diameter, 45.8&nbsp;g added mass, Fs′ 23&nbsp;Hz), and its electrical leg was constructed to be internally consistent with them, so every check in the wizard passes on it exactly the way it should on a clean real run.</p>
+<div class="tscroll"><table>
+<tr><th>Reading</th><th>Value</th><th>Reading</th><th>Value</th></tr>
+<tr><td>Re</td><td>6.40 Ω</td><td>Fs</td><td>27.0 Hz</td></tr>
+<tr><td>Rs (measured)</td><td>10.00 Ω</td><td>Vm (across Rs at Fs)</td><td>0.2083 V</td></tr>
+<tr><td>Vs (amp output)</td><td>1.00 V</td><td>Target Vr (computed)</td><td>0.356 V</td></tr>
+<tr><td>Is = Vs/(Re+Rs)</td><td>61.0 mA</td><td>f1 / f2 at Vr</td><td>21.84 Hz / 33.38 Hz</td></tr>
+<tr><td>Im = Vm/Rs</td><td>20.8 mA</td><td>Gate: √(f1·f2)</td><td>27.00 Hz ✓ (= Fs)</td></tr>
+<tr><td>Zmax (Rm)</td><td>38.0 Ω</td><td>r0 = Is/Im</td><td>2.927</td></tr>
+</table></div>
+<p>From there: <span class="mono">Qms = 27.0 × √2.927 / (33.38 − 21.84) = 4.00</span>. Qes (headline, Alternate/Steele variant) <span class="mono">= (4.00 / 1.927) × (6.40 / 16.40) = 0.81</span>; Qes (Original variant) <span class="mono">= 2.08</span> — the two diverge materially on this driver, which is exactly why both are printed. <span class="mono">Qts = 0.67</span> on the headline variant. Added mass: <span class="mono">Mms = 45.8 / ((27/23)² − 1) = 121.1 g</span>, <span class="mono">Cms = 0.287 mm/N</span>, <span class="mono">Sd = 314.2 cm²</span>, <span class="mono">Vas = 40.6 litres</span> (Elliott's published result for this leg: 40.57 litres), <span class="mono">Bl ≈ 12.7 T·m</span>, <span class="mono">EBP = Fs/Qes = 33</span> — a low-EBP, sealed-box-leaning driver, which is what a heavy 121&nbsp;g cone at 27&nbsp;Hz was always going to be. Elliott himself flags this demonstration driver as rather unlikely — a real 250&nbsp;mm-class driver with a cone that heavy would be very inefficient — and the point of the example is the arithmetic, not the driver.</p>
+<div class="navrow"><button class="btn" id="load-example" type="button">Load this example into the wizard</button></div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="card" aria-labelledby="why-h">
+<h2 id="why-h" style="margin-top:0">Why this exists</h2>
+<p>I kept meeting the same wall: a driver with no data — second-hand, refoamed, or older than its datasheet — and no honest way to find out what box it belongs in without buying measurement hardware for a one-off job. The method itself is old, public, and needs almost nothing. What was missing was never the maths; it was a guide that walks the readings in order and checks them before printing answers.</p>
+<p>The evidence, as read during research on 2026-12-27:</p>
+<ul>
+<li><strong>Elliott Sound Products</strong>, <a href="https://www.sound-au.com/tsp.htm">“Measuring Loudspeaker Driver Parameters”</a> — promises measurement “without any expensive or specialised equipment” for “the beginner and DIY enthusiast,” then buries the user in r0/√r0 derivations with the warning that f1/f2 readings “are critical, and even a small error will cause large deviations.” Its only calculator is a downloadable .xls spreadsheet, with no step sequencing and no sanity checks. This wizard is that article, sequenced — with its own √(f1·f2) check promoted to a gate.</li>
+<li><strong>Dayton DATS V3</strong> solves the same problem for <strong>$149.98</strong> at Parts Express (listing read 2026-12-27) — with Windows-only software. Real money and a real platform lock for a driver you may only ever measure once.</li>
+<li><strong>REW</strong> is free, but its T/S window works only from impedance measurements REW itself made, which require building and calibrating a soundcard jig — with warnings about damaging soundcard inputs. A fine tool that asks for a build project before it answers a bench question.</li>
+<li><strong>SB Acoustics' technical note</strong> confirms manufacturers use the added-mass method and lists the procedural traps this wizard enforces as Step 0 checkpoints: break-in first (Fs drops ~10–15%), driver vertical, vent unblocked, and Re measured with better than ±0.1&nbsp;Ω care.</li>
+<li>A DIYAudio poster with second-hand Seas/Vifa/Peerless drivers and no T/S data bought a DATS V3 and still could not interpret the sweep (reported in the research file from a search snippet — labelled thin there, and repeated here with the same label).</li>
+</ul>
+</section>
+
+<!-- ============ DATA & LIMITS ============ -->
+<section class="card" aria-labelledby="data-h">
+<h2 id="data-h" style="margin-top:0">Data &amp; limits</h2>
+<p class="mono small">Compiled 2026-12-27 from: Elliott Sound Products, “Measuring Loudspeaker Driver Parameters” (updated June 2018); Brian Steele / The Subwoofer DIY Page, “Measurements”; Dick Pierce's constant-current worked example via the DIY speakers mailing-list archive; SB Acoustics technical note (Midwest Audio Club PDF); REW T/S help (added-mass guidance). Formulae are textbook/public (Elliott, Pierce, Small).</p>
+<p><strong>Formula variant — stated plainly, because it changes the answer.</strong> This wizard's r0 is the series-resistor method's r0: <span class="mono">r0 = Is/Im</span>, with <span class="mono">Is = Vs/(Re+Rs)</span>. It is <em>not</em> the constant-current (large-series-resistor) method's <span class="mono">r0 = Zmax/Re</span> used in Pierce's worked example — the two r0 values are different numbers and their formulae must never be mixed. The headline Qes is Elliott's <strong>Alternate</strong> variant, which is Brian Steele's original formula: <span class="mono">Qes = (Qms/(r0−1)) × (Re/(Rs+Re))</span>. Elliott also publishes an <strong>Original</strong> variant without the correction factor, <span class="mono">Qes = Qms/(r0−1)</span>, notes it is “supposed to be the correct formula,” and notes that many have found it reads much too high; his article's own history shows the calculation changed in 2014 and reverted in 2018. Because honest sources disagree, the results screen always names the variant and prints <em>both</em> Qes values (and both Qts values) whenever they diverge by more than 10%.</p>
+<p><strong>Known limitations.</strong> (1) Method variance is real: two careful runs, or this method against a DATS sweep, will not agree to the last decimal — treat the second digit of Q as an estimate, not a measurement. (2) The sanity-gate tolerance used here is the larger of 1&nbsp;Hz and 2% of Fs, following Elliott's “within 1&nbsp;Hz or less” check; passing the gate means the readings are internally consistent, not that they are accurate — a wrong Rs or an unbroken-in driver passes the gate and still shifts everything. (3) Added-mass Vas inherits your scale and your diameter measurement; the test-box path is, in Elliott's judgement, probably more accurate, and needs an honest total volume including the cone volume. (4) Bl is an estimate derived from Qes, Mms and Re (<span class="mono">Bl = √(2π·Fs·Mms·Re/Qes)</span>) — it is only as good as the Qes variant behind it, and the results block says which one it used. (5) Air constants follow Elliott: density 1.204&nbsp;kg/m³, speed of sound 345&nbsp;m/s (about 24&nbsp;°C); cold or hot rooms move Vas slightly. (6) Nothing is stored: close the page and the readings are gone — copy the results block if you want to keep them. (7) This tool measures drivers on a bench at small signal. It says nothing about power handling, and no result here is a clearance to do anything except design a box.</p>
+</section>
+
+<!-- ============ DOWNLOAD ============ -->
+<section class="card" aria-labelledby="dl-h">
+<h2 id="dl-h" style="margin-top:0">Take it offline</h2>
+<p>This page <em>is</em> the tool — one single HTML file, no accounts, no tracking, nothing loaded from anywhere else. Save it and it works identically from your bench laptop with the network off, tone generator included. Your readings never leave your machine; they are not even saved.</p>
+<div class="navrow">
+<a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-ts-wizard.html" download>Download tool-ts-wizard.html</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/ts-wizard.md">Read the repo notes</a>
+</div>
+</section>
+</main>
+
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var cur=0, MAXSTEP=7;
+function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:null}
+function fmt(x,d){if(x===null||!isFinite(x))return "—";return x.toFixed(d===undefined?2:d)}
+function state(){
+  var s={re:num("in-re"),rs:num("in-rs"),vs:num("in-vs"),fs:num("in-fs"),vm:num("in-vm"),f1:num("in-f1"),f2:num("in-f2"),dia:num("in-dia"),path:$("vas-path").value,mass:num("in-mass"),fsp:num("in-fsp"),vb:num("in-vb"),fb:num("in-fb")};
+  s.okElec = s.re>0 && s.rs>0;
+  if(s.okElec && s.vs>0){ s.Is=s.vs/(s.re+s.rs); } else { s.Is=null; }
+  if(s.Is!==null && s.vm>0 && s.vm<s.vs){ s.Im=s.vm/s.rs; s.Rm=(s.vs-s.vm)/s.Im; s.r0=s.Is/s.Im; s.Ir=Math.sqrt(s.Im*s.Is); s.Vr=s.Ir*s.rs; } else { s.Im=s.Rm=s.r0=s.Ir=s.Vr=null; }
+  if(s.r0!==null && s.f1>0 && s.f2>0 && s.f2>s.f1){ s.gateMean=Math.sqrt(s.f1*s.f2); s.gateTol=Math.max(1,0.02*s.fs); s.gateDiff=Math.abs(s.gateMean-s.fs); s.gatePass=s.gateDiff<=s.gateTol;
+    s.Qms=s.fs*Math.sqrt(s.r0)/(s.f2-s.f1); s.QesOrig=s.Qms/(s.r0-1); s.QesAlt=s.QesOrig*(s.re/(s.rs+s.re));
+    s.QtsOrig=s.Qms*s.QesOrig/(s.Qms+s.QesOrig); s.QtsAlt=s.Qms*s.QesAlt/(s.Qms+s.QesAlt);
+    s.EBPalt=s.fs/s.QesAlt; s.EBPor=s.fs/s.QesOrig;
+  } else { s.gateMean=s.gateTol=s.gateDiff=null; s.gatePass=false; s.Qms=s.QesOrig=s.QesAlt=s.QtsOrig=s.QtsAlt=s.EBPalt=s.EBPor=null; }
+  if(s.dia>0){ var r_m=(s.dia/1000)/2; s.Sd=Math.PI*r_m*r_m; } else { s.Sd=null; }
+  s.Vas=s.Mms=s.Cms=s.Bl=null;
+  if(s.Sd && s.fs>0){
+    var rho=1.204, c=345;
+    if(s.path==="mass" && s.mass>0 && s.fsp>0 && s.fsp<s.fs){
+      s.Mms=s.mass/((s.fs/s.fsp)*(s.fs/s.fsp)-1); /* grams */
+      s.Cms=1/Math.pow(2*Math.PI*s.fs,2)/(s.Mms/1000); /* m/N */
+      s.Vas=rho*c*c*s.Cms*s.Sd*s.Sd*1000; /* litres */
+    } else if(s.path==="box" && s.vb>0 && s.fb>0 && s.fb>s.fs){
+      s.Vas=s.vb*((s.fb/s.fs)*(s.fb/s.fs)-1);
+      s.Cms=s.Vas/1000/(rho*c*c*s.Sd*s.Sd);
+      s.Mms=1/(Math.pow(2*Math.PI*s.fs,2)*s.Cms)*1000; /* grams */
+    }
+    if(s.Mms!==null && s.QesAlt){ s.Bl=Math.sqrt(2*Math.PI*s.fs*(s.Mms/1000)*s.re/s.QesAlt); }
+  }
+  return s;
+}
+function refreshLive(){
+  var s=state();
+  $("live2").innerHTML = s.Is!==null ? ("Reference current <b>Is = Vs/(Re+Rs) = "+fmt(s.Is*1000,1)+" mA</b>. That is the current this drive level pushes through Re+Rs off resonance — the yardstick resonance will be compared against.") : "Enter Re, Rs and Vs to see the reference current Is.";
+  $("live3").innerHTML = s.Im!==null ? ("<b>Im = Vm/Rs = "+fmt(s.Im*1000,1)+" mA</b> &nbsp;·&nbsp; <b>Zmax (Rm) = (Vs−Vm)/Im = "+fmt(s.Rm,1)+" Ω</b> &nbsp;·&nbsp; <b>r0 = Is/Im = "+fmt(s.r0,3)+"</b> &nbsp;·&nbsp; √r0 = "+fmt(Math.sqrt(s.r0),3)) : "Enter Fs and Vm to see Im, Zmax (Rm) and r0 computed live.";
+  $("live4").innerHTML = s.Vr!==null ? ("Your hunt target: <b>Vr = √(Im × Is) × Rs = "+fmt(s.Vr,3)+" V</b> across Rs. Tune down from Fs until the meter reads exactly that — record f1. Tune up through Fs until it reads exactly that again — record f2.") : "Complete Step 3 to see your target voltage.";
+  $("target-v").textContent = s.Vr!==null ? ("Target Vr: "+fmt(s.Vr,3)+" V") : "Target Vr: —";
+  /* gate */
+  var g=$("gate-out");
+  if(s.gateMean!==null){
+    if(s.gatePass){ g.innerHTML='<div class="gatepass"><strong>GATE PASSED.</strong> √(f1 · f2) = √('+fmt(s.f1,2)+' × '+fmt(s.f2,2)+') = <span class="mono">'+fmt(s.gateMean,2)+' Hz</span>, against Fs = <span class="mono">'+fmt(s.fs,2)+' Hz</span> — difference '+fmt(s.gateDiff,2)+' Hz, inside the tolerance of '+fmt(s.gateTol,2)+' Hz (the larger of 1 Hz and 2% of Fs). The Q values on the next steps are built on readings that agree with each other.</div>'; }
+    else { g.innerHTML='<div class="gatefail"><strong>GATE FAILED — no Q values past this point.</strong> √(f1 · f2) = √('+fmt(s.f1,2)+' × '+fmt(s.f2,2)+') = <span class="mono">'+fmt(s.gateMean,2)+' Hz</span>, but Fs was measured as <span class="mono">'+fmt(s.fs,2)+' Hz</span> — a difference of '+fmt(s.gateDiff,2)+' Hz, outside the tolerance of '+fmt(s.gateTol,2)+' Hz. At least one of Fs, f1 or f2 is wrong, and Q built on them would be garbage with decimal places. Go back to the hunt: re-settle on the Fs null first, then re-find f1 and f2 at exactly Vr = '+fmt(s.Vr,3)+' V, approaching the target slowly from the same direction each time.</div>'; }
+  } else { g.innerHTML='<div class="warnbox">Complete Steps 3 and 4 first — the gate needs Fs, f1 and f2 before it can judge anything.</div>'; }
+  $("gate-next").disabled = !s.gatePass;
+  /* vas live */
+  if(s.Sd && s.Vas!==null){ $("live6").innerHTML="Sd = <b>"+fmt(s.Sd*1e4,1)+" cm²</b> &nbsp;·&nbsp; Vas = <b>"+fmt(s.Vas,1)+" litres</b> ("+fmt(s.Vas/28.3168,2)+" cu ft) &nbsp;·&nbsp; Mms = <b>"+fmt(s.Mms,1)+" g</b> &nbsp;·&nbsp; Cms = <b>"+fmt(s.Cms*1000,3)+" mm/N</b>"; }
+  else if(s.Sd){ $("live6").innerHTML="Sd = <b>"+fmt(s.Sd*1e4,1)+" cm²</b>. Complete the chosen Vas path to see Vas, Mms and Cms."; }
+  else { $("live6").textContent="Enter the diameter and your Vas readings to see Sd, Vas and the derived mass and compliance."; }
+  if(cur===7){ renderResults(s); }
+}
+function renderResults(s){
+  var out=$("results-out"), pl=$("plaus-out");
+  if(!s.gatePass || s.Vas===null){ out.innerHTML='<div class="warnbox">Results appear here once the sanity gate has passed (Step 5) and the Vas step is complete (Step 6).</div>'; pl.innerHTML=""; $("copybox").value=""; return; }
+  var diverge = Math.abs(s.QesOrig-s.QesAlt)/s.QesAlt > 0.10;
+  var cells=[["Fs",fmt(s.fs,1)+" Hz"],["Re",fmt(s.re,2)+" Ω"],["Zmax",fmt(s.Rm,1)+" Ω"],["Qms",fmt(s.Qms,2)],["Qes — headline (Alternate)",fmt(s.QesAlt,2)],["Qts — headline",fmt(s.QtsAlt,2)],["Vas",fmt(s.Vas,1)+" L"],["Mms",fmt(s.Mms,1)+" g"],["Cms",fmt(s.Cms*1000,3)+" mm/N"],["Sd",fmt(s.Sd*1e4,1)+" cm²"],["Bl (est.)",fmt(s.Bl,1)+" T·m"],["EBP = Fs/Qes",fmt(s.EBPalt,0)]];
+  var h='<div class="resgrid">'+cells.map(function(c){return '<div class="rescell"><span class="n">'+c[0]+'</span><span class="v">'+c[1]+'</span></div>'}).join("")+'</div>';
+  h+='<p><strong>Formula variant used (headline numbers):</strong> Elliott Alternate / Steele — <span class="mono">Qes = (Qms/(r0−1)) × (Re/(Rs+Re))</span>, with the series-resistor method\'s <span class="mono">r0 = Is/Im = '+fmt(s.r0,3)+'</span> and <span class="mono">Qms = Fs·√r0/(f2−f1)</span>. Bl was estimated from this headline Qes.</p>';
+  if(diverge){ h+='<div class="warnbox"><strong>The Qes variants diverge materially on this driver</strong> (difference over 10%), so both are printed, per the method\'s own labelling rule: Qes Original (Elliott, no correction factor) = <span class="mono">'+fmt(s.QesOrig,2)+'</span> → Qts = <span class="mono">'+fmt(s.QtsOrig,2)+'</span>, EBP = <span class="mono">'+fmt(s.EBPor,0)+'</span>. Qes Alternate/Steele (headline) = <span class="mono">'+fmt(s.QesAlt,2)+'</span> → Qts = <span class="mono">'+fmt(s.QtsAlt,2)+'</span>, EBP = <span class="mono">'+fmt(s.EBPalt,0)+'</span>. If you quote one set, quote the variant name with it.</div>'; }
+  else { h+='<p class="small">Qes Original variant for the record: '+fmt(s.QesOrig,2)+' (Qts '+fmt(s.QtsOrig,2)+') — within 10% of the headline variant on this driver, so the headline set stands alone above.</p>'; }
+  h+='<p class="small">EBP reading (rule of thumb, not a verdict): under ~50 leans sealed, over ~100 leans vented, between them either can work. Yours: <span class="mono">'+fmt(s.EBPalt,0)+'</span>.</p>';
+  out.innerHTML=h;
+  /* plausibility */
+  var w=[];
+  if(s.QtsAlt>1) w.push("<strong>Qts (headline) is above 1 ("+fmt(s.QtsAlt,2)+").</strong> Possible for some drivers, uncommon for most — recheck f1 and f2 first (a too-wide f2−f1 inflates nothing; a too-narrow one inflates Qms and everything downstream), then Re, then whether the driver was actually broken in.");
+  if(s.QtsOrig>1 && s.QtsAlt<=1) w.push("<strong>Qts on the Original Qes variant is above 1 ("+fmt(s.QtsOrig,2)+") while the headline variant is not.</strong> That gap is the known behaviour of the uncorrected formula on this method — it is why both variants are printed. Design the box on the headline set, and say which set you used.");
+  if(s.r0<1.3) w.push("<strong>r0 is low ("+fmt(s.r0,2)+").</strong> The resonance peak is shallow, so Vm sits close to the off-resonance level and small meter errors swell. Recheck Vm at the exact bottom of the null, and confirm the meter is across Rs.");
+  if(s.path==="mass" && s.fsp && s.fs && (s.fs-s.fsp)/s.fs<0.10) w.push("<strong>The added mass only dropped Fs by "+fmt((s.fs-s.fsp)/s.fs*100,1)+"%.</strong> Elliott's floor is a 10% drop — below it, Vas and Mms rest on a small difference between two similar numbers. Add more mass and re-measure Fs′.");
+  if(s.dia && s.Vas){ var nomIn=s.dia/25.4; if((nomIn<=8.6 && s.Vas>120)||(nomIn>8.6 && nomIn<=12.6 && s.Vas>300)||(nomIn>12.6 && s.Vas>600)) w.push("<strong>Vas ("+fmt(s.Vas,1)+" L) looks very large for a "+fmt(s.dia,0)+" mm effective diameter.</strong> Recheck, in order: the effective diameter (half the surround included?), the added mass weighed to 0.1 g, and Fs′ at the true null."); if(s.Vas<2) w.push("<strong>Vas ("+fmt(s.Vas,2)+" L) is very small.</strong> Recheck the added mass and Fs′ — or, on the box path, the box volume and whether Fb really rose above Fs."); }
+  if(s.Bl && (s.Bl<2||s.Bl>30)) w.push("<strong>Bl estimate ("+fmt(s.Bl,1)+" T·m) sits outside the range most drivers land in.</strong> Bl inherits every error in Qes and Mms — recheck those two before doubting the arithmetic.");
+  if(s.fs<15||s.fs>200) w.push("<strong>Fs ("+fmt(s.fs,1)+" Hz) is outside the range this wizard is usually pointed at.</strong> Not impossible — but confirm the null you found was the main resonance, not a room or mounting artefact.");
+  pl.innerHTML = w.length ? w.map(function(x){return '<div class="warnbox">'+x+'</div>'}).join("") : '<div class="gatepass">Nothing in the plausibility panel fired: Qts, Vas-for-size, r0 and the mass drop all sit in ordinary ranges. That means the numbers are plausible — it does not certify them. A second run on another day is still the cheapest accuracy upgrade there is.</div>';
+  /* copy block */
+  var lines=["T/S parameters — multimeter-only method (Elliott / Steele, series-resistor)","Measured with: multimeter + amp + Rs = "+fmt(s.rs,2)+" ohm test resistor. No DATS, no jig.","Re = "+fmt(s.re,2)+" ohm   Fs = "+fmt(s.fs,1)+" Hz   Zmax = "+fmt(s.Rm,1)+" ohm","f1 = "+fmt(s.f1,2)+" Hz   f2 = "+fmt(s.f2,2)+" Hz   gate sqrt(f1*f2) = "+fmt(s.gateMean,2)+" Hz (Fs "+fmt(s.fs,1)+") — PASSED","r0 = Is/Im = "+fmt(s.r0,3)+"   (series-resistor r0 — not Zmax/Re)","Qms = "+fmt(s.Qms,2),"Qes = "+fmt(s.QesAlt,2)+"  [headline variant: Alternate/Steele, Qes = (Qms/(r0-1)) x (Re/(Rs+Re))]","Qes (Original variant, no correction) = "+fmt(s.QesOrig,2),"Qts = "+fmt(s.QtsAlt,2)+"  (Original-variant Qts = "+fmt(s.QtsOrig,2)+")","Vas = "+fmt(s.Vas,1)+" L ("+fmt(s.Vas/28.3168,2)+" cu ft) — via "+(s.path==="mass"?"added mass ("+fmt(s.mass,1)+" g, Fs' "+fmt(s.fsp,1)+" Hz)":"test box (Vb "+fmt(s.vb,1)+" L, Fb "+fmt(s.fb,1)+" Hz)"),"Mms = "+fmt(s.Mms,1)+" g   Cms = "+fmt(s.Cms*1000,3)+" mm/N   Sd = "+fmt(s.Sd*1e4,1)+" cm2 (dia "+fmt(s.dia,0)+" mm incl. half surround)","Bl (est., from headline Qes) = "+fmt(s.Bl,1)+" T*m   EBP = Fs/Qes = "+fmt(s.EBPalt,0),"Via the Multimeter-Only T/S Wizard, ntlgntbng.com — method: Elliott Sound Products / Brian Steele."];
+  $("copybox").value=lines.join("\n");
+}
+function showStep(n){
+  cur=n;
+  var steps=document.querySelectorAll(".step");
+  steps.forEach(function(el){el.classList.toggle("on",+el.getAttribute("data-step")===n)});
+  var lis=document.querySelectorAll("#progress li");
+  lis.forEach(function(li){var p=+li.getAttribute("data-p");li.classList.toggle("on",p===n);li.classList.toggle("done",p<n)});
+  refreshLive();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function validStep(n){
+  var s=state(), err=function(id,bad){$(id).classList.toggle("show",bad);return !bad};
+  if(n===0){ var all=true; document.querySelectorAll(".prep").forEach(function(c){if(!c.checked)all=false}); return err("err0",!all); }
+  if(n===1) return err("err1",!(s.re>0&&s.rs>0));
+  if(n===2) return err("err2",!(s.vs>=0.1&&s.vs<=1.0));
+  if(n===3) return err("err3",!(s.fs>0&&s.vm>0&&s.vs&&s.vm<s.vs));
+  if(n===4) return err("err4",!(s.f1>0&&s.f2>0&&s.fs&&s.f1<s.fs&&s.f2>s.fs));
+  if(n===5) return s.gatePass;
+  if(n===6){ var ok = s.dia>0 && ((s.path==="mass"&&s.mass>0&&s.fsp>0&&s.fs&&s.fsp<s.fs)||(s.path==="box"&&s.vb>0&&s.fb>0&&s.fs&&s.fb>s.fs)); return err("err6",!ok); }
+  return true;
+}
+document.querySelectorAll("[data-next]").forEach(function(b){b.addEventListener("click",function(){ if(validStep(cur)) showStep(Math.min(MAXSTEP,cur+1)); })});
+document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){ showStep(Math.max(0,cur-1)); })});
+$("gate-rehunt").addEventListener("click",function(){showStep(4)});
+$("vas-path").addEventListener("change",function(){ var m=$("vas-path").value==="mass"; $("path-mass").style.display=m?"":"none"; $("path-box").style.display=m?"none":""; refreshLive(); });
+document.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",refreshLive);el.addEventListener("change",refreshLive)});
+$("restart").addEventListener("click",function(){ document.querySelectorAll("input[type=number]").forEach(function(i){if(i.id!=="tone-freq")i.value=""}); document.querySelectorAll(".prep").forEach(function(c){c.checked=false}); showStep(0); });
+$("copy-btn").addEventListener("click",function(){ var b=$("copybox"); b.select(); var ok=false; try{ ok=document.execCommand("copy"); }catch(e){} if(!ok && navigator.clipboard){ navigator.clipboard.writeText(b.value); ok=true; } $("copy-msg").textContent = ok ? "Copied. Paste it anywhere." : "Select the text in the box and copy it manually."; });
+$("load-example").addEventListener("click",function(){
+  document.querySelectorAll(".prep").forEach(function(c){c.checked=true});
+  $("in-re").value="6.40"; $("in-rs").value="10.00"; $("in-vs").value="1.00"; $("in-fs").value="27.0"; $("in-vm").value="0.2083";
+  $("in-f1").value="21.84"; $("in-f2").value="33.38"; $("vas-path").value="mass"; $("path-mass").style.display=""; $("path-box").style.display="none";
+  $("in-dia").value="200"; $("in-mass").value="45.8"; $("in-fsp").value="23.0";
+  showStep(7);
+});
+/* tone generator */
+var AC=null,osc=null,gain=null;
+function toneFreq(){ var v=parseFloat($("tone-freq").value); return isFinite(v)?Math.min(2000,Math.max(10,v)):200; }
+$("tone-slider").addEventListener("input",function(){ $("tone-freq").value=$("tone-slider").value; if(osc) osc.frequency.setTargetAtTime(toneFreq(),AC.currentTime,0.02); });
+$("tone-freq").addEventListener("input",function(){ var v=toneFreq(); if(v<=500) $("tone-slider").value=v; if(osc) osc.frequency.setTargetAtTime(v,AC.currentTime,0.02); });
+$("tone-vol").addEventListener("input",function(){ if(gain&&AC) gain.gain.setTargetAtTime($("tone-vol").value/100,AC.currentTime,0.02); });
+$("tone-start").addEventListener("click",function(){
+  if(osc) return;
+  var Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx){ alert("This browser has no WebAudio — use any other oscillator source; the wizard itself still works."); return; }
+  AC=new Ctx(); osc=AC.createOscillator(); gain=AC.createGain();
+  osc.type="sine"; osc.frequency.value=toneFreq(); gain.gain.value=$("tone-vol").value/100;
+  osc.connect(gain); gain.connect(AC.destination); osc.start();
+});
+$("tone-stop").addEventListener("click",function(){ if(osc){ try{osc.stop()}catch(e){} osc=null; } if(AC){ AC.close(); AC=null; gain=null; } });
+$("tone-send").addEventListener("click",function(){
+  var v=toneFreq();
+  if(cur===3){ $("in-fs").value=v; }
+  else if(cur===4){ /* fill whichever of f1/f2 is empty, else f1 */ if(!$("in-f1").value) $("in-f1").value=v; else if(!$("in-f2").value) $("in-f2").value=v; else $("in-f1").value=v; }
+  else if(cur===6){ if($("vas-path").value==="mass"){ if(!$("in-fsp").value) $("in-fsp").value=v; } else { if(!$("in-fb").value) $("in-fb").value=v; } }
+  refreshLive();
+});
+refreshLive();
+</script>
+</body>
+</html>
