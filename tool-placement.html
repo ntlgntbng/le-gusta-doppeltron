@@ -454,7 +454,7 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
 <h1>Seat &amp; Speaker Placement Decider</h1>
 <p class="lede">One bass note booms, the next one vanishes, and every calculator on the internet explains exactly one third of why. This tool puts all three causes — axial room modes, speaker-boundary interference (SBIR), and your seat sitting in a modal null — on one to-scale room plan, then ranks the furniture moves that actually fix your room, with tape-measure numbers. I built it because I got tired of translating a list of frequencies into chair positions by hand.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></div>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></div>
 
 
 <div class="banner" role="note"><strong>Read this first — what this math assumes:</strong> a rectangular room with rigid walls. If your room is open-plan, L-shaped, or has a vaulted ceiling, set the room-shape field below to match and treat every number here as a first guess, not a prediction. Closed-form mode math cannot solve a non-rectangular room — anyone's calculator that claims otherwise is guessing with better graphics.</div>
@@ -553,7 +553,7 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <ul>
 <li><strong>amroc</strong> (amcoustics) is an excellent mode calculator — and, as a Fractal Audio forum poster put it, <em>“Amroc is a good tool to understand room modes… it does not account for SBIR, which can have a significant impact.”</em> Its own pro documentation sends non-rectangular rooms to paid, server-side finite-element modelling. No SBIR, no seat verdict, no decision. (<a href="https://forum.fractalaudio.com/threads/massive-volume-build-up-at-130-hz-c3-note-not-a-room-mode.205812/">Fractal Audio forum thread</a>; <a href="https://amcoustics.com/tools/amroc-pro/doc">amroc pro documentation</a>)</li>
 <li><strong>REW's Room Simulator</strong> does place speakers and a listener — inside REW, whose learning curve is the recurring complaint in its own user base, and which, per an Audio Science Review poster, <em>“doesn't account for the subwoofers having different filters… group delay.”</em> (<a href="https://www.audiosciencereview.com/forum/index.php?threads/help-with-2-sub-alignment-using-rew-and-avr-distances-for-delay.68356/">ASR thread</a>)</li>
-<li><strong>Standalone SBIR advice</strong> knows nothing about your modes. An active Audiogon thread trades the correct rule — 1,130 divided by four times the distance in feet — right next to the folk claim that <em>“five feet from the wall and you've eliminated it.”</em> It is not eliminated: at 5 ft the first null simply moves to 1125 ÷ (4 × 5) = <strong>56.25 Hz</strong>, squarely in subwoofer territory where it can sit on a mode. This tool does that arithmetic for your actual distances and checks the null against your actual mode list. (<a href="https://forum.audiogon.com/discussions/the-distance-from-your-speakers-to-the-front-wall-puts-a-hole-in-your-b">Audiogon SBIR thread</a>)</li>
+<li><strong>Standalone SBIR advice</strong> knows nothing about your modes. An active Audiogon thread trades the correct rule — 1,125 divided by four times the distance in feet — right next to the folk claim that <em>“five feet from the wall and you've eliminated it.”</em> It is not eliminated: at 5 ft the first null simply moves to 1125 ÷ (4 × 5) = <strong>56.25 Hz</strong>, squarely in subwoofer territory where it can sit on a mode. This tool does that arithmetic for your actual distances and checks the null against your actual mode list. (<a href="https://forum.audiogon.com/discussions/the-distance-from-your-speakers-to-the-front-wall-puts-a-hole-in-your-b">Audiogon SBIR thread</a>)</li>
 <li><strong>The room that started it:</strong> the Audioholics poster with the 16×16 ft room and dual subs was pointed at a mode calculator and replied he had <em>“no idea how to punch in my room dimensions with a hallway, an open room to the right and vaulted ceilings,”</em> while another poster noted calculators are <em>“generally limited to unrealistic [rectangular rooms].”</em> This tool answers that honestly: rectangular math, plainly labelled, with an approximation banner the moment your room is not a rectangle — instead of pretending. (<a href="https://forums.audioholics.com/forums/threads/need-help-extreme-bass.117472/">Audioholics thread</a>)</li>
 <li><strong>Welti's multi-sub layouts</strong> (Harman research, Todd Welti) exist as papers and summaries — wall midpoints, front-wall quarter points — that every reader has to convert to their own room's tape-measure numbers by hand. Here they are drawn to scale in your room, with the coordinates printed. (Summaries: <a href="https://www.htpartpicker.com/guides/subwoofer-placement">HT Part Picker placement guide</a>)</li>
 </ul>
@@ -586,7 +586,7 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <section class="card">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The download below is this exact file — same code, no server, no account, no tracking, nothing fetched. Save it, put it on a laptop, open it in a cabin with the network off: the plan, the math, and the moves all still work, because everything lives in the one file.</p>
-<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-placement.html" download>Download tool-placement.html</a> <a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/placement.md">Read the repo notes</a></p>
+<p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download tool-placement.html</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/placement.md">Read the repo notes</a></p>
 </section>
 </main>
 
@@ -662,7 +662,7 @@ function primarySubs(count){
 }
 
 function planSVG(o){
-  var padL=70,padR=86,padT=36,padB=44;
+  var padL=70,padR=124,padT=36,padB=44;
   var scale=Math.min(700/o.W,400/o.L);
   var rw=o.W*scale, rh=o.L*scale;
   var vw=padL+rw+padR, vh=padT+rh+padB;
@@ -707,14 +707,22 @@ function planSVG(o){
   s+='<line x1="'+dx+'" y1="'+padT+'" x2="'+dx+'" y2="'+fmt(ey,1)+'" stroke="#16120c" stroke-width="1.6"/>';
   s+='<line x1="'+(dx-5)+'" y1="'+padT+'" x2="'+(dx+5)+'" y2="'+padT+'" stroke="#16120c" stroke-width="1.6"/>';
   s+='<line x1="'+(dx-5)+'" y1="'+fmt(ey,1)+'" x2="'+(dx+5)+'" y2="'+fmt(ey,1)+'" stroke="#16120c" stroke-width="1.6"/>';
-  s+='<text x="'+(dx-8)+'" y="'+fmt((padT+ey)/2,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 '+ (dx-8) +" "+fmt((padT+ey)/2,1)+')">seat '+o.seatDistTxt+' from front wall</text>';
+  var seatLbl='seat '+o.seatDistTxt+' from front wall';
+  var seatCy=(padT+ey)/2, seatHalf=seatLbl.length*3.2+2;
+  if(seatCy<seatHalf+2)seatCy=seatHalf+2;
+  if(seatCy>vh-seatHalf-2)seatCy=Math.max(seatHalf+2,vh-seatHalf-2);
+  s+='<text x="'+(dx-8)+'" y="'+fmt(seatCy,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 '+ (dx-8) +" "+fmt(seatCy,1)+')">'+seatLbl+'</text>';
   // dimension: speaker distance from front wall (right, inside pad)
   var dx2=padL+rw+34;
   var sy2=Y(o.spkFrontFrac);
   s+='<line x1="'+dx2+'" y1="'+padT+'" x2="'+dx2+'" y2="'+fmt(sy2,1)+'" stroke="#16120c" stroke-width="1.6"/>';
   s+='<line x1="'+(dx2-5)+'" y1="'+padT+'" x2="'+(dx2+5)+'" y2="'+padT+'" stroke="#16120c" stroke-width="1.6"/>';
   s+='<line x1="'+(dx2-5)+'" y1="'+fmt(sy2,1)+'" x2="'+(dx2+5)+'" y2="'+fmt(sy2,1)+'" stroke="#16120c" stroke-width="1.6"/>';
-  s+='<text x="'+(dx2+14)+'" y="'+fmt((padT+sy2)/2,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 '+(dx2+14)+" "+fmt((padT+sy2)/2,1)+')">spk '+o.spkFrontTxt+' from front wall</text>';
+  var spkLbl='spk '+o.spkFrontTxt+' from front wall';
+  var spkCy=(padT+sy2)/2, spkHalf=spkLbl.length*3.2+2;
+  if(spkCy<spkHalf+2)spkCy=spkHalf+2;
+  if(spkCy>vh-spkHalf-2)spkCy=Math.max(spkHalf+2,vh-spkHalf-2);
+  s+='<text x="'+(dx2+14)+'" y="'+fmt(spkCy,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5" transform="rotate(-90 '+(dx2+14)+" "+fmt(spkCy,1)+')">'+spkLbl+'</text>';
   // width dimension (bottom)
   var dy=padT+rh+16;
   s+='<text x="'+(padL+rw/2)+'" y="'+fmt(dy+2,1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10.5">width '+o.widthTxt+" \u00B7 length "+o.lengthTxt+"</text>";
@@ -823,7 +831,7 @@ function compute(){
   function sbirMove(f,d,which,near,scoreCoinc,scoreBand){
     var coinc=near.diff<=5, band=inBand(f);
     if(!coinc&&!band)return;
-    var closeD=Math.max(0.25,dClose*0.85), farD=dFar60*1.05;
+    var closeD=Math.round(Math.max(0.25,dClose*0.85)*100)/100, farD=dFar60*1.05;
     var closeF=c/(4*closeD), farF=c/(4*farD);
     var feasFar=(which==="front")?(farD<L*0.6):(farD<W/2);
     var txt="<strong>Fix the "+which+"-wall speaker distance — the "+which+"-wall SBIR null is at "+fmt(f,1)+" Hz</strong>";
@@ -1005,5 +1013,6 @@ refreshUnitLabels();
 compute();
 })();
 </script>
+
 </body>
 </html>
