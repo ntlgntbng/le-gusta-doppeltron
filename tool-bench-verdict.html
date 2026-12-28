@@ -65,15 +65,44 @@ summary{cursor:pointer;font-weight:700}
   body{font-size:13px}
 }
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 
 <main class="wrap">
 
   <p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
   <h1>Bench Verdict</h1>
   <p style="max-width:46em">An ESR + capacitance + leakage interpreter for electrolytic capacitors. You enter what the part is rated, what job it does in the circuit, and what your meters actually read — it answers the only question that matters at the bench: <strong>keep it, suspect it, or replace it</strong>, with the reason in plain language. It exists because I got tired of watching healthy 1&nbsp;µF parts get condemned against a 0.1&nbsp;Ω expectation they were never going to meet. No account, no tracking, works offline — your numbers never leave this machine.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-bench-verdict.html" download>Download for offline use</a></div>
+
 
   <div class="safety" role="note" aria-label="Safety">
     <h2>Before you measure — every time</h2>
@@ -84,7 +113,7 @@ summary{cursor:pointer;font-weight:700}
 
   <!-- ================= THE TOOL ================= -->
   <section class="card no-print" id="tool" aria-label="Bench Verdict tool">
-    <h2 style="margin-top:.1em">The measurements</h2>
+    <h2 class="fl-bar" style="margin-top:.1em">The measurements</h2>
     <form id="bv-form" novalidate>
       <div class="fgrid">
         <div class="f">
@@ -157,7 +186,7 @@ summary{cursor:pointer;font-weight:700}
   </section>
 
   <section class="card" id="result-card" aria-label="Verdict" hidden>
-    <h2 style="margin-top:.1em">Verdict</h2>
+    <h2 class="fl-bar" style="margin-top:.1em">Verdict</h2>
     <p class="mono small" id="result-head"></p>
     <div id="result-banners"></div>
     <div class="verdict-banner" id="overall-banner">
@@ -178,7 +207,7 @@ summary{cursor:pointer;font-weight:700}
   </section>
 
   <section class="card no-print" id="log-card" aria-label="Measurement log">
-    <h2 style="margin-top:.1em">Measurement log</h2>
+    <h2 class="fl-bar" style="margin-top:.1em">Measurement log</h2>
     <p class="small">Saved verdicts live in this browser's local storage, on this machine only. Nothing is uploaded anywhere. Use it to keep a per-unit record across bench sessions — then clear it when the unit leaves the bench.</p>
     <div class="tscroll">
       <table>
@@ -194,7 +223,7 @@ summary{cursor:pointer;font-weight:700}
 
   <!-- ================= WORKED EXAMPLE ================= -->
   <section aria-label="Worked example">
-    <h2>Worked example — the healthy 1 µF part</h2>
+    <h2 class="fl-bar">Worked example — the healthy 1 <span style="text-transform:none">µF</span> part</h2>
     <div class="card">
       <p>A 1&nbsp;µF / 50&nbsp;V electrolytic in a signal-coupling position. Lifted and discharged, it measures:</p>
       <div class="tscroll">
@@ -214,7 +243,7 @@ summary{cursor:pointer;font-weight:700}
 
   <!-- ================= WHY THIS EXISTS ================= -->
   <section aria-label="Why this exists">
-    <h2>Why this exists</h2>
+    <h2 class="fl-bar">Why this exists</h2>
     <p>Because the reference everyone actually uses cannot answer the question. The Bob Parker ESR chart printed on meter cases is one static µF × voltage grid — and its own manual states its values are <em>“generally 3 times the manufacturer's specs,”</em> which makes the chart a fail line that beginners routinely misread as a good line. It was also revised once already: in an EEVblog thread, three authorities are offered for a single 4.7&nbsp;µF reading — the Blue ESR chart (dismissed as “sucks”), the Parker Mk&nbsp;I value (~4&nbsp;Ω), and the Mk&nbsp;II value (~2&nbsp;Ω). The research pass behind this page found <strong>at least six mutually inconsistent “typical ESR” tables</strong> on the web: for 100&nbsp;µF / 25&nbsp;V, “good” runs from under 0.5&nbsp;Ω to under 2–5&nbsp;Ω depending on which page you land on.</p>
     <p>Tube Maze Tech's recap guide states the failure plainly: <em>“half the 'bad caps' reported on forums are perfectly healthy 1&nbsp;µF parts measured against a 0.1&nbsp;Ω expectation,”</em> and gives the working rules this tool is built on — about 3× a new part's ESR is suspect, about 10× is dead; check capacitance too, because a cap can show excellent ESR while having lost 60% of its capacitance; and in-circuit readings <em>“are only trustworthy when they are bad.”</em> No static table knows the cap's job in the circuit, and none combines ESR, capacitance, and leakage into one verdict. This page does those three things, with ranges instead of fake precision.</p>
     <p>Sources: <a href="https://tubemaze.biz/recapping-vintage-gear-when-its-necessary-when-its-vandalism/">Tube Maze Tech — Recapping Vintage Gear: When It's Necessary, When It's Vandalism</a> · <a href="https://www.eevblog.com/forum/beginners/how-to-test-if-a-capacitor-is-faulty/?action=printpage">EEVblog — How to test if a capacitor is faulty</a> · <a href="https://www.histo.cat/e/Bob-Parker-ESR">Bob Parker ESR chart, as reproduced at histo.cat</a> · <a href="https://specap.com/resources/blog/advanced-capacitor-testing-beyond-multimeter">Specap — Advanced Capacitor Testing</a> · <a href="https://www.lcr-reader.com/blog/detect-leaky-electrolytic-capacitors/">LCR-Reader — Detecting leaky electrolytic capacitors (leakage-formula worked check)</a></p>
@@ -222,7 +251,7 @@ summary{cursor:pointer;font-weight:700}
 
   <!-- ================= DATA & LIMITS ================= -->
   <section aria-label="Data and limits">
-    <h2>Data &amp; limits</h2>
+    <h2 class="fl-bar">Data &amp; limits</h2>
     <div class="card">
       <p><strong>Compiled 2026-12-27</strong> from: the Bob Parker typical-ESR grid as publicly reproduced at histo.cat; the Parker manual's own statement that the chart values are generally 3× the manufacturer's specs; Tube Maze Tech's recap guide (3× suspect / 10× dead multiplier rule; coupling and in-circuit rules; 1&nbsp;µF / 50&nbsp;V parts at 5–15&nbsp;Ω are not defective); Specap's advanced-testing guide (replace below 80% of rated capacitance); and the leakage-limit form printed across Nichicon-family datasheets, I ≤ 0.01·C·V + 3&nbsp;µA, cross-checked against LCR-Reader's worked example (470&nbsp;µF / 25&nbsp;V → 117.5&nbsp;µA).</p>
       <p><strong>How the grid is used — read this before trusting a number.</strong> The reproduced Parker grid is stored in this page exactly as published (µF rows × voltage columns, in ohms). Because the Parker manual says those values run about 3× a new part's typical ESR, this tool takes <em>typical-new ≈ Parker value ÷ 3</em>. The suspect line (3× typical-new) therefore lands back on the Parker value itself, and the replace line (10× typical-new) lands at about 3.3× the Parker value. Between grid points the tool interpolates on a log scale and says so in the result. The expected-new ESR is always shown as a <strong>range</strong> — the typical-new estimate ×/÷ 2, reflecting the documented ~2× spread between the Parker Mk&nbsp;I and Mk&nbsp;II revisions — never as a single precise ohm figure. Any tool that gives you one exact “good ESR” number for a 40-year-old part is inventing precision that does not exist.</p>
@@ -251,7 +280,7 @@ summary{cursor:pointer;font-weight:700}
 
   <!-- ================= DOWNLOAD ================= -->
   <section aria-label="Download">
-    <h2>Take it offline</h2>
+    <h2 class="fl-bar">Take it offline</h2>
     <div class="card">
       <p>This page <em>is</em> the tool. The download below is this exact file — one self-contained HTML page with all of its data and logic inside it, no external requests, no account, no tracking. Save it to the bench computer and it works identically with the network off, forever.</p>
       <p>
@@ -264,7 +293,7 @@ summary{cursor:pointer;font-weight:700}
 </main>
 
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 
 <script id="bv-core">
 /* Bench Verdict — core logic (pure functions, no DOM).
