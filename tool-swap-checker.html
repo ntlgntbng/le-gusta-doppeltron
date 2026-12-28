@@ -430,7 +430,7 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
 <h1>Swap Consequence Checker</h1>
 <p class="lede">“Can I put this tube in that socket?” is not a yes/no question. It is five or six numbers wearing a trench coat: heater current, pin wiring, B+, dissipation, a filter cap's limit. Pick the tube that's in there, pick the tube you're holding, tell it what you know about your amp — and it shows you each consequence with its number attached. What you leave blank, it refuses to guess: that check comes back <em>cannot verify</em>, never green.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
 
 
 <section class="card" aria-label="Swap Consequence Checker tool">
@@ -566,9 +566,11 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 
 <section class="card" aria-label="Data and limits">
 <h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
-<p><strong>Compiled 2026-12-27</strong> from published manufacturer datasheets as archived at Frank's Electron Tube Pages (Philips/Mullard, RCA, GE, Tung-Sol, Sylvania and Genalex/GEC data), cross-checked against the substitution and rectifier guides cited above. Full per-tube provenance is in the repo notes.</p>
+<p><strong>Compiled 2026-12-27</strong> from published manufacturer datasheets as archived at Frank's Electron Tube Pages (Philips/Mullard, RCA, GE, Tung-Sol, Sylvania and Genalex/GEC data), read alongside the substitution and rectifier guides cited above. Full per-tube provenance is in the repo notes.</p>
+<p><strong>Certification note:</strong> several standard datasheet fields in this dataset were <strong>not certified against live datasheets</strong> at build time. The figures were compiled from the archived datasheets and guides named above; they were not verified field-by-field against the manufacturers&rsquo; live datasheets. Check any single rating against the current manufacturer datasheet for your exact tube before you rely on it in a real amp.</p>
 <p><strong>Coverage, honestly:</strong> 39 tube rows — 16 power types (with the 6L6 family split by suffix: 6L6, 6L6G, 6L6GB and 6L6GC are separate rows with separate ratings, because they are separate tubes for rating purposes), 10 rectifier rows including a solid-state plug-in, and 13 small-signal types. If your tube is not in the list, the tool has nothing to say about it — it will not borrow a cousin's numbers.</p>
-<p><strong>What the numbers are:</strong> heater currents, maximum ratings and typical operating values are datasheet figures. Rectifier voltage drops are single-point estimates at typical guitar/hi-fi load currents taken from datasheet curves and the published rectifier tables — your transformer's winding resistance moves the real drop, so treat a B+ estimate as a class (±10 V), not a promise. Dissipation percentages use plate-to-cathode voltage approximated by the B+ you entered; with cathode bias that overstates dissipation slightly, which errs on the safe side.</p>
+<p><strong>What the numbers are:</strong> heater currents, maximum ratings and typical operating values are compiled datasheet figures &mdash; compiled, not certified field-by-field against live datasheets; see the certification note above. Rectifier voltage drops are single-point estimates at typical guitar/hi-fi load currents taken from datasheet curves and the published rectifier tables — your transformer's winding resistance moves the real drop, so treat a B+ estimate as a class (±10 V), not a promise. Dissipation percentages use plate-to-cathode voltage approximated by the B+ you entered; with cathode bias that overstates dissipation slightly, which errs on the safe side.</p>
+<p><strong>Rating systems:</strong> the rows use design-maximum ratings where the sources give them. The 6V6GT row is the case to know: it carries 14 W plate dissipation and 350 V, the design-maximum figures. Classic design-centre datasheets (RCA/GE era) rate the same tube at 12 W and 315 V, so a dissipation percentage worked out for an original 12 W-rated 6V6GT will read low against this tool&rsquo;s 14 W denominator.</p>
 <p><strong>What this tool cannot do:</strong> it cannot certify that a specific power transformer will survive a swap — most vintage transformers have no published winding rating, which is exactly why an unknown rating produces “cannot verify” and not “safe.” It cannot predict rectifier surge peaks or arc-over in your supply (that needs winding resistance and an oscilloscope). It issues no power-up clearance for anything: a swap that passes every check here still gets re-biased, monitored on first power-up, and judged in the actual amp. If a unit has a known fault, it stays off until its own bench procedure clears it — this page does not clear units.</p>
 <details>
 <summary>The embedded dataset (exactly what the checker uses)</summary>
@@ -579,8 +581,8 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <section class="card" aria-label="Download">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The download below is this exact file — same dataset, same code, no account, no tracking, nothing fetched. Save it, put it on the bench laptop, run it with the network off; it behaves identically. Your inputs never leave your machine: there is no storage, no form submission, nothing to send.</p>
-<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-swap-checker.html" download>Download tool-swap-checker.html</a>
-<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/swap-checker.md">Read the repo notes</a></p>
+<p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download tool-swap-checker.html</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/swap-checker.md">Read the repo notes</a></p>
 </section>
 </main>
 
@@ -872,5 +874,6 @@ $("ex2").addEventListener("click",function(){
 });
 fillSelects();
 </script>
+
 </body>
 </html>
