@@ -315,6 +315,7 @@ body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint
   body.v3 .v3-footer{background:#fff}
   body.v3 a{color:#000;text-decoration:none}
 }
+@media (min-width:1024px){ body.v3 .v3-nav-links{gap:1px} body.v3 .v3-nav-links a{font-size:.82rem;padding:var(--s2) .42rem} body.v3 .v3-nav-in{gap:var(--s4)} }
 </style><style id="v3-page">
 .page-ghost{position:absolute;top:-.2em;right:0;font-weight:750;font-size:clamp(3rem,9vw,6rem);line-height:1;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(20,22,26,.14);pointer-events:none}
 .ev-onpage{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:var(--s6) 0}
@@ -437,8 +438,8 @@ figure.diagram figcaption{font-family:var(--mono);font-size:.75rem;color:var(--m
 <thead><tr><th scope="col">Control</th><th scope="col">Position</th><th scope="col">Note</th></tr></thead>
 <tbody>
 <tr><td data-l="Control" data-label="Control">Stereo Couple</td><td class="n" data-l="Position" data-label="Position">Engaged</td><td data-l="Note" data-label="Note">Channels track together.</td></tr>
-<tr><td data-l="Control" data-label="Control">Gate threshold / ratio</td><td class="n" data-l="Position" data-label="Position">≈ −30s dBu · ≈1.2–1.5:1</td><td data-l="Note" data-label="Note">Gate engaged, knob ≈10:30 on the photo.</td></tr>
-<tr><td data-l="Control" data-label="Control">Compressor threshold</td><td class="n" data-l="Position" data-label="Position">≈ −30s dBu</td><td data-l="Note" data-label="Note">Knob ≈8 o'clock.</td></tr>
+<tr><td data-l="Control" data-label="Control">Gate threshold / ratio</td><td class="n" data-l="Position" data-label="Position">≈ −30 dBu · ≈1.2–1.5:1</td><td data-l="Note" data-label="Note">Gate engaged, knob ≈10:30 on the photo.</td></tr>
+<tr><td data-l="Control" data-label="Control">Compressor threshold</td><td class="n" data-l="Position" data-label="Position">≈ −30 dBu</td><td data-l="Note" data-label="Note">Knob ≈8 o'clock.</td></tr>
 <tr><td data-l="Control" data-label="Control">Compressor ratio</td><td class="n" data-l="Position" data-label="Position">≈ 2:1</td><td data-l="Note" data-label="Note">Gentle glue territory, not limiting.</td></tr>
 <tr><td data-l="Control" data-label="Control">OverEasy / Auto / Contour</td><td class="n" data-l="Position" data-label="Position">Lit (Ch 1)</td><td data-l="Note" data-label="Note">As photographed.</td></tr>
 <tr><td data-l="Control" data-label="Control">Output gain</td><td class="n" data-l="Position" data-label="Position">≈ 1–2 o'clock</td><td data-l="Note" data-label="Note">Make-up gain after the threshold.</td></tr>
@@ -485,7 +486,7 @@ figure.diagram figcaption{font-family:var(--mono);font-size:.75rem;color:var(--m
 <tr><td data-l="Device" data-label="Device">Crown PT-3</td><td data-l="Setting" data-label="Setting">Protection</td><td data-l="Position" data-label="Position">Per the Crown manual: ODEP, ultrasonic/RF, drive, transformer-thermal, short-circuit, input/output DC and transient protection, 4-second turn-on delay.</td></tr>
 <tr><td data-l="Device" data-label="Device">Crown PT-3</td><td data-l="Setting" data-label="Setting">The honest caveat</td><td data-l="Position" data-label="Position">Protection does not cap a clean signal — 760 clean watts can still damage the HF7 tweeters. The knob is the limiter.</td></tr>
 <tr><td data-l="Device" data-label="Device">DX-9</td><td data-l="Setting" data-label="Setting">Crossovers — standing configuration</td><td class="n" data-l="Position" data-label="Position">Factory — 250 Hz / 5,000 Hz, 12 dB/oct · cleaned up, original components left in place, pads repaired · new fuses · NOT recapped — in service on the standing chain; displaced in the temporary Dec 25, 2026 swap (Bose 10.2s playing, both processors bypassed) until the tree comes down</td></tr>
-<tr><td data-l="Device" data-label="Device">DX-9</td><td data-l="Setting" data-label="Setting">Tower status</td><td data-l="Position" data-label="Position">External towers built under Rev O but NOT yet in service — a little work remains; they take over only when the remaining as-built checks are closed — the fuse install, the WS28 DMM continuity map and the per-tower cap-bank census. <a href="crossover-builder.html">Builder →</a></td></tr>
+<tr><td data-l="Device" data-label="Device">DX-9</td><td data-l="Setting" data-label="Setting">Tower status</td><td data-l="Position" data-label="Position">External towers — Slam-Stack Bible governs (register through Rev P/V/W/X; Rev O superseded Dec 27, 2026) — but NOT yet in service — a little work remains; they take over only when the remaining as-built checks are closed — the fuse install, the WS28 DMM continuity map and the per-tower cap-bank census. <a href="crossover-builder.html">Builder →</a></td></tr>
 <tr><td data-l="Device" data-label="Device">DX-9</td><td data-l="Setting" data-label="Setting">Rear terminals</td><td data-l="Position" data-label="Position">Stock rear crossover jack plates upgraded to banana-plug / binding-post terminals</td></tr>
 <tr><td data-l="Device" data-label="Device">DX-9</td><td data-l="Setting" data-label="Setting">Speaker wire</td><td data-l="Position" data-label="Position">Custom-built by hand — 10-gauge SKAR Audio, terminated with Nakamichi banana plugs</td></tr>
 <tr><td data-l="Device" data-label="Device">MartinLogan Dynamo</td><td data-l="Setting" data-label="Setting">Subwoofer</td><td class="n" data-l="Position" data-label="Position">2004 original · paired with the DX-9s on the standing chain, filling in underneath · in the temporary Dec 25, 2026 swap it fills in underneath the Bose 10.2s · behind the couch on the left, between the exterior wall and the back of the couch</td></tr>
@@ -566,7 +567,7 @@ figure.diagram figcaption{font-family:var(--mono);font-size:.75rem;color:var(--m
     it will appear here — not before.</p></div>
 </div>
 </section></div></main>
-<footer class="v3-footer"><div class="v3-footer-in"><div><div class="v3-foot-brand">ntlgntbng</div><p class="v3-small">OHM SWEET OHM</p></div><nav aria-label="Footer"><a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a></nav><p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></div></footer><script>
+<footer class="v3-footer"><div class="v3-footer-in"><div><div class="v3-foot-brand">ntlgntbng</div><p class="v3-small">Ohm Sweet Ohm</p></div><nav aria-label="Footer"><a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a></nav><p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></div></footer><script>
 (function () {
   function initTabs(root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
@@ -598,4 +599,5 @@ figure.diagram figcaption{font-family:var(--mono);font-size:.75rem;color:var(--m
   document.querySelectorAll('[data-v3-tabs]').forEach(initTabs);
 })();
 </script>
+
 </body></html>
