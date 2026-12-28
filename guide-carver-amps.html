@@ -1,709 +1,392 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carver TFM-45 Repair Guide — ntlgntbng · LE GUSTA AUDIO LAB</title><meta name="description" content="The complete Carver TFM-45 repair guide: the TFM-45 power amp (off, safety-gated) — every issue, step and part, in full.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--cream:#f2e8d5;--paper:#fff8e8;--ink:#16120c;--red:#e43d2b;--orange:#ff7a1a;--teal:#0c7a78;--yellow:#ffc928;--dark:#1b1712}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#16120c22 1.2px,transparent 1.3px);background-size:18px 18px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
-a{color:var(--teal);font-weight:700}img,svg{max-width:100%;height:auto;display:block}
-header{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);border-bottom:4px solid var(--yellow)}
-.navin{max-width:1180px;margin:auto;padding:12px 18px;display:flex;gap:16px;align-items:center}
-.brand{flex:none;line-height:.9}.brand b{font-family:"Archivo Black",sans-serif;font-size:19px;letter-spacing:.02em;color:var(--yellow);display:block}.brand span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d8cbb2}
-nav{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;color:var(--cream);border:2px solid #f2e8d555;border-radius:999px;padding:6px 11px;font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-nav a:hover{border-color:var(--yellow)}nav a.on{background:var(--red);border-color:var(--cream);color:white;box-shadow:3px 3px 0 var(--yellow)}
-.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
-.hero{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:34px;position:relative;overflow:hidden}
-.hero.y{background:var(--yellow)}.hero.t{background:var(--teal);color:var(--paper)}
-.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#16120c2b 1.6px,transparent 1.7px);background-size:14px 14px;mask-image:linear-gradient(105deg,transparent 35%,#000)}
-.herogrid{position:relative;display:grid;grid-template-columns:1.55fr .7fr;gap:28px;align-items:center}
-.kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.hero .kicker{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 10px;transform:rotate(-1deg)}
-h1{font-family:"Archivo Black",sans-serif;font-size:clamp(42px,7.2vw,82px);line-height:.88;letter-spacing:-.025em;text-transform:uppercase;margin:18px 0}
-h1 .outline{color:transparent;-webkit-text-stroke:2.5px currentColor}
-.hero.y h1 .outline{-webkit-text-stroke-color:var(--ink)}.hero.t h1 .outline{-webkit-text-stroke-color:var(--paper)}
-.lede{font-size:19px;max-width:64ch;font-weight:500;margin:0}
-.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.sticker{display:inline-block;border:3px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.2deg)}
-.sticker:nth-child(2){transform:rotate(1.4deg);background:var(--red);color:white}.sticker:nth-child(3){background:var(--orange)}
-.facecard{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:16px;transform:rotate(1.5deg);text-align:center}
-.facecard b{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:24px}.facecard p{font-family:"JetBrains Mono",monospace;font-size:11px;text-transform:uppercase;margin:4px 0 0}
-.caution{height:20px;border:3px solid var(--ink);background:repeating-linear-gradient(45deg,var(--yellow) 0 16px,var(--ink) 16px 32px);margin:26px 0}
-section{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:28px;margin:28px 0}
-section.dark{background:var(--dark);color:var(--cream)}section.red{background:var(--red);color:white}section.tealp{background:#d9efec}
-h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,4.5vw,48px);line-height:.95;text-transform:uppercase;margin:6px 0 14px;letter-spacing:-.015em}
-h3{font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.1;text-transform:uppercase;margin:0 0 8px}
-section .kicker{color:var(--red)}.dark .kicker{color:var(--yellow)}.red .kicker{color:var(--yellow)}
-p{margin:9px 0}.dim{opacity:.78}.mono{font-family:"JetBrains Mono",monospace}.small{font-size:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{border:3px solid var(--ink);background:white;color:var(--ink);padding:18px;box-shadow:5px 5px 0 var(--ink)}
-.card.y{background:var(--yellow)}.card.o{background:#ffe0c7}.card.t{background:#cdeae7}.card.r{background:#ffd6cf}
-.lab{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-.big{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;line-height:1;margin:8px 0}.val{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;overflow-wrap:anywhere}
-.fig{border:3px solid var(--ink);background:#fffdf4;color:var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px}
-.photo{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--dark);margin:18px 0}
-.photo img{display:block;width:100%;height:auto}
-.photo figcaption{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--paper);padding:9px 12px;line-height:1.5}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carver TFM-45 Repair Guide — ntlgntbng · OHM SWEET OHM</title>
+<meta name="description" content="The complete Carver TFM-45 repair guide: the TFM-45 power amp (off, safety-gated) — every issue, step and part, in full.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
+<script>document.documentElement.classList.add('v3js');</script>
+<style id="v3-kit">
+/* ==========================================================================
+   v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
+   Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
+   Embed in proofs as: <style id="v3-kit"> …this file, verbatim… <\/style>
+   Tabs gate: panels/tablist behaviour is keyed to html.v3js (see
+   design-system.md §7). Without that class, EVERYTHING renders visible.
+   ========================================================================== */
 
-.fig.darkfig{background:var(--dark)}
-figcaption{font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.5;padding-top:10px;border-top:2px dashed #16120c55;margin-top:10px}
-.timeline{display:grid;gap:16px;margin-top:18px}
-.job{display:grid;grid-template-columns:64px 1fr 190px;gap:18px;border:3px solid var(--ink);background:white;padding:18px;box-shadow:5px 5px 0 var(--ink);align-items:start}
-.num{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:34px;background:var(--yellow);border:3px solid var(--ink);width:58px;height:58px;display:grid;place-items:center;transform:rotate(-3deg)}
-.result{background:var(--teal);color:white;border:3px solid var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700}
-.ticket{border:3px dashed var(--ink);background:#fff3cf;color:var(--ink);padding:18px;position:relative}
-.ticket .lab{color:var(--red)}
-.switches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.switch{background:var(--dark);color:var(--cream);border:3px solid var(--ink);padding:16px 12px;text-align:center;box-shadow:4px 4px 0 #0006}
-.switch .dot{width:34px;height:34px;border-radius:50%;background:var(--yellow);border:3px solid var(--cream);margin:8px auto;box-shadow:inset 0 0 0 6px var(--dark)}
-.switch b{font-family:"JetBrains Mono",monospace;font-size:13px}
-.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:18px 0}
-.node{flex:1 1 170px;border:3px solid var(--ink);background:white;color:var(--ink);padding:16px;box-shadow:5px 5px 0 var(--ink);text-align:center}
-.node.hot{background:var(--red);color:white}.arrow{align-self:center;font-family:"Archivo Black",sans-serif;font-weight:900;font-size:26px}
-.check{display:flex;gap:14px;align-items:flex-start;border:3px solid var(--ink);background:white;color:var(--ink);padding:15px;margin:10px 0;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
-.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}.check.done{background:#cdeae7}.check.done b{text-decoration:line-through}
-.progress{height:22px;border:3px solid var(--ink);background:white;overflow:hidden}.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#0a5f5d 12px 24px);transition:width .25s}
-button{font-family:"JetBrains Mono",monospace;font-weight:700;border:3px solid var(--ink);background:var(--yellow);padding:10px 14px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-transform:uppercase}
-button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.speech{font-family:"Archivo Black",sans-serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.05;text-transform:uppercase}
-footer{background:var(--ink);color:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;margin-top:30px;font-family:"JetBrains Mono",monospace;font-size:12px;display:flex;flex-wrap:wrap;gap:8px 24px;text-transform:uppercase}
-:focus-visible{outline:4px solid var(--orange);outline-offset:3px}
-@media(max-width:880px){.grid3,.grid4,.switches{grid-template-columns:1fr 1fr}.job{grid-template-columns:58px 1fr}.job .result{grid-column:2}}
-@media(max-width:680px){.wrap{padding:18px 12px 50px}.navin{display:block;padding:10px 12px}nav{margin-top:8px}.hero,section{padding:20px 17px;box-shadow:6px 6px 0 var(--ink)}.herogrid,.grid2,.grid3,.grid4,.switches{grid-template-columns:1fr}h1{font-size:44px}.lede{font-size:17px}.job{grid-template-columns:1fr}.job .result{grid-column:auto}.facecard{max-width:280px}.chain{flex-direction:column}.node{flex:none}.arrow{transform:rotate(90deg)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
-<style id="qa-unified-chrome">
-html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
-.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
-.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
-.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
-.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
-.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start}
-</style>
-<style>
-.guide{max-width:860px}.guide h2{margin-top:44px}.guide h3{margin-top:30px;font-size:22px}.guide h4{font-family:"Archivo Black",sans-serif;font-size:16px;text-transform:uppercase;margin:22px 0 6px}
-.guide p,.guide li{line-height:1.55}.guide table{display:table;width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
-.guide th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#16120c;color:#f2e8d5;text-align:left}
-.guide th,.guide td{border:2px solid #16120c;padding:7px 9px;display:table-cell}
-.guide blockquote{border-left:5px solid var(--tq-red);background:#fff8e8;padding:10px 16px;margin:16px 0}
-.guide code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:#fff8e8;padding:0 3px}
-.guide .tscroll{overflow-x:auto}
-.guide .tscroll table{min-width:760px}
-.guide .safety-banner{background:var(--dark);color:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:16px 18px;margin:0 0 24px}
-.guide .safety-banner .sb-head{font-family:"Archivo Black",sans-serif;font-size:20px;line-height:1.1;text-transform:uppercase;color:var(--yellow);margin:0 0 8px}
-.guide .safety-banner p{margin:7px 0}
-.guide .scrollcue{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.04em}
-.guide .tscroll{box-shadow:inset -24px 0 24px -24px #16120c99}
-.guide .tscroll th:first-child,.guide .tscroll td:first-child{position:sticky;left:0;z-index:2}
-.guide .tscroll td:first-child{background:var(--paper);font-weight:700}
-.guide .tscroll th:first-child{background:#16120c}
-</style><style id="elevation-kit">/* ================================================================
-   ELEVATION KIT v2 — "THE LIT BENCH, ELEVATED" — canonical kit for
-   ntlgntbng.com. Evolves Facelift Kit v1 ("The Lit Bench"): every
-   v1 selector keeps working; values are refined onto one type
-   scale and one spacing system, and v2 adds the section anatomy
-   (numbered band heads), lab-plate numbering, sticky table heads,
-   a swaying VU needle, a second lamp pool on dark bands, print
-   rules and the on-this-page wayfinding panel.
-   Identity is unchanged: paper/ink palette, red/yellow/teal, hard
-   offset shadows, JetBrains Mono data labels, Archivo Black
-   display, Space Grotesk body, dark "bench at night" sections with
-   amber lamp glow, ghost outline display words, VU ornament,
-   Bench Notes, lab-plate photo frames with corner screws, mascot.
-   HOW IT SHIPS IN PROOFS: replaces the facelift-kit style block
-   IN PLACE (same cascade position) under the new style id
-   "elevation-kit", byte-identical to this file; legacy
-   base styles and qa-unified-chrome stay. Scoped under
-   body.tq-theme like v1. Reveal safety: this kit contains NO
-   hiding mechanism — the only hidden state on the site remains
-   html.js-reveal .reveal in the legacy base, which exists only
-   when JavaScript adds the class.
-   Small text contrast: >= 4.5:1 everywhere
-   (cream #fff3d6 on bench #131009 = 14.9:1; amber #ffc928 on
-   bench = 10.6:1; small red on light = #b42318).
-   ================================================================ */
-
-/* ---------- 00 · TOKENS ---------- */
-:root{
-  --fl-paper:#f2e8d5; --fl-cream:#fff8e8; --fl-ink:#16120c;
-  --fl-bench:#131009; --fl-bench-2:#1e1811; --fl-bench-3:#2a2115;
-  --fl-vu:#fff3d6; --fl-yellow:#ffc928; --fl-yellow-soft:#ffe27a;
-  --fl-amber:#ff9e1a; --fl-orange:#ff7a1a; --fl-red:#e43d2b;
-  --fl-red-sm:#b42318; --fl-red-dk-txt:#ff9d8a;
-  --fl-teal:#0c7a78; --fl-teal-dk:#083f3e; --fl-green:#25c05e;
-  --fl-note:#ffedb0;
-  --fl-border:3px solid var(--fl-ink);
-  --fl-shadow:8px 8px 0 var(--fl-ink), 0 24px 44px -18px rgba(22,18,12,.45);
-  --fl-shadow-s:5px 5px 0 var(--fl-ink), 0 14px 26px -12px rgba(22,18,12,.4);
-  --fl-shadow-dk:8px 8px 0 rgba(0,0,0,.55), 0 0 0 1px rgba(255,201,40,.14), 0 24px 44px -16px rgba(0,0,0,.8);
-  --fl-display:"Archivo Black","Arial Black",system-ui,sans-serif;
-  --fl-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --fl-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
-  /* spacing system — every margin/padding in v2 sections comes from here */
-  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px;
-  --sp6:32px; --sp7:48px; --sp8:64px; --sp9:96px;
-  --ev-section-pad:clamp(64px,9vw,112px);
-  --ev-container:1240px; --ev-measure:68ch;
+/* ---------- 00 · TOKENS (on body.v3 so the kit is self-contained) ------ */
+body.v3{
+  --paper:#fbfbfa; --paper-2:#f4f4f2; --surface:#ffffff; --surface-2:#f7f7f5;
+  --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280; --faint:#9aa1ad;
+  --line:#e6e6e3; --line-2:#d9d9d6;
+  --red:#c1271b; --red-dark:#9c1f15; --red-tint:#fdf0ee; --red-line:#f0c9c4;
+  /* Amber is NOT a token for UI use. It exists only inside mesh/glow
+     gradients below, at low opacity. Do not reference it for text,
+     borders, buttons, chips, or states. */
+  --mesh-amber:rgba(255,176,66,.16); --mesh-red:rgba(193,39,27,.10);
+  --mesh-cool:rgba(70,110,180,.07);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+  --s7:32px; --s8:40px; --s9:56px; --s10:80px;
+  --r-sm:8px; --r-md:12px; --r-card:18px; --r-lg:24px; --r-pill:999px;
+  --sh-card:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.14);
+  --sh-lift:0 2px 4px rgba(20,22,26,.06),0 16px 36px -14px rgba(20,22,26,.20),0 24px 48px -24px rgba(193,39,27,.10);
+  --sh-nav:0 1px 0 rgba(20,22,26,.06),0 12px 32px -20px rgba(20,22,26,.25);
+  --sh-inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
+  --ease:cubic-bezier(.22,.68,.32,1); --t-fast:160ms; --t-med:220ms;
+  --nav-h:60px; --container:1200px; --rail-w:248px;
 }
 
-/* ---------- 01 · BASE & TYPE SCALE ---------- */
-body.tq-theme{
-  font-family:var(--fl-body); color:var(--fl-ink);
-  font-size:1.0625rem; line-height:1.62;
-  background-color:var(--fl-paper);
-  background-image:
-    radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(22,18,12,.15) 1px, transparent 1.45px),
-    linear-gradient(rgba(22,18,12,.030) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(22,18,12,.030) 1px, transparent 1px);
-  background-size:auto,18px 18px,36px 36px,36px 36px;
-}
-body.tq-theme ::selection{background:var(--fl-yellow); color:var(--fl-ink)}
-body.tq-theme h1, body.tq-theme h2, body.tq-theme .qa-display{font-family:var(--fl-display)}
-body.tq-theme h1{font-size:clamp(3.2rem,8.5vw,6.8rem); line-height:.92; margin:0 0 var(--sp4)}
-body.tq-theme h2{font-size:clamp(2.1rem,4.6vw,3.4rem); line-height:1.02; margin:var(--sp2) 0 var(--sp4)}
-body.tq-theme h3{font-size:1.4rem; line-height:1.2; margin:0 0 var(--sp2)}
-body.tq-theme .small{font-size:.92rem}
-body.tq-theme .kicker{
-  font-family:var(--fl-mono); font-weight:700; font-size:.74rem; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--fl-red-sm);
-}
-body.tq-theme a:focus-visible, body.tq-theme button:focus-visible{
-  outline:3px solid var(--fl-ink); outline-offset:2px; box-shadow:0 0 0 7px var(--fl-yellow);
-}
-/* content container + prose measure */
-body.tq-theme .wrap{max-width:var(--ev-container)}
-body.tq-theme .qa-topbar-in{max-width:var(--ev-container)}
-.ev-prose{max-width:var(--ev-measure)}
+/* ---------- 01 · BASE --------------------------------------------------- */
+body.v3{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:clip;text-rendering:optimizeLegibility}
+body.v3 *,body.v3 *::before,body.v3 *::after{box-sizing:border-box}
+body.v3 ::selection{background:var(--red);color:#fff}
+body.v3 img,body.v3 svg,body.v3 video{max-width:100%;height:auto}
+body.v3 p{margin:0 0 var(--s4)} body.v3 p:last-child{margin-bottom:0}
+body.v3 ul,body.v3 ol{margin:0 0 var(--s4);padding-left:1.25em}
+body.v3 li{margin-bottom:var(--s1)}
+body.v3 a{color:var(--ink);text-decoration-color:var(--red-line);text-underline-offset:3px;
+  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
+body.v3 a:hover{color:var(--red-dark);text-decoration-color:var(--red)}
+body.v3 :focus{outline:none}
+body.v3 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+body.v3 .v3-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--s6)}
+body.v3 .v3-section{padding-block:var(--s9)}
+body.v3 .v3-section + .v3-section{padding-top:0}
+body.v3 .v3-prose{max-width:68ch}
+body.v3 .v3-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
-/* ---------- 02 · CHROME — the rail, lit ---------- */
-body.tq-theme .qa-topbar{
-  background:
-    radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),
-    linear-gradient(180deg,#2a2013 0%,var(--fl-bench) 78%);
-  border-bottom:3px solid var(--fl-red);
-  box-shadow:0 3px 0 var(--fl-yellow), 0 16px 34px rgba(22,18,12,.35);
-}
-body.tq-theme .qa-logo{
-  font-family:var(--fl-display); color:var(--fl-yellow);
-  text-shadow:2px 2px 0 rgba(228,61,43,.75);
-}
-body.tq-theme .qa-topbar nav a{
-  font-family:var(--fl-body); transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
-}
-body.tq-theme .qa-topbar nav a:hover{
-  background:var(--fl-yellow); color:var(--fl-ink);
-  box-shadow:3px 3px 0 var(--fl-red); transform:translate(-1px,-1px);
-}
-body.tq-theme .qa-topbar nav a[aria-current], body.tq-theme .qa-topbar nav a.qa-active{
-  background:var(--fl-yellow); color:var(--fl-ink); box-shadow:3px 3px 0 var(--fl-red);
-}
-body.tq-theme .qa-footer{
-  background:
-    radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),
-    linear-gradient(0deg,#241b10,var(--fl-bench));
-  color:var(--fl-vu); border-top:4px solid var(--fl-red);
-  box-shadow:0 -3px 0 var(--fl-yellow);
-}
-body.tq-theme .qa-footer a{color:var(--fl-yellow-soft)}
+/* ---------- 02 · TYPE SCALE (one scale, system stack only) -------------- */
+body.v3 .v3-display{font-size:clamp(2.75rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 var(--s5)}
+body.v3 h1,body.v3 .v3-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:720;margin:0 0 var(--s4)}
+body.v3 h2,body.v3 .v3-h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.024em;font-weight:700;margin:0 0 var(--s3)}
+body.v3 h3,body.v3 .v3-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.014em;font-weight:650;margin:0 0 var(--s2)}
+body.v3 .v3-lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;max-width:62ch}
+body.v3 .v3-small,body.v3 small{font-size:.875rem;line-height:1.55;color:var(--muted)}
+body.v3 .v3-kicker,body.v3 .v3-label{font-family:var(--mono);font-size:.6875rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+body.v3 .v3-kicker{ display:block;margin-bottom:var(--s3)}
+body.v3 code,body.v3 .v3-mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
 
-/* ---------- 03 · HEROES & BANDS ---------- */
-body.tq-theme .tq-hero, body.tq-theme .hero{position:relative}
-body.tq-theme .hero{
-  background-image:
-    radial-gradient(900px 320px at 16% -70px, rgba(255,255,255,.50), transparent 70%),
-    radial-gradient(760px 420px at 88% 115%, rgba(255,158,26,.38), transparent 70%),
-    radial-gradient(rgba(228,61,43,.33) 2px, transparent 2.6px);
-  background-size:auto,auto,18px 18px;
-}
-body.tq-theme .tq-plate{
-  box-shadow:var(--fl-shadow); border:var(--fl-border);
-}
-body.tq-theme .tq-hero h1{
-  /* v2.1: restore badge→h1 gap (base h1 margin-top is 0) */
-  margin-top:var(--sp4);
-  font-size:clamp(3.2rem, 8.5vw, 6.8rem); line-height:.92; letter-spacing:-.01em;
-}
-body.tq-theme .lede{
-  font-size:clamp(1.13rem,1.6vw,1.28rem); line-height:1.55; max-width:var(--ev-measure);
-}
-/* dark band: a section that sits on the bench at night — v2 adds a
-   second low amber glow pool at the bottom of the band */
-body.tq-theme .tq-band.dark, body.tq-theme section.dark, body.tq-theme .fl-dark{
-  background:
-    radial-gradient(900px 420px at 50% -80px, rgba(255,158,26,.17), transparent 70%),
-    radial-gradient(820px 300px at 50% 112%, rgba(255,158,26,.14), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(255,201,40,.07) 1px, transparent 1.4px),
-    linear-gradient(rgba(255,243,214,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,243,214,.045) 1px, transparent 1px),
-    linear-gradient(180deg, var(--fl-bench-2), var(--fl-bench));
-  background-size:auto,auto,18px 18px,36px 36px,36px 36px,auto;
-  color:var(--fl-vu);
-  border-top:4px solid var(--fl-ink); border-bottom:4px solid var(--fl-ink);
-  box-shadow:inset 0 3px 0 rgba(255,201,40,.35), inset 0 -3px 0 rgba(228,61,43,.5);
-}
-body.tq-theme .dark .kicker, body.tq-theme .fl-dark .kicker{color:var(--fl-yellow)}
-body.tq-theme .dark h2, body.tq-theme .fl-dark h2{color:var(--fl-vu)}
-body.tq-theme .dark a, body.tq-theme .fl-dark a{color:var(--fl-yellow-soft)}
-/* red band stays red — but gains a stitched edge and deeper ground */
-body.tq-theme .tq-band.red{
-  background:
-    radial-gradient(700px 260px at 85% -60px, rgba(255,201,40,.25), transparent 70%),
-    linear-gradient(180deg,#ef4630,#d93322);
-  box-shadow:inset 0 3px 0 rgba(255,243,214,.5), inset 0 -4px 0 rgba(22,18,12,.35);
-}
-/* ghost display word — the section's one-word idea, drawn huge behind
-   the head. v2 tuning: slightly lower opacity on light; on dark the
-   stroke goes amber. */
-.fl-ghost{
-  position:absolute; top:-.18em; right:-.05em; z-index:0; pointer-events:none;
-  font-family:var(--fl-display); font-size:clamp(4.5rem,14vw,11rem); line-height:1;
-  text-transform:uppercase; color:transparent; opacity:.42;
-  -webkit-text-stroke:2px rgba(22,18,12,.16);
-}
-.dark .fl-ghost, .fl-dark .fl-ghost{
-  -webkit-text-stroke:2px rgba(255,158,26,.30); opacity:.55;
-}
-/* a ghost inside a dark band bar is on dark ground wherever the
-   section itself sits — same amber stroke */
-.tq-band .fl-ghost{
-  -webkit-text-stroke:2px rgba(255,158,26,.30); opacity:.55;
-}
-.fl-bandhead{position:relative; overflow:hidden}
-.fl-bandhead > :not(.fl-ghost){position:relative; z-index:1}
-/* section band bars — the site's black header bars, lit */
-body.tq-theme .tq-band{
-  background:
-    radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),
-    linear-gradient(180deg, var(--fl-bench-3), var(--fl-bench));
-  color:var(--fl-vu); border:var(--fl-border);
-  padding:var(--sp3) var(--sp4);
-  box-shadow:var(--fl-shadow-s), inset 0 2px 0 rgba(255,201,40,.35);
-}
-body.tq-theme .tq-band .kicker{color:var(--fl-yellow)}
-body.tq-theme .sec-head h2, body.tq-theme .ev-bandhead h2{margin:0}
+/* ---------- 03 · STICKY SLIM NAV ---------------------------------------- */
+body.v3 .v3-nav{position:sticky;top:0;z-index:60;height:var(--nav-h);
+  background:rgba(251,251,250,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border-bottom:1px solid var(--line);box-shadow:var(--sh-nav)}
+body.v3 .v3-nav-in{max-width:var(--container);margin-inline:auto;height:100%;
+  padding-inline:var(--s6);display:flex;align-items:center;gap:var(--s7)}
+body.v3 .v3-logo{font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink);
+  text-decoration:none;white-space:nowrap;display:flex;flex-direction:column;line-height:1.05}
+body.v3 .v3-logo small{font-family:var(--mono);font-size:.5625rem;font-weight:600;
+  letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+body.v3 .v3-logo:hover{color:var(--ink)} body.v3 .v3-logo i{color:var(--red);font-style:normal}
+body.v3 .v3-nav-links{display:flex;align-items:center;gap:var(--s2);margin-left:auto;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.v3 .v3-nav-links::-webkit-scrollbar{display:none}
+body.v3 .v3-nav-links a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;
+  color:var(--ink-2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);white-space:nowrap;
+  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+body.v3 .v3-nav-links a:hover{background:var(--paper-2);color:var(--ink)}
+body.v3 .v3-nav-links a[aria-current="page"]{color:var(--ink);font-weight:650;
+  box-shadow:inset 0 -2px 0 var(--red)}
 
-/* ---------- 04 · SECTION ANATOMY (v2, ev-) ---------- */
-/* Opt in per page: put .ev-sections on the main wrapper, .ev-section
-   on each major <section>, and .ev-bandhead on that section's head
-   element (or a bare marker, below). Order rendered: mono section
-   index (counter, "01 /", red) above the head; inside the head the
-   existing kicker + title (+ optional .lede); a hairline rule with
-   a red tick segment closes the head at its bottom edge. */
-.ev-sections{counter-reset:ev-sec ev-plate ev-card}
-/* v2.1: section selectors raised to body.tq-theme .ev-section
-   (0,2,1) — rig's page-local section.tq-section{padding:0} (0,1,1)
-   defeated the v2 .ev-section (0,1,0) and zeroed the top padding,
-   so the section index overlaid the band bar. The dark variant is
-   raised in step (0,3,1) so it still beats the raised base rule
-   and keeps its paper-gap behaviour. */
-body.tq-theme .ev-section{
-  counter-increment:ev-sec; position:relative;
-  margin-top:0; padding-top:var(--ev-section-pad);
-}
-.ev-section::before{
-  content:counter(ev-sec,decimal-leading-zero) " /";
-  position:absolute; top:var(--sp5); left:2px; z-index:2;
-  font-family:var(--fl-mono); font-weight:700; font-size:.74rem;
-  letter-spacing:.16em; color:var(--fl-red-sm); pointer-events:none;
-}
-/* a dark section keeps its v1 top edge: no top padding inside the
-   dark ground, so its index sits in the paper gap above the band */
-body.tq-theme .ev-section.fl-dark, body.tq-theme .ev-section.dark{margin-top:var(--sp8); padding-top:0}
-.ev-section.fl-dark::before, .ev-section.dark::before{top:calc(-1 * var(--sp6) - 6px)}
-/* v2.2 opt-out (D2): a page whose sections already carry DOM section
-   numbers (learn-amplification's span.tq-section-no) puts .ev-noidx
-   on its .ev-sections wrapper — the kit index is suppressed in both
-   the light and dark variants so exactly one numbering system
-   renders. The ::before is absolutely positioned in the section's
-   top padding / paper gap, so suppressing it shifts nothing:
-   section padding, head position and spacing are unchanged. */
-.ev-sections.ev-noidx .ev-section::before{content:none}
-.ev-bandhead{position:relative}
-.ev-bandhead::after{
-  content:""; position:absolute; left:0; right:0; bottom:0; height:4px; z-index:2;
-  background:linear-gradient(90deg, var(--fl-red) 0 56px, rgba(22,18,12,.25) 56px);
-  pointer-events:none;
-}
-/* on a dark bar or in a dark band the hairline segment goes cream */
-body.tq-theme .tq-band.ev-bandhead::after,
-.dark .ev-bandhead::after, .fl-dark .ev-bandhead::after{
-  background:linear-gradient(90deg, var(--fl-red) 0 56px, rgba(255,243,214,.28) 56px);
-}
-/* bare marker: for sections whose head lives inside a panel or is
-   split across panels — renders the closing hairline only, at the
-   top of the section's content */
-.ev-bandhead--bare{
-  display:block; height:4px; margin:0 0 var(--sp5);
-  background:linear-gradient(90deg, var(--fl-red) 0 56px, rgba(22,18,12,.22) 56px);
-}
-.ev-bandhead--bare::after{content:none}
-/* hero stat row — tabular figures over a hairline with a red tick */
-.ev-hero-stats{position:relative; border-top:3px solid var(--fl-ink); padding-top:var(--sp5)}
-.ev-hero-stats::before{
-  content:""; position:absolute; top:-3px; left:0; width:56px; height:3px;
-  background:var(--fl-red);
-}
-.ev-hero-stats .fl-stat-num{font-variant-numeric:tabular-nums}
+/* ---------- 04 · HERO + GRADIENT MESH ----------------------------------- */
+body.v3 .v3-hero{position:relative;overflow:hidden;isolation:isolate;
+  padding-block:var(--s10) var(--s9);border-bottom:1px solid var(--line)}
+body.v3 .v3-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(640px 340px at 12% -60px,var(--mesh-red),transparent 68%),
+  radial-gradient(720px 420px at 88% -80px,var(--mesh-amber),transparent 70%),
+  radial-gradient(560px 380px at 62% 118%,var(--mesh-cool),transparent 70%),
+  linear-gradient(180deg,#fff 0%,var(--paper) 78%)}
+body.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:radial-gradient(rgba(20,22,26,.055) 1px,transparent 1.3px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
+body.v3 .v3-hero .v3-display em{font-style:normal;color:var(--red)}
+body.v3 .v3-hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
 
-/* ---------- 05 · PANELS, CARDS, CHIPS, BUTTONS ---------- */
-body.tq-theme .panel{
-  background:var(--fl-cream); border:var(--fl-border);
-  padding:var(--sp5);
-  box-shadow:var(--fl-shadow-s), inset 0 2px 0 #fffdf4;
-}
-/* full-bleed panel variants keep their v1 zero padding */
-body.tq-theme .panel.rig, body.tq-theme .panel.danger{padding:0}
-body.tq-theme .tq-card{
-  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
-  transition:transform .16s ease, box-shadow .16s ease;
-}
-body.tq-theme .tq-card:hover{
-  transform:translate(-2px,-2px);
-  box-shadow:8px 8px 0 var(--fl-ink), 0 22px 34px -14px rgba(22,18,12,.45);
-}
-body.tq-theme .dark .tq-card, body.tq-theme .fl-dark .tq-card{
-  background:var(--fl-bench-3); color:var(--fl-vu); border-color:#000;
-  box-shadow:6px 6px 0 rgba(0,0,0,.6), inset 0 1px 0 rgba(255,201,40,.25);
-}
-body.tq-theme .dark .tq-card:hover, body.tq-theme .fl-dark .tq-card:hover{
-  box-shadow:8px 8px 0 rgba(0,0,0,.65), inset 0 1px 0 rgba(255,201,40,.45), 0 0 22px rgba(255,158,26,.18);
-}
-/* component title exceptions to the generic scale (values = v1) */
-body.tq-theme .tq-card h3{font-size:1.12rem; line-height:1.25}
-body.tq-theme .rig h3{font-size:clamp(1.5rem,3.4vw,2.25rem); line-height:1.02; margin:var(--sp3) 0 var(--sp2)}
-/* v2.2 (D3): the margin half of the legacy .ticket h3 rule is
-   restored here — the generic h3 scale's margin:0 (0,1,2) outranks
-   the legacy .ticket h3 (0,1,1) and pulled the heading 12px up into
-   the rotated .badge chip (clearance +6.6..+8.2px became a
-   3.8–5.8px overlap). This exception (0,2,1) restores the legacy
-   12px top margin; the 8px bottom equals the generic scale's
-   var(--sp2), so nothing below the heading moves. */
-body.tq-theme .ticket h3{font-size:1.375rem; margin:12px 0 8px}
-body.tq-theme .dir h3{font-size:1.625rem}
-/* optional card index numerals — opt in with .ev-cardnums on a grid;
-   numerals are pseudo-elements only, DOM text never changes */
-.ev-cardnums .tq-card{counter-increment:ev-card}
-.ev-cardnums .tq-card::after{
-  content:counter(ev-card,decimal-leading-zero);
-  position:absolute; top:var(--sp3); right:var(--sp4); z-index:2;
-  font-family:var(--fl-mono); font-weight:700; font-size:.74rem;
-  letter-spacing:.16em; color:var(--fl-red-sm); pointer-events:none;
-}
-.dark .ev-cardnums .tq-card::after, .fl-dark .ev-cardnums .tq-card::after{color:var(--fl-red-dk-txt)}
-body.tq-theme .badge{
-  font-family:var(--fl-mono); border:var(--fl-border); box-shadow:4px 4px 0 var(--fl-ink);
-}
-body.tq-theme .tq-chip, body.tq-theme .chip{
-  font-family:var(--fl-mono); border:2px solid var(--fl-ink);
-}
-body.tq-theme .btn, body.tq-theme .tq-button{
-  font-family:var(--fl-body); font-weight:700; border:var(--fl-border);
-  min-height:44px; padding:12px 20px;
-  box-shadow:5px 5px 0 var(--fl-ink); transition:transform .13s ease, box-shadow .13s ease;
-}
-body.tq-theme .btn:hover, body.tq-theme .tq-button:hover{
-  transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--fl-ink);
-}
-body.tq-theme .btn:active, body.tq-theme .tq-button:active{
-  transform:translate(2px,2px); box-shadow:1px 1px 0 var(--fl-ink);
-}
-/* index embedded AmpMatch panel — Theme Q Amendments V/X6 carried forward:
-   the panel ground is cream, so its text layer is ink and its warns AA red
-   (without this, the panel's dark-layer text renders cream-on-cream) */
-body.tq-theme .panel.dark{color:var(--fl-ink)}
-body.tq-theme .panel.dark h2, body.tq-theme .panel.dark h3{color:var(--fl-ink)}
-body.tq-theme #hReason li.warn{color:var(--fl-red-sm)}
-/* stat blocks — oversized mono numerals, tabular figures */
-.fl-stat-num{
-  font-family:var(--fl-mono); font-weight:700; font-size:clamp(2.2rem,5vw,3.4rem);
-  line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
+/* ---------- 05 · CARDS, GRID, CHIPS, STATS ------------------------------- */
+body.v3 .v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5)}
+body.v3 .v3-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
+body.v3 .v3-card{position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);
+  transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
+body.v3 .v3-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-inset-hi);border-color:var(--line-2)}
+body.v3 .v3-card > h3:first-child,body.v3 .v3-card .v3-card-title{margin-top:0}
+body.v3 .v3-card .v3-card-meta{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s3)}
+body.v3 .v3-card .v3-card-foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
+body.v3 a.v3-card{display:block;text-decoration:none;color:inherit}
+body.v3 .v3-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
+body.v3 .v3-chip{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);
+  font-size:.75rem;font-weight:550;letter-spacing:.02em;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);
+  padding:6px var(--s3);box-shadow:var(--sh-inset-hi);white-space:nowrap}
+body.v3 .v3-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
+body.v3 .v3-chip--plain::before{display:none}
+body.v3 .v3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
+  gap:var(--s5);border-top:1px solid var(--line);padding-top:var(--s6);margin-top:var(--s8)}
+body.v3 .v3-stat .v3-stat-num{display:block;font-size:clamp(2rem,3.6vw,2.875rem);line-height:1;
+  letter-spacing:-.03em;font-weight:730;font-variant-numeric:tabular-nums}
+body.v3 .v3-stat .v3-stat-num i{font-style:normal;color:var(--red)}
+body.v3 .v3-stat .v3-stat-label{display:block;margin-top:var(--s2);font-family:var(--mono);
+  font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+
+/* Safety / fault / gate — ALWAYS L1, never inside a panel or accordion.
+   Deliberately NOT red-filled: a calm, unmissable, permanent banner. */
+body.v3 .v3-safety{background:var(--red-tint);border:1px solid var(--red-line);
+  border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s4) var(--s5);
+  color:var(--ink);font-size:.96875rem}
+body.v3 .v3-safety strong{color:var(--red-dark)}
+body.v3 .v3-safety .v3-label{display:block;margin-bottom:var(--s1);color:var(--red-dark)}
+
+/* ---------- 06 · BUTTONS & LINKS ----------------------------------------- */
+body.v3 .v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:44px;padding:10px var(--s5);border-radius:var(--r-pill);border:1px solid var(--ink);
+  background:var(--ink);color:#fff;font:inherit;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;
+  text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease),
+  background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
+body.v3 .v3-btn:hover{background:#000;color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,22,26,.4)}
+body.v3 .v3-btn:active{transform:translateY(0)}
+body.v3 .v3-btn--red{background:var(--red);border-color:var(--red)}
+body.v3 .v3-btn--red:hover{background:var(--red-dark);border-color:var(--red-dark)}
+body.v3 .v3-btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+body.v3 .v3-btn--ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+body.v3 .v3-more{font-weight:600;text-decoration:none;color:var(--ink)}
+body.v3 .v3-more::after{content:" →";color:var(--red);transition:transform var(--t-fast) var(--ease);display:inline-block}
+body.v3 .v3-more:hover::after{transform:translateX(3px)}
+
+/* ---------- 07 · TABS — progressive enhancement ONLY ---------------------
+   DEFAULT (no html.v3js): .v3-tablist is display:none; every .v3-panel is
+   visible, stacked in source order, each headed by .v3-panel-head.
+   WITH html.v3js: tablist appears; JS sets hidden / .is-active; only the
+   active panel shows. CSS never hides a panel on its own authority alone —
+   hiding requires BOTH html.v3js AND the JS-set state. */
+body.v3 .v3-tabs{margin-block:var(--s6)}
+body.v3 .v3-tablist{display:none}
+html.v3js body.v3 .v3-tablist{display:flex;flex-wrap:wrap;gap:var(--s1);
+  border-bottom:1px solid var(--line);margin-bottom:var(--s6);overflow-x:auto;scrollbar-width:none}
+html.v3js body.v3 .v3-tablist::-webkit-scrollbar{display:none}
+body.v3 .v3-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;
+  flex:0 0 auto;font-size:.96875rem;font-weight:550;color:var(--muted);white-space:nowrap;
+  padding:var(--s3) var(--s4);margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;
+  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+body.v3 .v3-tab:hover{color:var(--ink);background:var(--paper-2)}
+body.v3 .v3-tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--red)}
+body.v3 .v3-panel{padding-block:var(--s2)}
+body.v3 .v3-panel + .v3-panel{margin-top:var(--s7)} /* no-JS stacked rhythm */
+html.v3js body.v3 .v3-panel{margin-top:0}
+html.v3js body.v3 .v3-panel[hidden]{display:none!important}
+html.v3js body.v3 .v3-panel.is-active{display:block;animation:v3-panel-in var(--t-med) var(--ease)}
+@keyframes v3-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+body.v3 .v3-panel-head{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin:0 0 var(--s4)}
+html.v3js body.v3 .v3-panel-head{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap} /* tab button already names it */
+
+/* ---------- 08 · ACCORDIONS — native <details>, closed by default -------- */
+body.v3 .v3-acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
+  box-shadow:var(--sh-inset-hi);margin-bottom:var(--s3);overflow:hidden}
+body.v3 .v3-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s4) var(--s5);font-weight:600;letter-spacing:-.01em;min-height:52px;
+  transition:background var(--t-fast) var(--ease)}
+body.v3 .v3-acc > summary::-webkit-details-marker{display:none}
+body.v3 .v3-acc > summary::marker{content:""}
+body.v3 .v3-acc > summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;
+  background:transparent;border:1.5px solid var(--line-2);transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+body.v3 .v3-acc[open ] > summary::before{background:var(--red);border-color:var(--red)} /* open-state tick */
+body.v3 .v3-acc > summary::after{content:"";flex:0 0 auto;margin-left:auto;width:9px;height:9px;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg) translateY(-2px);transition:transform var(--t-med) var(--ease),border-color var(--t-fast) var(--ease)}
+body.v3 .v3-acc > summary:hover{background:var(--surface-2)}
+body.v3 .v3-acc > summary:hover::after{border-color:var(--red)}
+body.v3 .v3-acc[open ] > summary{border-bottom:1px solid var(--line)}
+body.v3 .v3-acc[open ] > summary::after{transform:rotate(225deg) translateY(-2px)}
+body.v3 .v3-acc-body{padding:var(--s5)}
+body.v3 .v3-acc-body > :last-child{margin-bottom:0}
+body.v3 .v3-acc .v3-acc{margin:var(--s3) 0 0} /* nested L3-in-L3 / L3-in-L2 */
+body.v3 .v3-acc .v3-acc > summary{padding:var(--s3) var(--s4);font-size:.96875rem}
+
+/* ---------- 09 · SIDE RAIL (towers-style) --------------------------------
+   ≥1024px: sticky left rail + content. <1024px: rail becomes a horizontal
+   bar above content (same markup, no JS). */
+body.v3 .v3-rail-layout{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
+body.v3 .v3-rail{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
+  padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--sh-card),var(--sh-inset-hi)}
+body.v3 .v3-rail::-webkit-scrollbar{display:none}
+body.v3 .v3-rail a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;color:var(--ink-2);
+  padding:var(--s2) var(--s4);border-radius:var(--r-pill);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+body.v3 .v3-rail a:hover{background:var(--paper-2);color:var(--ink)}
+body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--ink);color:#fff}
+body.v3 .v3-rail .v3-rail-label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);align-self:center;flex:0 0 auto}
+@media (min-width:1024px){
+  body.v3 .v3-rail-layout{grid-template-columns:var(--rail-w) minmax(0,1fr);gap:var(--s8)}
+  body.v3 .v3-rail{position:sticky;top:calc(var(--nav-h) + var(--s5));flex-direction:column;overflow:visible;padding:var(--s3)}
+  body.v3 .v3-rail a{white-space:normal;border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+  body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--paper-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
 }
 
-/* ---------- 06 · FIGURES — lab plates ---------- */
-body.tq-theme .tq-figure, body.tq-theme figure.photo, body.tq-theme figure.fig{
-  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
-  padding:12px 12px 0; position:relative;
-}
-body.tq-theme .tq-figure img, body.tq-theme figure.photo img, body.tq-theme figure.fig img{
-  display:block; width:100%; border:2px solid var(--fl-ink);
-}
-body.tq-theme .tq-figure figcaption, body.tq-theme figure.photo figcaption, body.tq-theme figure.fig figcaption{
-  background:var(--fl-ink); color:var(--fl-vu);
-  font-family:var(--fl-mono); font-size:.82rem; line-height:1.45;
-  margin:12px -12px 0; padding:9px 12px;
-  border-left:8px solid var(--fl-red);
-}
-/* plate numbering — opt in with .ev-plates on a wrapper; the number
-   is a figcaption ::before, so caption DOM text never changes */
-.ev-plates .tq-figure figcaption::before,
-.ev-plates figure.photo figcaption::before,
-.ev-plates figure.fig figcaption::before{
-  counter-increment:ev-plate;
-  content:"PLATE " counter(ev-plate,decimal-leading-zero) " — ";
-  color:var(--fl-yellow); font-weight:700;
-}
-body.tq-theme .tq-figure::before, body.tq-theme .tq-figure::after,
-body.tq-theme figure.fig::before, body.tq-theme figure.fig::after{
-  content:""; position:absolute; width:9px; height:9px; border-radius:50%;
-  background:radial-gradient(circle at 35% 35%, #ffe27a, #b98a12 70%, #6d5207);
-  box-shadow:inset 0 0 2px rgba(0,0,0,.6); top:6px; z-index:2;
-}
-body.tq-theme .tq-figure::before, body.tq-theme figure.fig::before{left:6px}
-body.tq-theme .tq-figure::after, body.tq-theme figure.fig::after{right:6px}
+/* ---------- 10 · PHOTO PLATE --------------------------------------------- */
+body.v3 .v3-plate{margin:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card),var(--sh-inset-hi)}
+body.v3 .v3-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
+body.v3 .v3-plate--wide img{aspect-ratio:16/9}
+body.v3 .v3-plate figcaption{padding:var(--s3) var(--s4);font-family:var(--mono);font-size:.75rem;
+  letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
+body.v3 .v3-plate figcaption b{color:var(--ink);font-weight:600}
 
-/* ---------- 07 · TABLES ---------- */
-body.tq-theme .tq-tablewrap, body.tq-theme .tscroll{
-  border:var(--fl-border); box-shadow:var(--fl-shadow-s); background:var(--fl-cream);
+/* ---------- 11 · COMPACT TABLE ------------------------------------------- */
+body.v3 .v3-tablewrap{overflow:auto;max-height:70vh;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi)}
+body.v3 .v3-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5;
+  font-variant-numeric:tabular-nums}
+body.v3 .v3-table caption{text-align:left;padding:var(--s4) var(--s5);font-weight:650;letter-spacing:-.01em}
+body.v3 .v3-table th,body.v3 .v3-table td{padding:10px var(--s4);text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line)}
+body.v3 .v3-table thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);
+  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line-2);white-space:nowrap}
+body.v3 .v3-table tbody tr{transition:background var(--t-fast) var(--ease)}
+body.v3 .v3-table tbody tr:hover{background:var(--surface-2)}
+body.v3 .v3-table tbody tr:last-child td{border-bottom:0}
+body.v3 .v3-table td.v3-num,body.v3 .v3-table th.v3-num{text-align:right}
+body.v3 .v3-table .v3-rowhead{font-weight:620;color:var(--ink)}
+
+/* ---------- 12 · FOOTER --------------------------------------------------- */
+body.v3 .v3-footer{margin-top:var(--s10);border-top:1px solid var(--line);background:#fff}
+body.v3 .v3-footer-in{max-width:var(--container);margin-inline:auto;padding:var(--s8) var(--s6);
+  display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:flex-start;justify-content:space-between}
+body.v3 .v3-footer .v3-foot-brand{font-weight:750;letter-spacing:-.02em;font-size:1.0625rem}
+body.v3 .v3-footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
+body.v3 .v3-footer nav a{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:550}
+body.v3 .v3-footer nav a:hover{color:var(--red-dark)}
+body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint)}
+
+/* ---------- 13 · RESPONSIVE ---------------------------------------------- */
+@media (max-width:1023px){
+  body.v3 .v3-hero{padding-block:var(--s9) var(--s8)}
 }
-body.tq-theme table{border-collapse:collapse; font-variant-numeric:tabular-nums}
-body.tq-theme thead th{
-  background:var(--fl-ink); color:var(--fl-vu);
-  font-family:var(--fl-mono); letter-spacing:.06em; text-transform:uppercase; font-size:.8rem;
-  position:sticky; top:0; z-index:1;
+@media (max-width:768px){
+  body.v3{font-size:16px}
+  body.v3 .v3-container{padding-inline:var(--s5)}
+  body.v3 .v3-nav-in{padding-inline:var(--s5);gap:var(--s5)}
+  body.v3 .v3-section{padding-block:var(--s8)}
+  body.v3 .v3-card{padding:var(--s5)}
+  body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
 }
-body.tq-theme tbody tr:nth-child(even){background:#fdf3da}
-body.tq-theme tbody tr:hover{background:#f7e8c3}
-body.tq-theme .table-note{font-size:.9rem; opacity:.85}
 @media (max-width:640px){
-  body.tq-theme td::before{color:var(--fl-red-sm) !important}
+  /* Labelled-card table reflow: every cell carries data-label in markup. */
+  body.v3 .v3-tablewrap{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}
+  body.v3 .v3-table,body.v3 .v3-table tbody,body.v3 .v3-table tr,body.v3 .v3-table td{display:block;width:100%}
+  body.v3 .v3-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
+  body.v3 .v3-table tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+    box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
+  body.v3 .v3-table td{border-bottom:1px solid var(--line);padding:var(--s2) 0;text-align:left!important}
+  body.v3 .v3-table tr td:last-child{border-bottom:0}
+  body.v3 .v3-table td::before{content:attr(data-label);display:block;font-family:var(--mono);
+    font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+  body.v3 .v3-table td:not([data-label])::before{content:none}
+}
+@media (max-width:480px){
+  body.v3 .v3-nav{--nav-h:56px}
+  body.v3 .v3-logo small{display:none}
+  body.v3 .v3-hero-actions .v3-btn{flex:1 1 auto}
+  body.v3 .v3-stats{grid-template-columns:1fr 1fr}
+  body.v3 .v3-acc > summary{padding:var(--s4)}
+  body.v3 .v3-acc-body{padding:var(--s4)}
+  body.v3 .v3-footer-in{padding:var(--s7) var(--s5)}
 }
 
-/* ---------- 08 · SAFETY — dead serious, by design ---------- */
-body.tq-theme .tq-safety{
-  background:#fff; border:4px solid var(--fl-red-sm);
-  box-shadow:8px 8px 0 rgba(180,35,24,.28);
-  color:#16120c;
-}
-body.tq-theme .tq-safety-head{
-  background:var(--fl-red-sm); color:#fff; font-family:var(--fl-mono);
-  letter-spacing:.1em; text-transform:uppercase;
-}
-/* collision guard (review C-6): the legacy .caution{height:20px} hazard-divider
-   rule must never clip a safety banner — full text, always, at any width */
-body.tq-theme .caution.tq-safety, body.tq-theme .tq-safety.caution{
-  height:auto !important; min-height:0 !important; overflow:visible !important;
+/* ---------- 14 · REDUCED MOTION ------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  body.v3 *,body.v3 *::before,body.v3 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  body.v3 .v3-card:hover,body.v3 .v3-btn:hover{transform:none}
 }
 
-/* ---------- 09 · BENCH NOTE — the designated humor container ---------- */
-.fl-note{
-  position:relative; background:var(--fl-note); color:var(--fl-ink);
-  border:2px solid var(--fl-ink); box-shadow:6px 8px 0 rgba(22,18,12,.28);
-  padding:var(--sp4) var(--sp5) var(--sp3); margin:var(--sp5) 0; transform:rotate(-1.1deg);
-  font-size:1.02rem; line-height:1.5; max-width:640px;
-}
-.fl-note::before{
-  content:""; position:absolute; top:-13px; left:50%; width:104px; height:24px;
-  transform:translateX(-50%) rotate(1.5deg);
-  background:rgba(255,248,232,.75); border:1px solid rgba(22,18,12,.35);
-  box-shadow:0 2px 4px rgba(22,18,12,.18);
-}
-.fl-note .fl-note-tag{
-  display:block; font-family:var(--fl-mono); font-weight:700; font-size:.72rem;
-  letter-spacing:.16em; text-transform:uppercase; color:var(--fl-red-sm); margin-bottom:6px;
-}
-.dark .fl-note, .fl-dark .fl-note{transform:rotate(1deg)}
-/* confessional pull-quote (rig framing) */
-.fl-pull{
-  font-family:var(--fl-display); font-size:clamp(1.3rem,3vw,1.9rem); line-height:1.15;
-  text-transform:uppercase; border-left:8px solid var(--fl-red);
-  padding:6px 0 6px 18px; margin:30px 0;
-}
-.dark .fl-pull, .fl-dark .fl-pull{border-left-color:var(--fl-yellow); color:var(--fl-vu)}
-
-/* ---------- 10 · VU DIVIDER ---------- */
-.fl-vu{display:block; margin:34px auto; max-width:520px; width:100%; height:auto}
-.fl-vu .fl-vu-face{fill:#fff3d6; stroke:#16120c; stroke-width:3}
-.fl-vu .fl-vu-red{fill:#e43d2b}
-.fl-vu .fl-vu-tick{stroke:#16120c; stroke-width:2.5}
-.fl-vu .fl-vu-needle{stroke:#16120c; stroke-width:3.5; stroke-linecap:round}
-/* v2: gentle needle sway, pivoting on the needle base (150,150 in
-   the divider's viewBox). Disabled under reduced motion and print. */
-.fl-vu .fl-vu-needle{
-  transform-box:view-box; transform-origin:150px 150px;
-  animation:ev-vu-sway 5s ease-in-out infinite alternate;
-}
-@keyframes ev-vu-sway{from{transform:rotate(-5deg)} to{transform:rotate(5deg)}}
-.fl-vu .fl-vu-txt{font-family:var(--fl-mono); font-size:11px; fill:#16120c; letter-spacing:.18em}
-
-/* ---------- 11 · QUIZ (quiz.html — offline, system fonts) ---------- */
-.fl-tiergrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin:26px 0}
-.fl-tier{
-  text-align:left; cursor:pointer; background:var(--fl-cream); color:var(--fl-ink);
-  border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:var(--sp5);
-  font-family:var(--fl-body); transition:transform .15s ease, box-shadow .15s ease;
-}
-.fl-tier:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--fl-ink), 0 22px 34px -14px rgba(22,18,12,.45)}
-body.tq-theme .fl-tier h3{font-family:var(--fl-display); text-transform:uppercase; font-size:1.45rem; margin:0 0 6px}
-.fl-tier .fl-pips{font-family:var(--fl-mono); color:var(--fl-orange); letter-spacing:.3em; font-size:.9rem}
-.fl-tier p{margin:8px 0 0; font-size:.98rem; line-height:1.45}
-.fl-tier.fl-tier-bamf{background:var(--fl-bench); color:var(--fl-vu); border-color:#000; box-shadow:var(--fl-shadow-dk)}
-body.tq-theme .fl-tier.fl-tier-bamf h3{color:var(--fl-yellow)}
-.fl-prog{height:14px; border:var(--fl-border); background:var(--fl-cream); margin:18px 0; overflow:hidden}
-.fl-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--fl-amber),var(--fl-orange),var(--fl-red)); transition:width .3s ease}
-.fl-q{background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:22px; margin:20px 0}
-.fl-q .fl-q-num{font-family:var(--fl-mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--fl-red-sm); font-weight:700}
-body.tq-theme .fl-q h3{font-size:1.28rem; line-height:1.35; margin:8px 0 16px; font-family:var(--fl-body); font-weight:700; text-transform:none}
-.fl-opts{display:grid; gap:10px}
-.fl-opt{
-  text-align:left; cursor:pointer; background:#fff; color:var(--fl-ink);
-  border:2px solid var(--fl-ink); padding:12px 14px; font-family:var(--fl-body);
-  font-size:1.02rem; line-height:1.4; box-shadow:3px 3px 0 var(--fl-ink);
-  transition:transform .12s ease, box-shadow .12s ease;
-}
-.fl-opt:hover:not(:disabled){transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--fl-ink)}
-.fl-opt:disabled{cursor:default; opacity:.92}
-.fl-opt .fl-opt-k{font-family:var(--fl-mono); font-weight:700; margin-right:8px; color:var(--fl-teal-dk)}
-.fl-opt.fl-correct{background:#dff5e2; border-color:#14532d; box-shadow:3px 3px 0 #14532d}
-.fl-opt.fl-wrong{background:#fde3de; border-color:var(--fl-red-sm); box-shadow:3px 3px 0 var(--fl-red-sm)}
-.fl-explain{
-  margin-top:16px; border-left:6px solid var(--fl-teal); background:#fdf6e0;
-  padding:12px 14px; line-height:1.5; font-size:1rem;
-}
-.fl-explain .fl-explain-tag{font-family:var(--fl-mono); font-weight:700; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fl-teal-dk); display:block; margin-bottom:4px}
-.fl-score{
-  background:var(--fl-bench); color:var(--fl-vu); border:4px solid #000;
-  box-shadow:var(--fl-shadow-dk); padding:var(--sp6); text-align:center; margin:24px 0;
-}
-.fl-score .fl-score-num{font-family:var(--fl-mono); font-weight:700; font-size:clamp(3rem,9vw,4.6rem); color:var(--fl-yellow); line-height:1}
-.fl-score p{max-width:560px; margin:12px auto 0; line-height:1.55}
-.fl-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
-.fl-hidden{display:none !important}
-
-/* ---------- 12 · WAYFINDING — on-this-page index (v2, ev-) ---------- */
-/* Link texts are the page's own section headings, verbatim; the
-   panel itself carries no heading text of its own. */
-.ev-onpage{
-  display:flex; flex-wrap:wrap; gap:var(--sp2) var(--sp5); align-items:center;
-  margin-top:var(--sp6); padding:var(--sp4) var(--sp5);
-  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
-  /* v2.2 (D1): the panel is a <nav>, and the legacy base styles every
-     nav as a sideways scroll strip (nav{overflow-x:auto}). This panel
-     is a wrapping index, not a scroll strip — take the overflow back. */
-  overflow:visible;
-}
-.ev-onpage a{
-  font-family:var(--fl-mono); font-weight:700; font-size:.82rem; letter-spacing:.08em;
-  text-transform:uppercase; text-decoration:none; color:var(--fl-ink);
-  border-bottom:3px solid var(--fl-yellow); padding:var(--sp1) 2px;
-  transition:background-color .15s ease;
-  /* v2.2 (D1): the legacy base's nav a{flex:none} (flex:0 0 auto) also
-     lands on these links and, with the flex items' automatic minimum
-     size, froze a long link at its one-line max-content width
-     (374px on rig) so it amputated instead of wrapping. Links may
-     now shrink below max-content (flex-shrink back on, min-width:0,
-     capped at the panel's content width) and wrap their text;
-     white-space is already normal — it is declared so the wrap can
-     never be switched off by a stray nav rule again. Links that
-     already fit keep their one-line size: wrapping flex lines only
-     shrink a line that overflows, which is a lone oversized link. */
-  flex:0 1 auto; min-width:0; max-width:100%; white-space:normal;
-}
-.ev-onpage a:hover{background:var(--fl-yellow)}
-
-/* ---------- 13 · PHONE TUNING ---------- */
-@media (max-width:640px){
-  body.tq-theme .tq-hero h1{font-size:clamp(2.6rem,13vw,3.4rem)}
-  body.tq-theme h1{font-size:clamp(2.6rem,13vw,3.4rem)}
-  .fl-ghost{font-size:clamp(3.2rem,20vw,5rem); opacity:.36}
-  .dark .fl-ghost, .fl-dark .fl-ghost{opacity:.5}
-  .fl-note{transform:rotate(-.6deg); margin:22px 0}
-  body.tq-theme .panel{padding:var(--sp4)}
-  body.tq-theme .panel.rig, body.tq-theme .panel.danger{padding:0}
-  body.tq-theme .panel, body.tq-theme .tq-card{box-shadow:5px 5px 0 var(--fl-ink), 0 14px 26px -12px rgba(22,18,12,.4)}
-  .fl-stat-num{font-size:clamp(1.9rem,9vw,2.6rem)}
-  .ev-onpage{padding:var(--sp4); gap:var(--sp2) var(--sp4)}
-  /* v2.1: raised in step with the base .ev-section rule above, or
-     this phone padding (0,1,0) would lose to it at <=640px */
-  body.tq-theme .ev-section{padding-top:var(--sp8)}
-  .ev-section::before{top:var(--sp4)}
-  .fl-q{padding:16px}
-}
-
-/* ---------- 14 · PRINT ---------- */
+/* ---------- 15 · PRINT ------------------------------------------------------
+   White ground; nav/rail/footer-nav hidden. CSS cannot force closed
+   <details> open and cannot un-hide an inactive tab panel — print shows
+   L1 + whatever layers are open/active on screen. Accepted limitation,
+   documented in design-system.md §11. */
 @media print{
-  body.tq-theme{background:#fff !important; background-image:none !important; color:#000}
-  body.tq-theme .qa-topbar nav, .ev-onpage{display:none !important}
-  .fl-ghost, .fl-vu{display:none !important}
-  body.tq-theme .hero, body.tq-theme .tq-band.dark, body.tq-theme section.dark,
-  body.tq-theme .fl-dark, body.tq-theme .tq-band, body.tq-theme .qa-topbar,
-  body.tq-theme .qa-footer, body.tq-theme .fl-score{
-    background:#fff !important; background-image:none !important; color:#000 !important;
-    box-shadow:none !important;
-  }
-  body.tq-theme .dark h2, body.tq-theme .fl-dark h2, body.tq-theme .qa-logo,
-  body.tq-theme .qa-footer .qa-display, body.tq-theme .fl-score .fl-score-num{color:#000 !important}
-  body.tq-theme .dark a, body.tq-theme .fl-dark a, body.tq-theme .qa-footer a{color:#000 !important}
-  body.tq-theme .tq-band .kicker, body.tq-theme .dark .kicker, body.tq-theme .fl-dark .kicker{color:#000 !important}
-  body.tq-theme .sec-head h2{text-shadow:none !important}
-  body.tq-theme .tq-figure figcaption, body.tq-theme figure.photo figcaption,
-  body.tq-theme figure.fig figcaption{
-    background:#fff !important; color:#000 !important; border-top:1pt solid #000;
-  }
-  body.tq-theme *, body.tq-theme *::before, body.tq-theme *::after{box-shadow:none !important}
-  body.tq-theme .panel, body.tq-theme .tq-card, body.tq-theme .tq-figure,
-  body.tq-theme figure.photo, body.tq-theme figure.fig, body.tq-theme .tq-tablewrap,
-  body.tq-theme .tscroll, body.tq-theme .fl-q, body.tq-theme .fl-tier,
-  body.tq-theme .fl-note, body.tq-theme .ev-onpage{
-    border:1pt solid #000 !important; break-inside:avoid;
-  }
-  .fl-note{transform:none !important}
-  .dark .fl-note, .fl-dark .fl-note{transform:none !important}
-  body.tq-theme .tq-figure, body.tq-theme figure.photo, body.tq-theme figure.fig{break-inside:avoid}
-  /* safety banners keep their red border and full text on paper */
-  body.tq-theme .tq-safety{
-    border:3pt solid var(--fl-red-sm) !important; color:#000 !important; background:#fff !important;
-  }
-  body.tq-theme .tq-safety-head{
-    background:#fff !important; color:var(--fl-red-sm) !important;
-    border-bottom:2pt solid var(--fl-red-sm);
-  }
-  .fl-vu .fl-vu-needle{animation:none !important}
+  body.v3{background:#fff;color:#000;font-size:11pt}
+  body.v3 .v3-nav,body.v3 .v3-rail,body.v3 .v3-tablist,body.v3 .v3-hero-actions{display:none!important}
+  body.v3 .v3-hero{padding-block:24pt;border-bottom:1pt solid #000}
+  body.v3 .v3-hero::before,body.v3 .v3-hero::after{display:none}
+  body.v3 .v3-card,body.v3 .v3-plate,body.v3 .v3-acc,body.v3 .v3-tablewrap{
+    box-shadow:none!important;border:1pt solid #999;break-inside:avoid}
+  body.v3 .v3-footer{background:#fff}
+  body.v3 a{color:#000;text-decoration:none}
 }
 
-/* ---------- 15 · REDUCED MOTION ---------- */
-@media (prefers-reduced-motion: reduce){
-  body.tq-theme .tq-card, body.tq-theme .btn, body.tq-theme .tq-button,
-  body.tq-theme .qa-topbar nav a, .fl-tier, .fl-opt, .ev-onpage a{transition:none !important}
-  .fl-vu .fl-vu-needle{animation:none !important}
-}
 </style>
-<style id="facelift-wave0">
-body.tq-theme .qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start;box-shadow:none;text-decoration:none;font-family:var(--fl-mono)}
-body.tq-theme .qa-topbar nav a.kicker:hover{background:transparent;color:#ffe27a;box-shadow:none;transform:none}
-body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:underline;text-underline-offset:4px}
-@media (max-width:1100px){body.tq-theme .tscroll,body.tq-theme .tq-tablewrap{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 30px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 30px),transparent 100%)}}
-.tscroll table th:first-child,.tscroll table td:first-child{position:sticky;left:0;background:#fff8e8;z-index:2}
-.tscroll table thead th:first-child{z-index:3;background:#16120c}
-</style></head><body class="tq-theme tq-guide_carver_amps">
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker qa-active" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories" aria-current="page">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear & Valuation</a><a class="kicker" href="tools.html">TOOLS</a></nav></div></header><main class="wrap tq-shell ev-sections ev-plates"><div class="page-head tq-guide-hero tq-plate fl-bandhead"><span class="fl-ghost" aria-hidden="true">POWER</span>
-<div class="kicker">Projects · Repair guide · Carver</div>
-<h1>Carver TFM-45 Repair Guide</h1>
-<p class="lede">The TFM-45 power amp only — off, safety-gated — with its full issue list, ordered steps, and consolidated parts. The two MXR-130 receivers moved to their own guide on Dec 25, 2026: <a href="guide-mxr-130.html">MXR-130 Walkthrough &amp; Blueprint</a>, §10 Issue cards.</p>
+<style id="v3-page">
+/* Page-local compatibility styles for transplanted guide content — kit tokens only. */
+body.v3 .fl-ghost{display:none}
+body.v3 .v3-rail-main h4{font-size:1.0625rem;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:var(--s6) 0 var(--s3)}
+body.v3 .v3-rail-main .small{font-size:.875rem;line-height:1.55}
+body.v3 .v3-rail-main .dim{color:var(--muted)}
+body.v3 .v3-rail-main .lab,body.v3 .v3-rail-main .fl-note-tag{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark)}
+body.v3 .v3-rail-main .card,body.v3 .v3-rail-main .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);margin:var(--s6) 0}
+body.v3 .v3-rail-main blockquote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--r-md);padding:var(--s5) var(--s6);margin:var(--s6) 0}
+body.v3 .v3-rail-main .fl-note{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s5) 0}
+body.v3 .v3-rail-main .tscroll,body.v3 .v3-rail-main .tq-tablewrap{overflow-x:auto;max-width:100%;margin:var(--s4) 0}
+body.v3 .v3-rail-main table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.5;font-variant-numeric:tabular-nums}
+body.v3 .v3-rail-main th,body.v3 .v3-rail-main td{border-bottom:1px solid var(--line);padding:var(--s2) var(--s3);text-align:left;vertical-align:top;overflow-wrap:break-word}
+body.v3 .v3-rail-main th{color:var(--ink-2);font-weight:600}
+body.v3 .v3-rail-main figure.photo{margin:var(--s6) 0}
+body.v3 .v3-rail-main figure.photo img{display:block;border-radius:var(--r-card)}
+body.v3 .v3-rail-main figcaption{font-family:var(--mono);font-size:.8125rem;color:var(--muted);margin-top:var(--s2);line-height:1.55}
+body.v3 .v3-rail-main .chip{display:inline-block;border:1px solid var(--line-2);border-radius:var(--r-pill);padding:2px var(--s3);font-size:.8125rem}
+body.v3 .v3-safety .sb-head{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark)}
+body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
+</style>
+</head>
+<body class="v3">
+<header class="v3-nav">
+  <div class="v3-nav-in">
+    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
+    <nav class="v3-nav-links" aria-label="Main">
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html">TOOLS</a>
+      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
+      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
+      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="v3-hero"><div class="v3-container"><span class="fl-ghost" aria-hidden="true">POWER</span>
+<span class="v3-kicker">Projects · Repair guide · Carver</span>
+<h1 class="v3-display">Carver TFM-45 Repair Guide</h1>
+<p class="v3-lede">The TFM-45 power amp only — off, safety-gated — with its full issue list, ordered steps, and consolidated parts. The two MXR-130 receivers moved to their own guide on Dec 25, 2026: <a href="guide-mxr-130.html">MXR-130 Walkthrough &amp; Blueprint</a>, §10 Issue cards.</p>
 <p class="small dim tq-hero-sub">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
 <p class="small tq-hero-sub"><strong>The Rig · Unit story — Status: FAULTED, stays OFF.</strong> No speakers, no live probing, until a verified bench procedure exists.</p>
-</div>
-<nav class="ev-onpage" aria-label="On this page"><a href="#unit">Unit: Carver TFM-45 Power Amplifier</a><a href="#parts">Consolidated Parts List</a><a href="#flags">Manual-internal contradictions / unverified flags</a></nav>
-<div class="guide tq-guide">
-<div class="caution" style="margin:22px 0 0" aria-hidden="true"></div>
-<div class="safety-banner tq-safety">
+<div class="v3-safety" role="note">
 <p class="sb-head">Safety gate — this amp stays off</p>
 <p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</p>
 <p><strong>The supply caps hold charge for WEEKS.</strong> A shorted output device can park up to ~118 V on the speaker terminals. Discharge every cap with the 1 kΩ 25 W resistor assembly and meter-verify under 1 V before touching anything.</p>
 <p><strong>NO speaker relay, NO DC disconnect, NO rail fuses.</strong> The only fuse is the MDA 12 A slo-blo line fuse — never upsize it. The design's other protections are electronic, not fuses: current limiters (Q9/Q10), input muting FETs, DC-offset sensing that collapses the rails, and a 100 °C thermal breaker in the transformer primary.</p>
 <p><strong>A cold-test pass is NOT power-up clearance.</strong></p>
 </div>
+</div></section>
+<div class="v3-container"><div class="v3-rail-layout">
+<nav class="v3-rail" aria-label="On this page"><span class="v3-rail-label">On this page</span>
+<a href="#unit" aria-current="true">Unit: Carver TFM-45 Power Amplifier</a>
+<a href="#parts">Consolidated Parts List</a>
+<a href="#flags">Manual-internal contradictions / unverified flags</a>
+</nav><div class="v3-rail-main">
+
 <div class="card"><p class="lab">The Rig · Lesson this illustrates</p><p><strong>Lesson: Amplification / Bench Skills</strong> — what a faulted magnetic-field power amp teaches about protection, stored charge, and knowing when the answer is “it stays off.”</p><p><a href="rig.html#register">This unit in the Rig register →</a> · <a href="projects.html">Bench log</a></p></div>
 <p class="small"><strong>Jump to:</strong> <a href="#safety-gate">Safety gate</a> · <a href="#issues">Issues 1–8</a> · <a href="#parts">Consolidated parts list</a> · <a href="#flags">Unverified flags</a></p>
-<h2 id="unit" class="tq-band ev-bandhead">Unit: Carver TFM-45 Power Amplifier</h2>
+<section class="v3-section" aria-labelledby="unit">
+<h2 id="unit">Unit: Carver TFM-45 Power Amplifier</h2>
 <ul>
 <li><strong>Serial:</strong> Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read.</li>
 <li><strong>Status:</strong> OFF — do not power</li>
@@ -781,7 +464,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <li><strong>Symptom:</strong> Both-channel hum and meter swing — a leaky top-rail can injects ripple into every downstream rail.</li>
 <li><strong>Evidence:</strong> Specification (final-assembly parts list, P/N 205-00081-00): 9000 µF, 125 V. My cans show amber/brown droplet deposits at one can's terminal area and amber residue on lugs — the only deposit anomaly in the unit — while both sleeves are entirely illegible, so value, rating, and date are unverified. Deposits are consistent with electrolyte weepage or with aged flux/glue; photos cannot distinguish, and leakage is unmeasurable from a photo.</li>
 <li><strong>Steps (5), in order:</strong></li>
-<li><strong>SAFETY</strong> — These are the highest-energy parts in the chassis. My bench research estimate puts ~60–70 J on the pair of cans — an external estimate; the manual states no stored-energy figure. Recomputed per can from the 9000 µF / 125 V specification, each can holds ≈63 J when charged, so treat every can as that class of stored energy. Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
+<li><strong>SAFETY</strong> — These are the highest-energy parts in the chassis. My bench research estimate puts ~60–70 J on the pair of cans — an external estimate; the manual states no stored-energy figure. Recomputed per can, each can holds ≈63 J at the 118 V operating rail and ≈70 J at its 125 V rating (≈126–141 J the pair), so treat every can as that class of stored energy. Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
 <li><strong>DO</strong> — In hand, read and record each can's value, voltage, brand, and date code from the sleeve. Compare against the 9000 µF / 125 V specification.</li>
 <li><strong>TEST</strong> — Test each can out of circuit (or one leg lifted) for capacitance, ESR, and leakage at rated voltage.<ul>
 <li><em>Expect:</em> Any leakage, low capacitance, or high ESR = failed. One can failing = replace the pair.</li>
@@ -927,7 +610,10 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 </li>
 <li><strong>SAFETY (reference only — do not run)</strong> — Recorded with the rest of this card, not a step to run and not a presupposition that the unit was just powered: the discharge rule that applies after any power-off to work on the unit is — discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer. They stand on the same terms as the rest of this card — reference only, not steps to run — and nothing in this card returns the unit to service.</li>
 </ul>
-<aside class="fl-note"><span class="fl-note-tag">Bench note</span> Eight issues, one parts list, and a gate that stays shut until a verified procedure exists. That is what a fault looks like when it gets documented instead of chased — the paperwork is the patience, printed.</aside><h2 id="parts" class="tq-band ev-bandhead">Consolidated Parts List</h2>
+<aside class="fl-note"><span class="fl-note-tag">Bench note</span> Eight issues, one parts list, and a gate that stays shut until a verified procedure exists. That is what a fault looks like when it gets documented instead of chased — the paperwork is the patience, printed.</aside></section>
+<section class="v3-section" aria-labelledby="parts">
+<h2 id="parts">Consolidated Parts List</h2>
+<details class="v3-acc"><summary>Consolidated Parts List</summary><div class="v3-acc-body">
 <p class="scrollcue">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
 <div class="tscroll tq-tablewrap"><table>
 <thead>
@@ -1111,7 +797,11 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 </tr>
 </tbody>
 </table></div>
-<h2 id="flags" class="tq-band ev-bandhead">Manual-internal contradictions / unverified flags</h2>
+</div></details>
+</section>
+<section class="v3-section" aria-labelledby="flags">
+<h2 id="flags">Manual-internal contradictions / unverified flags</h2>
+<details class="v3-acc"><summary>Manual-internal contradictions / unverified flags</summary><div class="v3-acc-body">
 <p>Collected from the issue evidence and step text above:</p>
 <ul>
 <li><strong>TFM-45 serial:</strong> "Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read." (Unit serial field, Issues 1–8 gate context)</li>
@@ -1124,8 +814,21 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <li><strong>Discharge assembly spec:</strong> the complete 1 kΩ resistor assembly is my records' spec; the “25 W wirewound” rating and its ≈45 s / ≈14 W figures are unsourced in my records (the arithmetic checks out; the specification does not appear in them) — see row A1.</li>
 <li><strong>MXR-130 units:</strong> their issue cards and parts rows now live in the MXR-130 guide (guide-mxr-130.html, §10 Issue cards) — their conflicts are preserved there, not merged here.</li>
 </ul>
-<hr />
-</div>
+</div></details>
+</section>
+<p class="v3-small">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+</div></div></div>
 </main>
-<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-</body></html>
+<footer class="v3-footer">
+  <div class="v3-footer-in">
+    <div>
+      <div class="v3-foot-brand">ntlgntbng</div>
+      <p class="v3-small">Ohm Sweet Ohm</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
