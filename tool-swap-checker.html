@@ -69,17 +69,46 @@ legend{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter
 details{margin:10px 0}
 summary{cursor:pointer;font-weight:700}
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 
 <main class="wrap">
 <p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
 <h1>Swap Consequence Checker</h1>
 <p class="lede">“Can I put this tube in that socket?” is not a yes/no question. It is five or six numbers wearing a trench coat: heater current, pin wiring, B+, dissipation, a filter cap's limit. Pick the tube that's in there, pick the tube you're holding, tell it what you know about your amp — and it shows you each consequence with its number attached. What you leave blank, it refuses to guess: that check comes back <em>cannot verify</em>, never green.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
+
 
 <section class="card" aria-label="Swap Consequence Checker tool">
-<h2 style="margin-top:0">The checker</h2>
+<h2 class="fl-bar" style="margin-top:0">The checker</h2>
 
 <div class="grid">
   <div class="field">
@@ -194,7 +223,7 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card" aria-label="Worked examples">
-<h2 style="margin-top:0">Worked example</h2>
+<h2 class="fl-bar" style="margin-top:0">Worked example</h2>
 <p>Two swaps, pre-filled. Load one and run it — every number below is computed live from the same dataset the checker uses, nothing is hard-coded into the prose.</p>
 <p><button class="btn" id="ex1" type="button">Example 1 — 5AR4 into a 5U4 socket</button>
 <button class="btn ghost" id="ex2" type="button">Example 2 — 6L6GC to KT66</button></p>
@@ -203,14 +232,14 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card" aria-label="Why this exists">
-<h2 style="margin-top:0">Why this exists</h2>
+<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
 <p>Because the best substitution chart on the internet still has to hedge. Ruby Tubes' chart — genuinely the best current one — lists 6L6GC to KT66 as “Often… draws more heater current (about 1.3 A vs 0.9 A)… Check your power transformer,” and its own rules concede that <em>“whether it should go in depends on your amp's circuit, its power transformer and its bias.”</em> That is an honest chart admitting the answer lives in your amp, not in the chart. (<a href="https://rubytubes.com/pages/tube-substitution-chart">Ruby Tubes substitution chart</a>.)</p>
 <p>Premier Guitar's substitution explainer walks the same checklist in prose — EL34 pin 1 must tie to pin 8, an EL34 pair can exceed a small amp's whole filament budget — with no calculator attached. (<a href="https://www.premierguitar.com/gear/dimed-dangerous-so-many-tubes-so-little-time">Premier Guitar, “So Many Tubes, So Little Time”</a>.) On rectifiers the stakes are plainer: swapping a 5AR4 into a circuit designed for a 5U4 raises B+ by approximately 20–40 V (<a href="https://tcguitar.com/tubes/5u4-rectifier-tube/">tcguitar.com, 5U4 rectifier guide</a>), and a 5U4 in a GZ34 socket asks the winding for over 50% more heater current — 3.0 A against 1.9 A (<a href="https://hificatalog.com/articles/rectifier-rolling-gz34-5ar4-5u4g/">TubeMaze rectifier guide, via hificatalog.com</a>). Solid-state plug-in rectifiers drop under a volt, so B+ rises by roughly what the valve used to lose — around 60 V in the case of a 5Y3 (same guide).</p>
 <p>So this tool does the arithmetic the charts leave to you, per check, with the number shown — and where your amp's facts are missing, it says so instead of rounding an unknown up to a yes. I built it after one too many forum threads where the answer to a five-number question was a single word. — ntlgntbng</p>
 </section>
 
 <section class="card" aria-label="Data and limits">
-<h2 style="margin-top:0">Data &amp; limits</h2>
+<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
 <p><strong>Compiled 2026-12-27</strong> from published manufacturer datasheets as archived at Frank's Electron Tube Pages (Philips/Mullard, RCA, GE, Tung-Sol, Sylvania and Genalex/GEC data), cross-checked against the substitution and rectifier guides cited above. Full per-tube provenance is in the repo notes.</p>
 <p><strong>Coverage, honestly:</strong> 39 tube rows — 16 power types (with the 6L6 family split by suffix: 6L6, 6L6G, 6L6GB and 6L6GC are separate rows with separate ratings, because they are separate tubes for rating purposes), 10 rectifier rows including a solid-state plug-in, and 13 small-signal types. If your tube is not in the list, the tool has nothing to say about it — it will not borrow a cousin's numbers.</p>
 <p><strong>What the numbers are:</strong> heater currents, maximum ratings and typical operating values are datasheet figures. Rectifier voltage drops are single-point estimates at typical guitar/hi-fi load currents taken from datasheet curves and the published rectifier tables — your transformer's winding resistance moves the real drop, so treat a B+ estimate as a class (±10 V), not a promise. Dissipation percentages use plate-to-cathode voltage approximated by the B+ you entered; with cathode bias that overstates dissipation slightly, which errs on the safe side.</p>
@@ -222,7 +251,7 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card" aria-label="Download">
-<h2 style="margin-top:0">Take it offline</h2>
+<h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The download below is this exact file — same dataset, same code, no account, no tracking, nothing fetched. Save it, put it on the bench laptop, run it with the network off; it behaves identically. Your inputs never leave your machine: there is no storage, no form submission, nothing to send.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-swap-checker.html" download>Download tool-swap-checker.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/swap-checker.md">Read the repo notes</a></p>
@@ -230,7 +259,7 @@ summary{cursor:pointer;font-weight:700}
 </main>
 
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 
 <script>
 "use strict";
