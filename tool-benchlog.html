@@ -409,61 +409,6 @@ a{color:#0c7a78}
   body.printing-passport .card{box-shadow:none;border:none;padding:0}
 }
 </style>
-<style id="facelift-tools-chrome">
-/* ================================================================
-   ELEVATION v2 — "THE LIT BENCH, ELEVATED" — TOOLS CHROME
-   The v2 system re-expressed in the tools page's own dialect
-   (kit-application-notes §5, tools route): same tokens, spacing
-   scale (4/8/12/16/24/32/48/64/96) and type steps as
-   elevation-kit-v2.css, on the tools page's offline-safe stacks
-   (Archivo Black / Arial Black, system body, ui-monospace).
-   No tq-theme, no webfonts, no external requests — this page
-   stays one self-contained offline file. Presentation only.
-   ================================================================ */
-@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
-.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);border-bottom:3px solid #e43d2b;box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
-.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
-.qa-topbar nav a{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease}
-.qa-topbar nav a:hover{transform:translate(-1px,-1px)}
-.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
-.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
-/* hero polish — lamp glow on the yellow promise panel, ghost word
-   as a CSS pseudo-element only (a word of the page's own heading);
-   the .fl-hero rule is kept for the shared tools chrome */
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"TOOLS";position:absolute;top:-.12em;right:-.04em;z-index:0;pointer-events:none;font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(4.5rem,14vw,10rem);line-height:1;text-transform:uppercase;color:transparent;opacity:.42;-webkit-text-stroke:2px rgba(22,18,12,.14)}
-.hero>*{position:relative;z-index:1}
-.promise{background-image:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),radial-gradient(620px 240px at 12% 118%, rgba(255,122,26,.28), transparent 70%);box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55)}
-.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 24px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
-/* group band heads — v2 band treatment: lit bench bar + bottom
-   hairline rule with a 56px red tick segment (background layer).
-   No counters on tools, so no section index (notes §5.4). */
-h2.fl-bar{background:linear-gradient(90deg,#e43d2b 0 56px,rgba(255,243,214,.28) 56px) bottom left/100% 4px no-repeat,radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:12px 16px}
-/* on-this-page wayfinding — tools dialect of the v2 ev-onpage
-   panel; link texts are the page's own group headings verbatim */
-.tools-onpage{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:32px;padding:16px 24px;background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow-s)}
-.tools-onpage a{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--tq-ink);border-bottom:3px solid var(--tq-yellow);padding:4px 2px;transition:background-color .15s ease}
-.tools-onpage a:hover{background:var(--tq-yellow)}
-/* tool cards — uniform v2 padding, hard-shadow depth, hover lift */
-.tool-grid{gap:24px}
-.tool-card{position:relative;transition:transform .16s ease,box-shadow .16s ease}
-.tool-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #16120c,0 22px 34px -14px rgba(22,18,12,.45)}
-.tool-card .who b{letter-spacing:.16em}
-.group-note{margin-top:16px}
-main section{margin-top:32px}
-.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-@media(max-width:640px){.fl-hero{padding:14px 16px}.tools-onpage{padding:16px;gap:8px 16px}.hero::before{font-size:clamp(3.2rem,20vw,5rem);opacity:.36}}
-@media print{.fl-hero{box-shadow:none}.tools-onpage{display:none}.hero::before{display:none}.tool-card{box-shadow:none}}
-@media(prefers-reduced-motion:reduce){.tool-card,.btn,.qa-topbar nav a,.tools-onpage a{transition:none!important}}
-</style>
 <style id="facelift-tools-fix">
 /* BenchLog — board-table inputs stop forcing the table wide on phones:
    the per-class min-widths are relaxed at <=640px so more columns fit
@@ -477,27 +422,42 @@ td,th{padding:6px}
 }
 </style>
 <style id="v3-page">
-/* Chrome route (redesign v3 rollout): the page-local chrome wrapper is
-   restyled with v3-kit tokens only. The tool app's own styles above are
-   byte-identical to the live page and are not overridden here. */
-body.v3 main.wrap{max-width:var(--container);padding-inline:var(--s6)}
-@media (max-width:768px){body.v3 main.wrap{padding-inline:var(--s5)}}
+/* Chrome-route page styles (design-system §10.1): the old
+   facelift-tools-chrome wrappers that live in the body (.fl-hero,
+   h2.fl-bar) re-expressed with v3 kit tokens only. The tool's own
+   app layout CSS above is untouched. */
+body.v3 .fl-hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s5) var(--s6);margin:var(--s6) 0;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);align-items:center;justify-content:space-between}
+body.v3 .fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
+body.v3 .fl-hero strong{text-transform:uppercase}
+body.v3 .fl-hero .btn{flex:0 0 auto}
+/* layout safeguards carried from the retired facelift block (no styling
+   values, layout only — without them a long <legend> forces the tool's
+   fieldset past a phone viewport): */
+body.v3 fieldset{min-width:0;max-width:100%}
+body.v3 legend{max-width:100%;white-space:normal}
+body.v3 .grid,body.v3 .grid2,body.v3 .field{min-width:0}
+body.v3 input[type="checkbox"]{width:auto}
+body.v3 .field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 var(--s2) 0 0;vertical-align:middle}
+body.v3 main section{margin-top:var(--s7)}
+body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4)}
+@media(max-width:640px){body.v3 .fl-hero{padding:var(--s4) var(--s5)}}
+@media print{body.v3 .fl-hero,body.v3 h2.fl-bar{box-shadow:none}}
 </style>
 </head>
 <body class="v3">
 <header class="v3-nav">
-    <div class="v3-nav-in">
-      <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-      <nav class="v3-nav-links" aria-label="Main">
-        <a href="learn.html">LEARN</a>
-        <a href="rig.html">THE RIG</a>
-        <a href="tools.html" aria-current="page">TOOLS</a>
-        <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-        <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
-        <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
-      </nav>
-    </div>
-  </header>
+  <div class="v3-nav-in">
+    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
+    <nav class="v3-nav-links" aria-label="Main">
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
+      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
+      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+    </nav>
+  </div>
+</header>
 
 <main class="wrap">
 
@@ -505,7 +465,7 @@ body.v3 main.wrap{max-width:var(--container);padding-inline:var(--s6)}
 <p class="kicker">The Bench Tools · At the Bench</p>
 <h1>BenchLog</h1>
 <p class="lede">A restoration tracker that works at the level the work actually happens: one unit, its boards, and every designator on them — each one recorded as <em>not examined</em>, <em>observed only</em>, <em>measured</em>, <em>replaced</em>, <em>verified after work</em>, <em>deliberately left original</em>, or <strong>GATE — blocks power-up</strong>. It exists because “looked fine in the photo” and “measured fine on the meter” are two different sentences, and three weeks from now your memory will happily merge them. BenchLog won’t.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></div>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></div>
 
 </section>
 
@@ -622,25 +582,25 @@ body.v3 main.wrap{max-width:var(--container);padding-inline:var(--s6)}
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool — one single HTML file with everything inline. Download it and it runs identically from your hard drive with the network unplugged: same tracker, same state rules, same passport. Your records live in the browser you open it with, so do your logging in one browser and export JSON backups.</p>
 <p>
-<a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-benchlog.html" download>Download BenchLog (single HTML file)</a>
-<a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/benchlog.md">Read the repo notes</a>
+<a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-benchlog.html" download>Download BenchLog (single HTML file)</a>
+<a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/benchlog.md">Read the repo notes</a>
 </p>
 </section>
 
 </main>
 
 <footer class="v3-footer">
-    <div class="v3-footer-in">
-      <div>
-        <div class="v3-foot-brand">ntlgntbng</div>
-        <p class="v3-small">OHM SWEET OHM</p>
-      </div>
-      <nav aria-label="Footer">
-        <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
-      </nav>
-      <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+  <div class="v3-footer-in">
+    <div>
+      <div class="v3-foot-brand">ntlgntbng</div>
+      <p class="v3-small">OHM SWEET OHM</p>
     </div>
-  </footer>
+    <nav aria-label="Footer">
+      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a>
+    </nav>
+    <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+  </div>
+</footer>
 
 
 <script>
@@ -1065,5 +1025,6 @@ function init(){
 }
 document.addEventListener("DOMContentLoaded", init);
 </script>
+
 </body>
 </html>
