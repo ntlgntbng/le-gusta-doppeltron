@@ -435,7 +435,7 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <p class="kicker">The Bench Tools · Decide &amp; Dial In</p>
 <h1>Restoration Decision Calculator</h1>
 <p class="lede">You found a working receiver, you got a restoration quote, and now you need to know whether restoring it, buying one already restored, or walking away is the money-smart move. This calculator does that one subtraction honestly — and the documented trap it is built around is that the median restored premium is smaller than a typical shop bill. I have talked myself into the wrong side of that subtraction before. The numbers below are the part where I stop talking and start adding.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-resto-calc.html" download>Download for offline use</a></div>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-resto-calc.html" download>Download for offline use</a></div>
 
 </section>
 
@@ -547,10 +547,10 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 </table></div>
 
 <h3>Category restored-premium medians</h3>
-<p>Premium = restored value minus working value for each model, with the premium column showing the median of those per-model premiums (which is why it does not equal the difference between the two median columns beside it), across models with at least 2 working and at least 2 restored sales in the source's tracking. This is the trap in table form: compare the receiver premium against the shop totals above.</p>
+<p>Premium = restored value minus working value for each model, with the premium column showing the median of those per-model premiums (which is why it does not equal the difference between the two median columns beside it), across models with at least 2 working and at least 2 restored sales in the source's tracking. The percentage beside the receiver premium is on that same basis: the median premium divided by the typical working median &mdash; $269 &divide; $541 = 49.7% &mdash; not the difference between the two median columns expressed as a percentage. This is the trap in table form: compare the receiver premium against the shop totals above.</p>
 <div class="tscroll"><table>
 <tr><th>Category</th><th>Typical working</th><th>Typical restored</th><th>Median premium</th><th>Source + date</th></tr>
-<tr><td>Receivers</td><td>$541</td><td>$826</td><td><strong>+$269</strong> (+51%)</td><td>VintageAudioValues recapping guide — compiled Dec 2026</td></tr>
+<tr><td>Receivers</td><td>$541</td><td>$826</td><td><strong>+$269</strong> (+49.7%)</td><td>VintageAudioValues recapping guide — compiled Dec 2026</td></tr>
 <tr><td>Integrated amps</td><td>not stated in source</td><td>not stated in source</td><td>+$358</td><td>VintageAudioValues recapping guide — compiled Dec 2026</td></tr>
 <tr><td>Power amps</td><td>not stated in source</td><td>not stated in source</td><td>+$459</td><td>VintageAudioValues recapping guide — compiled Dec 2026</td></tr>
 <tr><td>Preamps</td><td>not stated in source</td><td>not stated in source</td><td>+$680</td><td>VintageAudioValues recapping guide — compiled Dec 2026</td></tr>
@@ -606,8 +606,8 @@ body.v3 h2.fl-bar{background:linear-gradient(90deg,var(--red) 0 56px,transparent
 <h2 class="fl-bar">Take it offline</h2>
 <div class="card">
 <p>This page is the whole tool — one file, no dependencies, works from a local disk with the network off, identical to the page you are reading now. Download it and keep it with the rest of the bench paperwork.</p>
-<p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-resto-calc.html" download>Download tool-resto-calc.html</a></p>
-<p>Full build notes, data sources, and known limitations: <a href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/resto-calc.md">tools-notes/resto-calc.md</a> in the repo.</p>
+<p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-resto-calc.html" download>Download tool-resto-calc.html</a></p>
+<p>Full build notes, data sources, and known limitations: <a href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/resto-calc.md">tools-notes/resto-calc.md</a> in the repo.</p>
 </div>
 </section>
 
@@ -834,5 +834,6 @@ if (typeof document !== "undefined") {
 })();
 }
 </script>
+
 </body>
 </html>
