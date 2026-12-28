@@ -323,6 +323,9 @@ body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint
   body.v3 a{color:#000;text-decoration:none}
 }
 </style>
+<style>/* audit-fix Dec 28 (C-2): active pill marker — straight bottom bar; the inset box-shadow wrapped the 999px pill radius and its side strokes cut off mid-height, reading as a clipped top border */
+body.v3 .v3-nav-links a[aria-current="page"]{box-shadow:none;background-image:linear-gradient(var(--red),var(--red));background-size:calc(100% - 28px) 2px;background-position:50% 100%;background-repeat:no-repeat}
+</style>
 </head>
 <body class="v3">
 <header class="v3-nav">
@@ -372,13 +375,14 @@ body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint
   <div class="v3-footer-in">
     <div>
       <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">OHM SWEET OHM</p>
+      <p class="v3-small">Ohm Sweet Ohm</p>
     </div>
     <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a>
+      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
     </nav>
     <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
   </div>
 </footer>
+
 </body>
 </html>
