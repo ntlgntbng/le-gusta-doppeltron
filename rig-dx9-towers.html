@@ -520,6 +520,9 @@ body.v3 #drivers .grid .val small{display:block}
 
 
 </style>
+<style>/* audit-fix Dec 28: 12-link nav fits at 1280px */
+@media (min-width:1024px){body.v3 .v3-nav-links{gap:0}body.v3 .v3-nav-links a{font-size:.8rem;padding:var(--s2) .45rem}body.v3 .v3-nav-in{gap:var(--s4)}}
+</style>
 </head>
 <body class="v3">
 <header class="v3-nav">
@@ -536,11 +539,11 @@ body.v3 #drivers .grid .val small{display:block}
     <span aria-hidden="true" class="fl-ghost">TOWERS</span>
     <span class="v3-kicker">The Rig · As Built · Cerwin-Vega DX-9 · External Towers</span>
     <h1 class="v3-display">Built.<br/><em>Not yet</em><br/>playing.</h1>
-    <p class="v3-lede">The DX-9's drivers and the governing Rev O tower build, end to end. (The ten documented design studies and the live textbook calculator live in the lesson — see 'New to crossovers?' below.) The <strong>Rev O towers are built but not yet in service</strong> — the cleaned factory boards govern what the DX-9s play through today. This page is the governing build the towers get verified against, end to end. Rev 3 values are used nowhere on this page — that design is quarantined.</p>
+    <p class="v3-lede">The DX-9's drivers and the Slam-Stack Bible tower build, end to end. (The ten documented design studies and the live textbook calculator live in the lesson — see 'New to crossovers?' below.) The <strong>towers are built but not yet in service</strong> — the cleaned factory boards govern what the DX-9s play through today. This page is the governing build the towers get verified against, end to end. Rev 3 values are used nowhere on this page — that design is quarantined.</p>
     <ul class="v3-chips"><li class="v3-chip">✕ Rev 3 — quarantined, do not build</li><li class="v3-chip">⚠ Tweeter fuse type — my call, still open</li><li class="v3-chip">⚠ WS28 pinout provisional — DMM map owed</li><li class="v3-chip">⚠ Cap-bank census owed</li></ul>
     <p class="mono small"><strong>68.56 µF IS THE ADOPTED</strong> mid-bank target: <strong>38.56 µF base / 68.56 µF with the Solen 30 µF</strong> — the documents adopt 68.56; only the per-tower census — whether both towers physically carry the Solen — is still open.</p>
     <div class="v3-stats">
-      <div class="v3-stat"><span class="v3-stat-num">Revision O — Sep 11, 2026</span><span class="v3-stat-label">Governing spec</span></div>
+      <div class="v3-stat"><span class="v3-stat-num">Slam-Stack Bible</span><span class="v3-stat-label">Governs · Rev O superseded Dec 27, 2026</span></div>
       <div class="v3-stat"><span class="v3-stat-num">DX9-XOVER-TOWER</span><span class="v3-stat-label">Drawing</span></div>
       <div class="v3-stat"><span class="v3-stat-num">2 towers · 3-way · passive</span><span class="v3-stat-label">System</span></div>
       <div class="v3-stat"><span class="v3-stat-num">339 Hz · 410 Hz–1.35 kHz · 3.3 kHz</span><span class="v3-stat-label">Crossovers (design-nominal)</span></div>
@@ -570,7 +573,7 @@ body.v3 #drivers .grid .val small{display:block}
 <rect class="ho" fill="#ffe0d2" height="150" width="400" x="88" y="476"></rect>
 <text class="hT" fill="#e43d2b" x="104" y="508">TIER 1</text><text class="hs" x="220" y="508">WOOFER LP</text>
 <circle class="ho" cx="165" cy="575" fill="#e43d2b" r="40"></circle><circle class="ho" cx="165" cy="575" fill="#f2e8d5" r="21"></circle>
-<text class="hs" x="225" y="560">C-Coil 2.2 mH</text><text class="hxs" style="font-size:16px" x="214" y="583">000-6085 · 0.06 Ω datasheet — flagged, not settled</text><text class="hxs" x="225" y="606">100 µF film → B2</text>
+<text class="hs" x="225" y="560">C-Coil 2.2 mH</text><text class="hxs" style="font-size:12px" x="214" y="583">000-6085 · 0.06 Ω datasheet · flagged</text><text class="hxs" x="225" y="606">100 µF film → B2</text>
 <!-- umbilical -->
 <path class="hw" d="M280 644 C280 680 180 668 130 692 M310 644 C330 676 400 670 450 692"></path>
 <rect class="ho" fill="#ffc928" height="34" width="170" x="205" y="638"></rect><text class="hs" x="222" y="661">WS28 · 8 PIN</text>
@@ -706,7 +709,7 @@ body.v3 #drivers .grid .val small{display:block}
 <tr><td class="n" data-l="Run" data-label="Run">10</td><td data-l="From" data-label="From">Stud R4</td><td data-l="To" data-label="To">Mid cap bank in</td><td data-l="Notes" data-label="Notes">Bank: 16+15+2.7+2.7+1.5+0.33+0.33 = 38.56 µF base; Solen 30 µF parallel makes 68.56 µF. Census owed.</td></tr>
 <tr><td class="n" data-l="Run" data-label="Run">11</td><td data-l="From" data-label="From">Bank out</td><td data-l="To" data-label="To">Turret Mid-1</td><td data-l="Notes" data-label="Notes">Mid HP output node.</td></tr>
 <tr><td class="n" data-l="Run" data-label="Run">12</td><td data-l="From" data-label="From">Turret Mid-1</td><td data-l="To" data-label="To">Mundorf CFC16 0.68 mH → Pin 5</td><td data-l="Notes" data-label="Notes">Series coil, DCR 0.29 Ω. Green. Pins 5/6 twisted pair, 1.5 TPI.</td></tr>
-<tr><td class="n" data-l="Run" data-label="Run">13</td><td data-l="From" data-label="From">Jantzen 000-1065</td><td data-l="To" data-label="To">Turret Mid-1 → Bus B3</td><td data-l="Notes" data-label="Notes">2.2 mH mid shunt, DCR 0.840 Ω.</td></tr>
+<tr><td class="n" data-l="Run" data-label="Run">13</td><td data-l="From" data-label="From">Jantzen 000-1065</td><td data-l="To" data-label="To">Turret Mid-1 → Bus B3</td><td data-l="Notes" data-label="Notes">2.2 mH mid shunt, DCR 0.85 Ω.</td></tr>
 <tr><td class="n" data-l="Run" data-label="Run">14</td><td data-l="From" data-label="From">WS28 Pin 6</td><td data-l="To" data-label="To">Bus B4</td><td data-l="Notes" data-label="Notes">Yellow, mid + return. Cabinet side: Pin 5 → Klixon MS26574-5 → mid −; Pin 6 → mid +. Mid lands inverted.</td></tr>
 <tr><td class="n" data-l="Run" data-label="Run">15</td><td data-l="From" data-label="From">Stud R5</td><td data-l="To" data-label="To">Tweeter bank (10.5 µF)</td><td data-l="Notes" data-label="Notes">Solen 6.8 + 2.2 + 1.5 µF.</td></tr>
 <tr><td class="n" data-l="Run" data-label="Run">16</td><td data-l="From" data-label="From">Bank out</td><td data-l="To" data-label="To">Turret Tweet-1</td><td data-l="Notes" data-label="Notes">Tweeter HP output node.</td></tr>
@@ -723,7 +726,7 @@ body.v3 #drivers .grid .val small{display:block}
       Written to be built from scratch and to verify the towers already on the bench against the same standard.</p>
 </div>
 <div class="tb-grid">
-<div class="tb-cell"><span class="k">Governing spec</span><span class="v">Revision O — Sep 11, 2026</span></div>
+<div class="tb-cell"><span class="k">Governing spec</span><span class="v">Slam-Stack Bible — Rev O superseded Dec 27, 2026</span></div>
 <div class="tb-cell"><span class="k">Drawing</span><span class="v">DX9-XOVER-TOWER</span></div>
 <div class="tb-cell"><span class="k">System</span><span class="v">2 towers · 3-way · passive</span></div>
 <div class="tb-cell"><span class="k">Drivers</span><span class="v">152WR · mid (see Gate 1) · HF7 phenolic radial horn</span></div>
@@ -791,7 +794,7 @@ body.v3 #drivers .grid .val small{display:block}
 <div class="part"><i>100</i><b>100 µF film</b><span>µF woofer shunt → B2</span></div>
 <div class="part"><i>⚠</i><b>Mid cap bank</b><span>16+15+2.7+2.7+1.5+0.33+0.33 = 38.56 µF base; Solen 30 µF parallel makes 68.56 µF. Census owed.</span></div>
 <div class="part"><i>.68</i><b>Mundorf CFC16</b><span>mH mid series · DCR 0.29 Ω</span></div>
-<div class="part"><i>2.2</i><b>Jantzen 000-1065</b><span>mH mid shunt · DCR 0.840 Ω → B3</span></div>
+<div class="part"><i>2.2</i><b>Jantzen 000-1065</b><span>mH mid shunt · DCR 0.85 Ω → B3</span></div>
 <div class="part"><i>10.5</i><b>Tweeter bank</b><span>µF · Solen 6.8 + 2.2 + 1.5 µF</span></div>
 <div class="part"><i>1Ω</i><b>Vishay RER75F1R00R</b><span>1.00 Ω 1% series resistor</span></div>
 <div class="part"><i>.22</i><b>Mundorf BL100</b><span>mH tweeter shunt → B5</span></div>
@@ -1004,7 +1007,7 @@ body.v3 #drivers .grid .val small{display:block}
 </div></details><details class="v3-acc"><summary><span class="phase-no">PHASE 4</span><h2>Tier 2 — midrange band-pass</h2><span class="phase-count" data-count=""></span></summary><div class="v3-acc-body">
 <div class="phase-why"><span class="k">Purpose</span>
       The band-pass that hands the midrange its slice: a series capacitor bank (high-pass, electrical corner
-      <span class="mono">≈ 410 Hz at the adopted 68.56 µF bank; 546 Hz on the 38.56 µF as-built base bundle</span>, Q ≈ 1.02 raw easing to ~0.85–0.90 with shunt DCR — Q figures on the Re 5.75 Ω documents basis; on the Re 4.8 Ω basis the raw Q is already ≈0.85, so the eased range collides with the other basis's raw value, and neither basis is declared the correction), a shunt coil to the star, and a
+      <span class="mono">≈ 410 Hz at the adopted 68.56 µF bank; ≈729 Hz on the 38.56 µF as-built base bundle (scaled from 410 Hz at the adopted 68.56 µF — corner scales inversely with capacitance)</span>, Q ≈ 1.02 raw easing to ~0.85–0.90 with shunt DCR — Q figures on the Re 5.75 Ω documents basis; on the Re 4.8 Ω basis the raw Q is already ≈0.85, so the eased range collides with the other basis's raw value, and neither basis is declared the correction), a shunt coil to the star, and a
       series foil coil that sets an upper shelf at <span class="mono">≈ 1.35 kHz on the Re 5.75 Ω documents basis (1,872 Hz on the 8 Ω nominal-for-maths basis; 1,123 Hz on the measured 4.8 Ω basis)</span>. Rev O §3: the network is effectively
       third-order at its low corner. The mid is wired <strong>inverted</strong> — the network's output lands on the driver's
       (−) terminal — by design; the battery pulse test (Phase 9) is the planned check that will prove it — it has not been run, and the towers have never been powered.</div>
@@ -1029,7 +1032,7 @@ body.v3 #drivers .grid .val small{display:block}
 <rect class="svg-box" height="56" width="34" x="52" y="208"></rect>
 <line class="svg-wire-thin" x1="52" x2="86" y1="224" y2="224"></line><line class="svg-wire-thin" x1="52" x2="86" y1="240" y2="240"></line><line class="svg-wire-thin" x1="52" x2="86" y1="256" y2="256"></line>
 <text class="svg-tb" x="100" y="226">JANTZEN 1065</text>
-<text class="svg-ts" text-anchor="end" x="226" y="244">2.2 mH · 0.840 Ω</text>
+<text class="svg-ts" text-anchor="end" x="226" y="244">2.2 mH · 0.85 Ω</text>
 <text class="svg-ts" x="100" y="262">ON EDGE</text>
 <path class="svg-wire" d="M69,264 L69,316"></path>
 <text class="svg-tb" x="82" y="314">↓ TO B3</text>
@@ -1090,11 +1093,11 @@ body.v3 #drivers .grid .val small{display:block}
           interleaved pigtail and all output leads into another (Bible Step 3). Per Rev O §9: measure the 30 µF caps, install
           the closer-matched one, dress both towers' bank leads identically, and give the bank the E-2 24-hour soak before
           acceptance. Meter the finished bank and record the actual value.</p>
-<p class="why"><b>Why</b> Eight caps in parallel in the adopted 68.56 µF bank — the seven-cap 38.56 µF base bundle (16 + 15 + 2.7 + 2.7 + 1.5 + 0.33 + 0.33) plus the Solen 30 µF — sum exactly only if each is what its body claims. The bank sets the corner for both the high-pass and — through the shunt — the whole band shape: 410 Hz at the adopted 68.56 µF bank; 546 Hz on the 38.56 µF as-built base bundle, so the pair of towers must match each other, not just the paper.</p>
+<p class="why"><b>Why</b> Eight caps in parallel in the adopted 68.56 µF bank — the seven-cap 38.56 µF base bundle (16 + 15 + 2.7 + 2.7 + 1.5 + 0.33 + 0.33) plus the Solen 30 µF — sum exactly only if each is what its body claims. The bank sets the corner for both the high-pass and — through the shunt — the whole band shape: 410 Hz at the adopted 68.56 µF bank; ≈729 Hz on the 38.56 µF as-built base bundle (scaled from 410 Hz at the adopted 68.56 µF — corner scales inversely with capacitance), so the pair of towers must match each other, not just the paper.</p>
 </span></div></li>
 <li class="stepitem"><div class="step"><span class="step-text">
 <span class="s-head">Mount the coils at exactly 90°</span>
-<p>Mount the Jantzen 1065 air-core (2.2 mH, 18 AWG, 0.840 Ω) <strong>vertically on its edge</strong> with a non-magnetic brass
+<p>Mount the Jantzen 1065 air-core (2.2 mH, 18 AWG, 0.85 Ω) <strong>vertically on its edge</strong> with a non-magnetic brass
           screw and RTV. Mount the Mundorf CFC16 foil coil (0.68 mH, 0.29 Ω) <strong>horizontally flat</strong>, its axis at an exact
           <strong>90°</strong> to the 1065 (Rev O §4 coil geometry; Bible Step 3). Bed both in RTV.</p>
 <p class="why"><b>Why</b> Two coils at 90° share almost no magnetic flux. At any other angle the shunt coil and series coil couple, and the band-pass you built is no longer the band-pass on paper.</p>
@@ -1115,7 +1118,7 @@ body.v3 #drivers .grid .val small{display:block}
 <li class="stepitem"><div class="step"><span class="step-text">
 <span class="s-head">1065 finish → Stud B3 (3 wraps each end)</span>
 <p>Route the 1065 finish lead up to Tier 3 and land it on <strong>Stud B3</strong> with 3 mechanical wraps, soldered.</p>
-<p class="why"><b>Why</b> The shunt leg defines the low corner's shape (its 0.840 Ω DCR is what eases Q from 1.02 to ~0.85–0.90). Its return gets its own stud so no other return's current flows through it.</p>
+<p class="why"><b>Why</b> The shunt leg defines the low corner's shape (its 0.85 Ω DCR is what eases Q from 1.02 to ~0.85–0.90). Its return gets its own stud so no other return's current flows through it.</p>
 </span></div></li>
 <li class="stepitem"><div class="step"><span class="step-text">
 <span class="s-head">CFC16 finish → Pin 5 home-run</span>
@@ -1316,7 +1319,7 @@ body.v3 #drivers .grid .val small{display:block}
 </span></div></li>
 <li class="stepitem"><div class="step"><span class="step-text">
 <span class="s-head">Set the rack limiter where the dbx 1066 is in the chain</span>
-<p>The design's system-level guardian is the dbx 1066 — in the standing DX-9 chain the processor order at the Crown is printed here as 1066 → 104 → Crown — contested in the records — no winner picked here. That is not the current living-room chain: since the Dec 25, 2026 seasonal swap both processors (dbx 1066, Aphex 104) are bypassed — Mac Mini → ZD3 → ZP3 → PT-3 → Bose 10.2 Series IIs, Dynamo in — so the 10.2s are getting the raw feed with no 1066 in line, and no setting in this step is in force right now. These are standing DX-9-chain settings, and they apply only when the 1066 is back in line ahead of the Crown. The blueprint documents two reference configs, and neither has been picked as the standing config: Config A — transparent: threshold <span class="spec">+20 dBu</span>, ratio <span class="spec">1:1</span>, PeakStop off (straight wire); and Config B — gentle glue: threshold <span class="spec">−20 dBu</span>, ratio <span class="spec">2:1</span>, OverEasy in. The compressor threshold <span class="spec">+10 dBu</span>, ratio <span class="spec">2:1</span>, OverEasy engaged, and PeakStopPlus brickwall ceiling at strictly <span class="spec">+6 dBu</span> in Bible Part II §8 and Rev O §19 is not a standing instruction either — it is an unpicked design candidate on the Config B side. No standing 1066 config has been picked; the knob photo read on the Signal Chains page is what is actually set. Where a chain runs without it, the ceiling discipline transfers to the operator — and for the chain actually playing, say plainly what that means: the current bypassed chain drives the Bose 10.2 Series IIs, which have no per-driver fuse in line, so that leg has no automatic guardian at all — party volume is a manual limiter setting, full stop. The DX-9 tweeter fuse (12.5 W into 8 Ω nominal, 10.6 W into ≈6.8 Ω DCR) is the automatic guardian of the DX-9 tweeter leg only when the DX-9 chain is the one in service.</p>
+<p>The design's system-level guardian is the dbx 1066 — in the standing DX-9 chain the processor order at the Crown is printed here as 1066 → 104 → Crown — contested in the records — no winner picked here. That is not the current living-room chain: since the Dec 25, 2026 seasonal swap both processors (dbx 1066, Aphex 104) are bypassed — Mac Mini → ZD3 → ZP3 → PT-3 → Bose 10.2 Series IIs, Dynamo in — so the 10.2s are getting the raw feed with no 1066 in line, and no setting in this step is in force right now. These are standing DX-9-chain settings, and they apply only when the 1066 is back in line ahead of the Crown. The blueprint documents two reference configs, and neither has been picked as the standing config: Config A — transparent: threshold <span class="spec">+20 dBu</span>, ratio <span class="spec">1:1</span>, PeakStop off (straight wire); and Config B — gentle glue: threshold <span class="spec">−20 dBu</span>, ratio <span class="spec">2:1</span>, OverEasy in. The compressor threshold <span class="spec">+10 dBu</span>, ratio <span class="spec">2:1</span>, OverEasy engaged, and PeakStopPlus brickwall ceiling at strictly <span class="spec">+6 dBu</span> in Bible Part II §8 and Rev O §19 is not a standing instruction either — it is an unpicked design candidate on the Config B side. No standing 1066 config has been picked; the knob photo read on the Signal Chains page is what is actually set. Where a chain runs without it, the ceiling discipline transfers to the operator — and for the chain actually playing, say plainly what that means: the current bypassed chain drives the Bose 10.2 Series IIs with no 1066 limiter in line — party volume is a manual limiter setting, full stop. The DX-9 tweeter fuse (12.5 W into 8 Ω nominal, 10.6 W into ≈6.8 Ω DCR) is the automatic guardian of the DX-9 tweeter leg only when the DX-9 chain is the one in service.</p>
 <p>Two warnings before I trust any of those dial numbers. First, the −10 dBV offset: in <span class="spec">−10 dBV</span> mode the 1066 boosts input / attenuates output by 11.8 dB, and its I/O meter reads ~12 dB above the actual output level (manual) — so the dial numbers are offset by 11.8 dB; do the subtraction before trusting the knob. Second, that candidate ceiling does not sit under the amp figure used elsewhere in this doc set: <span class="spec">+6 dBu</span> is 1.55 V, which exceeds the Crown sensitivity figure used elsewhere in the doc set — a figure the records frame two ways: 0.775 V factory sensitivity, and 1.4 V (≈+5.14 dBu) with the input-sensitivity switch in a position that has never been read. Both framings stand; no winner picked here.</p>
 <p class="why"><b>Why</b> Per-driver devices protect drivers from sustained over-power in their own bands; the limiter protects everything from the amplifier's full 760 W/ch arriving faster than any thermal device can think.</p>
 </span></div></li>
@@ -1712,7 +1715,7 @@ body.v3 #drivers .grid .val small{display:block}
 <div class="v3-tablewrap"><table class="cmp v3-table"><thead><tr><th>Section</th><th>Stock (per files)</th><th>Tower build (Rev O)</th><th>What changes</th></tr></thead><tbody>
 <tr><td data-l="Section" data-label="Section">Woofer coil</td><td data-l="Stock" data-label="Stock (per files)">Tape-wrapped iron-core coil</td><td data-l="Tower" data-label="Tower build (Rev O)">Jantzen C-Coil toroidal, 2.2 mH, 14 AWG</td><td data-l="Gain" data-label="What changes">Toroid geometry and heavy wire are designed to hold up under a 15″ woofer at power, where a small iron core saturates and muddies the bass — design expectation only: the towers have never been powered, no performance observed</td></tr>
 <tr><td data-l="Section" data-label="Section">Woofer shunt</td><td data-l="Stock" data-label="Stock (per files)">T.I. 100 µF electrolytic, 100 V</td><td data-l="Tower" data-label="Tower build (Rev O)">100 µF film, 400 V (brand not legible in-frame — not recorded)</td><td data-l="Gain" data-label="What changes">Same value, different class: film doesn't dry out, drift, or add electrolytic ESR — the design-nominal 339 Hz corner stays where it was designed, for decades</td></tr>
-<tr><td data-l="Section" data-label="Section">Midrange caps</td><td data-l="Stock" data-label="Stock (per files)">Single 30 µF electrolytic</td><td data-l="Tower" data-label="Tower build (Rev O)">8-cap film bank — 68.56 µF adopted (38.56 µF base + 30 µF Solen); per-tower census open, ±5% class parts</td><td data-l="Gain" data-label="What changes">A defined, design-nominal 410 Hz corner at the adopted 68.56 µF bank — 546 Hz on the 38.56 µF as-built base bundle — (Bible/Rev O textbook value — a textbook figure, not a simulation and not a measurement of the built towers) with Q eased to ~0.85–0.90 — versus an aging electrolytic whose value (and the harshness that came with it) wandered with age</td></tr>
+<tr><td data-l="Section" data-label="Section">Midrange caps</td><td data-l="Stock" data-label="Stock (per files)">Single 30 µF electrolytic</td><td data-l="Tower" data-label="Tower build (Rev O)">8-cap film bank — 68.56 µF adopted (38.56 µF base + 30 µF Solen); per-tower census open, ±5% class parts</td><td data-l="Gain" data-label="What changes">A defined, design-nominal 410 Hz corner at the adopted 68.56 µF bank — ≈729 Hz on the 38.56 µF as-built base bundle (scaled from 410 Hz at the adopted 68.56 µF — corner scales inversely with capacitance) — (Bible/Rev O textbook value — a textbook figure, not a simulation and not a measurement of the built towers) with Q eased to ~0.85–0.90 — versus an aging electrolytic whose value (and the harshness that came with it) wandered with age</td></tr>
 <tr><td data-l="Section" data-label="Section">Midrange coils</td><td data-l="Stock" data-label="Stock (per files)">Budget wrapped coils, side by side on one board</td><td data-l="Tower" data-label="Tower build (Rev O)">Jantzen 1065 air-core shunt + Mundorf CFC16 foil series, at 90°</td><td data-l="Gain" data-label="What changes">Air-core can't saturate; foil geometry and orthogonal placement remove the coil-to-coil coupling a packed board guarantees</td></tr>
 <tr><td data-l="Section" data-label="Section">Tweeter cap</td><td data-l="Stock" data-label="Stock (per files)">Pair of yellow T.I. caps, 7 µF + 2 µF = 9.0 µF</td><td data-l="Tower" data-label="Tower build (Rev O)">Solen film bank, 10.5 µF (6.8 + 2.2 + 1.5)</td><td data-l="Gain" data-label="What changes">A documented, design-nominal 3.3 kHz corner (textbook value, not measured) from three paralleled film caps instead of the aging stock cap pair</td></tr>
 <tr><td data-l="Section" data-label="Section">Tweeter resistor</td><td data-l="Stock" data-label="Stock (per files)">5 W 1 Ω ceramic cement block</td><td data-l="Tower" data-label="Tower build (Rev O)">Vishay RER75F1R00R, 1 Ω, 1% — 30 W heatsink-mounted rating, 10 W free-air (the stock block is 5 W; even the free-air figure doubles it, and the tweeter leg dissipates under 2 W at the fuse rating point)</td><td data-l="Gain" data-label="What changes">Same 1 Ω: the stock block heated up and drifted under drive, compressing the top end; the Vishay stays at value</td></tr>
@@ -1769,7 +1772,7 @@ body.v3 #drivers .grid .val small{display:block}
 <text x="120" y="352">361–413 / 460 Hz</text><text x="470" y="352">≈2.27 kHz</text>
 </svg>
 <div class="grid">
-<div class="card"><div class="lab">Simulated corners</div><div class="val">460 Hz<small>mid HP on the Re 4.8 Ω basis, adopted 68.56 µF bank (700 Hz at 38.56 µF) · woofer loaded 361–413 Hz resistive (419–444 Hz in the voice-coil-inductance sensitivity runs) · HF7 ≈2.27 kHz at Re 6.8 Ω (2.48 kHz at the documents' Re). The older 427 Hz mid figure used the documents' Re 5.75 Ω basis. Both Re bases are printed — 5.75 Ω as the documents log it, 4.8 Ω as the other recorded reference — and neither is declared the correction here: my pair is still to be metered, and that reading settles it.</small></div></div>
+<div class="card"><div class="lab">Simulated corners</div><div class="val">460 Hz<small>mid HP on the Re 4.8 Ω basis, adopted 68.56 µF bank (≈729 Hz at 38.56 µF, scaled from 410 Hz at the adopted 68.56 µF — corner scales inversely with capacitance) · woofer loaded 361–413 Hz resistive (419–444 Hz in the voice-coil-inductance sensitivity runs) · HF7 ≈2.27 kHz at Re 6.8 Ω (2.48 kHz at the documents' Re). The older 427 Hz mid figure used the documents' Re 5.75 Ω basis. Both Re bases are printed — 5.75 Ω as the documents log it, 4.8 Ω as the other recorded reference — and neither is declared the correction here: my pair is still to be metered, and that reading settles it.</small></div></div>
 <div class="card"><div class="lab">Mid peak</div><div class="val">+2.13 dB<small>this run, @ ≈705 Hz on the Re 4.8 Ω basis. The governing record's simulation summary puts the mid peak at +2.5 dB at ~650 Hz — both runs printed with their bases, neither averaged away · minimum system load 2.63 Ω @ 627 Hz — that combined-load run used the then-recorded measured-Re set (3.4/5.75/4.2 Ω); a second set of bases (mid 4.8 Ω / tweeter 6.8 Ω) is also on record, neither declared the correction, and the combined run has not been re-run on the 4.8/6.8 Ω bases</small></div></div>
 <div class="card"><div class="lab">Tweeter peak</div><div class="val">+2.0–4.2 dB<small>the governing record's simulated range for the HF7 peak. A separate run on the Re 6.8 Ω basis put a single point higher — +5.0 dB @ ≈3.64 kHz (+6.16 dB into 8 Ω flat), resistive-load simulation — printed here as that run, not merged into the range; real voice-coil inductance would soften, not remove, a peak on either run</small></div></div>
 <div class="card"><div class="lab">Slopes (simulated)</div><div class="val">≈12 dB/oct<small>the documents' "3rd-order" labels do not survive simulation</small></div></div></div></div></section><section class="v3-panel" role="tabpanel" id="dx9-panel-6" aria-labelledby="dx9-tab-6" tabindex="0"><h3 class="v3-panel-head">QA & First Power</h3><div id="qa"><div class="head ev-bandhead"><span class="num">08</span><h2>QA Windows</h2><span class="tag">Meter checks before power</span></div>
@@ -1867,12 +1870,12 @@ body.v3 #drivers .grid .val small{display:block}
 <div class="register-item"><h3>Isolation acceptance — &gt;20 MΩ vs &gt;100 MΩ <span class="chip open">Open</span></h3>
 <p>Rev O QA sets pin isolation at &gt;20 MΩ; Bible QA-04/05 set &gt;100 MΩ. The blueprint instructs recording actual readings rather than passing against either figure.</p>
 <p class="settle"><b>Settled by:</b> the Gate 6 readings — anything in the kΩ range fails under both documents.</p></div>
-<div class="register-item"><h3>Umbilical twist rates — 0.5 vs 1.5 TPI (woofer/power pairs) <span class="chip ok">Resolved: 0.5 TPI</span></h3>
+<div class="register-item"><h3>Umbilical twist rates — 0.5 vs 1.5 TPI (woofer/power pairs) <span class="chip open">Open</span></h3>
 <p>The Bible's fabrication paragraph contradicts its own diagram, E-21 protocol, and wiring matrix. Three sources against one paragraph: the blueprint follows the diagram (Phase 6). Mid/tweeter pairs are 1.5 TPI in every source.</p>
-<p class="settle"><b>Closed by:</b> internal weight of the Bible's own evidence.</p></div>
-<div class="register-item"><h3>Tier naming &amp; stack order <span class="chip ok">Resolved: physical</span></h3>
+<p class="settle"><b>Settled by:</b> still open — nothing in the record closes it; the blueprint follows the diagram (Phase 6) while the fabrication-paragraph contradiction stays on the record.</p></div>
+<div class="register-item"><h3>Tier naming &amp; stack order <span class="chip open">Open</span></h3>
 <p>The Bible's layout diagram calls Tier 3 the "base deck" and describes a different stacking order in text; my photos show the hub on top. Rev O names only Tiers 1–3 and states no stack order; Tier 4's contents come from the Bible alone.</p>
-<p class="settle"><b>Closed by:</b> authority order tier 1 — the physical towers (Diagram 1 follows the photos).</p></div>
+<p class="settle"><b>Settled by:</b> still open — nothing in the record closes it; Diagram 1 follows the photos while the Bible's naming and stacking text stay on the record.</p></div>
 <div class="register-item"><h3>Values the documents never state <span class="chip open">Not stated</span></h3>
 <p>Mundorf BL100 DCR · 152WR voice-coil inductance (Le) · factory DX-9 schematic (no Cerwin-Vega document exists in the set). These appear in the blueprint only as labelled gaps — any number offered for them from outside the files should be treated as unverified until measured.</p>
 <p class="settle"><b>Settled by:</b> measurement, if ever needed — never by importation.</p></div>
@@ -1887,10 +1890,10 @@ body.v3 #drivers .grid .val small{display:block}
   <div class="v3-footer-in">
     <div>
       <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">OHM SWEET OHM</p>
+      <p class="v3-small">Ohm Sweet Ohm</p>
     </div>
     <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a>
+      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
     </nav>
     <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
   </div>
@@ -1927,5 +1930,6 @@ body.v3 #drivers .grid .val small{display:block}
   document.querySelectorAll('[data-v3-tabs]').forEach(initTabs);
 })();
 </script>
+
 </body>
 </html>
