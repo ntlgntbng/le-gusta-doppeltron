@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bench Quiz — Learn · ntlgntbng</title>
+<meta name="description" content="The Bench Quiz: forty questions in four tiers — Beginner, Intermediate, Advanced, BAMF — built only from what ntlgntbng.com teaches.">
+<style id="qa-unified-chrome">
+html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
+.qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
+.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;box-sizing:border-box}
+.qa-logo{font-family:"Archivo Black","Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffc928}
+.qa-logo small{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#f2e8d5;margin-top:3px}
+.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
+.qa-topbar nav::-webkit-scrollbar{display:none}
+.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 12px;border:2px solid transparent;border-radius:0;background:transparent;color:#f2e8d5;box-shadow:none}
+.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffc928;color:#16120c;border-color:#ffc928;box-shadow:3px 3px 0 #e43d2b}
+.qa-footer{background:#16120c;color:#f2e8d5;border:0;border-top:5px solid #ffc928;box-shadow:none;padding:34px 18px;margin-top:54px;text-align:center;display:block;text-transform:none}
+.qa-footer .qa-display{font-family:"Archivo Black","Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffc928}
+.qa-footer p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
+@media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start}
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;font-size:17px;line-height:1.55}
+.wrap{max-width:1180px;margin:auto;padding:26px 18px 70px}
+section{padding:28px;margin:28px 0}
+h1{margin:14px 0}p{margin:9px 0}
+.quiz-shell{max-width:920px;margin:0 auto}
+.fl-hero{position:relative}
+.btn{font-family:var(--fl-body);font-weight:700;border:var(--fl-border);box-shadow:5px 5px 0 var(--fl-ink);background:var(--fl-yellow);color:var(--fl-ink);padding:11px 16px;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--fl-ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--fl-ink)}
+.btn-light{background:var(--fl-cream)}
+.fl-score .btn{border-color:#000}
+@media(max-width:680px){.wrap{padding:18px 12px 50px}section{padding:20px 17px}}
+</style>
+<style id="facelift-kit">
+/* ================================================================
+   FACELIFT KIT — "THE LIT BENCH" — proof stylesheet for ntlgntbng.com
+   Evolves Bench Drawing: same paper/ink DNA, same mascot, same
+   tokens at the root — adds LIGHT (dark bench sections + lamp
+   glow), DEPTH (layered shadows, enamel edges), DRAMA (ghost
+   display words, oversized numerals, VU-meter ornament) and a
+   designated humor container (the Bench Note).
+   HOW IT SHIPS IN PROOFS: replaces the <style id="theme-q-proof">
+   block in place; legacy base styles and qa-unified-chrome stay.
+   Scoped under body.tq-theme like Theme Q so the cascade position
+   is identical. Small text contrast: >= 4.5:1 everywhere
+   (cream #fff3d6 on bench #131009 = 14.9:1; amber #ffc928 on
+   bench = 10.6:1; small red on light = #b42318).
+   ================================================================ */
+:root{
+  --fl-paper:#f2e8d5; --fl-cream:#fff8e8; --fl-ink:#16120c;
+  --fl-bench:#131009; --fl-bench-2:#1e1811; --fl-bench-3:#2a2115;
+  --fl-vu:#fff3d6; --fl-yellow:#ffc928; --fl-yellow-soft:#ffe27a;
+  --fl-amber:#ff9e1a; --fl-orange:#ff7a1a; --fl-red:#e43d2b;
+  --fl-red-sm:#b42318; --fl-red-dk-txt:#ff9d8a;
+  --fl-teal:#0c7a78; --fl-teal-dk:#083f3e; --fl-green:#25c05e;
+  --fl-note:#ffedb0;
+  --fl-border:3px solid var(--fl-ink);
+  --fl-shadow:8px 8px 0 var(--fl-ink), 0 24px 44px -18px rgba(22,18,12,.45);
+  --fl-shadow-s:5px 5px 0 var(--fl-ink), 0 14px 26px -12px rgba(22,18,12,.4);
+  --fl-shadow-dk:8px 8px 0 rgba(0,0,0,.55), 0 0 0 1px rgba(255,201,40,.14), 0 24px 44px -16px rgba(0,0,0,.8);
+  --fl-display:"Archivo Black","Arial Black",system-ui,sans-serif;
+  --fl-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fl-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+
+/* ---------- 01 · BASE ---------- */
+body.tq-theme{
+  font-family:var(--fl-body); color:var(--fl-ink);
+  background-color:var(--fl-paper);
+  background-image:
+    radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(22,18,12,.15) 1px, transparent 1.45px),
+    linear-gradient(rgba(22,18,12,.030) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,18,12,.030) 1px, transparent 1px);
+  background-size:auto,18px 18px,36px 36px,36px 36px;
+}
+body.tq-theme ::selection{background:var(--fl-yellow); color:var(--fl-ink)}
+body.tq-theme h1, body.tq-theme h2, body.tq-theme .qa-display{font-family:var(--fl-display)}
+body.tq-theme .kicker{
+  font-family:var(--fl-mono); font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--fl-red-sm);
+}
+body.tq-theme a:focus-visible, body.tq-theme button:focus-visible{
+  outline:3px solid var(--fl-ink); outline-offset:2px; box-shadow:0 0 0 7px var(--fl-yellow);
+}
+
+/* ---------- 02 · CHROME — the rail, lit ---------- */
+body.tq-theme .qa-topbar{
+  background:
+    radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),
+    linear-gradient(180deg,#2a2013 0%,var(--fl-bench) 78%);
+  border-bottom:3px solid var(--fl-red);
+  box-shadow:0 3px 0 var(--fl-yellow), 0 16px 34px rgba(22,18,12,.35);
+}
+body.tq-theme .qa-logo{
+  font-family:var(--fl-display); color:var(--fl-yellow);
+  text-shadow:2px 2px 0 rgba(228,61,43,.75);
+}
+body.tq-theme .qa-topbar nav a{
+  font-family:var(--fl-body); transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+body.tq-theme .qa-topbar nav a:hover{
+  background:var(--fl-yellow); color:var(--fl-ink);
+  box-shadow:3px 3px 0 var(--fl-red); transform:translate(-1px,-1px);
+}
+body.tq-theme .qa-topbar nav a[aria-current], body.tq-theme .qa-topbar nav a.qa-active{
+  background:var(--fl-yellow); color:var(--fl-ink); box-shadow:3px 3px 0 var(--fl-red);
+}
+body.tq-theme .qa-footer{
+  background:
+    radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),
+    linear-gradient(0deg,#241b10,var(--fl-bench));
+  color:var(--fl-vu); border-top:4px solid var(--fl-red);
+  box-shadow:0 -3px 0 var(--fl-yellow);
+}
+body.tq-theme .qa-footer a{color:var(--fl-yellow-soft)}
+
+/* ---------- 03 · HEROES & BANDS ---------- */
+body.tq-theme .tq-hero, body.tq-theme .hero{position:relative}
+body.tq-theme .tq-plate{
+  box-shadow:var(--fl-shadow); border:var(--fl-border);
+}
+body.tq-theme .tq-hero h1{
+  font-size:clamp(2.6rem, 7.2vw, 5.6rem); line-height:.94; letter-spacing:-.01em;
+}
+body.tq-theme .lede{font-size:1.16rem; line-height:1.55}
+/* dark band: a section that sits on the bench at night */
+body.tq-theme .tq-band.dark, body.tq-theme section.dark, body.tq-theme .fl-dark{
+  background:
+    radial-gradient(900px 420px at 50% -80px, rgba(255,158,26,.17), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,201,40,.07) 1px, transparent 1.4px),
+    linear-gradient(rgba(255,243,214,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,243,214,.045) 1px, transparent 1px),
+    linear-gradient(180deg, var(--fl-bench-2), var(--fl-bench));
+  background-size:auto,18px 18px,36px 36px,36px 36px,auto;
+  color:var(--fl-vu);
+  border-top:4px solid var(--fl-ink); border-bottom:4px solid var(--fl-ink);
+  box-shadow:inset 0 3px 0 rgba(255,201,40,.35), inset 0 -3px 0 rgba(228,61,43,.5);
+}
+body.tq-theme .dark .kicker, body.tq-theme .fl-dark .kicker{color:var(--fl-yellow)}
+body.tq-theme .dark h2, body.tq-theme .fl-dark h2{color:var(--fl-vu)}
+body.tq-theme .dark a, body.tq-theme .fl-dark a{color:var(--fl-yellow-soft)}
+/* red band stays red — but gains a stitched edge and deeper ground */
+body.tq-theme .tq-band.red{
+  background:
+    radial-gradient(700px 260px at 85% -60px, rgba(255,201,40,.25), transparent 70%),
+    linear-gradient(180deg,#ef4630,#d93322);
+  box-shadow:inset 0 3px 0 rgba(255,243,214,.5), inset 0 -4px 0 rgba(22,18,12,.35);
+}
+/* ghost display word — the section's one-word idea, drawn huge behind the head */
+.fl-ghost{
+  position:absolute; top:-.18em; right:-.05em; z-index:0; pointer-events:none;
+  font-family:var(--fl-display); font-size:clamp(4.5rem,14vw,11rem); line-height:1;
+  text-transform:uppercase; color:transparent; opacity:.5;
+  -webkit-text-stroke:2px rgba(22,18,12,.20);
+}
+.dark .fl-ghost, .fl-dark .fl-ghost{-webkit-text-stroke:2px rgba(255,201,40,.28)}
+.fl-bandhead{position:relative; overflow:hidden}
+.fl-bandhead > :not(.fl-ghost){position:relative; z-index:1}
+/* section band bars — the site's black header bars, lit */
+body.tq-theme .tq-band{
+  background:
+    radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),
+    linear-gradient(180deg, var(--fl-bench-3), var(--fl-bench));
+  color:var(--fl-vu); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
+  padding:.5em .75em; box-shadow:var(--fl-shadow-s), inset 0 2px 0 rgba(255,201,40,.35);
+}
+body.tq-theme .tq-band .kicker{color:var(--fl-yellow)}
+
+/* ---------- 04 · PANELS, CARDS, CHIPS, BUTTONS ---------- */
+body.tq-theme .panel{
+  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
+  box-shadow:var(--fl-shadow-s), inset 0 2px 0 #fffdf4;
+}
+body.tq-theme .tq-card{
+  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+body.tq-theme .tq-card:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:8px 8px 0 var(--fl-ink), 0 22px 34px -14px rgba(22,18,12,.45);
+}
+body.tq-theme .dark .tq-card, body.tq-theme .fl-dark .tq-card{
+  background:var(--fl-bench-3); color:var(--fl-vu); border-color:#000;
+  box-shadow:6px 6px 0 rgba(0,0,0,.6), inset 0 1px 0 rgba(255,201,40,.25);
+}
+body.tq-theme .dark .tq-card:hover, body.tq-theme .fl-dark .tq-card:hover{
+  box-shadow:8px 8px 0 rgba(0,0,0,.65), inset 0 1px 0 rgba(255,201,40,.45), 0 0 22px rgba(255,158,26,.18);
+}
+body.tq-theme .badge{
+  font-family:var(--fl-mono); border:var(--fl-border); box-shadow:4px 4px 0 var(--fl-ink);
+}
+body.tq-theme .tq-chip, body.tq-theme .chip{
+  font-family:var(--fl-mono); border:2px solid var(--fl-ink);
+}
+body.tq-theme .btn, body.tq-theme .tq-button{
+  font-family:var(--fl-body); font-weight:700; border:var(--fl-border);
+  box-shadow:5px 5px 0 var(--fl-ink); transition:transform .13s ease, box-shadow .13s ease;
+}
+body.tq-theme .btn:hover, body.tq-theme .tq-button:hover{
+  transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--fl-ink);
+}
+body.tq-theme .btn:active, body.tq-theme .tq-button:active{
+  transform:translate(2px,2px); box-shadow:1px 1px 0 var(--fl-ink);
+}
+/* index embedded AmpMatch panel — Theme Q Amendments V/X6 carried forward:
+   the panel ground is cream, so its text layer is ink and its warns AA red
+   (without this, the panel's dark-layer text renders cream-on-cream) */
+body.tq-theme .panel.dark{color:var(--fl-ink)}
+body.tq-theme .panel.dark h2, body.tq-theme .panel.dark h3{color:var(--fl-ink)}
+body.tq-theme #hReason li.warn{color:var(--fl-red-sm)}
+/* stat blocks — oversized mono numerals */
+.fl-stat-num{
+  font-family:var(--fl-mono); font-weight:700; font-size:clamp(2.2rem,5vw,3.4rem);
+  line-height:1; letter-spacing:-.02em;
+}
+
+/* ---------- 05 · FIGURES — lab plates ---------- */
+body.tq-theme .tq-figure, body.tq-theme figure.photo, body.tq-theme figure.fig{
+  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
+  padding:10px 10px 0; position:relative;
+}
+body.tq-theme .tq-figure img, body.tq-theme figure.photo img, body.tq-theme figure.fig img{
+  display:block; width:100%; border:2px solid var(--fl-ink);
+}
+body.tq-theme .tq-figure figcaption, body.tq-theme figure.photo figcaption, body.tq-theme figure.fig figcaption{
+  background:var(--fl-ink); color:var(--fl-vu);
+  font-family:var(--fl-mono); font-size:.82rem; line-height:1.45;
+  margin:10px -10px 0; padding:9px 12px;
+}
+body.tq-theme .tq-figure::before, body.tq-theme .tq-figure::after,
+body.tq-theme figure.fig::before, body.tq-theme figure.fig::after{
+  content:""; position:absolute; width:9px; height:9px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #ffe27a, #b98a12 70%, #6d5207);
+  box-shadow:inset 0 0 2px rgba(0,0,0,.6); top:6px; z-index:2;
+}
+body.tq-theme .tq-figure::before, body.tq-theme figure.fig::before{left:6px}
+body.tq-theme .tq-figure::after, body.tq-theme figure.fig::after{right:6px}
+
+/* ---------- 06 · TABLES ---------- */
+body.tq-theme .tq-tablewrap, body.tq-theme .tscroll{
+  border:var(--fl-border); box-shadow:var(--fl-shadow-s); background:var(--fl-cream);
+}
+body.tq-theme table{border-collapse:collapse}
+body.tq-theme thead th{
+  background:var(--fl-ink); color:var(--fl-vu);
+  font-family:var(--fl-mono); letter-spacing:.06em; text-transform:uppercase; font-size:.8rem;
+}
+body.tq-theme tbody tr:nth-child(even){background:#fdf3da}
+body.tq-theme .table-note{font-size:.9rem; opacity:.85}
+@media (max-width:640px){
+  body.tq-theme td::before{color:var(--fl-red-sm) !important}
+}
+
+/* ---------- 07 · SAFETY — dead serious, by design ---------- */
+body.tq-theme .tq-safety{
+  background:#fff; border:4px solid var(--fl-red-sm);
+  box-shadow:8px 8px 0 rgba(180,35,24,.28);
+  color:#16120c;
+}
+body.tq-theme .tq-safety-head{
+  background:var(--fl-red-sm); color:#fff; font-family:var(--fl-mono);
+  letter-spacing:.1em; text-transform:uppercase;
+}
+/* collision guard (review C-6): the legacy .caution{height:20px} hazard-divider
+   rule must never clip a safety banner — full text, always, at any width */
+body.tq-theme .caution.tq-safety, body.tq-theme .tq-safety.caution{
+  height:auto !important; min-height:0 !important; overflow:visible !important;
+}
+
+/* ---------- 08 · BENCH NOTE — the designated humor container ---------- */
+.fl-note{
+  position:relative; background:var(--fl-note); color:var(--fl-ink);
+  border:2px solid var(--fl-ink); box-shadow:6px 8px 0 rgba(22,18,12,.28);
+  padding:16px 18px 14px; margin:26px 0; transform:rotate(-1.1deg);
+  font-size:1.02rem; line-height:1.5; max-width:640px;
+}
+.fl-note::before{
+  content:""; position:absolute; top:-13px; left:50%; width:104px; height:24px;
+  transform:translateX(-50%) rotate(1.5deg);
+  background:rgba(255,248,232,.75); border:1px solid rgba(22,18,12,.35);
+  box-shadow:0 2px 4px rgba(22,18,12,.18);
+}
+.fl-note .fl-note-tag{
+  display:block; font-family:var(--fl-mono); font-weight:700; font-size:.72rem;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--fl-red-sm); margin-bottom:6px;
+}
+.dark .fl-note, .fl-dark .fl-note{transform:rotate(1deg)}
+/* confessional pull-quote (rig framing) */
+.fl-pull{
+  font-family:var(--fl-display); font-size:clamp(1.3rem,3vw,1.9rem); line-height:1.15;
+  text-transform:uppercase; border-left:8px solid var(--fl-red);
+  padding:6px 0 6px 18px; margin:30px 0;
+}
+.dark .fl-pull, .fl-dark .fl-pull{border-left-color:var(--fl-yellow); color:var(--fl-vu)}
+
+/* ---------- 09 · VU DIVIDER ---------- */
+.fl-vu{display:block; margin:34px auto; max-width:520px; width:100%; height:auto}
+.fl-vu .fl-vu-face{fill:#fff3d6; stroke:#16120c; stroke-width:3}
+.fl-vu .fl-vu-red{fill:#e43d2b}
+.fl-vu .fl-vu-tick{stroke:#16120c; stroke-width:2.5}
+.fl-vu .fl-vu-needle{stroke:#16120c; stroke-width:3.5; stroke-linecap:round}
+.fl-vu .fl-vu-txt{font-family:var(--fl-mono); font-size:11px; fill:#16120c; letter-spacing:.18em}
+
+/* ---------- 10 · QUIZ (quiz.html — offline, system fonts) ---------- */
+.fl-tiergrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin:26px 0}
+.fl-tier{
+  text-align:left; cursor:pointer; background:var(--fl-cream); color:var(--fl-ink);
+  border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:20px;
+  font-family:var(--fl-body); transition:transform .15s ease, box-shadow .15s ease;
+}
+.fl-tier:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--fl-ink), 0 22px 34px -14px rgba(22,18,12,.45)}
+.fl-tier h3{font-family:var(--fl-display); text-transform:uppercase; font-size:1.45rem; margin:0 0 6px}
+.fl-tier .fl-pips{font-family:var(--fl-mono); color:var(--fl-orange); letter-spacing:.3em; font-size:.9rem}
+.fl-tier p{margin:8px 0 0; font-size:.98rem; line-height:1.45}
+.fl-tier.fl-tier-bamf{background:var(--fl-bench); color:var(--fl-vu); border-color:#000; box-shadow:var(--fl-shadow-dk)}
+.fl-tier.fl-tier-bamf h3{color:var(--fl-yellow)}
+.fl-prog{height:14px; border:var(--fl-border); background:var(--fl-cream); margin:18px 0; overflow:hidden}
+.fl-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--fl-amber),var(--fl-orange),var(--fl-red)); transition:width .3s ease}
+.fl-q{background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:22px; margin:20px 0}
+.fl-q .fl-q-num{font-family:var(--fl-mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--fl-red-sm); font-weight:700}
+.fl-q h3{font-size:1.28rem; line-height:1.35; margin:8px 0 16px; font-family:var(--fl-body); font-weight:700; text-transform:none}
+.fl-opts{display:grid; gap:10px}
+.fl-opt{
+  text-align:left; cursor:pointer; background:#fff; color:var(--fl-ink);
+  border:2px solid var(--fl-ink); padding:12px 14px; font-family:var(--fl-body);
+  font-size:1.02rem; line-height:1.4; box-shadow:3px 3px 0 var(--fl-ink);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.fl-opt:hover:not(:disabled){transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--fl-ink)}
+.fl-opt:disabled{cursor:default; opacity:.92}
+.fl-opt .fl-opt-k{font-family:var(--fl-mono); font-weight:700; margin-right:8px; color:var(--fl-teal-dk)}
+.fl-opt.fl-correct{background:#dff5e2; border-color:#14532d; box-shadow:3px 3px 0 #14532d}
+.fl-opt.fl-wrong{background:#fde3de; border-color:var(--fl-red-sm); box-shadow:3px 3px 0 var(--fl-red-sm)}
+.fl-explain{
+  margin-top:16px; border-left:6px solid var(--fl-teal); background:#fdf6e0;
+  padding:12px 14px; line-height:1.5; font-size:1rem;
+}
+.fl-explain .fl-explain-tag{font-family:var(--fl-mono); font-weight:700; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fl-teal-dk); display:block; margin-bottom:4px}
+.fl-score{
+  background:var(--fl-bench); color:var(--fl-vu); border:4px solid #000;
+  box-shadow:var(--fl-shadow-dk); padding:28px; text-align:center; margin:24px 0;
+}
+.fl-score .fl-score-num{font-family:var(--fl-mono); font-weight:700; font-size:clamp(3rem,9vw,4.6rem); color:var(--fl-yellow); line-height:1}
+.fl-score p{max-width:560px; margin:12px auto 0; line-height:1.55}
+.fl-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+.fl-hidden{display:none !important}
+
+/* ---------- 11 · PHONE TUNING ---------- */
+@media (max-width:640px){
+  body.tq-theme .tq-hero h1{font-size:clamp(2.3rem,13vw,3.4rem)}
+  .fl-ghost{font-size:clamp(3.2rem,20vw,5rem); opacity:.4}
+  .fl-note{transform:rotate(-.6deg); margin:22px 0}
+  body.tq-theme .panel, body.tq-theme .tq-card{box-shadow:5px 5px 0 var(--fl-ink), 0 14px 26px -12px rgba(22,18,12,.4)}
+  .fl-q{padding:16px}
+}
+@media (prefers-reduced-motion: reduce){
+  body.tq-theme .tq-card, body.tq-theme .btn, body.tq-theme .tq-button, .fl-tier, .fl-opt{transition:none}
+}
+
+</style>
+</head>
+<body class="tq-theme">
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker qa-active" href="learn.html" aria-current="page">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear & Valuation</a><a class="kicker" href="tools.html">TOOLS</a></nav></div></header>
+<main class="wrap">
+<div class="quiz-shell">
+<section class="fl-dark fl-hero fl-bandhead">
+<span class="fl-ghost" aria-hidden="true">QUIZ</span>
+<p class="kicker">Learn · The Bench Quiz</p>
+<h1>The Bench Quiz</h1>
+<p class="lede">Forty questions, four tiers, and every single answer is printed somewhere on this site — no outside trivia, no gotchas I didn&rsquo;t teach first. I&rsquo;m ntlgntbng, and I built this the way I wish somebody had quizzed me before I started buying boxes: vocabulary first, then the chain, then the bench, then the fine print. Pick the tier that sounds like you today. The explanations teach even when you get it right — read them either way.</p>
+</section>
+<section id="picker" aria-labelledby="picker-h">
+<h2 id="picker-h">Pick your tier</h2>
+<p>Ten questions per tier. One at a time, no timer, no score kept anywhere but on this page. Start where you are — you can always run another tier after.</p>
+<div class="fl-tiergrid">
+<button type="button" class="fl-tier" data-tier="Beginner"><span class="fl-pips" aria-hidden="true">●○○○</span><h3>Beginner</h3><p>Where y'at — I'm ntlgntbng, and this first tier is just the vocabulary I wish somebody had handed me before I started buying boxes. No trick questions, no bench work. If you can name the four jobs in the chain, you're already ahead of where I started.</p></button>
+<button type="button" class="fl-tier" data-tier="Intermediate"><span class="fl-pips" aria-hidden="true">●●○○</span><h3>Intermediate</h3><p>Alright, you know the words — now we find out if they hold together when the chain gets real. This is the tier where dials start lying politely, slopes get numbers, and "it fits in the rack" stops being a placement rule.</p></button>
+<button type="button" class="fl-tier" data-tier="Advanced"><span class="fl-pips" aria-hidden="true">●●●○</span><h3>Advanced</h3><p>Welcome to the bench. This tier assumes you already stage gain without thinking and want the part where a meter reading can lie to you with a straight face. I respect that. The caps in here respect nobody.</p></button>
+<button type="button" class="fl-tier fl-tier-bamf" data-tier="BAMF"><span class="fl-pips" aria-hidden="true">●●●●</span><h3>BAMF</h3><p>You scrolled past three tiers to get here, so let's not pretend this is a quiz anymore — this is bragging rights. Ten questions built from the traps this site documents in its own rig, its own tools, and its own mistakes. A perfect score here means you didn't just read the lessons, you read the fine print I left in them on purpose. Lagniappe if you get all ten: you'll be the first.</p></button>
+</div>
+</section>
+<section id="runner" class="fl-hidden" aria-labelledby="q-heading">
+<p class="fl-q-num" id="q-counter">Question 1 of 10</p>
+<div class="fl-prog" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="prog"><i id="prog-bar"></i></div>
+<div class="fl-q">
+<p class="fl-q-num" id="q-tier"></p>
+<h3 id="q-heading" tabindex="-1"></h3>
+<div class="fl-opts" id="opts"></div>
+<div class="fl-explain fl-hidden" id="explain"><span class="fl-explain-tag">Why</span><span id="explain-text"></span></div>
+<div class="fl-row">
+<button type="button" class="btn fl-hidden" id="next-btn">Next question</button>
+<button type="button" class="btn btn-light" id="back-btn">Back to tiers</button>
+</div>
+</div>
+</section>
+<section id="score" class="fl-score fl-hidden" aria-labelledby="score-h">
+<h2 id="score-h">Your score</h2>
+<p class="fl-score-num" id="score-num">0/10</p>
+<p id="score-band"></p>
+<div class="fl-row" style="justify-content:center">
+<button type="button" class="btn" id="again-btn">Run it again</button>
+<button type="button" class="btn btn-light" id="tiers-btn">Pick another tier</button>
+</div>
+</section>
+</div>
+</main>
+<footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
+<script>
+var TIERS = [{"name": "Beginner", "intro": "Where y'at — I'm ntlgntbng, and this first tier is just the vocabulary I wish somebody had handed me before I started buying boxes. No trick questions, no bench work. If you can name the four jobs in the chain, you're already ahead of where I started.", "bands": {"low": "Perfect place to start, cher — every term in here gets defined once, plain, on the Fundamentals page, and now you've got a reason to read it with a highlighter.", "mid": "You've got the shape of the chain. One more pass through Start Here and Fundamentals and the rest of this site starts reading like plain English.", "high": "Clean sweep territory. You speak the language now — Intermediate is where we start spending it."}, "questions": [{"q": "In the order the site teaches it, what are the four jobs every audio system does?", "options": ["Record → mix → master → press", "Sources → Preamp / Processing → Amplification → Speakers", "Tuner → EQ → Crossover → Cabinet", "Source → Cable → Fuse → Room"], "correct": 1, "explanation": "Every system on the site is those four jobs in that order: something starts the signal, something chooses and levels it, something turns it into power, and something turns power back into sound. Boxes change; the jobs do not."}, {"q": "What is a receiver, as the site defines it?", "options": ["A power amp with a volume knob", "A speaker with a built-in amplifier", "A preamp, a power amp, and a tuner sharing one chassis and one power cord", "A DAC that also receives radio"], "correct": 2, "explanation": "A receiver is jobs 2 and 3 — preamp/processing and amplification — plus a tuner, in a single box. Sharing a chassis never merges the jobs; you still judge each job separately."}, {"q": "What does a crossover do inside a multi-way speaker?", "options": ["It makes the speaker louder overall", "It boosts bass and treble to taste", "It converts digital signal to analogue", "It splits the full-range signal into frequency bands and hands each band to the driver built for it"], "correct": 3, "explanation": "No single driver covers the whole band well — a woofer breaks up at high frequencies and a tweeter is destroyed by low ones. The crossover is the traffic system that routes each band to the right driver."}, {"q": "What is impedance?", "options": ["The opposition a circuit presents to an alternating-current signal, measured in ohms", "The maximum power a speaker can handle, in watts", "The loudness a speaker produces at 1 metre", "The resistance of a cable, measured only at DC"], "correct": 0, "explanation": "Impedance is resistance's AC counterpart, and it can change with frequency. That is why a speaker printed as \"8 Ω\" is showing you a nominal summary of a curve, not a constant."}, {"q": "A speaker is labelled \"8 Ω.\" What does that number actually mean?", "options": ["The load is exactly 8 Ω at every frequency", "It is a nominal value — a summary of an impedance curve that is lower at some frequencies and higher at others", "The amplifier must deliver exactly 8 watts", "The speaker's minimum impedance is 8 Ω"], "correct": 1, "explanation": "Nominal impedance, minimum impedance, and an amplifier's minimum-load rating are three different numbers. The badge gives you the nominal; the minimum is what your amplifier actually has to survive."}, {"q": "What is the Bose 901's dedicated Active EQ, as taught on this site?", "options": ["An optional tone tweak you add if you prefer the sound", "A room-correction device that fixes placement", "Part of the speaker system itself — the speakers will not perform correctly without it", "A substitute for a crossover in any speaker"], "correct": 2, "explanation": "The 901's EQ is the designer's correction, not your preference: the frequency shaping the cabinet does not carry lives in that EQ. Running a 901 without it does not simplify the system — it removes part of the speaker."}, {"q": "Where does the signal start in a system, and what form is it in there?", "options": ["At the power amp, as full power", "At the source, as a small voltage that carries the music's information but almost none of its power", "At the speaker, as sound", "At the preamp, as a digital stream only"], "correct": 1, "explanation": "A signal is the electrical representation of the sound. Everything upstream of the speakers handles signal; only the amplification stage adds the power, and only the speakers turn it back into sound."}, {"q": "Why does a turntable always need a phono stage somewhere in the chain?", "options": ["Because records are digital and need conversion", "Because vinyl needs no correction and the stage is only for volume", "Because a cartridge's output is far below line level and the record was cut with RIAA equalisation that playback must reverse", "Because turntables cannot connect to a preamp directly for mechanical reasons"], "correct": 2, "explanation": "Vinyl carries two built-in handicaps the system must correct: very low output and the deliberate RIAA curve. If you cannot point to where that gain and correction live — turntable, separate box, or preamp — the chain is not finished."}, {"q": "A speaker is designed to use the wall behind it, or a corner, as part of how it works. You place it with neither. What does the site teach?", "options": ["Placement is part of that speaker's design — a mismatch no amplifier fixes", "Any amplifier with more watts will compensate", "Placement never affects a designed speaker", "A longer speaker cable restores the design"], "correct": 0, "explanation": "For reflecting and corner designs, placement is a component, not setup trivia. A speaker that needs a corner, bought for a room with no usable corner, is a mismatch before power or load are even discussed."}, {"q": "What is the one safety rule that outranks every other lesson on this site?", "options": ["Always buy the thicker cable", "Never power up a unit with known damage or a known fault to \"see what happens\" — it stays off until the damage is understood", "Always turn the volume down before switching inputs", "Never mix speaker brands in one system"], "correct": 1, "explanation": "Vintage equipment connects to mains electricity and stores charge internally, including when switched off and unplugged. A unit with heat damage, smoke, sparks, blown fuses, or a confirmed fault is never powered to confirm it again."}]}, {"name": "Intermediate", "intro": "Alright, you know the words — now we find out if they hold together when the chain gets real. This is the tier where dials start lying politely, slopes get numbers, and \"it fits in the rack\" stops being a placement rule.", "bands": {"low": "This tier is the site's whole middle in ten questions — gain staging and crossovers especially. Re-read Preamps & Processing with these in front of you and watch them turn into free points.", "mid": "Solid working knowledge. The ones you missed are almost certainly the level-reference ones — everybody misses those first time, including people who own the gear.", "high": "You stage gain in volts and read a slope without flinching. The bench tier is calling, and it's not being polite about it."}, "questions": [{"q": "What is gain staging?", "options": ["Turning every control to maximum and letting the last one set the level", "Setting the level at every hand-off so each stage gets a signal high enough to stay clear of its noise floor and low enough to stay clear of its ceiling", "Matching the colour of interconnects to the speaker cables", "A procedure done only once, at the factory"], "correct": 1, "explanation": "Every stage has a floor and a ceiling, and gain staging is the discipline of living between them, stage after stage, in actual volts. Get it wrong early and no later stage can give back what was clipped or buried."}, {"q": "How far apart are the two common operating levels, −10 dBV and +4 dBu?", "options": ["2.2 dB", "6 dB", "11.8 dB", "14 dB"], "correct": 2, "explanation": "The references differ — dBV is referenced to 1.000 V, dBu to 0.775 V — so a stage working at −10 dBV and a stage expecting +4 dBu disagree about level by 11.8 dB. That gap is the site's central worked example, not trivia."}, {"q": "A crossover network rolls off at about 12 dB per octave. What order is it?", "options": ["1st order", "2nd order", "4th order", "Order cannot be told from slope"], "correct": 1, "explanation": "Order counts a network's reactive elements and sets its slope: 1st order is ≈6 dB/octave, 2nd is ≈12, 4th is ≈24. Steeper is not free — you pay in parts and interactions instead of overlap."}, {"q": "What are the DX-9's factory crossover points and slope, as taught on this site?", "options": ["300 Hz / 3,500 Hz at 24 dB/octave", "250 Hz / 5,000 Hz at 12 dB/octave", "250 Hz / 5,000 Hz at 6 dB/octave", "800 Hz / 8,000 Hz at 12 dB/octave"], "correct": 1, "explanation": "The factory network changes shifts at 250 Hz and again at 5,000 Hz, at 12 dB/octave — a documented design the EQ lesson also uses as the \"no dedicated EQ\" position, where the shaping lives in the passive network."}, {"q": "Two speakers differ by 3 dB of sensitivity. Handed the same power, one plays 3 dB louder. What must the quieter one be given to catch up?", "options": ["The same power — sensitivity does not affect loudness", "About 1.41× the power", "Double the power", "Ten times the power"], "correct": 2, "explanation": "Doubling power is +3 dB (10 × log₁₀ 2). Sensitivity differences are amplifier-power differences in disguise — a 3 dB sensitivity gap is a 2× power gap wearing a different name."}, {"q": "Which two seats are the documented positions for the Bose 901 Active EQ in the chain?", "options": ["Between the source and the preamp, or inside the speaker cabinet", "In the tape-monitor loop, or between preamp and power amp — with nothing between the EQ and the power amp", "After the power amp, in the speaker cable", "Anywhere there is shelf room, including after a dynamics processor"], "correct": 1, "explanation": "Those are the two sanctioned seats, and the second carries a standing rule: PRE OUT straight to the power amp. No processors, no dynamics, nothing sits between a system EQ and its power amp."}, {"q": "What can EQ not do, no matter how much boost is available?", "options": ["Change level by frequency band", "Implement a designer's intended response correction", "Fix placement, repair a fault, or create headroom", "Set a listener's preference"], "correct": 2, "explanation": "EQ levels; it does not repair. And boost is a demand for more power in that band — the site's one documented curve point, 18 dB at 35 Hz from the 901 Series I/II service manual, is an arithmetic claim on the amplifier's reserve at 35 Hz."}, {"q": "In the reference rig, why does the DAC run in bypass with its volume fixed, while one preamp is the only master volume?", "options": ["Because two volume controls are physically incompatible", "Because stacked volume controls hide where the level was actually set — one master volume, everything upstream fixed at a known output", "Because a DAC in bypass produces more power", "Because the preamp's volume control does not work unless the DAC is bypassed"], "correct": 1, "explanation": "A chain can grow three or four volume controls, and every extra one is a staging decision somebody has to manage. The disciplined answer is one knob is the level; everything else is a setting you verify, not a control you ride."}, {"q": "A fuse is specified by which three things?", "options": ["Brand, format, and price", "Rating, speed, and placement", "Length, colour, and holder type", "Voltage only — current follows automatically"], "correct": 1, "explanation": "Rating is the current it carries and opens above; speed separates fast-blow from slow-blow, which are different devices and never substitutes; placement decides what it protects — a speaker fuse belongs in series with the positive lead, at the speaker end."}, {"q": "How many times does digital-to-analogue conversion happen in a correctly built chain?", "options": ["Once per digital device in the rack", "Twice — once in the player and once in the DAC, for safety", "Exactly once — you decide where: the player's internal DAC or an external DAC", "Never, if the amplifier is digital"], "correct": 2, "explanation": "Every digital format needs conversion exactly once. Using a player's analogue outputs accepts its internal DAC; using its digital output makes it a transport and hands conversion to the external box. Neither is automatically better — they are different positions."}]}, {"name": "Advanced", "intro": "Welcome to the bench. This tier assumes you already stage gain without thinking and want the part where a meter reading can lie to you with a straight face. I respect that. The caps in here respect nobody.", "bands": {"low": "No shame in this score — this tier grades judgement calls working techs argue about in forums. The Bench Verdict and T/S notes linked from the tools are the study guide, and they're worth the read on their own.", "mid": "You think in evidence and role, not in folklore. That's the whole bench philosophy on this site, and you've clearly been reading it the right way.", "high": "You'd be safe to leave alone with my bench, and I don't say that about many people. BAMF is below. Bring that same scepticism — it'll need it."}, "questions": [{"q": "Using the Bench Verdict tool's rules, a lifted electrolytic measures ESR at 5× the typical-new estimate for its rating. What is the verdict on that parameter?", "options": ["KEEP — anything under 10× is fine", "SUSPECT — the suspect line is 3× typical-new; REPLACE starts at 10×", "REPLACE — anything over 3× is dead", "No verdict is possible from ESR alone, ever"], "correct": 1, "explanation": "The tool works on ratios, not a flat ohms expectation: under 3× typical-new is KEEP, 3× to under 10× is SUSPECT, 10× and over is REPLACE. Judging a small part against a 0.1 Ω expectation is the documented false-condemnation trap — half the \"bad caps\" reported on forums are healthy small-value parts measured that way."}, {"q": "A capacitor measures 74% of its rated capacitance, with excellent ESR. What does the site teach?", "options": ["KEEP — ESR is the test that matters", "SUSPECT — retest it lifted", "REPLACE — below 80% of rated is the end-of-life line, regardless of ESR", "KEEP if it is in a power-supply role"], "correct": 2, "explanation": "A cap can read perfect ESR and have lost most of its capacitance, or perfect capacitance and be dead on ESR — the parameters are judged separately and the overall verdict is the worst of them. Below 80% fails the ±20% band outright; 80–90% is the SUSPECT drift zone."}, {"q": "What is the leakage limit formula the Bench Verdict tool applies, and for which capacitor role is leakage the decisive test?", "options": ["L = 0.1 × C × V; decisive for PSU filter caps", "L = coeff × C × V + 3 µA (default coeff 0.01); decisive for signal coupling caps, where unmeasured leakage caps the verdict at SUSPECT", "A fixed 10 µA for all parts; decisive for crossover bipolars", "Leakage has no formula — it is judged by eye"], "correct": 1, "explanation": "Leakage is the test that condemns coupling caps, and it is rarely checked precisely because its pass limit is a formula, not a number: L = coeff × C × V + 3 µA, with C in µF and V the test voltage. For a coupling cap, ESR alone never returns REPLACE — leakage does that job."}, {"q": "In the series-resistor method for measuring Thiele/Small parameters, what is r0?", "options": ["Zmax ÷ Re", "Is ÷ Im — the reference current divided by the resonance current, measured through the series resistor", "Re ÷ Rs", "The impedance at f1 multiplied by the impedance at f2"], "correct": 1, "explanation": "This is the documented method trap: the series-resistor method's r0 is Is/Im, and it is not Zmax/Re. That other definition belongs to the constant-current method, and mixing the two silently wrecks Q — the formulae are correct for their own r0 and wrong for the other's."}, {"q": "During a T/S measurement your f1 and f2 readings give √(f1·f2) noticeably different from your measured Fs. What does the wizard do?", "options": ["Averages the two and proceeds", "Fails the sanity gate — no Q values are produced until you re-measure; the gate tolerance is the larger of 1 Hz and 2% of Fs", "Uses f2 only, since it is easier to read", "Corrects Fs to match and notes it in the results"], "correct": 1, "explanation": "The geometric-mean check √(f1·f2) ≈ Fs certifies the internal consistency of the readings before any Q is computed. A failed gate sends you back to re-measure — the tool produces nothing past it, by design."}, {"q": "A power amplifier needs 0.775 V at its input to reach full rated power. A processor ahead of it is switched to −10 dBV operation. What does the site teach about that processor's meter and dial readings?", "options": ["They read exactly the volts delivered to the amp", "They are offset by about 11.8 dB from the actual output level, so staging must be done in actual volts at the amp against its sensitivity figure", "They read 2.2 dB low and can be trusted after that correction", "They stop working in −10 dBV mode"], "correct": 1, "explanation": "In −10 dBV mode the documented processor boosts its input and attenuates its output by 11.8 dB, and its I/O meter reads about 12 dB above the actual output. A limiter dial of about +12 puts the real ceiling at the amp's 0.775 V; +16 corresponds to about 1.26 V — above full-power sensitivity."}, {"q": "What does 0 dBu equal, and what is +4 dBu in volts?", "options": ["0 dBu = 1.000 V; +4 dBu = 1.000 V", "0 dBu = 0.7746 Vrms; +4 dBu ≈ 1.228 Vrms", "0 dBu = 0.316 V; +4 dBu = 0.775 V", "0 dBu = 2.5 V; +4 dBu = 5 V"], "correct": 1, "explanation": "dBu is referenced to 0.7746 Vrms (the site rounds it to 0.775 V), so +4 dBu works out to about 1.23 V, while −10 dBV is about 0.316 Vrms against the 1 V dBV reference. The same voltage wears two different numbers depending on the reference — which is why conversions, not dials, do the staging."}, {"q": "What do an amplifier's protection circuits actually guard, per the Speakers lesson?", "options": ["The speaker, against any excessive clean signal", "The amplifier itself and DC faults — they do not cap a clean signal, and clean power above a driver's limits still damages speakers", "Only the power supply, never the outputs", "Nothing — protection circuits are marketing"], "correct": 1, "explanation": "Protection guards the amplifier and DC faults at its own terminals. A clean signal above a tweeter's limits passes straight through it, which is why the site's line is blunt: the volume control is the limiter."}, {"q": "When is an electrolytic capacitor replaced, under the recap logic this site teaches?", "options": ["On age alone — every electrolytic over a set age is replaced as a matter of course", "On evidence and role: it measures out of specification, shows physical failure, or sits in a power-supply role where its failure endangers the rest of the unit", "Only when it has visibly leaked", "Whenever a better type exists at the same value"], "correct": 1, "explanation": "Recap on evidence and role, not age or fashion, and replace to the documented value, rating, and type, designator by designator. A network whose parts measure in specification and whose design depends on their values is \"cleaned up and checked\" — a different sentence from \"recapped,\" and only the true one gets written."}, {"q": "A sensitivity figure is quoted as \"87 dB at 2.83 V / 1 m\" for a 4 Ω speaker. Why can't it be compared directly with a 1 W / 1 m figure?", "options": ["It can — 2.83 V is always 1 W", "2.83 V is 1 W only into 8 Ω; into 4 Ω the same voltage is 2 W, so the figure converts down by about 3.01 dB to the 1 W basis", "Because 4 Ω speakers cannot be measured at 2.83 V", "Because sensitivity is never quoted in volts"], "correct": 1, "explanation": "The basis is part of the number. The gain-staging tool converts a 2.83 V sensitivity to the 1 W basis with a load correction — into 4 Ω that correction is −3.01 dB, so 87 dB at 2.83 V becomes about 84 dB at 1 W / 1 m. Comparing the raw figures compares two different measurements."}]}, {"name": "BAMF", "intro": "You scrolled past three tiers to get here, so let's not pretend this is a quiz anymore — this is bragging rights. Ten questions built from the traps this site documents in its own rig, its own tools, and its own mistakes. A perfect score here means you didn't just read the lessons, you read the fine print I left in them on purpose. Lagniappe if you get all ten: you'll be the first.", "bands": {"low": "You walked into the deep end and the deep end won this round — which, for the record, is exactly what it does to me on the bench about twice a year. Every one of these answers is printed somewhere on this site, in the open, waiting.", "mid": "That's a veteran's score on questions designed to catch veterans. The ones that got you are documented traps, and now they're documented traps you've personally met.", "high": "Cher, that's the whole site — lessons, tool notes, caveats and all — held in one head at one time. Bragging rights earned, in full, no asterisk. If we ever meet at a bench, the good chair is yours."}, "questions": [{"q": "A processor in −10 dBV mode feeds an amp with 0.775 V input sensitivity. The processor's limiter dial is set to +16. Reasoning it through: what is the actual ceiling at the amp, and what follows?", "options": ["0.775 V exactly — the dial compensates automatically", "About 1.26 V — above the amp's full-power sensitivity, so the \"ceiling\" sits above the level at which the amp is already at full power", "About 0.316 V — safely below sensitivity", "It cannot be reasoned about without opening the processor"], "correct": 1, "explanation": "The −10 dBV mode offsets the processor's numbers by 11.8 dB against actual output. Working the documented figures through: a dial of about +12 puts the real ceiling at 0.775 V, and +16 corresponds to about 1.26 V actual. The site keeps one caveat attached: the offset is manual-stated for the I/O meter, and its application to the limiter dial is derived — the lesson, stage in volts at the amp, survives either way."}, {"q": "Scenario: a unit passes every cold check you own — continuity, resistance, component values all in order. It also has visible heat damage around a resistor, found at internal inspection. What is the correct verdict?", "options": ["Proceed to power-up — the cold checks outrank a visual finding", "Gate the unit: it stays off, with no speakers connected, until the damage is understood and a verified bench procedure exists — a cold-test pass is not a power-up clearance", "Power it briefly with speakers connected to see if the damage matters", "Clean it thoroughly, then power it — cleaning resolves heat findings"], "correct": 1, "explanation": "Assessment runs in one direction — history and exterior, internal inspection, cold checks, cleaning, decision — and each step can end it. Cold checks examine a unit unpowered and cannot prove how it behaves under power; the finding that gates this unit is not a cold-check question at all. Gating is a correct outcome, not a failed one."}, {"q": "Scenario: a tweeter leg in a crossover build goes silent. The leg's protection device is a thermal breaker nameplated at the driver's expected limit, and it has not tripped. A parallel wire was added around the breaker during assembly \"for reliability.\" Find the faults in this picture.", "options": ["None — the breaker simply hasn't reached its limit yet", "Two: a thermal breaker's must-trip band sits well above its nameplate rating, so at exactly rating it may hold indefinitely — and the parallel wire means the device is no longer the only path in its leg, which silently deletes the protection entirely", "One: breakers must always be fast-blow", "The fault is that per-driver protection should never be used"], "correct": 1, "explanation": "Both traps are documented in the crossover lesson. A rating is a rating point, not a promise — for a 1.25 A device in an 8 Ω leg, P = I²R puts the rating point at 12.5 W, and a thermal breaker's must-trip band sits well above nameplate. And whatever the device, it protects only if it is the only path in its leg."}, {"q": "You build a textbook 2nd-order Butterworth crossover at the chosen corners, using the live calculator's values, and the result measures differently from a documented design at the same corners. Both are in front of you. What does the site teach?", "options": ["The documented design is wrong — textbook values govern", "The textbook values are wrong — documented designs govern", "Neither is automatically wrong: textbook maths computes into a flat nominal resistance, real drivers are not flat resistors, and Butterworth-2 is not flat in either polarity — same polarity notches at the corner, inverted sums about +3.01 dB", "The calculator must be faulty"], "correct": 2, "explanation": "Corner frequency maths assumes a flat resistive load that no real driver presents, which is why documented designs and textbook values at the same corner legitimately differ. Add the alignment's own behaviour — Butterworth-2 sums with a notch or a +3.01 dB hump depending on polarity — and \"different from the book\" is expected, not evidence of error."}, {"q": "Scenario: an owner swaps a 5AR4/GZ34 rectifier into a circuit designed for a 5U4, changes nothing else, and powers up. Using the swap checker's documented reasoning, what has he actually done?", "options": ["Nothing of consequence — rectifiers of the same socket family are interchangeable", "Raised B+ by roughly 20–40 V (the documented class figure; the checker's drop figures put it near +27 V), which raises output-tube dissipation at unchanged bias — and drawn less heater current, since a 5U4's heater takes 3.0 A against the 5AR4's 1.9 A", "Lowered B+ by about 27 V and overloaded the heater winding", "Raised heater load by over 50% with no change to B+"], "correct": 1, "explanation": "The rectifier's voltage drop is part of the supply's arithmetic: the lower-drop tube leaves B+ higher by the difference, filter caps see the higher voltage, and output tubes dissipate more at the same bias until re-biased. The heater direction is the reverse trap — it is the 5U4 into a GZ34 socket that asks the winding for over 50% more current."}, {"q": "A spec sheet in front of you shows a dash — no factory figure — in an amplifier's 4 Ω power column, while a magazine lab measured a large 4 Ω wattage for the same model at clipping. What may you conclude?", "options": ["The 4 Ω rating is the magazine's number; quote it as the rating", "The 4 Ω rating is zero watts", "There is no factory 4 Ω rating: a lab measurement at clipping is a measurement, not a rating, and a blank in the record stays blank rather than being filled by it", "The amplifier cannot be used with 4 Ω speakers under any circumstances"], "correct": 2, "explanation": "The dataset discipline is the lesson: continuous ratings, dynamic figures, and lab measurements at clipping are different measurements, and none gets promoted into another's chair. The site's own example is the DH-500 — no factory 4 Ω rating, so the column is null, and the 452 W/ch a magazine measured at clipping does not sit in it."}, {"q": "\"Every amplifier makes more power into 4 Ω than into 8 Ω.\" Grade this claim against the site's dataset.", "options": ["True — it follows from Ohm's law in all designs", "False as a universal: in the dataset's ten alternatives, five models rise into 4 Ω, three are rated exactly flat (the Marantz 2230 is 30 W/ch at both loads, for one), and three carry no factory 4 Ω rating at all", "True for solid-state, false only for tubes", "Unknowable without measuring each unit"], "correct": 1, "explanation": "What power does when the load halves is a design-specific behaviour, not a law: the reference Crown rises 540 → 760 W/ch, the Dynaco ST-70 is flat at 35 W/ch on each of its separate output taps, and the Sansui AU-717, NAD 3020, and Scott 299 each carry no factory 4 Ω figure for a stated reason of their own. Check the record for the amp in front of you."}, {"q": "Scenario: you set a preamp's bottom-panel high-pass filter selector, hear no change, and conclude the preamp is faulty. The preamp's Tone Bypass is engaged. What does the site document?", "options": ["The unit is faulty — every control works in every mode", "The selector does not operate while bypass is engaged (manufacturer support confirmed; the manual omits it) — a control that does nothing in the current mode is not broken, but you have to know it before debugging its position", "The filter only works at high volume", "Bypass disables the power stage, so no filter can be heard"], "correct": 1, "explanation": "Bypass has fine print, and this is the documented case: in the reference preamp the HPF selector is inert in bypass, exactly as its tone stage is out of the path — which is also why bypass is the standing configuration, since with bypass off the unit adds low-level tweeter hiss. Know which controls are in the circuit before you fault-find the ones that aren't."}, {"q": "In a full-active tri-amp design, the only passive part left is a ≈20 µF series capacitor on the tweeter. A builder calls it \"just a safety cap — acoustically invisible.\" What does the site say?", "options": ["Correct — a safety capacitor has no electrical effect", "Wrong on both counts that matter: it forms about a 1.0 kHz first-order corner into 8 Ω, so its phase and level at the 3.5 kHz hand-off must be accounted for — and it is not optional, because a DC fault or a wrong preset must never put full-range energy into the tweeter", "Wrong only about the value — it should be much larger", "Correct, provided the amplifiers are sequenced tweeters-last-on"], "correct": 1, "explanation": "A series capacitor is a high-pass network whether you named it one or not: at ≈20 µF into 8 Ω its corner sits near 1.0 kHz, inside the tweeter's working story at a 3.5 kHz hand-off. And in the active design its protection role is the design — power sequencing discipline (tweeters last on, first off) is the other half of the same gate."}, {"q": "Two crossover designs on this site — the passive Linkwitz-Riley 4th order and the lowered-tweeter Butterworth-2 at ≈2,800 Hz — look buildable on paper. What is their actual status, and why?", "options": ["Both are approved builds awaiting parts", "Both are studies, not build candidates: each is gated on an HF7 resonance measurement that has never been taken, and until it exists, neither is a build", "Both were built and rejected on listening tests", "Both are gated only on cost research"], "correct": 1, "explanation": "A design whose key driver parameter has never been measured is a study, however complete its parts list looks — community opinion on the lowered hand-off is genuinely split and no published resonance data exists. Measure first, or don't build it. The same discipline runs through the whole site: an unmeasured gate stays open and gets printed, not averaged away."}]}];
+var state = {tier:null, idx:0, score:0, answered:false};
+var picker=document.getElementById('picker'), runner=document.getElementById('runner'), scoreEl=document.getElementById('score');
+var qHeading=document.getElementById('q-heading'), qCounter=document.getElementById('q-counter'), qTier=document.getElementById('q-tier');
+var optsEl=document.getElementById('opts'), explainEl=document.getElementById('explain'), explainText=document.getElementById('explain-text');
+var nextBtn=document.getElementById('next-btn'), prog=document.getElementById('prog'), progBar=document.getElementById('prog-bar');
+function show(el){el.classList.remove('fl-hidden');}
+function hide(el){el.classList.add('fl-hidden');}
+function startTier(name){
+  state={tier:TIERS.filter(function(t){return t.name===name;})[0], idx:0, score:0, answered:false};
+  hide(picker); hide(scoreEl); show(runner); renderQ();
+}
+function renderQ(){
+  var item=state.tier.questions[state.idx]; state.answered=false;
+  qCounter.textContent='Question '+(state.idx+1)+' of 10 — '+state.tier.name;
+  qTier.textContent=state.tier.name+' · Question '+(state.idx+1)+' of 10';
+  qHeading.textContent=item.q;
+  prog.setAttribute('aria-valuenow', String(state.idx));
+  progBar.style.width=(state.idx*10)+'%';
+  optsEl.innerHTML='';
+  item.options.forEach(function(opt,i){
+    var b=document.createElement('button'); b.type='button'; b.className='fl-opt';
+    var k=document.createElement('span'); k.className='fl-opt-k'; k.textContent='ABCD'[i]+'.';
+    b.appendChild(k); b.appendChild(document.createTextNode(opt));
+    b.addEventListener('click', function(){answer(i,b);});
+    optsEl.appendChild(b);
+  });
+  hide(explainEl); hide(nextBtn);
+  qHeading.focus();
+}
+function answer(i, btn){
+  if(state.answered) return; state.answered=true;
+  var item=state.tier.questions[state.idx];
+  var buttons=optsEl.querySelectorAll('.fl-opt');
+  buttons.forEach(function(b){b.disabled=true;});
+  buttons[item.correct].classList.add('fl-correct');
+  if(i===item.correct){ state.score++; } else { btn.classList.add('fl-wrong'); }
+  explainText.textContent=item.explanation; show(explainEl);
+  nextBtn.textContent = state.idx===9 ? 'See the score' : 'Next question';
+  show(nextBtn); nextBtn.focus();
+  prog.setAttribute('aria-valuenow', String(state.idx+1));
+  progBar.style.width=((state.idx+1)*10)+'%';
+}
+nextBtn.addEventListener('click', function(){
+  if(state.idx===9){ finish(); } else { state.idx++; renderQ(); }
+});
+function finish(){
+  hide(runner); show(scoreEl);
+  document.getElementById('score-num').textContent=state.score+'/10';
+  var band = state.score<=3 ? 'low' : (state.score<=7 ? 'mid' : 'high');
+  document.getElementById('score-band').textContent=state.tier.bands[band];
+  document.getElementById('score-h').setAttribute('tabindex','-1');
+  document.getElementById('score-h').focus();
+}
+document.querySelectorAll('.fl-tier').forEach(function(card){
+  card.addEventListener('click', function(){ startTier(card.getAttribute('data-tier')); });
+});
+document.getElementById('back-btn').addEventListener('click', function(){ hide(runner); hide(scoreEl); show(picker); });
+document.getElementById('tiers-btn').addEventListener('click', function(){ hide(runner); hide(scoreEl); show(picker); });
+document.getElementById('again-btn').addEventListener('click', function(){ startTier(state.tier.name); });
+</script>
+</body>
+</html>
