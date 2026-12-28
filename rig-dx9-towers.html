@@ -108,21 +108,33 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 @media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 .qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start}
 </style>
-<style id="facelift-kit">
-/* ================================================================
-   FACELIFT KIT — "THE LIT BENCH" — proof stylesheet for ntlgntbng.com
-   Evolves Bench Drawing: same paper/ink DNA, same mascot, same
-   tokens at the root — adds LIGHT (dark bench sections + lamp
-   glow), DEPTH (layered shadows, enamel edges), DRAMA (ghost
-   display words, oversized numerals, VU-meter ornament) and a
-   designated humor container (the Bench Note).
-   HOW IT SHIPS IN PROOFS: replaces the <style id="theme-q-proof">
-   block in place; legacy base styles and qa-unified-chrome stay.
-   Scoped under body.tq-theme like Theme Q so the cascade position
-   is identical. Small text contrast: >= 4.5:1 everywhere
+<style id="elevation-kit">/* ================================================================
+   ELEVATION KIT v2 — "THE LIT BENCH, ELEVATED" — canonical kit for
+   ntlgntbng.com. Evolves Facelift Kit v1 ("The Lit Bench"): every
+   v1 selector keeps working; values are refined onto one type
+   scale and one spacing system, and v2 adds the section anatomy
+   (numbered band heads), lab-plate numbering, sticky table heads,
+   a swaying VU needle, a second lamp pool on dark bands, print
+   rules and the on-this-page wayfinding panel.
+   Identity is unchanged: paper/ink palette, red/yellow/teal, hard
+   offset shadows, JetBrains Mono data labels, Archivo Black
+   display, Space Grotesk body, dark "bench at night" sections with
+   amber lamp glow, ghost outline display words, VU ornament,
+   Bench Notes, lab-plate photo frames with corner screws, mascot.
+   HOW IT SHIPS IN PROOFS: replaces the facelift-kit style block
+   IN PLACE (same cascade position) under the new style id
+   "elevation-kit", byte-identical to this file; legacy
+   base styles and qa-unified-chrome stay. Scoped under
+   body.tq-theme like v1. Reveal safety: this kit contains NO
+   hiding mechanism — the only hidden state on the site remains
+   html.js-reveal .reveal in the legacy base, which exists only
+   when JavaScript adds the class.
+   Small text contrast: >= 4.5:1 everywhere
    (cream #fff3d6 on bench #131009 = 14.9:1; amber #ffc928 on
    bench = 10.6:1; small red on light = #b42318).
    ================================================================ */
+
+/* ---------- 00 · TOKENS ---------- */
 :root{
   --fl-paper:#f2e8d5; --fl-cream:#fff8e8; --fl-ink:#16120c;
   --fl-bench:#131009; --fl-bench-2:#1e1811; --fl-bench-3:#2a2115;
@@ -138,11 +150,17 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
   --fl-display:"Archivo Black","Arial Black",system-ui,sans-serif;
   --fl-body:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --fl-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  /* spacing system — every margin/padding in v2 sections comes from here */
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px;
+  --sp6:32px; --sp7:48px; --sp8:64px; --sp9:96px;
+  --ev-section-pad:clamp(64px,9vw,112px);
+  --ev-container:1240px; --ev-measure:68ch;
 }
 
-/* ---------- 01 · BASE ---------- */
+/* ---------- 01 · BASE & TYPE SCALE ---------- */
 body.tq-theme{
   font-family:var(--fl-body); color:var(--fl-ink);
+  font-size:1.0625rem; line-height:1.62;
   background-color:var(--fl-paper);
   background-image:
     radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),
@@ -153,13 +171,21 @@ body.tq-theme{
 }
 body.tq-theme ::selection{background:var(--fl-yellow); color:var(--fl-ink)}
 body.tq-theme h1, body.tq-theme h2, body.tq-theme .qa-display{font-family:var(--fl-display)}
+body.tq-theme h1{font-size:clamp(3.2rem,8.5vw,6.8rem); line-height:.92; margin:0 0 var(--sp4)}
+body.tq-theme h2{font-size:clamp(2.1rem,4.6vw,3.4rem); line-height:1.02; margin:var(--sp2) 0 var(--sp4)}
+body.tq-theme h3{font-size:1.4rem; line-height:1.2; margin:0 0 var(--sp2)}
+body.tq-theme .small{font-size:.92rem}
 body.tq-theme .kicker{
-  font-family:var(--fl-mono); font-weight:700; letter-spacing:.14em;
+  font-family:var(--fl-mono); font-weight:700; font-size:.74rem; letter-spacing:.16em;
   text-transform:uppercase; color:var(--fl-red-sm);
 }
 body.tq-theme a:focus-visible, body.tq-theme button:focus-visible{
   outline:3px solid var(--fl-ink); outline-offset:2px; box-shadow:0 0 0 7px var(--fl-yellow);
 }
+/* content container + prose measure */
+body.tq-theme .wrap{max-width:var(--ev-container)}
+body.tq-theme .qa-topbar-in{max-width:var(--ev-container)}
+.ev-prose{max-width:var(--ev-measure)}
 
 /* ---------- 02 · CHROME — the rail, lit ---------- */
 body.tq-theme .qa-topbar{
@@ -194,22 +220,35 @@ body.tq-theme .qa-footer a{color:var(--fl-yellow-soft)}
 
 /* ---------- 03 · HEROES & BANDS ---------- */
 body.tq-theme .tq-hero, body.tq-theme .hero{position:relative}
+body.tq-theme .hero{
+  background-image:
+    radial-gradient(900px 320px at 16% -70px, rgba(255,255,255,.50), transparent 70%),
+    radial-gradient(760px 420px at 88% 115%, rgba(255,158,26,.38), transparent 70%),
+    radial-gradient(rgba(228,61,43,.33) 2px, transparent 2.6px);
+  background-size:auto,auto,18px 18px;
+}
 body.tq-theme .tq-plate{
   box-shadow:var(--fl-shadow); border:var(--fl-border);
 }
 body.tq-theme .tq-hero h1{
-  font-size:clamp(2.6rem, 7.2vw, 5.6rem); line-height:.94; letter-spacing:-.01em;
+  /* v2.1: restore badge→h1 gap (base h1 margin-top is 0) */
+  margin-top:var(--sp4);
+  font-size:clamp(3.2rem, 8.5vw, 6.8rem); line-height:.92; letter-spacing:-.01em;
 }
-body.tq-theme .lede{font-size:1.16rem; line-height:1.55}
-/* dark band: a section that sits on the bench at night */
+body.tq-theme .lede{
+  font-size:clamp(1.13rem,1.6vw,1.28rem); line-height:1.55; max-width:var(--ev-measure);
+}
+/* dark band: a section that sits on the bench at night — v2 adds a
+   second low amber glow pool at the bottom of the band */
 body.tq-theme .tq-band.dark, body.tq-theme section.dark, body.tq-theme .fl-dark{
   background:
     radial-gradient(900px 420px at 50% -80px, rgba(255,158,26,.17), transparent 70%),
+    radial-gradient(820px 300px at 50% 112%, rgba(255,158,26,.14), transparent 70%),
     radial-gradient(circle at 1px 1px, rgba(255,201,40,.07) 1px, transparent 1.4px),
     linear-gradient(rgba(255,243,214,.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,243,214,.045) 1px, transparent 1px),
     linear-gradient(180deg, var(--fl-bench-2), var(--fl-bench));
-  background-size:auto,18px 18px,36px 36px,36px 36px,auto;
+  background-size:auto,auto,18px 18px,36px 36px,36px 36px,auto;
   color:var(--fl-vu);
   border-top:4px solid var(--fl-ink); border-bottom:4px solid var(--fl-ink);
   box-shadow:inset 0 3px 0 rgba(255,201,40,.35), inset 0 -3px 0 rgba(228,61,43,.5);
@@ -224,14 +263,23 @@ body.tq-theme .tq-band.red{
     linear-gradient(180deg,#ef4630,#d93322);
   box-shadow:inset 0 3px 0 rgba(255,243,214,.5), inset 0 -4px 0 rgba(22,18,12,.35);
 }
-/* ghost display word — the section's one-word idea, drawn huge behind the head */
+/* ghost display word — the section's one-word idea, drawn huge behind
+   the head. v2 tuning: slightly lower opacity on light; on dark the
+   stroke goes amber. */
 .fl-ghost{
   position:absolute; top:-.18em; right:-.05em; z-index:0; pointer-events:none;
   font-family:var(--fl-display); font-size:clamp(4.5rem,14vw,11rem); line-height:1;
-  text-transform:uppercase; color:transparent; opacity:.5;
-  -webkit-text-stroke:2px rgba(22,18,12,.20);
+  text-transform:uppercase; color:transparent; opacity:.42;
+  -webkit-text-stroke:2px rgba(22,18,12,.16);
 }
-.dark .fl-ghost, .fl-dark .fl-ghost{-webkit-text-stroke:2px rgba(255,201,40,.28)}
+.dark .fl-ghost, .fl-dark .fl-ghost{
+  -webkit-text-stroke:2px rgba(255,158,26,.30); opacity:.55;
+}
+/* a ghost inside a dark band bar is on dark ground wherever the
+   section itself sits — same amber stroke */
+.tq-band .fl-ghost{
+  -webkit-text-stroke:2px rgba(255,158,26,.30); opacity:.55;
+}
 .fl-bandhead{position:relative; overflow:hidden}
 .fl-bandhead > :not(.fl-ghost){position:relative; z-index:1}
 /* section band bars — the site's black header bars, lit */
@@ -239,16 +287,84 @@ body.tq-theme .tq-band{
   background:
     radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),
     linear-gradient(180deg, var(--fl-bench-3), var(--fl-bench));
-  color:var(--fl-vu); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
-  padding:.5em .75em; box-shadow:var(--fl-shadow-s), inset 0 2px 0 rgba(255,201,40,.35);
+  color:var(--fl-vu); border:var(--fl-border);
+  padding:var(--sp3) var(--sp4);
+  box-shadow:var(--fl-shadow-s), inset 0 2px 0 rgba(255,201,40,.35);
 }
 body.tq-theme .tq-band .kicker{color:var(--fl-yellow)}
+body.tq-theme .sec-head h2, body.tq-theme .ev-bandhead h2{margin:0}
 
-/* ---------- 04 · PANELS, CARDS, CHIPS, BUTTONS ---------- */
+/* ---------- 04 · SECTION ANATOMY (v2, ev-) ---------- */
+/* Opt in per page: put .ev-sections on the main wrapper, .ev-section
+   on each major <section>, and .ev-bandhead on that section's head
+   element (or a bare marker, below). Order rendered: mono section
+   index (counter, "01 /", red) above the head; inside the head the
+   existing kicker + title (+ optional .lede); a hairline rule with
+   a red tick segment closes the head at its bottom edge. */
+.ev-sections{counter-reset:ev-sec ev-plate ev-card}
+/* v2.1: section selectors raised to body.tq-theme .ev-section
+   (0,2,1) — rig's page-local section.tq-section{padding:0} (0,1,1)
+   defeated the v2 .ev-section (0,1,0) and zeroed the top padding,
+   so the section index overlaid the band bar. The dark variant is
+   raised in step (0,3,1) so it still beats the raised base rule
+   and keeps its paper-gap behaviour. */
+body.tq-theme .ev-section{
+  counter-increment:ev-sec; position:relative;
+  margin-top:0; padding-top:var(--ev-section-pad);
+}
+.ev-section::before{
+  content:counter(ev-sec,decimal-leading-zero) " /";
+  position:absolute; top:var(--sp5); left:2px; z-index:2;
+  font-family:var(--fl-mono); font-weight:700; font-size:.74rem;
+  letter-spacing:.16em; color:var(--fl-red-sm); pointer-events:none;
+}
+/* a dark section keeps its v1 top edge: no top padding inside the
+   dark ground, so its index sits in the paper gap above the band */
+body.tq-theme .ev-section.fl-dark, body.tq-theme .ev-section.dark{margin-top:var(--sp8); padding-top:0}
+.ev-section.fl-dark::before, .ev-section.dark::before{top:calc(-1 * var(--sp6) - 6px)}
+/* v2.2 opt-out (D2): a page whose sections already carry DOM section
+   numbers (learn-amplification's span.tq-section-no) puts .ev-noidx
+   on its .ev-sections wrapper — the kit index is suppressed in both
+   the light and dark variants so exactly one numbering system
+   renders. The ::before is absolutely positioned in the section's
+   top padding / paper gap, so suppressing it shifts nothing:
+   section padding, head position and spacing are unchanged. */
+.ev-sections.ev-noidx .ev-section::before{content:none}
+.ev-bandhead{position:relative}
+.ev-bandhead::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:4px; z-index:2;
+  background:linear-gradient(90deg, var(--fl-red) 0 56px, rgba(22,18,12,.25) 56px);
+  pointer-events:none;
+}
+/* on a dark bar or in a dark band the hairline segment goes cream */
+body.tq-theme .tq-band.ev-bandhead::after,
+.dark .ev-bandhead::after, .fl-dark .ev-bandhead::after{
+  background:linear-gradient(90deg, var(--fl-red) 0 56px, rgba(255,243,214,.28) 56px);
+}
+/* bare marker: for sections whose head lives inside a panel or is
+   split across panels — renders the closing hairline only, at the
+   top of the section's content */
+.ev-bandhead--bare{
+  display:block; height:4px; margin:0 0 var(--sp5);
+  background:linear-gradient(90deg, var(--fl-red) 0 56px, rgba(22,18,12,.22) 56px);
+}
+.ev-bandhead--bare::after{content:none}
+/* hero stat row — tabular figures over a hairline with a red tick */
+.ev-hero-stats{position:relative; border-top:3px solid var(--fl-ink); padding-top:var(--sp5)}
+.ev-hero-stats::before{
+  content:""; position:absolute; top:-3px; left:0; width:56px; height:3px;
+  background:var(--fl-red);
+}
+.ev-hero-stats .fl-stat-num{font-variant-numeric:tabular-nums}
+
+/* ---------- 05 · PANELS, CARDS, CHIPS, BUTTONS ---------- */
 body.tq-theme .panel{
-  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
+  background:var(--fl-cream); border:var(--fl-border);
+  padding:var(--sp5);
   box-shadow:var(--fl-shadow-s), inset 0 2px 0 #fffdf4;
 }
+/* full-bleed panel variants keep their v1 zero padding */
+body.tq-theme .panel.rig, body.tq-theme .panel.danger{padding:0}
 body.tq-theme .tq-card{
   background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
   transition:transform .16s ease, box-shadow .16s ease;
@@ -264,6 +380,28 @@ body.tq-theme .dark .tq-card, body.tq-theme .fl-dark .tq-card{
 body.tq-theme .dark .tq-card:hover, body.tq-theme .fl-dark .tq-card:hover{
   box-shadow:8px 8px 0 rgba(0,0,0,.65), inset 0 1px 0 rgba(255,201,40,.45), 0 0 22px rgba(255,158,26,.18);
 }
+/* component title exceptions to the generic scale (values = v1) */
+body.tq-theme .tq-card h3{font-size:1.12rem; line-height:1.25}
+body.tq-theme .rig h3{font-size:clamp(1.5rem,3.4vw,2.25rem); line-height:1.02; margin:var(--sp3) 0 var(--sp2)}
+/* v2.2 (D3): the margin half of the legacy .ticket h3 rule is
+   restored here — the generic h3 scale's margin:0 (0,1,2) outranks
+   the legacy .ticket h3 (0,1,1) and pulled the heading 12px up into
+   the rotated .badge chip (clearance +6.6..+8.2px became a
+   3.8–5.8px overlap). This exception (0,2,1) restores the legacy
+   12px top margin; the 8px bottom equals the generic scale's
+   var(--sp2), so nothing below the heading moves. */
+body.tq-theme .ticket h3{font-size:1.375rem; margin:12px 0 8px}
+body.tq-theme .dir h3{font-size:1.625rem}
+/* optional card index numerals — opt in with .ev-cardnums on a grid;
+   numerals are pseudo-elements only, DOM text never changes */
+.ev-cardnums .tq-card{counter-increment:ev-card}
+.ev-cardnums .tq-card::after{
+  content:counter(ev-card,decimal-leading-zero);
+  position:absolute; top:var(--sp3); right:var(--sp4); z-index:2;
+  font-family:var(--fl-mono); font-weight:700; font-size:.74rem;
+  letter-spacing:.16em; color:var(--fl-red-sm); pointer-events:none;
+}
+.dark .ev-cardnums .tq-card::after, .fl-dark .ev-cardnums .tq-card::after{color:var(--fl-red-dk-txt)}
 body.tq-theme .badge{
   font-family:var(--fl-mono); border:var(--fl-border); box-shadow:4px 4px 0 var(--fl-ink);
 }
@@ -272,6 +410,7 @@ body.tq-theme .tq-chip, body.tq-theme .chip{
 }
 body.tq-theme .btn, body.tq-theme .tq-button{
   font-family:var(--fl-body); font-weight:700; border:var(--fl-border);
+  min-height:44px; padding:12px 20px;
   box-shadow:5px 5px 0 var(--fl-ink); transition:transform .13s ease, box-shadow .13s ease;
 }
 body.tq-theme .btn:hover, body.tq-theme .tq-button:hover{
@@ -286,16 +425,16 @@ body.tq-theme .btn:active, body.tq-theme .tq-button:active{
 body.tq-theme .panel.dark{color:var(--fl-ink)}
 body.tq-theme .panel.dark h2, body.tq-theme .panel.dark h3{color:var(--fl-ink)}
 body.tq-theme #hReason li.warn{color:var(--fl-red-sm)}
-/* stat blocks — oversized mono numerals */
+/* stat blocks — oversized mono numerals, tabular figures */
 .fl-stat-num{
   font-family:var(--fl-mono); font-weight:700; font-size:clamp(2.2rem,5vw,3.4rem);
-  line-height:1; letter-spacing:-.02em;
+  line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums;
 }
 
-/* ---------- 05 · FIGURES — lab plates ---------- */
+/* ---------- 06 · FIGURES — lab plates ---------- */
 body.tq-theme .tq-figure, body.tq-theme figure.photo, body.tq-theme figure.fig{
   background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
-  padding:10px 10px 0; position:relative;
+  padding:12px 12px 0; position:relative;
 }
 body.tq-theme .tq-figure img, body.tq-theme figure.photo img, body.tq-theme figure.fig img{
   display:block; width:100%; border:2px solid var(--fl-ink);
@@ -303,7 +442,17 @@ body.tq-theme .tq-figure img, body.tq-theme figure.photo img, body.tq-theme figu
 body.tq-theme .tq-figure figcaption, body.tq-theme figure.photo figcaption, body.tq-theme figure.fig figcaption{
   background:var(--fl-ink); color:var(--fl-vu);
   font-family:var(--fl-mono); font-size:.82rem; line-height:1.45;
-  margin:10px -10px 0; padding:9px 12px;
+  margin:12px -12px 0; padding:9px 12px;
+  border-left:8px solid var(--fl-red);
+}
+/* plate numbering — opt in with .ev-plates on a wrapper; the number
+   is a figcaption ::before, so caption DOM text never changes */
+.ev-plates .tq-figure figcaption::before,
+.ev-plates figure.photo figcaption::before,
+.ev-plates figure.fig figcaption::before{
+  counter-increment:ev-plate;
+  content:"PLATE " counter(ev-plate,decimal-leading-zero) " — ";
+  color:var(--fl-yellow); font-weight:700;
 }
 body.tq-theme .tq-figure::before, body.tq-theme .tq-figure::after,
 body.tq-theme figure.fig::before, body.tq-theme figure.fig::after{
@@ -314,22 +463,24 @@ body.tq-theme figure.fig::before, body.tq-theme figure.fig::after{
 body.tq-theme .tq-figure::before, body.tq-theme figure.fig::before{left:6px}
 body.tq-theme .tq-figure::after, body.tq-theme figure.fig::after{right:6px}
 
-/* ---------- 06 · TABLES ---------- */
+/* ---------- 07 · TABLES ---------- */
 body.tq-theme .tq-tablewrap, body.tq-theme .tscroll{
   border:var(--fl-border); box-shadow:var(--fl-shadow-s); background:var(--fl-cream);
 }
-body.tq-theme table{border-collapse:collapse}
+body.tq-theme table{border-collapse:collapse; font-variant-numeric:tabular-nums}
 body.tq-theme thead th{
   background:var(--fl-ink); color:var(--fl-vu);
   font-family:var(--fl-mono); letter-spacing:.06em; text-transform:uppercase; font-size:.8rem;
+  position:sticky; top:0; z-index:1;
 }
 body.tq-theme tbody tr:nth-child(even){background:#fdf3da}
+body.tq-theme tbody tr:hover{background:#f7e8c3}
 body.tq-theme .table-note{font-size:.9rem; opacity:.85}
 @media (max-width:640px){
   body.tq-theme td::before{color:var(--fl-red-sm) !important}
 }
 
-/* ---------- 07 · SAFETY — dead serious, by design ---------- */
+/* ---------- 08 · SAFETY — dead serious, by design ---------- */
 body.tq-theme .tq-safety{
   background:#fff; border:4px solid var(--fl-red-sm);
   box-shadow:8px 8px 0 rgba(180,35,24,.28);
@@ -345,11 +496,11 @@ body.tq-theme .caution.tq-safety, body.tq-theme .tq-safety.caution{
   height:auto !important; min-height:0 !important; overflow:visible !important;
 }
 
-/* ---------- 08 · BENCH NOTE — the designated humor container ---------- */
+/* ---------- 09 · BENCH NOTE — the designated humor container ---------- */
 .fl-note{
   position:relative; background:var(--fl-note); color:var(--fl-ink);
   border:2px solid var(--fl-ink); box-shadow:6px 8px 0 rgba(22,18,12,.28);
-  padding:16px 18px 14px; margin:26px 0; transform:rotate(-1.1deg);
+  padding:var(--sp4) var(--sp5) var(--sp3); margin:var(--sp5) 0; transform:rotate(-1.1deg);
   font-size:1.02rem; line-height:1.5; max-width:640px;
 }
 .fl-note::before{
@@ -371,32 +522,39 @@ body.tq-theme .caution.tq-safety, body.tq-theme .tq-safety.caution{
 }
 .dark .fl-pull, .fl-dark .fl-pull{border-left-color:var(--fl-yellow); color:var(--fl-vu)}
 
-/* ---------- 09 · VU DIVIDER ---------- */
+/* ---------- 10 · VU DIVIDER ---------- */
 .fl-vu{display:block; margin:34px auto; max-width:520px; width:100%; height:auto}
 .fl-vu .fl-vu-face{fill:#fff3d6; stroke:#16120c; stroke-width:3}
 .fl-vu .fl-vu-red{fill:#e43d2b}
 .fl-vu .fl-vu-tick{stroke:#16120c; stroke-width:2.5}
 .fl-vu .fl-vu-needle{stroke:#16120c; stroke-width:3.5; stroke-linecap:round}
+/* v2: gentle needle sway, pivoting on the needle base (150,150 in
+   the divider's viewBox). Disabled under reduced motion and print. */
+.fl-vu .fl-vu-needle{
+  transform-box:view-box; transform-origin:150px 150px;
+  animation:ev-vu-sway 5s ease-in-out infinite alternate;
+}
+@keyframes ev-vu-sway{from{transform:rotate(-5deg)} to{transform:rotate(5deg)}}
 .fl-vu .fl-vu-txt{font-family:var(--fl-mono); font-size:11px; fill:#16120c; letter-spacing:.18em}
 
-/* ---------- 10 · QUIZ (quiz.html — offline, system fonts) ---------- */
+/* ---------- 11 · QUIZ (quiz.html — offline, system fonts) ---------- */
 .fl-tiergrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin:26px 0}
 .fl-tier{
   text-align:left; cursor:pointer; background:var(--fl-cream); color:var(--fl-ink);
-  border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:20px;
+  border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:var(--sp5);
   font-family:var(--fl-body); transition:transform .15s ease, box-shadow .15s ease;
 }
 .fl-tier:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--fl-ink), 0 22px 34px -14px rgba(22,18,12,.45)}
-.fl-tier h3{font-family:var(--fl-display); text-transform:uppercase; font-size:1.45rem; margin:0 0 6px}
+body.tq-theme .fl-tier h3{font-family:var(--fl-display); text-transform:uppercase; font-size:1.45rem; margin:0 0 6px}
 .fl-tier .fl-pips{font-family:var(--fl-mono); color:var(--fl-orange); letter-spacing:.3em; font-size:.9rem}
 .fl-tier p{margin:8px 0 0; font-size:.98rem; line-height:1.45}
 .fl-tier.fl-tier-bamf{background:var(--fl-bench); color:var(--fl-vu); border-color:#000; box-shadow:var(--fl-shadow-dk)}
-.fl-tier.fl-tier-bamf h3{color:var(--fl-yellow)}
+body.tq-theme .fl-tier.fl-tier-bamf h3{color:var(--fl-yellow)}
 .fl-prog{height:14px; border:var(--fl-border); background:var(--fl-cream); margin:18px 0; overflow:hidden}
 .fl-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--fl-amber),var(--fl-orange),var(--fl-red)); transition:width .3s ease}
 .fl-q{background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s); padding:22px; margin:20px 0}
 .fl-q .fl-q-num{font-family:var(--fl-mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--fl-red-sm); font-weight:700}
-.fl-q h3{font-size:1.28rem; line-height:1.35; margin:8px 0 16px; font-family:var(--fl-body); font-weight:700; text-transform:none}
+body.tq-theme .fl-q h3{font-size:1.28rem; line-height:1.35; margin:8px 0 16px; font-family:var(--fl-body); font-weight:700; text-transform:none}
 .fl-opts{display:grid; gap:10px}
 .fl-opt{
   text-align:left; cursor:pointer; background:#fff; color:var(--fl-ink);
@@ -416,25 +574,110 @@ body.tq-theme .caution.tq-safety, body.tq-theme .tq-safety.caution{
 .fl-explain .fl-explain-tag{font-family:var(--fl-mono); font-weight:700; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--fl-teal-dk); display:block; margin-bottom:4px}
 .fl-score{
   background:var(--fl-bench); color:var(--fl-vu); border:4px solid #000;
-  box-shadow:var(--fl-shadow-dk); padding:28px; text-align:center; margin:24px 0;
+  box-shadow:var(--fl-shadow-dk); padding:var(--sp6); text-align:center; margin:24px 0;
 }
 .fl-score .fl-score-num{font-family:var(--fl-mono); font-weight:700; font-size:clamp(3rem,9vw,4.6rem); color:var(--fl-yellow); line-height:1}
 .fl-score p{max-width:560px; margin:12px auto 0; line-height:1.55}
 .fl-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
 .fl-hidden{display:none !important}
 
-/* ---------- 11 · PHONE TUNING ---------- */
+/* ---------- 12 · WAYFINDING — on-this-page index (v2, ev-) ---------- */
+/* Link texts are the page's own section headings, verbatim; the
+   panel itself carries no heading text of its own. */
+.ev-onpage{
+  display:flex; flex-wrap:wrap; gap:var(--sp2) var(--sp5); align-items:center;
+  margin-top:var(--sp6); padding:var(--sp4) var(--sp5);
+  background:var(--fl-cream); border:var(--fl-border); box-shadow:var(--fl-shadow-s);
+  /* v2.2 (D1): the panel is a <nav>, and the legacy base styles every
+     nav as a sideways scroll strip (nav{overflow-x:auto}). This panel
+     is a wrapping index, not a scroll strip — take the overflow back. */
+  overflow:visible;
+}
+.ev-onpage a{
+  font-family:var(--fl-mono); font-weight:700; font-size:.82rem; letter-spacing:.08em;
+  text-transform:uppercase; text-decoration:none; color:var(--fl-ink);
+  border-bottom:3px solid var(--fl-yellow); padding:var(--sp1) 2px;
+  transition:background-color .15s ease;
+  /* v2.2 (D1): the legacy base's nav a{flex:none} (flex:0 0 auto) also
+     lands on these links and, with the flex items' automatic minimum
+     size, froze a long link at its one-line max-content width
+     (374px on rig) so it amputated instead of wrapping. Links may
+     now shrink below max-content (flex-shrink back on, min-width:0,
+     capped at the panel's content width) and wrap their text;
+     white-space is already normal — it is declared so the wrap can
+     never be switched off by a stray nav rule again. Links that
+     already fit keep their one-line size: wrapping flex lines only
+     shrink a line that overflows, which is a lone oversized link. */
+  flex:0 1 auto; min-width:0; max-width:100%; white-space:normal;
+}
+.ev-onpage a:hover{background:var(--fl-yellow)}
+
+/* ---------- 13 · PHONE TUNING ---------- */
 @media (max-width:640px){
-  body.tq-theme .tq-hero h1{font-size:clamp(2.3rem,13vw,3.4rem)}
-  .fl-ghost{font-size:clamp(3.2rem,20vw,5rem); opacity:.4}
+  body.tq-theme .tq-hero h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+  body.tq-theme h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+  .fl-ghost{font-size:clamp(3.2rem,20vw,5rem); opacity:.36}
+  .dark .fl-ghost, .fl-dark .fl-ghost{opacity:.5}
   .fl-note{transform:rotate(-.6deg); margin:22px 0}
+  body.tq-theme .panel{padding:var(--sp4)}
+  body.tq-theme .panel.rig, body.tq-theme .panel.danger{padding:0}
   body.tq-theme .panel, body.tq-theme .tq-card{box-shadow:5px 5px 0 var(--fl-ink), 0 14px 26px -12px rgba(22,18,12,.4)}
+  .fl-stat-num{font-size:clamp(1.9rem,9vw,2.6rem)}
+  .ev-onpage{padding:var(--sp4); gap:var(--sp2) var(--sp4)}
+  /* v2.1: raised in step with the base .ev-section rule above, or
+     this phone padding (0,1,0) would lose to it at <=640px */
+  body.tq-theme .ev-section{padding-top:var(--sp8)}
+  .ev-section::before{top:var(--sp4)}
   .fl-q{padding:16px}
 }
-@media (prefers-reduced-motion: reduce){
-  body.tq-theme .tq-card, body.tq-theme .btn, body.tq-theme .tq-button, .fl-tier, .fl-opt{transition:none}
+
+/* ---------- 14 · PRINT ---------- */
+@media print{
+  body.tq-theme{background:#fff !important; background-image:none !important; color:#000}
+  body.tq-theme .qa-topbar nav, .ev-onpage{display:none !important}
+  .fl-ghost, .fl-vu{display:none !important}
+  body.tq-theme .hero, body.tq-theme .tq-band.dark, body.tq-theme section.dark,
+  body.tq-theme .fl-dark, body.tq-theme .tq-band, body.tq-theme .qa-topbar,
+  body.tq-theme .qa-footer, body.tq-theme .fl-score{
+    background:#fff !important; background-image:none !important; color:#000 !important;
+    box-shadow:none !important;
+  }
+  body.tq-theme .dark h2, body.tq-theme .fl-dark h2, body.tq-theme .qa-logo,
+  body.tq-theme .qa-footer .qa-display, body.tq-theme .fl-score .fl-score-num{color:#000 !important}
+  body.tq-theme .dark a, body.tq-theme .fl-dark a, body.tq-theme .qa-footer a{color:#000 !important}
+  body.tq-theme .tq-band .kicker, body.tq-theme .dark .kicker, body.tq-theme .fl-dark .kicker{color:#000 !important}
+  body.tq-theme .sec-head h2{text-shadow:none !important}
+  body.tq-theme .tq-figure figcaption, body.tq-theme figure.photo figcaption,
+  body.tq-theme figure.fig figcaption{
+    background:#fff !important; color:#000 !important; border-top:1pt solid #000;
+  }
+  body.tq-theme *, body.tq-theme *::before, body.tq-theme *::after{box-shadow:none !important}
+  body.tq-theme .panel, body.tq-theme .tq-card, body.tq-theme .tq-figure,
+  body.tq-theme figure.photo, body.tq-theme figure.fig, body.tq-theme .tq-tablewrap,
+  body.tq-theme .tscroll, body.tq-theme .fl-q, body.tq-theme .fl-tier,
+  body.tq-theme .fl-note, body.tq-theme .ev-onpage{
+    border:1pt solid #000 !important; break-inside:avoid;
+  }
+  .fl-note{transform:none !important}
+  .dark .fl-note, .fl-dark .fl-note{transform:none !important}
+  body.tq-theme .tq-figure, body.tq-theme figure.photo, body.tq-theme figure.fig{break-inside:avoid}
+  /* safety banners keep their red border and full text on paper */
+  body.tq-theme .tq-safety{
+    border:3pt solid var(--fl-red-sm) !important; color:#000 !important; background:#fff !important;
+  }
+  body.tq-theme .tq-safety-head{
+    background:#fff !important; color:var(--fl-red-sm) !important;
+    border-bottom:2pt solid var(--fl-red-sm);
+  }
+  .fl-vu .fl-vu-needle{animation:none !important}
 }
 
+/* ---------- 15 · REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce){
+  body.tq-theme .tq-card, body.tq-theme .btn, body.tq-theme .tq-button,
+  body.tq-theme .qa-topbar nav a, .fl-tier, .fl-opt, .ev-onpage a{transition:none !important}
+  .fl-vu .fl-vu-needle{animation:none !important}
+}
 </style>
 <style id="facelift-wave0">
 body.tq-theme .qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start;box-shadow:none;text-decoration:none;font-family:var(--fl-mono)}
@@ -634,7 +877,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 </style>
 </head><body class="tq-theme tq-rig_dx9_towers">
 <header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker qa-active" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories" aria-current="page">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear & Valuation</a><a class="kicker" href="tools.html">TOOLS</a></nav></div></header>
-<main class="wrap tq-shell">
+<main class="wrap tq-shell ev-sections ev-plates ev-noidx">
 <div class="hero tq-guide-hero tq-plate fl-bandhead"><span class="fl-ghost" aria-hidden="true">TOWERS</span><div>
 <span class="kicker">The Rig · As Built · Cerwin-Vega DX-9 · External Towers</span>
 <h1>Built.<br><em>Not yet</em><br>playing.</h1>
@@ -672,7 +915,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <rect x="205" y="638" width="170" height="34" fill="#ffc928" class="ho"/><text x="222" y="661" class="hs">WS28 · 8 PIN</text>
 </svg><p class="mono small" style="color:#fff">THE TOWER, AS DOCUMENTED · schematic portrait, not a layout drawing. Tier 1 woofer · Tier 2 mid/tweeter · star hub · Tier 4 copper-foil shield drain to B1.</p></div></div>
 
-<section><div class="head"><span class="num">→</span><h2>New to crossovers?</h2><span class="tag">The lesson first</span></div><p class="lede" style="box-shadow:none;border:0;background:none;padding:0">New to crossovers? <a href="learn-crossovers.html"><strong>The lesson first →</strong></a> — what a crossover does, how the networks work, and the ten design studies this build was chosen from. This page assumes that lesson and documents the one build that governs these speakers.</p></section><section id="drivers"><div class="head"><span class="num">01</span><h2>The Drivers</h2><span class="tag">Measured / factory record</span></div>
+<nav class="ev-onpage" aria-label="On this page"><a href="#new-to-crossovers">New to crossovers?</a><a href="#drivers">The Drivers</a><a href="#parts">Parts, Stickered</a><a href="#schematic">Rev O Tower — Master Wiring</a><a href="#wires">Wire By Wire</a><a href="#fuse">The Fuse Question</a><a href="#blueprint">DX-9 Crossover Tower Blueprint</a><a href="#qa">QA Windows</a></nav> <section id="new-to-crossovers" class="ev-section"><div class="head ev-bandhead"><span class="num">→</span><h2>New to crossovers?</h2><span class="tag">The lesson first</span></div><p class="lede" style="box-shadow:none;border:0;background:none;padding:0">New to crossovers? <a href="learn-crossovers.html"><strong>The lesson first →</strong></a> — what a crossover does, how the networks work, and the ten design studies this build was chosen from. This page assumes that lesson and documents the one build that governs these speakers.</p></section><section id="drivers" class="ev-section"><div class="head ev-bandhead"><span class="num">01</span><h2>The Drivers</h2><span class="tag">Measured / factory record</span></div>
 <div class="grid">
 <div class="card"><div class="lab">Woofer — 152WR</div><div class="val">4 Ω<small>measured Re 3.4 Ω (the 3.3 Ω DCR on record belongs to the factory DXW-15, not this driver)</small></div></div>
 <div class="card"><div class="lab">Mid — DXM6 / DXM7 (name open — Gate 1)</div><div class="val">8 Ω<small>nominal for maths · DCR: 4.8 Ω on the factory-research basis vs 5.75 Ω as the documents log Re — my pair still to be metered; neither figure is declared the correction</small></div></div>
@@ -714,7 +957,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <p class="small"><strong>Back in service — Dec 2026:</strong> the factory crossovers are what the DX-9s play through in the standing configuration, <strong>cleaned up with their original components checked and left in place, the lifted pads repaired, and new fuses fitted</strong>. The stock rear crossover jack plates were upgraded to <strong>banana-plug / binding-post terminals</strong>, and the speaker wire is custom-built by hand — 10-gauge SKAR Audio terminated with Nakamichi banana plugs. The external Rev O towers below are built but <strong>not yet in service</strong> — a little work remains, and the open gates on this page stay open until they close. <strong>Seasonal swap — Dec 25, 2026:</strong> the Bose 10.2 Series IIs are temporarily in the living room in place of the DX-9s (the tree and presents needed the floor space) — Mac Mini → ZD3 → ZP3 → PT-3 → 10.2s, Dynamo in, both processors (dbx 1066, Aphex 104) bypassed. The DX-9s are standing, not playing right now; the DX-9 chain is the standing configuration and goes back in when the tree comes down.</p>
 </section>
 
-<section id="parts" class="sun"><div class="head"><span class="num">02</span><h2>Parts, Stickered</h2><span class="tag">Rev O only · from the wire spec</span></div>
+<section id="parts" class="sun ev-section"><div class="head ev-bandhead"><span class="num">02</span><h2>Parts, Stickered</h2><span class="tag">Rev O only · from the wire spec</span></div>
 <div class="parts">
 <div class="part"><i>2.2</i><b>Jantzen C-Coil 000-6085</b><span>mH woofer · DCR: documents print ≈0.29 Ω (Bible) / ~0.56 Ω (Rev O side); 0.06 Ω is the Jantzen 000-6085 datasheet figure from outside the document set — flagged, not settled here</span></div>
 <div class="part"><i>100</i><b>100 µF film</b><span>µF woofer shunt → B2</span></div>
@@ -728,7 +971,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <div class="part"><i>8</i><b>WS28 umbilical</b><span>25 A per pin · system ≈15.0–15.1 A RMS · pinout provisional</span></div>
 </div></section>
 
-<section id="schematic" class="teal"><div class="head"><span class="num">04</span>
+<section id="schematic" class="teal ev-section"><div class="head ev-bandhead"><span class="num">04</span>
 
 
 
@@ -753,7 +996,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <p class="small dim">Pin scheme is Rev O scheme A (1 amp+ black · 2 amp− brown · 3 woofer+ red · 4 woofer− · 5 mid− green · 6 mid+ yellow · 7 tweeter− blue · 8 tweeter+ white). It stays provisional until the Phase 0 DMM continuity map exists — four mutually incompatible schemes are on record (one puts the woofer on Pins 4–5, another on 7–8), and the meter, not this page, settles it. Nothing gets powered until the as-built map is measured.</p>
 <div class="legend"><div><b>⚠ Bank</b><p class="small">38.56 vs 68.56 µF — 68.56 adopted; census owed: is the Solen fitted in both towers?</p></div><div><b>⚠ Fuse</b><p class="small">Rating/type call still open — see §06.</p></div><div><b>⚠ WS28</b><p class="small">Scheme A provisional; four incompatible schemes on record.</p></div></div></section>
 
-<section id="wires"><div class="head"><span class="num">05</span><h2>Wire By Wire</h2><span class="tag">20 runs · umbilical + hub landings</span></div>
+<section id="wires" class="ev-section"><div class="head ev-bandhead"><span class="num">05</span><h2>Wire By Wire</h2><span class="tag">20 runs · umbilical + hub landings</span></div>
 <p class="small dim">Tower umbilical + hub landings, per the schematic spec. On a phone every run is its own labelled card — no crushed columns, ever again.</p>
 <div class="tscroll"><table>
     <thead><tr><th>Run</th><th>From</th><th>To</th><th>Notes</th></tr></thead>
@@ -780,7 +1023,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
       <tr><td data-l="Run" class="n">20</td><td data-l="From">Klixon MS26574-5</td><td data-l="To">Mid leg, cabinet side</td><td data-l="Notes">= Sensata 7274-2, 5 A thermal, must-trip 115–150%. It never sees the mid bank feed/circulating current (≈8.81 A at 410 Hz in the older Re 5.75 Ω, 143 W simulation; not yet re-run on the Re 4.8 Ω basis (the other recorded basis — neither is declared the correction; my pair is still to be metered)) — that loop is upstream of it.</td></tr>
     </tbody></table></div><p class="small"><strong>Provisional, per Gate 3:</strong> the Klixon's in-leg wiring (Pin 5 → mid (−) leg) is stated here per Scheme A and stays provisional until the Gate 4 DMM map exists — the breaker's physical presence is photo-supported; the in-leg wiring is not yet verified.</p></section>
 
-<section id="fuse"><div class="caution"></div><div class="head"><span class="num">06</span><aside class="fl-note"><span class="fl-note-tag">Bench note</span> The factory network plays every night. The towers get a blueprint, a phase plan, and a census still owed. That is not favouritism — that is triage, and the playing network earned its place by being finished.</aside><h2>The Fuse Question</h2><span class="tag">Open — record vs record</span></div>
+<section id="fuse" class="ev-section"><div class="caution"></div><div class="head ev-bandhead"><span class="num">06</span><aside class="fl-note"><span class="fl-note-tag">Bench note</span> The factory network plays every night. The towers get a blueprint, a phase plan, and a census still owed. That is not favouritism — that is triage, and the playing network earned its place by being finished.</aside><h2>The Fuse Question</h2><span class="tag">Open — record vs record</span></div>
 <div class="ticket tq-card"><div class="meta">Open item · do not build past this</div><h3>1.25 A — but which 1.25 A?</h3>
 <p>The Bible — the newest design record — specifies the part as "ABC-1.25-R slow-blow" (Bussmann ABC-1.25-R, 1.25 A slow-blow ceramic). My tower research record says the opposite about the part family: Eaton ABC fuses are fast-acting, no ABC slow-blow exists, and the MDA-1-1/4-R is the slow-blow ceramic equivalent. That is a record-vs-record conflict (Decision D-6) and it stays open here — no winner picked: the Bible's spec and the research note stand as the records stand, and the call is mine to make, not this page's. A fifth variant sits in a Revision 4.0 that my sources characterise two ways — one calls it an unverified Gemini Rev 4.0 variant, another calls it the oldest Slam-Stack manual — and what Rev 4.0 actually is remains unsettled in my documents: a 3 A fast-blow BK/ABC-3-R on the tweeter, which disagrees with Rev O on rating and type and stays flagged wherever it appears. For scale, recomputed (P = I²R): <strong>12.5 W is my recomputation of the 1.25 A fuse at the HF7's 8 Ω nominal</strong> (10.6 W at its ≈6.8 Ω DCR) — Rev O §10's own printed figure is 9.375 W on its 6 Ω basis — not a factory figure, and not a safe operating point, just the rating point. The factory plate is marked 2.5 A slow-blow; 2.5² × 8 = 50 W <em>if</em> that fuse sat in an 8 Ω tweeter leg, but the stock plate fuse's leg is not established in the bench files (the factory also had self-resetting tweeter protection), so the two numbers are not directly comparable.</p></div>
 <div class="caution"></div>
@@ -807,7 +1050,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 <div class="card"><div class="lab">Tweeter peak</div><div class="val">+2.0–4.2 dB<small>the governing record's simulated range for the HF7 peak. A separate run on the Re 6.8 Ω basis put a single point higher — +5.0 dB @ ≈3.64 kHz (+6.16 dB into 8 Ω flat), resistive-load simulation — printed here as that run, not merged into the range; real voice-coil inductance would soften, not remove, a peak on either run</small></div></div>
 <div class="card"><div class="lab">Slopes (simulated)</div><div class="val">≈12 dB/oct<small>the documents' "3rd-order" labels do not survive simulation</small></div></div></div></section>
 
-<div class="bp">
+<div class="bp" id="blueprint">
 
 
   <!-- ================= TITLE BLOCK ================= -->
@@ -2170,7 +2413,7 @@ body.tq-theme .qa-topbar nav a.kicker.qa-active{color:#ffe27a;text-decoration:un
 
 </div>
 
-<section id="qa" class="dark"><div class="head"><span class="num">08</span><h2>QA Windows</h2><span class="tag">Meter checks before power</span></div>
+<section id="qa" class="dark ev-section"><div class="head ev-bandhead"><span class="num">08</span><h2>QA Windows</h2><span class="tag">Meter checks before power</span></div>
 <div class="tscroll"><table>
     <thead><tr><th>Check</th><th>Window</th></tr></thead>
     <tbody>
