@@ -76,7 +76,7 @@ Count Couillon: smug Me Gusta face, arms crossed, pimp hat with feather, Cartier
 
 ### **What this is**
 
-**`le-gusta-doppeltron`** is the static site behind [ntlgntbng.com](https://ntlgntbng.com) — LE GUSTA AUDIO LAB: vintage audio restored by hand and documented the same way, with open questions flagged on-page instead of papered over.
+**`le-gusta-doppeltron`** is the static site behind [ntlgntbng.com](https://ntlgntbng.com) — OHM SWEET OHM: vintage audio restored by hand and documented the same way, with open questions flagged on-page instead of papered over.
 
 An earlier version of this README described a "10-hop" living-room processing rack and a workstation app with features this site does not have (KaTeX typesetting, a PCB neighbour-topology inspector, per-device hardware bypass state, a 2D room-acoustics simulator claiming +9 dB boundary gain). That rig is gone and those features were never in this codebase, so both are removed rather than left to mislead:
 
