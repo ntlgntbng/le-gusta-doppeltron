@@ -66,17 +66,46 @@ legend{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter
 details{margin:10px 0}
 summary{cursor:pointer;font-weight:700}
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 
 <main class="wrap">
 <p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
 <h1>Full-Chain Gain-Staging Checker</h1>
 <p>Put the whole chain — streamer or DAC, DSP cut, preamp, power amp, and (if you want) the speaker — into one set of units, and this tool tells you the two things every gain-staging thread argues about: <strong>which interface clips first, and at what source level</strong>, and <strong>how much excess gain you are carrying</strong>, which is the number behind hiss at the seat. Every stage is shown in Vrms <em>and</em> dBu at the same time, because half the bad advice in this hobby is just two people quoting the same level in different units at each other. I know — my own design documents once carried a “+14.26 dBu = 1.4 Vrms” error that survived until a full review caught it. 1.4 Vrms is +5.14 dBu. This tool does the arithmetic so nobody has to trust a number typed from memory.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-gain-staging.html" download>Download for offline use</a></div>
+
 
 <section class="card" aria-label="Gain-staging checker tool">
-<h2 style="margin-top:0">The chain</h2>
+<h2 class="fl-bar" style="margin-top:0">The chain</h2>
 
 <fieldset>
 <legend>Stage 1 — Source (maximum output)</legend>
@@ -242,19 +271,19 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card">
-<h2 style="margin-top:0">Worked example</h2>
+<h2 class="fl-bar" style="margin-top:0">Worked example</h2>
 <p>The case from the Audio Science Review thread below: a WiiM Ultra owner with the source switchable between 1 V and 2 V maximum output, feeding power amps of 1 V input sensitivity — and a thread full of opposite advice about which setting to use. The example below is that case, with a 100 W into 8 Ω amp (which is where the 1 V sensitivity and the 29 dB gain come from — they are the same fact stated twice) and an 87 dB / 1 W / 1 m speaker at 3 m.</p>
 <p><button class="btn" type="button" id="loadExample">Load the WiiM example</button></p>
 <p>With the source at 2 Vrms, the tool’s verdict is: the amp input is the first interface to clip, when the source reaches −6.02 dBFS (1.00 Vrms at the amp input); excess gain is 6.02 dB; and the prescriptive answer is to set the source to its 1 V output — the amp still reaches full power exactly at full scale, and the 6.02 dB of unusable gain is gone. Then change the source back to 1 Vrms yourself and watch all three verdicts move. That one switch is the whole argument in the thread, settled by laying the chain out once.</p>
 </section>
 
 <section>
-<h2>Why this exists</h2>
+<h2 class="fl-bar">Why this exists</h2>
 <p>An Audio Science Review thread is literally titled <a href="https://www.audiosciencereview.com/forum/index.php?threads/amp-gain-input-output-sensitivities-different-advice-everywhere-help.70503/">“Amp Gain, input/output sensitivities.. Different advice everywhere.. Help!!”</a> — the WiiM Ultra owner above, told opposite things about hiss and about losing signal-to-noise ratio at the 1 V setting, with a replier having to correct the claim that maximum amp gain is “unity gain” (on that amp, maximum gain is 32×). A second ASR thread, <a href="https://www.audiosciencereview.com/forum/index.php?threads%2Fmatching-pre-amp-input-sensitivities-output-voltage.30760%2F">“Matching pre-/amp, input sensitivities, output voltage,”</a> untangles an RME interface’s +4 dBu / −10 dBV options into amps of 1.4 Vrms (or 0.775 Vrms) sensitivity, with roughly 20 dB of DSP attenuation in the chain, and has to explain that maximum output only occurs at 0 dBFS. A third, <a href="https://www.audiosciencereview.com/forum/index.php?threads/amplifier-hiss-with-denon-x3700h-preout.64506/">“Amplifier hiss with Denon x3700h preout,”</a> traces hiss to an amp whose gain was listed as 28 dB but measured 35.7 dB, with sensitivity not published at all — which is why this tool can derive sensitivity from gain and rated power, and flags that number as an estimate when it does. The one-hop converters that already exist (Sengpielaudio and its successors) convert a single level between units and conclude nothing; Sengpiel itself notes there is no dB-to-dBFS conversion without a stated converter calibration, which is why this tool refuses that conversion instead of guessing it.</p>
 </section>
 
 <section>
-<h2>Data &amp; limits</h2>
+<h2 class="fl-bar">Data &amp; limits</h2>
 <p><strong>Compiled 2026-12-27</strong> from the reference values cited in the project research: the gain-staging reference framing at <a href="https://cinemaconfig.com/reference/gain-staging">cinemaconfig.com/reference/gain-staging</a> and the three Audio Science Review threads linked above. No device database is compiled in — every device number in this tool is one you typed.</p>
 <div class="tscroll">
 <table>
@@ -281,7 +310,7 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card">
-<h2 style="margin-top:0">Take it offline</h2>
+<h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page is the whole tool — one file, no account, no tracking, nothing loaded from anywhere else. Save it and it works from a local disk with the network off, exactly as it works here. Your numbers are computed in your browser and never leave your machine; nothing you type is stored or sent.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-gain-staging.html" download>Download tool-gain-staging.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/gain-staging.md">Read the repo notes</a></p>
@@ -289,7 +318,7 @@ summary{cursor:pointer;font-weight:700}
 </main>
 
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 
 <script>
 (function(){
