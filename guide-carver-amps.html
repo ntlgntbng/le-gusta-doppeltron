@@ -278,6 +278,11 @@ body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint
   body.v3 .v3-section{padding-block:var(--s8)}
   body.v3 .v3-card{padding:var(--s5)}
   body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
+  /* GC-TFM-01: at phone width the horizontal rail clipped its first pill mid-word;
+     stack the rail so every pill renders fully, wrapping its label if needed. */
+  body.v3 .v3-rail{flex-direction:column;overflow-x:visible;align-items:stretch}
+  body.v3 .v3-rail a{white-space:normal;flex:0 0 auto}
+  body.v3 .v3-rail .v3-rail-label{align-self:flex-start}
 }
 @media (max-width:640px){
   /* Labelled-card table reflow: every cell carries data-label in markup. */
@@ -826,9 +831,10 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
       <p class="v3-small">Ohm Sweet Ohm</p>
     </div>
     <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a>
+      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
     </nav>
   </div>
 </footer>
+
 </body>
 </html>
