@@ -91,9 +91,48 @@ a{color:#0c7a78}
   body.printing-passport .card{box-shadow:none;border:none;padding:0}
 }
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
+<style id="facelift-tools-fix">
+/* BenchLog — board-table inputs stop forcing the table wide on phones:
+   the per-class min-widths are relaxed at <=640px so more columns fit
+   the card (the table keeps its .tscroll for the rest). */
+@media(max-width:640px){
+td input[type="text"],td input[type="date"]{min-width:0}
+td input.desig{min-width:46px}
+td input.meas,td input.photo{min-width:70px}
+td select{min-width:0;width:100%;max-width:132px}
+td,th{padding:6px}
+}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 
 <main class="wrap">
 
@@ -101,13 +140,15 @@ a{color:#0c7a78}
 <p class="kicker">The Bench Tools · At the Bench</p>
 <h1>BenchLog</h1>
 <p class="lede">A restoration tracker that works at the level the work actually happens: one unit, its boards, and every designator on them — each one recorded as <em>not examined</em>, <em>observed only</em>, <em>measured</em>, <em>replaced</em>, <em>verified after work</em>, <em>deliberately left original</em>, or <strong>GATE — blocks power-up</strong>. It exists because “looked fine in the photo” and “measured fine on the meter” are two different sentences, and three weeks from now your memory will happily merge them. BenchLog won’t.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></div>
+
 </section>
 
 <div class="standing">Standing rule, printed on every record this tool makes: <span class="mono">a cold pass or an observed pass is not power-up clearance.</span> BenchLog counts records. It does not clear units.</div>
 
 <!-- ================= THE TOOL ================= -->
 <section class="card" id="tool" aria-label="BenchLog tool">
-<h2 style="margin-top:0">The tracker</h2>
+<h2 class="fl-bar" style="margin-top:0">The tracker</h2>
 
 <div class="unitbar">
   <label for="unitSelect">Unit on the bench:</label>
@@ -175,7 +216,7 @@ a{color:#0c7a78}
 
 <hr class="sep">
 
-<h2>Unit Passport</h2>
+<h2 class="fl-bar">Unit Passport</h2>
 <p class="small">The handoff document: identity, what was claimed vs. what was verified (kept in separate fields), work done board by board, work deliberately not done, and every open item — including open gates. Print it, or download it as Markdown.</p>
 <div class="rowflex noprint" style="margin-bottom:14px">
   <button class="btn small" id="printPassportBtn" type="button">Print passport</button>
@@ -186,14 +227,14 @@ a{color:#0c7a78}
 
 <!-- ================= WORKED EXAMPLE ================= -->
 <section class="card">
-<h2 style="margin-top:0">Worked example</h2>
+<h2 class="fl-bar" style="margin-top:0">Worked example</h2>
 <p>BenchLog pre-loads one small fictional unit — <strong>EXAMPLE — Demo Receiver DR-100, serial EXAMPLE-001</strong> — the first time you open it, so you can see every state in use before trusting it with a real unit: a measured filter cap, an observed-only tuner board, a replaced relay with its part named, one part deliberately left original, and one GATE row holding the unit off power. Poke at it. Try promoting the observed-only row straight to “Verified after work” and watch the tool refuse. When you’re done, delete it from the unit list — it’s an example, not your gear.</p>
 <p><button class="btn small ghost" id="loadExampleBtn" type="button">Load another copy of the example unit</button></p>
 </section>
 
 <!-- ================= WHY THIS EXISTS ================= -->
 <section class="card">
-<h2 style="margin-top:0">Why this exists</h2>
+<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
 <p>Multi-session restorations run for weeks, and the record of what actually happened to each part usually lives in photos, forum posts, and memory. The Analog Revivalist’s guide, <a href="https://analogrevivalist.com/2026/11/23/creating-a-maintenance-and-repair-history-log-for-vintage-audio-equipment">“Creating a maintenance and repair history log for vintage audio equipment,”</a> prescribes exactly the right log — one per component, identity, condition, claimed-vs-verified, service events — and then has you keep it in <em>“a plain document, a spreadsheet or a notebook page.”</em> Its worksheet stops at event level: no board level, no designator level, no gated state, no measurement fields. And its own text admits why that fails: memory <em>“edits itself within weeks.”</em></p>
 <p>Shop software doesn’t fill the gap either — <a href="https://www.thequickrepairs.com/industries/audio-equipment-repair">TheQuickRepairs</a> and its kin are online, account-based ticket-and-invoice systems built for businesses, and even their pitch notes that vintage work needs <em>what was replaced and what was deliberately left original</em> recorded. That’s a bench record, not a customer ticket.</p>
 <p>So BenchLog is the log from that guide, rebuilt as a state machine: the states are enforced, the evidence each state needs is enforced, and a unit with open gates says so in red — in counts of records, never in the language of clearance.</p>
@@ -201,7 +242,7 @@ a{color:#0c7a78}
 
 <!-- ================= DATA & LIMITS ================= -->
 <section class="card">
-<h2 style="margin-top:0">Data &amp; limits</h2>
+<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
 <ul>
 <li><strong>Your data never leaves your machine.</strong> Records are stored in this browser’s localStorage, on this device only. There is no account, no server, no tracking, and this file makes zero network requests. Clearing your browser’s site data deletes your logs — export your units as JSON if they matter.</li>
 <li><strong>One JSON per unit.</strong> Export/import moves a single unit between machines or browsers. Photo references are filename strings only — BenchLog stores no images, so keep your photos wherever you keep them and write the filename on the row.</li>
@@ -213,7 +254,7 @@ a{color:#0c7a78}
 
 <!-- ================= DOWNLOAD ================= -->
 <section class="card">
-<h2 style="margin-top:0">Take it offline</h2>
+<h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool — one single HTML file with everything inline. Download it and it runs identically from your hard drive with the network unplugged: same tracker, same state rules, same passport. Your records live in the browser you open it with, so do your logging in one browser and export JSON backups.</p>
 <p>
 <a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-benchlog.html" download>Download BenchLog (single HTML file)</a>
@@ -224,7 +265,7 @@ a{color:#0c7a78}
 </main>
 
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 
 <script>
 "use strict";
