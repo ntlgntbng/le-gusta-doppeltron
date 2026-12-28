@@ -74,17 +74,46 @@ th{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spa
 textarea{width:100%}
 .filein{font-size:14px}
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 
 <main class="wrap">
 <p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
 <h1>SpecLedger</h1>
 <p class="lede">One disputed value at a time. The parts list says one thing, the schematic says another, a bulletin changed it mid-run, and the part actually fitted in the unit says a third. SpecLedger lines all of those claimants up with their provenance, normalises them into one unit, flags the traps hiding in the spread, and records which value <strong>governs</strong> and why — or leaves the item <strong>UNRESOLVED</strong>, in red, until something that can actually settle it shows up. I built this because I have had to build the same register by hand, more than once, in a single month.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-specledger.html" download>Download for offline use</a></div>
+
 
 <section class="card" aria-label="SpecLedger tool">
-<h2 style="margin-top:0">The tool</h2>
+<h2 class="fl-bar" style="margin-top:0">The tool</h2>
 
 <div class="grid3">
   <div class="field"><label for="unitMake">Unit — make / model</label><input id="unitMake" type="text" placeholder="e.g. Carver MXR-130" autocomplete="off"></div>
@@ -146,7 +175,7 @@ textarea{width:100%}
 </section>
 
 <section class="card" aria-label="Discrepancy register">
-<h2 style="margin-top:0">Discrepancy Register</h2>
+<h2 class="fl-bar" style="margin-top:0">Discrepancy Register</h2>
 <p class="small">One register per unit. Items stay in the register exactly as decided — governing value with its reason, or UNRESOLVED. Nothing here auto-resolves, and editing a claim above does not rewrite an item already entered. To change an entered item, remove it and re-enter it.</p>
 <div id="regEmpty" class="small">No items in the register yet.</div>
 <div class="tscroll"><table id="regTable" aria-label="Discrepancy register" hidden>
@@ -165,7 +194,7 @@ textarea{width:100%}
 
 <section class="card" aria-label="Worked example">
 <p class="kicker">Worked example</p>
-<h2 style="margin-top:0">The dBu claim that was not a conversion</h2>
+<h2 class="fl-bar" style="margin-top:0">The dBu claim that was not a conversion</h2>
 <p>This example is loaded into the tool above when you first open the page, and the button below loads it again. It is labelled as an example because the two claims below are an illustrative reconstruction — but the error pattern is real: a design document on my own bench equated <strong>+14.26 dBu</strong> with <strong>1.4 Vrms</strong>, and that equivalence survived until a full review recomputed it. Recompute it here:</p>
 <div class="tscroll"><table aria-label="Worked example conversion check">
 <thead><tr><th>Stated</th><th>Computed</th><th>Verdict</th></tr></thead>
@@ -180,7 +209,7 @@ textarea{width:100%}
 
 <section class="card" aria-label="Why this exists">
 <p class="kicker">Why this exists</p>
-<h2 style="margin-top:0">The documents disagree. That is normal. Losing the disagreement is not.</h2>
+<h2 class="fl-bar" style="margin-top:0">The documents disagree. That is normal. Losing the disagreement is not.</h2>
 <p>HiFi Engine's own FAQ concedes the starting problem: <em>"published data in brochures, owners and service manuals can vary,"</em> and where documents state different specs, the library publishes <em>"a representative figure."</em> A representative figure is fine for browsing. On the bench it deletes exactly the information I need — which sources disagreed, by how much, and which one I decided to trust. Read it yourself: <a href="https://www.hifiengine.com/faq.shtml">HiFi Engine FAQ</a>.</p>
 <p>Allegro Sound's guide to finding and reading service manuals treats service bulletins as a separate, necessary class of document — the ones <em>"explaining why your unit differs from the schematic."</em> That is structural disagreement, built into how manufacturers shipped revisions: the schematic can be right for one serial range and wrong for yours, and the bulletin is the only claimant that knows it. <a href="https://allegrosound.com/manuals.html">Allegro Sound — service manuals and schematics</a>.</p>
 <p>And a guide to reading vintage service manuals states the working rule in prose — compare model suffix, serial range, board numbers and revision markings before measuring, and if the board and the manual disagree, find the correct revision rather than forcing the circuit to match the wrong chart: <a href="https://analogrevivalist.com/2026/07/29/how-to-read-a-vintage-audio-service-manual-what-the-specs-mean-and-how-to-use-th">Analog Revivalist — how to read a vintage audio service manual</a>. Good advice. SpecLedger is that advice with the arithmetic done and the decision written down.</p>
@@ -189,7 +218,7 @@ textarea{width:100%}
 
 <section class="card" aria-label="Data and limits">
 <p class="kicker">Data &amp; limits</p>
-<h2 style="margin-top:0">Trap &amp; conversion library</h2>
+<h2 class="fl-bar" style="margin-top:0">Trap &amp; conversion library</h2>
 <p><span class="stamp">Compiled 2026-12-27 from standard references — SI prefix definitions, the dBu/dBV voltage references, and fuse acting-speed conventions. These rules are textbook-stable; no model-specific values are compiled in.</span></p>
 <div class="tscroll"><table aria-label="Trap and conversion library">
 <thead><tr><th>#</th><th>Rule</th><th>What the tool does with it</th></tr></thead>
@@ -220,7 +249,7 @@ textarea{width:100%}
 
 <section class="card" aria-label="Download">
 <p class="kicker">Download</p>
-<h2 style="margin-top:0">Take it offline</h2>
+<h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The file below is the exact same single HTML file — the tool, the trap library, and your register logic in one file, with no accounts, no tracking, and no network calls. Save it, put it on the bench machine, open it from disk with the network off: it works the same. Your data never leaves your machine; the register lives in that browser's localStorage and in the JSON / Markdown files you export.</p>
 <div class="rowflex">
 <a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-specledger.html" download>Download SpecLedger (tool-specledger.html)</a>
@@ -230,7 +259,7 @@ textarea{width:100%}
 </main>
 
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 <script>
 "use strict";
 /* === CORE (pure logic; no DOM) === */
