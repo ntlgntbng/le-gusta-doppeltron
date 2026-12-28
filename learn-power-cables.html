@@ -330,7 +330,7 @@ body.v3 .pathstrip a,body.v3 .ev-onpage a{font-size:.9375rem;font-weight:550;col
 body.v3 .pathstrip a:hover,body.v3 .ev-onpage a:hover{color:var(--red-dark)}
 body.v3 .pathline{font-size:.875rem;color:var(--muted);margin-top:var(--s4)}
 body.v3 .chainrow{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:stretch;margin-block:var(--s5)}
-body.v3 .chainnode{border:1px solid var(--line-2);border-radius:var(--r-md);padding:var(--s3) var(--s4);background:var(--surface);font-family:var(--mono);font-size:.85rem;display:flex;align-items:center}
+body.v3 .chainnode{border:1px solid var(--line-2);border-radius:var(--r-md);padding:var(--s3) var(--s4);background:var(--surface);font-family:var(--mono);font-size:.85rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.15rem}
 body.v3 .chainnode.hot{border-color:var(--red);color:var(--red-dark);font-weight:700}
 body.v3 .chainarrow{display:flex;align-items:center;color:var(--muted)}
 body.v3 .fl-note{border-left:3px solid var(--red);background:var(--paper-2);border-radius:var(--r-sm);padding:var(--s4) var(--s5);margin-block:var(--s5)}
@@ -340,7 +340,7 @@ body.v3 .tq-safety-head{font-family:var(--mono);font-size:.75rem;font-weight:600
 body.v3 .tq-figure{margin:var(--s5) 0}
 body.v3 .tq-figure figcaption{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-top:var(--s2);line-height:1.55}
 body.v3 .altblock .lab{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s3)}
-body.v3 .fl-bandhead{margin-bottom:var(--s4)}
+body.v3 .fl-ghost{display:none}body.v3 .fl-bandhead{margin-bottom:var(--s4)}
 </style>
 </head>
 <body class="v3">
@@ -427,7 +427,7 @@ body.v3 .fl-bandhead{margin-bottom:var(--s4)}
   <div class="v3-footer-in">
     <div>
       <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">OHM SWEET OHM</p>
+      <p class="v3-small">Ohm Sweet Ohm</p>
     </div>
     <nav aria-label="Footer">
       <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
@@ -468,5 +468,6 @@ body.v3 .fl-bandhead{margin-bottom:var(--s4)}
   document.querySelectorAll('[data-v3-tabs]').forEach(initTabs);
 })();
 </script>
+
 </body>
 </html>
