@@ -72,9 +72,36 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
   body{font-size:13px}
 }
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 
 <main class="wrap">
 
@@ -82,10 +109,12 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
 <p class="kicker">The Bench Tools · Decide &amp; Dial In</p>
 <h1>Restoration Decision Calculator</h1>
 <p class="lede">You found a working receiver, you got a restoration quote, and now you need to know whether restoring it, buying one already restored, or walking away is the money-smart move. This calculator does that one subtraction honestly — and the documented trap it is built around is that the median restored premium is smaller than a typical shop bill. I have talked myself into the wrong side of that subtraction before. The numbers below are the part where I stop talking and start adding.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-resto-calc.html" download>Download for offline use</a></div>
+
 </section>
 
 <section class="card" id="tool" aria-label="Restoration Decision Calculator">
-<h2 style="margin-top:0">The calculator</h2>
+<h2 class="fl-bar" style="margin-top:0">The calculator</h2>
 <p class="stamp" id="loadNote">Example loaded: the Pioneer SX-650 worked example from the guide cited below. Change any number — from that point on, they are your numbers.</p>
 
 <form id="calc" autocomplete="off">
@@ -168,7 +197,7 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
 </section>
 
 <section class="card no-print" aria-label="Compiled starting points">
-<h2 style="margin-top:0">Compiled starting points</h2>
+<h2 class="fl-bar" style="margin-top:0">Compiled starting points</h2>
 <p>Starting ranges only — your tech's actual quote outranks every number in these tables. Labour rates drift roughly annually; that is why every default above is editable.</p>
 
 <h3>Bench fees and labour</h3>
@@ -205,13 +234,13 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
 </section>
 
 <section class="card" id="summaryCard" aria-label="Printable summary">
-<h2 style="margin-top:0">One-page summary</h2>
+<h2 class="fl-bar" style="margin-top:0">One-page summary</h2>
 <p class="stamp">Restoration Decision Calculator — ntlgntbng.com · Compiled data stamp: Dec 2026 · Anchors below are your numbers, entered by you; this tool does not value any model.</p>
 <div id="summaryBody"></div>
 </section>
 
 <section class="no-print">
-<h2>Worked example — the SX-650 collision</h2>
+<h2 class="fl-bar">Worked example — the SX-650 collision</h2>
 <div class="card">
 <p>The page loads with this example already in the calculator, so the first thing you see is a real output, not an empty form. The figures are the worked loser from VintageAudioValues' recapping guide (read in full during the Dec 2026 research; <a href="https://vintageaudiovalues.com/guides/is-recapping-worth-it">vintageaudiovalues.com/guides/is-recapping-worth-it</a>):</p>
 <div class="tscroll"><table>
@@ -228,13 +257,13 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
 <p><strong>How the $400 is entered:</strong> the guide quotes the recap as a single $400 figure. In the calculator it is entered as labour 4 hrs × $75/hr = $300 plus parts $100, with bench fee and freight set to $0, so the components sum to exactly the guide's $400 — not $400 plus a bench fee. The split is an entry convenience so the tool's fields can hold the figure; it is not a claim about how any shop billed that job.</p>
 </div>
 
-<h2>Why this exists</h2>
+<h2 class="fl-bar">Why this exists</h2>
 <div class="card">
 <p>Every "should I restore it?" thread runs into the same wall: somebody quotes a shop rate from memory, somebody else quotes a sold price from a different year, and nobody lays purchase, bench fee, hours, parts, and freight both ways in one column. The evidence gathered for this tool (Dec 2026) shows why the memory numbers cannot be trusted: The Sound Lab's buying guide (<a href="https://www.the-soundlab.com/articles/vintage-stereo-equipment-buying-guide">the-soundlab.com</a>) had to re-price a 2014 AudioKarma estimate — a 5–6 hour recap at $450–$600 in 2014 money — at current labour rates to get $625–$750, because forum numbers rot where they sit. VintageAudioValues' recapping guide (<a href="https://vintageaudiovalues.com/guides/is-recapping-worth-it">vintageaudiovalues.com/guides/is-recapping-worth-it</a>) supplies the other half: its premium table is what proves the median recap does not pay for itself at resale. No free offline calculator was found in that research that takes the full cost stack and returns a verdict — the guides state the formula in prose and leave the subtraction to you. This page is the subtraction.</p>
 <p>One evidence caveat, stated plainly: direct AudioKarma Dollars and Sense thread text was not retrievable during the research pass. The sources above are dated guides quoting those forums, and any claim resting only on that layer is labelled THIN in the research notes and in the tables on this page.</p>
 </div>
 
-<h2>Data &amp; limits</h2>
+<h2 class="fl-bar">Data &amp; limits</h2>
 <div class="card">
 <ul>
 <li><strong>Compiled stamp: Dec 2026.</strong> Bench fees from the BEL rate card (Jan 2025) via The Sound Lab; labour band $75–$125/hr from the same guide; job-scope totals and premium medians from VintageAudioValues' recapping guide; the $30–$80 parts band is THIN (a search snippet from StereosForSale, not a full read).</li>
@@ -248,7 +277,7 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
 </ul>
 </div>
 
-<h2>Take it offline</h2>
+<h2 class="fl-bar">Take it offline</h2>
 <div class="card">
 <p>This page is the whole tool — one file, no dependencies, works from a local disk with the network off, identical to the page you are reading now. Download it and keep it with the rest of the bench paperwork.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-resto-calc.html" download>Download tool-resto-calc.html</a></p>
@@ -259,7 +288,7 @@ input[type=range]{width:100%;padding:0;border:none;background:transparent}
 </main>
 
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 
 <script>
 "use strict";
