@@ -75,18 +75,47 @@ summary{cursor:pointer;font-weight:700}
   #benchcard h2{margin-top:0}
 }
 </style>
+<style id="facelift-tools-chrome">
+/* ================================================================
+   FACELIFT WAVE 3 — "LIT BENCH" TOOLS CHROME
+   Kit palette/type (facelift-kit.css tokens) on the tools'
+   offline-safe stacks (Archivo Black / Arial Black, system body,
+   ui-monospace). Presentation only — no tool logic, data or copy
+   changed. Still one self-contained file, zero external requests.
+   ================================================================ */
+@media screen{body{background-image:radial-gradient(1100px 480px at 50% -120px, rgba(255,158,26,.16), transparent 70%),radial-gradient(circle at 1px 1px, rgba(22,18,12,.16) 1px, transparent 1.45px),linear-gradient(rgba(22,18,12,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(22,18,12,.032) 1px, transparent 1px)}}
+.qa-topbar{background:radial-gradient(700px 120px at 18% -40px, rgba(255,158,26,.28), transparent 70%),linear-gradient(180deg,#2a2013 0%,#131009 78%);box-shadow:0 3px 0 #ffc928,0 16px 34px rgba(22,18,12,.35)}
+.qa-logo{text-shadow:2px 2px 0 rgba(228,61,43,.75)}
+.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:7px 2px}
+.qa-footer{background:radial-gradient(800px 200px at 50% 130%, rgba(255,158,26,.20), transparent 70%),linear-gradient(0deg,#241b10,#131009)}
+.fl-hero{background:radial-gradient(700px 260px at 85% -60px, rgba(255,255,255,.32), transparent 70%),#ffc928;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,248,232,.55);padding:16px 20px;margin:22px 0;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.fl-hero p{margin:0;font-size:17.5px;line-height:1.5;max-width:42em}
+.fl-hero strong{text-transform:uppercase}
+.fl-hero .btn{flex:0 0 auto;background:#fff8e8}
+h2.fl-bar{background:radial-gradient(600px 120px at 12% -30px, rgba(255,158,26,.22), transparent 70%),linear-gradient(180deg,#2a2115,#131009);color:#fff3d6;border:3px solid #16120c;box-shadow:5px 5px 0 #16120c,inset 0 2px 0 rgba(255,201,40,.35);padding:.5em .75em}
+.tscroll{box-shadow:inset -16px 0 16px -16px rgba(22,18,12,.55)}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.grid,.grid2,.field{min-width:0}
+input[type="checkbox"]{width:auto}
+.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
+@media(max-width:640px){.fl-hero{padding:14px 16px}}
+@media print{.fl-hero{box-shadow:none}}
+</style>
 </head>
 <body>
-<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><span class="kicker">LEARN</span><a href="learn.html">Learn</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><span class="kicker">THE RIG</span><a href="rig.html">The Rig</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><span class="kicker qa-active">TOOLS</span><a href="tools.html" aria-current="page">Bench Tools</a></nav></div></header>
+<header class="qa-topbar"><div class="qa-topbar-in"><a class="qa-logo" href="index.html">ntlgntbng<small>LE GUSTA AUDIO LAB</small></a><nav aria-label="Main"><a class="kicker" href="learn.html">LEARN</a><a href="learn-start-here.html">Start Here</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="ampmatch.html">AmpMatch</a><a href="telemetry.html">Instruments</a><a class="kicker" href="rig.html">THE RIG</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="projects.html">Bench Log</a><a href="rig.html#register">Gear &amp; Valuation</a><a class="kicker qa-active" href="tools.html" aria-current="page">TOOLS</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
 <p class="kicker">The Bench Tools · At the Bench</p>
 <h1>SubRight</h1>
 <p class="lede">Type the marking off the transistor in your hand — <span class="mono">C458</span> is fine, SubRight puts the <span class="mono">2S</span> back — and get what a parametric cross-reference will not tell you: whether the part is on a replace-on-sight list, which modern substitute the community has actually validated in gear, whether that answer changes in the circuit position you are working in, and where the pinout, gain-rank, and current-rating traps are. I built this because I kept reconciling a 100-page forum thread, a brand spreadsheet, and two datasheets by hand, every single time.</p>
+<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-subright.html" download>Download for offline use</a></div>
+
 </section>
 
 <section class="card" id="tool" aria-label="SubRight lookup">
-<h2 style="margin-top:0">Look up a part</h2>
+<h2 class="fl-bar" style="margin-top:0">Look up a part</h2>
 <div class="toolgrid">
 <div>
 <label for="q">Part number, as marked on the device</label>
@@ -115,7 +144,7 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card" id="example">
-<h2 style="margin-top:0">Worked example — the 2SC458, twice</h2>
+<h2 class="fl-bar" style="margin-top:0">Worked example — the 2SC458, twice</h2>
 <p>The lookup above is already loaded with <span class="mono">C458</span> — the marking as it appears on the device — in the general position. That is the canonical case in the research: the 2SC458 is a known noisy, failure-prone part, and the community-validated general substitute is the KSC1845FTA — with a current-rating trap attached (the sub is rated 50&nbsp;mA against the original's 100&nbsp;mA).</p>
 <p>Now change one thing — the circuit position:</p>
 <p><button class="btn" id="ex-phono" type="button">Same part, Marantz 2270 phono board</button></p>
@@ -123,13 +152,13 @@ summary{cursor:pointer;font-weight:700}
 </section>
 
 <section class="card">
-<h2 style="margin-top:0">Why this exists</h2>
+<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
 <p>AudioKarma's datasheet-selection guide — <a href="https://audiokarma.org/forums/index.php?threads/how-to-select-transistor-replacements-using-datasheets-a-guide.757254/">“How to Select Transistor Replacements Using Datasheets”</a> — opens by conceding the problem: <em>“A lot of people ask how to find a replacement for a transistor,”</em> and <em>“no matter how complete a cross reference sheet is, it will be very hard to include every part.”</em> The <a href="https://audiokarma.org/forums/threads/marantz-transistor-diode-trimmer-sub-guide.926805/">Marantz transistor sub-guide thread</a> on the same forum is where the 2270-phono override above lives — in prose, in the middle of a long thread, where a lookup tool would never find it.</p>
 <p>And the shops know it too. The Speaker Port, a commercial repair shop, states in its <a href="https://thespeakerport.com/tech-blog/finding-the-right-replacement-transistor">replacement-transistor write-up</a> that it maintains its <em>own internal</em> validated list — <em>“pairings we've tested in real equipment”</em> — because the public sources are not sufficient. When the professionals are hoarding private lists, the public lookup is broken. SubRight is my attempt at a public one: smaller than I would like, honest about its edges, and with the source shown on every record so you can audit it yourself.</p>
 </section>
 
 <section class="card">
-<h2 style="margin-top:0">Data &amp; limits</h2>
+<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
 <p><strong>Compiled 2026-12-27</strong> from <span class="mono">research-parts-xref.md</span> (the SubRight research file for this build) and the sources it cites and read: the AudioKarma datasheet-selection guide, the AudioKarma Marantz sub-guide thread, DC Vintage Restoration's repair-on-sight table, The Speaker Port's substitution write-up, UNC's Workshop bench blog, the Wikimedia Commons / TubeMaze / TimeRider 2SA798 construction write-ups, and the EEVblog STV-3H threads. Every record in the tool shows its own source.</p>
 <p><strong>Launch coverage: 23 original-part records.</strong> That is what the compiled research actually documents with a verdict, a sub, a recipe, or a caution — not the ~60 the research hoped for, and nowhere near the ~400 a full dataset would need. I am shipping the 23 the evidence supports and saying so, rather than padding the list with parts I cannot back. Records the research named as high-frequency but documented no substitute for say exactly that on their card.</p>
 <p><strong>What is NOT in the data, stated plainly:</strong></p>
@@ -145,14 +174,14 @@ summary{cursor:pointer;font-weight:700}
 <div id="benchcard" aria-hidden="true"></div>
 
 <section class="card">
-<h2 style="margin-top:0">Take it offline</h2>
+<h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. Download the single HTML file and it works identically from your hard drive with the network off — dataset, logic, and diagrams are all inside the file. No account, no tracking, your data never leaves your machine.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/le-gusta-doppeltron/raw/refs/heads/main/tool-subright.html" download>Download tool-subright.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/le-gusta-doppeltron/blob/main/tools-notes/subright.md">Read the repo notes</a></p>
 </section>
 </main>
 <footer class="qa-footer"><div class="qa-display">ntlgntbng</div><p>LE GUSTA AUDIO LAB · BUILT ON THE BENCH<br>Open items stay open. Nothing here is guessed.</p><p>PATCH IN — AUDIO INQUIRIES: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p></footer>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+
 <script>
 "use strict";
 /* SubRight dataset — compiled 2026-12-27 from research-parts-xref.md and its cited sources.
