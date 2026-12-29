@@ -6,143 +6,35 @@
 <title>Seat &amp; Speaker Placement Decider — The Bench Tools — ntlgntbng</title>
 <meta name="description" content="Room modes, SBIR and seat nulls on one to-scale room plan. Axial mode frequencies, seat pressure per mode, SBIR first-null overlay, Welti multi-sub layouts with tape-measure coordinates, and a ranked list of moves generated from your room's actual overlaps. Works fully offline.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* tool-local */
-.lede{font-size:19px;max-width:62ch}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 22px}
-@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
-.field label{display:block;font-size:14px;margin-bottom:4px}
-.field input,.field select{width:100%}
-.field .hint{font-size:13px;font-weight:400;color:#8b8578;margin-top:3px}
-fieldset{border:3px solid #ece7db;padding:14px 16px;margin:0 0 16px;background:#151816}
-legend{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#ece7db;color:#0d0f0e;padding:4px 9px}
-.banner{border:3px solid #ece7db;background:var(--tq-yellow-soft);padding:12px 16px;margin:16px 0;font-weight:600}
-.banner.red{background:#4a241c;border-color:#ff6a4d}
-.err{background:#4a241c;border:3px solid #ff6a4d;padding:10px 14px;margin:12px 0;font-weight:600;display:none}
-.verdict{border:3px solid #ece7db;padding:14px 16px;margin:14px 0;background:#151816}
-.verdict h3{margin:0 0 6px;font-size:17px;text-transform:uppercase}
-.verdict.bad{border-color:#ff6a4d;background:#2a1712}
-.verdict.warn{border-color:#ffb000;background:#1518166dd}
-.verdict.ok{border-color:#2a9d8f;background:#1a1e1b}
-.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:2px 7px;border:2px solid #ece7db;margin:1px 2px 1px 0;background:#151816}
-.tag.red{background:var(--tq-red);color:#151816;border-color:#ece7db}
-.tag.amber{background:var(--tq-yellow);color:#ece7db}
-.tag.teal{background:var(--tq-teal);color:#151816}
-.tag.sbir{background:#ece7db;color:var(--tq-yellow-soft)}
-tr.sbir-row td{background:#ece7db;color:#0d0f0e;font-weight:700}
-tr.coincident td{background:#4a241c}
-.pbar{display:flex;align-items:center;gap:10px;margin:5px 0}
-.pbar .plabel{flex:0 0 168px;font-size:14px;font-weight:600}
-.pbar .ptrack{flex:1;height:16px;border:2px solid #ece7db;background:#151816;position:relative}
-.pbar .pfill{position:absolute;top:0;left:0;bottom:0;background:var(--tq-teal)}
-.pbar .pfill.low{background:var(--tq-red)}
-.pbar .pfill.mid{background:var(--tq-orange)}
-.pbar .pval{flex:0 0 118px;font-family:ui-monospace,monospace;font-size:13px}
-.planwrap{background:#151816;border:3px solid #ece7db;padding:10px;overflow-x:auto}
-.planwrap svg{display:block;width:100%;height:auto;min-width:300px}
-.moves ol{margin:8px 0 0;padding-left:22px}
-.moves li{margin:0 0 12px}
-.mono{font-family:ui-monospace,monospace;font-size:14px}
-.small{font-size:14px}
-.stamp{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.05em}
-details{margin:10px 0}
-summary{cursor:pointer;font-weight:700}
-@media print{.noprint{display:none!important}.planwrap{border:2px solid #000}}
-</style>
-<style id="facelift-tools-fix">
-/* Placement — seat-pressure bars keep a real track on phones: label and
-   value share the top row, the track takes a full row of its own under
-   them instead of collapsing to a stub. CSS only — the plan's JS-drawn
-   label geometry is NOT touched by this pass. */
-@media(max-width:640px){
-.pbar{flex-wrap:wrap}
-.pbar .plabel{flex:1 1 auto}
-.pbar .pval{flex:0 0 auto;text-align:right}
-.pbar .ptrack{flex:1 1 100%;order:3;height:18px}
-}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
-<h1>Seat &amp; Speaker Placement Decider</h1>
-<p class="lede">One bass note booms, the next one vanishes, and every calculator on the internet explains exactly one third of why. This tool puts all three causes — axial room modes, speaker-boundary interference (SBIR), and your seat sitting in a modal null — on one to-scale room plan, then ranks the furniture moves that actually fix your room, with tape-measure numbers. I built it because I got tired of translating a list of frequencies into chair positions by hand.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></div>
+<main id="main" class="wrap">
 
 
-<div class="banner" role="note"><strong>Read this first — what this math assumes:</strong> a rectangular room with rigid walls. If your room is open-plan, L-shaped, or has a vaulted ceiling, set the room-shape field below to match and treat every number here as a first guess, not a prediction. Closed-form mode math cannot solve a non-rectangular room — anyone's calculator that claims otherwise is guessing with better graphics.</div>
 
-<section class="card" aria-label="Placement tool">
+
+
+
+<section class="hero">
+<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p><h1 class="page">Seat &amp; Speaker Placement Decider</h1><p class="lede">One bass note booms, the next one vanishes, and every calculator on the internet explains exactly one third of why. This tool puts all three causes — axial room modes, speaker-boundary interference (SBIR), and your seat sitting in a modal null — on one to-scale room plan, then ranks the furniture moves that actually fix your room, with tape-measure numbers. I built it because I got tired of translating a list of frequencies into chair positions by hand.</p><div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></div>
+</section><div class="banner" role="note"><strong>Read this first — what this math assumes:</strong> a rectangular room with rigid walls. If your room is open-plan, L-shaped, or has a vaulted ceiling, set the room-shape field below to match and treat every number here as a first guess, not a prediction. Closed-form mode math cannot solve a non-rectangular room — anyone's calculator that claims otherwise is guessing with better graphics.</div>
+
+<section class="card sect" aria-label="Placement tool">
 <h2 class="fl-bar" style="margin-top:0">Your room</h2>
 
 <div class="grid3">
@@ -218,34 +110,26 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <div id="results" aria-live="polite"></div>
 </section>
 
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Worked example — the 16 × 16 ft dual-sub room</h2>
-<p>The tool loads pre-filled with the room from a real Audioholics thread: a <strong>16 × 16 ft</strong> room, 8 ft ceiling, dual subs, and a seat pushed up near the rear wall — a user asking for help with extreme, uneven bass. Run it as-is and the diagnosis writes itself:</p>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Worked example — the 16 × 16 ft dual-sub room</span><span class="hint"></span></summary><div class="body"><p>The tool loads pre-filled with the room from a real Audioholics thread: a <strong>16 × 16 ft</strong> room, 8 ft ceiling, dual subs, and a seat pushed up near the rear wall — a user asking for help with extreme, uneven bass. Run it as-is and the diagnosis writes itself:</p>
 <ul>
 <li><strong>It is a square room.</strong> Length and width are both 16 ft, so every length mode lands exactly on a width mode: 35.2 Hz, 70.3 Hz, 105.5 Hz, 140.6 Hz, 175.8 Hz. Worse, the 8 ft height adds its own modes at 70.3 Hz and 140.6 Hz — so 70.3 Hz is a <em>triple</em> coincidence (2nd length + 2nd width + 1st height). One note gets three reinforcements; its neighbours get none.</li>
 <li><strong>The seat is in the boom zone.</strong> At 14.5 ft from the front wall the seat sits at 91% of the room length, where the 1st length mode's relative pressure is 0.96 of maximum — nearly the worst seat in the room for that mode.</li>
 <li><strong>Both SBIR nulls sit in the punch band.</strong> Speakers 2.5 ft off the front wall put the front-wall SBIR null at 112.5 Hz; 3 ft off the side walls put the side-wall null at 93.8 Hz. Both land in the 60–120 Hz band where kick and bass weight live.</li>
 <li><strong>The ranked moves are generated, not generic</strong> — they are computed from those overlaps, and they respect the ±4 ft seat-mobility limit set in the form.</li>
 </ul>
-<p class="small">Change any number and hit <em>Work it out</em> — the plan, the mode table, the verdicts, and the moves all rebuild from your room.</p>
-</section>
+<p class="small">Change any number and hit <em>Work it out</em> — the plan, the mode table, the verdicts, and the moves all rebuild from your room.</p></div></details>
 
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
-<p>Because the three tools everyone reaches for each cover one slice of this problem, and the slices interact:</p>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Why this exists</span><span class="hint"></span></summary><div class="body"><p>Because the three tools everyone reaches for each cover one slice of this problem, and the slices interact:</p>
 <ul>
 <li><strong>amroc</strong> (amcoustics) is an excellent mode calculator — and, as a Fractal Audio forum poster put it, <em>“Amroc is a good tool to understand room modes… it does not account for SBIR, which can have a significant impact.”</em> Its own pro documentation sends non-rectangular rooms to paid, server-side finite-element modelling. No SBIR, no seat verdict, no decision. (<a href="https://forum.fractalaudio.com/threads/massive-volume-build-up-at-130-hz-c3-note-not-a-room-mode.205812/">Fractal Audio forum thread</a>; <a href="https://amcoustics.com/tools/amroc-pro/doc">amroc pro documentation</a>)</li>
 <li><strong>REW's Room Simulator</strong> does place speakers and a listener — inside REW, whose learning curve is the recurring complaint in its own user base, and which, per an Audio Science Review poster, <em>“doesn't account for the subwoofers having different filters… group delay.”</em> (<a href="https://www.audiosciencereview.com/forum/index.php?threads/help-with-2-sub-alignment-using-rew-and-avr-distances-for-delay.68356/">ASR thread</a>)</li>
 <li><strong>Standalone SBIR advice</strong> knows nothing about your modes. An active Audiogon thread trades the correct rule — 1,125 divided by four times the distance in feet — right next to the folk claim that <em>“five feet from the wall and you've eliminated it.”</em> It is not eliminated: at 5 ft the first null simply moves to 1125 ÷ (4 × 5) = <strong>56.25 Hz</strong>, squarely in subwoofer territory where it can sit on a mode. This tool does that arithmetic for your actual distances and checks the null against your actual mode list. (<a href="https://forum.audiogon.com/discussions/the-distance-from-your-speakers-to-the-front-wall-puts-a-hole-in-your-b">Audiogon SBIR thread</a>)</li>
 <li><strong>The room that started it:</strong> the Audioholics poster with the 16×16 ft room and dual subs was pointed at a mode calculator and replied he had <em>“no idea how to punch in my room dimensions with a hallway, an open room to the right and vaulted ceilings,”</em> while another poster noted calculators are <em>“generally limited to unrealistic [rectangular rooms].”</em> This tool answers that honestly: rectangular math, plainly labelled, with an approximation banner the moment your room is not a rectangle — instead of pretending. (<a href="https://forums.audioholics.com/forums/threads/need-help-extreme-bass.117472/">Audioholics thread</a>)</li>
 <li><strong>Welti's multi-sub layouts</strong> (Harman research, Todd Welti) exist as papers and summaries — wall midpoints, front-wall quarter points — that every reader has to convert to their own room's tape-measure numbers by hand. Here they are drawn to scale in your room, with the coordinates printed. (Summaries: <a href="https://www.htpartpicker.com/guides/subwoofer-placement">HT Part Picker placement guide</a>)</li>
-</ul>
-</section>
+</ul></div></details>
 
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
-<p><strong>There is no dataset in this tool.</strong> Every number is computed live from your inputs with textbook formulas — nothing is compiled in, fetched, or looked up. <span class="stamp">FORMULAS AS IMPLEMENTED · 2026-12-27 · NO DATA FILES</span></p>
-<div class="tscroll"><table>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><p><strong>There is no dataset in this tool.</strong> Every number is computed live from your inputs with textbook formulas — nothing is compiled in, fetched, or looked up. <span class="stamp">FORMULAS AS IMPLEMENTED · 2026-12-27 · NO DATA FILES</span></p>
+<div class="tscroll"><table class="comp">
 <tr><th>Quantity</th><th>Formula</th><th>Notes</th></tr>
 <tr><td>Axial mode frequency</td><td class="mono">f = n · c / (2 · d)</td><td>n = 1, 2, 3… per axis (length, width, height), listed up to 200 Hz. c = 1125 ft/s in feet mode, 343 m/s in metres mode — the constant in use is printed under the unit selector.</td></tr>
 <tr><td>Coincident modes</td><td class="mono">|f₁ − f₂| ≤ 5 Hz, different axes</td><td>Flagged as boom risks. The 5 Hz window is stated here and in the results, not hidden.</td></tr>
@@ -263,15 +147,16 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li><strong>SBIR here is the single-bounce, first-null model</strong> for the front and side walls. Floor, ceiling, and rear-wall reflections also interfere; they are not modelled.</li>
 <li><strong>Sub layouts assume equal level and in-phase subs.</strong> Different filters or delays per sub change the sums — the same caveat ASR posters raise about REW's simulator.</li>
 <li><strong>Nothing here replaces a measurement.</strong> If you own a microphone and REW, measure. This tool's job is to get the furniture to the right starting positions before you do — and to stop the three classic unforced errors: seat in a null, seat against the rear wall, and an SBIR null parked on a mode.</li>
-</ul>
-</section>
+</ul></div></details>
 
-<section class="card">
+<section class="card sect">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The download below is this exact file — same code, no server, no account, no tracking, nothing fetched. Save it, put it on a laptop, open it in a cabin with the network off: the plan, the math, and the moves all still work, because everything lives in the one file.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download tool-placement.html</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/placement.md">Read the repo notes</a></p>
 </section>
+
 </main>
+
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -279,6 +164,8 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
+
 <script>
 (function(){
 "use strict";
@@ -688,5 +575,6 @@ refreshUnitLabels();
 compute();
 })();
 </script>
+
 </body>
 </html>
