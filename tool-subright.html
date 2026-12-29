@@ -6,125 +6,33 @@
 <title>SubRight — Known-Bad &amp; Context-Aware Transistor Substitution Finder · ntlgntbng</title>
 <meta name="description" content="SubRight: look up a vintage Japanese transistor by the marking on the part. Known-bad verdicts, community-validated modern subs with full orderable numbers, position-specific overrides, pinout warnings, Ic-downgrade flags, and construction recipes where no drop-in exists. Works fully offline.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* SubRight local styles */
-.hero{padding:26px 0 4px}
-.lede{font-size:19px;max-width:46em}
-.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:14px 0}
-@media(max-width:640px){.toolgrid{grid-template-columns:1fr}}
-.toolgrid input,.toolgrid select{width:100%}
-.hint{font-size:14px;opacity:.85;margin:6px 0 0}
-.verdict{border:3px solid #ece7db;padding:12px 16px;font-weight:700;margin:16px 0 6px;font-size:18px}
-.verdict.ros{background:#ff6a4d;color:#151816}
-.verdict.faulty{background:var(--tq-yellow);color:#ece7db}
-.verdict.none{background:#ece7db;color:#0d0f0e}
-.verdict.recipe{background:var(--tq-teal);color:#151816}
-.warn-ic{background:#ff6a4d;color:#151816;border:3px solid #ece7db;padding:10px 14px;font-weight:700;margin:10px 0}
-.warn-block{background:#ece7db;color:#0d0f0e;border:3px solid #ece7db;padding:10px 14px;font-weight:700;margin:10px 0}
-.warn-fake{background:#151816;border:3px solid #ff6a4d;padding:10px 14px;margin:10px 0}
-.override{background:var(--tq-yellow-soft);border:3px solid #ece7db;padding:12px 16px;margin:12px 0}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.src{font-size:13px;opacity:.85}
-.pinrow{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0}
-.pinbox{border:2px solid #ece7db;background:#151816;padding:10px 12px;min-width:170px}
-.pinbox h4{margin:0 0 6px;font-size:14px;text-transform:uppercase}
-.legs{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:.35em;text-align:center}
-.leglbl{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.05em;text-align:center}
-.subcard{border:2px solid #ece7db;background:#151816;padding:14px 16px;margin:14px 0}
-.subcard h3{margin:0 0 4px;font-size:19px}
-.rank-ok{color:#2a9d8f;font-weight:700}
-details{margin:10px 0}
-summary{cursor:pointer;font-weight:700}
-#benchcard{display:none}
-@media print{
-  body>*{display:none}
-  body>main{display:block}
-  main>*{display:none}
-  #benchcard{display:block;border:3px solid #000;padding:16px;box-shadow:none}
-  #benchcard h2{margin-top:0}
-}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main id="main" class="wrap">
+
+
 <section class="hero">
 <p class="kicker">The Bench Tools · At the Bench</p>
-<h1>SubRight</h1>
+<h1 class="page">SubRight</h1>
 <p class="lede">Type the marking off the transistor in your hand — <span class="mono">C458</span> is fine, SubRight puts the <span class="mono">2S</span> back — and get what a parametric cross-reference will not tell you: whether the part is on a replace-on-sight list, which modern substitute the community has actually validated in gear, whether that answer changes in the circuit position you are working in, and where the pinout, gain-rank, and current-rating traps are. I built this because I kept reconciling a 100-page forum thread, a brand spreadsheet, and two datasheets by hand, every single time.</p>
 <div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-subright.html" download>Download for offline use</a></div>
 
-</section>
-
-<section class="card" id="tool" aria-label="SubRight lookup">
+</section><section class="card sect" id="tool" aria-label="SubRight lookup">
 <h2 class="fl-bar" style="margin-top:0">Look up a part</h2>
 <div class="toolgrid">
 <div>
@@ -153,7 +61,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <div id="out" aria-live="polite"></div>
 </section>
 
-<section class="card" id="example">
+<section class="card sect" id="example">
 <h2 class="fl-bar" style="margin-top:0">Worked example — the 2SC458, twice</h2>
 <p>The lookup above is already loaded with <span class="mono">C458</span> — the marking as it appears on the device — in the general position. That is the canonical case in the research: the 2SC458 is a known noisy, failure-prone part, and the community-validated general substitute is the KSC1845FTA — with a current-rating trap attached (the sub is rated 50&nbsp;mA against the original's 100&nbsp;mA).</p>
 <p>Now change one thing — the circuit position:</p>
@@ -161,15 +69,10 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <p>That loads the one position override in the launch data: in a Marantz 2270 phono board, KSC1845 is reported to motorboat, and KSC1815 — rated 150&nbsp;mA, above the original — is the part reported to work there. Same original part, different right answer. That is the whole reason this tool exists.</p>
 </section>
 
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
-<p>AudioKarma's datasheet-selection guide — <a href="https://audiokarma.org/forums/index.php?threads/how-to-select-transistor-replacements-using-datasheets-a-guide.757254/">“How to Select Transistor Replacements Using Datasheets”</a> — opens by conceding the problem: <em>“A lot of people ask how to find a replacement for a transistor,”</em> and <em>“no matter how complete a cross reference sheet is, it will be very hard to include every part.”</em> The <a href="https://audiokarma.org/forums/threads/marantz-transistor-diode-trimmer-sub-guide.926805/">Marantz transistor sub-guide thread</a> on the same forum is where the 2270-phono override above lives — in prose, in the middle of a long thread, where a lookup tool would never find it.</p>
-<p>And the shops know it too. The Speaker Port, a commercial repair shop, states in its <a href="https://thespeakerport.com/tech-blog/finding-the-right-replacement-transistor">replacement-transistor write-up</a> that it maintains its <em>own internal</em> validated list — <em>“pairings we've tested in real equipment”</em> — because the public sources are not sufficient. When the professionals are hoarding private lists, the public lookup is broken. SubRight is my attempt at a public one: smaller than I would like, honest about its edges, and with the source shown on every record so you can audit it yourself.</p>
-</section>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Why this exists</span><span class="hint"></span></summary><div class="body"><p>AudioKarma's datasheet-selection guide — <a href="https://audiokarma.org/forums/index.php?threads/how-to-select-transistor-replacements-using-datasheets-a-guide.757254/">“How to Select Transistor Replacements Using Datasheets”</a> — opens by conceding the problem: <em>“A lot of people ask how to find a replacement for a transistor,”</em> and <em>“no matter how complete a cross reference sheet is, it will be very hard to include every part.”</em> The <a href="https://audiokarma.org/forums/threads/marantz-transistor-diode-trimmer-sub-guide.926805/">Marantz transistor sub-guide thread</a> on the same forum is where the 2270-phono override above lives — in prose, in the middle of a long thread, where a lookup tool would never find it.</p>
+<p>And the shops know it too. The Speaker Port, a commercial repair shop, states in its <a href="https://thespeakerport.com/tech-blog/finding-the-right-replacement-transistor">replacement-transistor write-up</a> that it maintains its <em>own internal</em> validated list — <em>“pairings we've tested in real equipment”</em> — because the public sources are not sufficient. When the professionals are hoarding private lists, the public lookup is broken. SubRight is my attempt at a public one: smaller than I would like, honest about its edges, and with the source shown on every record so you can audit it yourself.</p></div></details>
 
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
-<p><strong>Compiled 2026-12-27</strong> from <span class="mono">research-parts-xref.md</span> (the SubRight research file for this build) and the sources it cites and read: the AudioKarma datasheet-selection guide, the AudioKarma Marantz sub-guide thread, DC Vintage Restoration's repair-on-sight table, The Speaker Port's substitution write-up, UNC's Workshop bench blog, the Wikimedia Commons / TubeMaze / TimeRider 2SA798 construction write-ups, and the EEVblog STV-3H threads. Every record in the tool shows its own source.</p>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><p><strong>Compiled 2026-12-27</strong> from <span class="mono">research-parts-xref.md</span> (the SubRight research file for this build) and the sources it cites and read: the AudioKarma datasheet-selection guide, the AudioKarma Marantz sub-guide thread, DC Vintage Restoration's repair-on-sight table, The Speaker Port's substitution write-up, UNC's Workshop bench blog, the Wikimedia Commons / TubeMaze / TimeRider 2SA798 construction write-ups, and the EEVblog STV-3H threads. Every record in the tool shows its own source.</p>
 <p><strong>Launch coverage: 23 original-part records.</strong> That is what the compiled research actually documents with a verdict, a sub, a recipe, or a caution — not the ~60 the research hoped for, and nowhere near the ~400 a full dataset would need. I am shipping the 23 the evidence supports and saying so, rather than padding the list with parts I cannot back. Records the research named as high-frequency but documented no substitute for say exactly that on their card.</p>
 <p><strong>What is NOT in the data, stated plainly:</strong></p>
 <ul>
@@ -179,16 +82,16 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li>Substitutes go obsolete. The KSA1220 was the community standard for the 2SA706/2SC1124 drivers and is now obsolete; the research records the move to the Toshiba TTA004B/TTC004B pair. Any offline dataset decays the same way — check current production status at your distributor before ordering.</li>
 <li>This tool cannot certify that a substitute will be stable in your specific unit. It flags the documented traps; your circuit's compensation and layout are yours.</li>
 </ul>
-<p><strong>Print:</strong> look up a part, then print the page — the print stylesheet reduces it to a one-page bench card with the verdict, the chosen sub, the spec comparison, and the warnings.</p>
-</section>
+<p><strong>Print:</strong> look up a part, then print the page — the print stylesheet reduces it to a one-page bench card with the verdict, the chosen sub, the spec comparison, and the warnings.</p></div></details>
 <div id="benchcard" aria-hidden="true"></div>
 
-<section class="card">
+<section class="card sect">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. Download the single HTML file and it works identically from your hard drive with the network off — dataset, logic, and diagrams are all inside the file. No account, no tracking, your data never leaves your machine.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-subright.html" download>Download tool-subright.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/subright.md">Read the repo notes</a></p>
 </section>
+
 </main>
 <footer>
   <div class="foot-in">
@@ -197,6 +100,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
 <script>
 "use strict";
 /* SubRight dataset — compiled 2026-12-27 from research-parts-xref.md and its cited sources.
@@ -457,5 +361,6 @@ document.getElementById("all").addEventListener("click",browse);
 document.getElementById("ex-phono").addEventListener("click",function(){document.getElementById("q").value="C458";document.getElementById("pos").value="phono";lookup();document.getElementById("tool").scrollIntoView()});
 lookup();
 </script>
+
 </body>
 </html>
