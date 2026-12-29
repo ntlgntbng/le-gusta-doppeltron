@@ -6,122 +6,33 @@
 <title>SpecLedger — Bench Tools — ntlgntbng</title>
 <meta name="description" content="SpecLedger lines up every conflicting claim for one disputed value — parts list, schematic, bulletin, fitted part, forum — normalises the units, flags the traps, and records which value governs, or leaves it UNRESOLVED in red. Fully offline.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-.btn.danger{background:var(--tq-red);color:#151816}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* SpecLedger local styles */
-.lede{font-size:19px;max-width:46em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px}
-@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
-.field label{display:block;font-size:14px;margin-bottom:4px}
-.field input,.field select,.field textarea{width:100%}
-.claim{border:2px solid #ece7db;background:#151816;padding:14px 16px;margin:14px 0}
-.claim-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.claim-head strong{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.claim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
-@media(max-width:760px){.claim-grid{grid-template-columns:1fr}}
-.rowflex{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}
-.mono{font-family:ui-monospace,monospace}
-.stamp{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;border:2px solid #ece7db;background:var(--tq-yellow-soft);padding:6px 10px;display:inline-block}
-.small{font-size:14px}
-.banner{border:3px solid #ece7db;padding:14px 16px;margin:16px 0;font-weight:700}
-.banner .big{font-family:"Arial Black",sans-serif;font-size:22px;text-transform:uppercase;display:block;line-height:1.15}
-.banner.agree{background:#223c2e}
-.banner.rounding{background:var(--tq-yellow-soft)}
-.banner.conflict{background:#4a241c}
-.banner.rating{background:#4a3319}
-.banner.unknown{background:#1a1e1b}
-.unresolved{color:#151816;background:var(--tq-red);border:3px solid #ece7db;padding:12px 16px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.governing-ok{background:#223c2e;border:3px solid #ece7db;padding:12px 16px;font-weight:700}
-.flaglist{margin:8px 0 8px 1.1em;padding:0}
-.flaglist li{margin:6px 0}
-.safety{border:3px solid #ece7db;background:#151816;padding:14px 16px;margin:16px 0}
-.pill{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:3px 8px;border:2px solid #ece7db;background:var(--tq-yellow-soft)}
-.pill.red{background:var(--tq-red);color:#151816}
-.pill.green{background:#2c4a38}
-.warn{color:#ff6a4d;font-weight:700}
-textarea{width:100%}
-.filein{font-size:14px}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-<p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
-<h1>SpecLedger</h1>
-<p class="lede">One disputed value at a time. The parts list says one thing, the schematic says another, a bulletin changed it mid-run, and the part actually fitted in the unit says a third. SpecLedger lines all of those claimants up with their provenance, normalises them into one unit, flags the traps hiding in the spread, and records which value <strong>governs</strong> and why — or leaves the item <strong>UNRESOLVED</strong>, in red, until something that can actually settle it shows up. I built this because I have had to build the same register by hand, more than once, in a single month.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-specledger.html" download>Download for offline use</a></div>
+<main id="main" class="wrap">
 
 
-<section class="card" aria-label="SpecLedger tool">
+
+
+
+
+<section class="hero">
+<p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p><h1 class="page">SpecLedger</h1><p class="lede">One disputed value at a time. The parts list says one thing, the schematic says another, a bulletin changed it mid-run, and the part actually fitted in the unit says a third. SpecLedger lines all of those claimants up with their provenance, normalises them into one unit, flags the traps hiding in the spread, and records which value <strong>governs</strong> and why — or leaves the item <strong>UNRESOLVED</strong>, in red, until something that can actually settle it shows up. I built this because I have had to build the same register by hand, more than once, in a single month.</p><div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-specledger.html" download>Download for offline use</a></div>
+</section><section class="card sect" aria-label="SpecLedger tool">
 <h2 class="fl-bar" style="margin-top:0">The tool</h2>
 
 <div class="grid3">
@@ -183,7 +94,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </div>
 </section>
 
-<section class="card" aria-label="Discrepancy register">
+<section class="card sect" aria-label="Discrepancy register">
 <h2 class="fl-bar" style="margin-top:0">Discrepancy Register</h2>
 <p class="small">One register per unit. Items stay in the register exactly as decided — governing value with its reason, or UNRESOLVED. Nothing here auto-resolves, and editing a claim above does not rewrite an item already entered. To change an entered item, remove it and re-enter it.</p>
 <div id="regEmpty" class="small">No items in the register yet.</div>
@@ -201,7 +112,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <p class="small">Your register and draft are stored only in this browser, in localStorage, on this machine. Export a file if the register matters — browser storage is not an archive.</p>
 </section>
 
-<section class="card" aria-label="Worked example">
+<section class="card sect" aria-label="Worked example">
 <p class="kicker">Worked example</p>
 <h2 class="fl-bar" style="margin-top:0">The dBu claim that was not a conversion</h2>
 <p>This example is loaded into the tool above when you first open the page, and the button below loads it again. It is labelled as an example because the two claims below are an illustrative reconstruction — but the error pattern is real: a design document on my own bench equated <strong>+14.26 dBu</strong> with <strong>1.4 Vrms</strong>, and that equivalence survived until a full review recomputed it. Recompute it here:</p>
@@ -216,20 +127,17 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <div class="rowflex"><button class="btn" id="loadExample" type="button">Load the worked example into the tool</button><span class="small">Loading it replaces the current draft (the register is not touched).</span></div>
 </section>
 
-<section class="card" aria-label="Why this exists">
-<p class="kicker">Why this exists</p>
-<h2 class="fl-bar" style="margin-top:0">The documents disagree. That is normal. Losing the disagreement is not.</h2>
+<details class="l2 card" aria-label="Why this exists"><summary><span class="lvl">L2</span><span class="t">The documents disagree. That is normal. Losing the disagreement is not.</span><span class="hint"></span></summary><div class="body"><p class="kicker">Why this exists</p>
+
 <p>HiFi Engine's own FAQ concedes the starting problem: <em>"published data in brochures, owners and service manuals can vary,"</em> and where documents state different specs, the library publishes <em>"a representative figure."</em> A representative figure is fine for browsing. On the bench it deletes exactly the information I need — which sources disagreed, by how much, and which one I decided to trust. Read it yourself: <a href="https://www.hifiengine.com/faq.shtml">HiFi Engine FAQ</a>.</p>
 <p>Allegro Sound's guide to finding and reading service manuals treats service bulletins as a separate, necessary class of document — the ones <em>"explaining why your unit differs from the schematic."</em> That is structural disagreement, built into how manufacturers shipped revisions: the schematic can be right for one serial range and wrong for yours, and the bulletin is the only claimant that knows it. <a href="https://allegrosound.com/manuals.html">Allegro Sound — service manuals and schematics</a>.</p>
 <p>And a guide to reading vintage service manuals states the working rule in prose — compare model suffix, serial range, board numbers and revision markings before measuring, and if the board and the manual disagree, find the correct revision rather than forcing the circuit to match the wrong chart: <a href="https://analogrevivalist.com/2026/07/29/how-to-read-a-vintage-audio-service-manual-what-the-specs-mean-and-how-to-use-th">Analog Revivalist — how to read a vintage audio service manual</a>. Good advice. SpecLedger is that advice with the arithmetic done and the decision written down.</p>
-<p>My own bench records are the less polite evidence: a capacitor position where the parts list, the schematic and a digest disagree and no fitted part has ever been meter-read; a forum resistor value a factor of ten under the schematic, caught only by cross-checking; a fuse a manual contradicts itself on between its own pages; a vendor kit whose two copies give two different bias currents. In December 2026 alone I ended up hand-building a 29-item discrepancy register for one kit. This tool is that register, generalised, with the unit math built in so the next one does not depend on me catching a conversion in review.</p>
-</section>
+<p>My own bench records are the less polite evidence: a capacitor position where the parts list, the schematic and a digest disagree and no fitted part has ever been meter-read; a forum resistor value a factor of ten under the schematic, caught only by cross-checking; a fuse a manual contradicts itself on between its own pages; a vendor kit whose two copies give two different bias currents. In December 2026 alone I ended up hand-building a 29-item discrepancy register for one kit. This tool is that register, generalised, with the unit math built in so the next one does not depend on me catching a conversion in review.</p></div></details>
 
-<section class="card" aria-label="Data and limits">
-<p class="kicker">Data &amp; limits</p>
-<h2 class="fl-bar" style="margin-top:0">Trap &amp; conversion library</h2>
+<details class="l2 card" aria-label="Data and limits"><summary><span class="lvl">L2</span><span class="t">Trap &amp; conversion library</span><span class="hint"></span></summary><div class="body"><p class="kicker">Data &amp; limits</p>
+
 <p><span class="stamp">Compiled 2026-12-27 from standard references — SI prefix definitions, the dBu/dBV voltage references, and fuse acting-speed conventions. These rules are textbook-stable; no model-specific values are compiled in.</span></p>
-<div class="tscroll"><table aria-label="Trap and conversion library">
+<div class="tscroll"><table aria-label="Trap and conversion library" class="comp">
 <thead><tr><th>#</th><th>Rule</th><th>What the tool does with it</th></tr></thead>
 <tbody>
 <tr><td>T1</td><td>SI prefixes step by 1000×: V / mV / µV, A / mA / µA, Ω / kΩ / MΩ (1000× per step), W / mW.</td><td>Normalises every claim to the quantity's base unit and shows the converted column side by side.</td></tr>
@@ -253,10 +161,9 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li>Source-detail keyword checks (fuse acting speed) only see what you wrote in the detail field. "Slo-blo" unmentioned is a speed this tool cannot know about.</li>
 <li>localStorage persists on this machine and browser only, and browsers can clear it. Export the register as a file for anything you need to keep.</li>
 <li>Nothing in a register entry certifies a unit, a part, or a value as safe or correct. It records what was claimed, what the arithmetic shows, and what you decided.</li>
-</ul>
-</section>
+</ul></div></details>
 
-<section class="card" aria-label="Download">
+<section class="card sect" aria-label="Download">
 <p class="kicker">Download</p>
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The file below is the exact same single HTML file — the tool, the trap library, and your register logic in one file, with no accounts, no tracking, and no network calls. Save it, put it on the bench machine, open it from disk with the network off: it works the same. Your data never leaves your machine; the register lives in that browser's localStorage and in the JSON / Markdown files you export.</p>
@@ -265,7 +172,9 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/specledger.md">Read the repo notes</a>
 </div>
 </section>
+
 </main>
+
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -273,6 +182,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
 <script>
 "use strict";
 /* === CORE (pure logic; no DOM) === */
@@ -654,5 +564,6 @@ if(!load()){
   refresh();
 }
 </script>
+
 </body>
 </html>
