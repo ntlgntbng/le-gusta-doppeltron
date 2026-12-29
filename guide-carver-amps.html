@@ -8,17 +8,17 @@
 <link rel="stylesheet" href="nb.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html" aria-current="page">Guides</a>
-      <a href="tools.html">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html" aria-current="page">Bench Log</a>
     </nav>
   </div>
 </header>
@@ -31,53 +31,28 @@
     <p class="lede">The TFM-45 power amp only — off, safety-gated — with its full issue list, ordered steps, and consolidated parts. The two MXR-130 receivers moved to their own guide on Dec 25, 2026: <a href="guide-mxr-130.html">MXR-130 Walkthrough &amp; Blueprint</a>, §10 Issue cards.</p>
     <p class="small">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
     <p class="small"><strong>The Rig · Unit story — Status: FAULTED, stays OFF.</strong> No speakers, no live probing, until a verified bench procedure exists.</p>
-    <ul class="chips">
-      <li class="chip">Unit <b>Carver TFM-45</b></li>
-      <li class="chip warn">Status <b>FAULTED — stays OFF</b></li>
-      <li class="chip">Issues <b>1–8</b></li>
-    </ul>
   </div>
 </section>
 
-<main class="wrap">
-
-  <!-- SAFETY: always L1, never folded -->
-  <div class="safety" role="alert">
-    <span class="kicker">Safety gate — this amp stays off</span>
-    <h2>This amp stays off</h2>
-    <p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</p>
-    <p><strong>The supply caps hold charge for WEEKS.</strong> A shorted output device can park up to ~118 V on the speaker terminals. Discharge every cap with the 1 kΩ 25 W resistor assembly and meter-verify under 1 V before touching anything.</p>
-    <p><strong>NO speaker relay, NO DC disconnect, NO rail fuses.</strong> The only fuse is the MDA 12 A slo-blo line fuse — never upsize it. The design's other protections are electronic, not fuses: current limiters (Q9/Q10), input muting FETs, DC-offset sensing that collapses the rails, and a 100 °C thermal breaker in the transformer primary.</p>
-    <p><strong>A cold-test pass is NOT power-up clearance.</strong></p>
-  </div>
-
-  <div class="card">
-<p class="meta">The Rig · Lesson this illustrates</p><p><strong>Lesson: Amplification / Bench Skills</strong> — what a faulted magnetic-field power amp teaches about protection, stored charge, and knowing when the answer is “it stays off.”</p><p><a href="rig.html#register">This unit in the Rig register →</a> · <a href="projects.html">Bench log</a></p>
-  </div>
-
-  <p class="small"><strong>Jump to:</strong> <a href="#safety-gate">Safety gate</a> · <a href="#issues">Issues 1–8</a> · <a href="#parts">Consolidated parts list</a> · <a href="#flags">Unverified flags</a></p>
-
-  <section class="sect" aria-label="Unit">
-    <div class="sect-head">
-      <span class="kicker">Level 1 · Arrival / status</span>
-      <h2 class="sect-t" id="unit">Unit: Carver TFM-45 Power Amplifier</h2>
-    </div>
-    <div class="card">
-<ul>
+<main id="main" class="wrap">
+<div class="safety" role="alert">
+<p>Safety gate — this amp stays off</p>
+<p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</p>
+<p><strong>The supply caps hold charge for WEEKS.</strong> A shorted output device can park up to ~118 V on the speaker terminals. Discharge every cap with the 1 kΩ 25 W resistor assembly and meter-verify under 1 V before touching anything.</p>
+<p><strong>NO speaker relay, NO DC disconnect, NO rail fuses.</strong> The only fuse is the MDA 12 A slo-blo line fuse — never upsize it. The design's other protections are electronic, not fuses: current limiters (Q9/Q10), input muting FETs, DC-offset sensing that collapses the rails, and a 100 °C thermal breaker in the transformer primary.</p>
+<p><strong>A cold-test pass is NOT power-up clearance.</strong></p>
+</div>
+<div class="card"><p>The Rig · Lesson this illustrates</p><p><strong>Lesson: Amplification / Bench Skills</strong> — what a faulted magnetic-field power amp teaches about protection, stored charge, and knowing when the answer is “it stays off.”</p><p><a href="rig.html#register">This unit in the Rig register →</a> · <a href="projects.html">Bench log</a></p></div>
+<p class="small"><strong>Jump to:</strong> <a href="#safety-gate">Safety gate</a> · <a href="#issues">Issues 1–8</a> · <a href="#parts">Consolidated parts list</a> · <a href="#flags">Unverified flags</a></p>
+<section aria-labelledby="unit" class="sect">
+<h2 class="sect-t" id="unit">Unit: Carver TFM-45 Power Amplifier</h2>
+<ul class="check">
 <li><strong>Serial:</strong> Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read.</li>
 <li><strong>Status:</strong> OFF — do not power</li>
 <li><strong>Fault summary:</strong> Confirmed first-hand Dec 5, 2026: on power-on both meters swing left-to-right and vibrate rapidly, loud mechanical hum like a fridge compressor, and probing the speaker terminals shot sparks through the meter. Shut off about two weeks before Dec 5, 2026; the Dec 5, 2026 power-on was the first-hand fault confirmation, and the unit has not been powered since Dec 5, 2026. By the manual's own Fault 3 note, a both-channels fault points at the shared power supply and its control loop — not at either amp board. Issues are in the audit's ranked order.</li>
 </ul>
-    </div>
-  </section>
-
-  <section class="sect" aria-label="Safety gate">
-    <div class="sect-head">
-      <span class="kicker">Level 1 · Always visible · Never folded</span>
-      <h2 class="sect-t" id="safety-gate">Safety gate — clear every line before hands go in</h2>
-    </div>
-    <div class="safety" role="alert">
-<ol>
+<h3 id="safety-gate">Safety gate — clear every line before hands go in</h3>
+<ol class="steps">
 <li>Unit stays OFF. No speakers connected, nothing on the outputs, no input cables, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</li>
 <li>The supply caps hold charge for WEEKS. Discharge each of the six main caps individually with a 1 kΩ 25 W wirewound resistor assembly on insulated leads — never a plain wire, clip lead, or screwdriver short. (The 1 kΩ assembly is my records' spec; the 25 W wirewound rating is a conservative bench choice whose rating does not appear in my records — see row A1 and the flags.)</li>
 <li>Meter-verify under 1 V across every cap, wait 1–2 minutes (a bench-practice interval — my records require the rebound re-check but state no interval), and re-check for voltage rebound (dielectric absorption). A parked discharge lead means the complete resistor assembly across one single cap — pull it before any Ω / diode test.</li>
@@ -86,343 +61,221 @@
 <li>A cold-test pass is NOT power-up clearance. Cap leakage (including the trimmer-side suspect), the driver chain, the ±11.4 V supply, and triac pumping are all untested by cold checks.</li>
 <li>Meter discipline, every probe, every time: dial on V⎓ (DC volts), red lead physically in the VΩ jack, black in COM. The Dec 5 spark incident happened while probing the speaker terminals with a meter; my symptom report records no meter setting, jack, or cause for it, and none is claimed here. Start on autoranging or a range above the rail voltage; step down only if the first reading is in millivolts.</li>
 </ol>
-    </div>
-    <div class="safety" role="alert">
-      <span class="kicker">Per-issue safety steps — collected at Level 1</span>
-      <h2>Every issue's safety step, at full strength</h2>
-      <p>The first step of every issue card below is a safety step. They are collected here at Level 1, at full strength, so no gate sits only inside a folded card — and each one also stands in order inside its own card, where the work is.</p>
-      <ul>
-      <li><b>Issue 1:</b> <strong>SAFETY</strong> — Clear the safety gate above in full: discharge all six main caps individually (1 kΩ 25 W assembly), verify &lt;1 V on each, wait, re-verify for rebound.<ul>
-<li><em>Part IDs (see consolidated parts list below):</em> A1</li>
-</ul>
-</li>
-      <li><b>Issue 2:</b> <strong>SAFETY</strong> — Discharge and verify &lt;1 V per the gate before touching this board. The primary area is mains-referenced.</li>
-      <li><b>Issue 3:</b> <strong>SAFETY</strong> — These are the highest-energy parts in the chassis. My bench research estimate puts ~60–70 J on the pair of cans — an external estimate; the manual states no stored-energy figure. Recomputed per can, each can holds ≈63 J at the 118 V operating rail and ≈70 J at its 125 V rating (≈126–141 J the pair), so treat every can as that class of stored energy. Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
-      <li><b>Issue 3:</b> <strong>DISCHARGE — after the test, before any handling</strong> — The leakage test has just charged the can under test to its rated voltage. Before any terminal, lug, or buss link is touched — and before a passing can is refitted or set down as cleared — discharge that can individually with the 1 kΩ 25 W resistor assembly on insulated leads, meter-verify &lt;1 V, wait, and re-check for rebound, per the gate. Repeat after every leakage test, on every can tested. A can that passed the test is a charged can until this step is done.</li>
-      <li><b>Issue 4:</b> <strong>SAFETY</strong> — Per the gate, in full: discharge each of the six main caps individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap, wait, and re-check for rebound, before testing. The ±31 V bank holds charge independently of the big cans — no bank is cleared by another bank's reading.</li>
-      <li><b>Issue 5:</b> <strong>SAFETY</strong> — Per the gate, in full: discharge each cap individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap — not across a bank as a whole — wait, and re-check for rebound, before the board comes out.</li>
-      <li><b>Issue 6:</b> <strong>SAFETY</strong> — Unit unplugged, and per the gate, in full: discharge each cap individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap, wait, and re-check for rebound, before hands near the transformer.</li>
-      <li><b>Issue 7:</b> <strong>SAFETY</strong> — Discharge every bank and the amp-board C5 caps (470 µF, one per amp board — Bulletin TFM-45-6 prints C5 as 470 µF/16 V; my fitted caps read 470 µF/40 V) individually, verify &lt;1 V each, wait, and re-check for rebound, before any device test. Ω/diode tests are only valid on a discharged unit.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sect" aria-label="Issues">
-    <div class="sect-head">
-      <span class="kicker">Level 2 · Open an issue to read it</span>
-      <h2 class="sect-t" id="issues">Issues (8) — Issues 1–7</h2>
-      <p class="note">Issue 8 is not folded: it is the manual's Test Procedure, reference only, and it stands at Level 1 directly below these cards.</p>
-    </div>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 1 — PSU control-loop capacitor beside RP1 — the “EVS” cap</span><span class="hint">Suspect #1 · PSU control loop</span></summary>
-      <div class="body">
-<ul>
+<h3 id="issues">Issues (8)</h3>
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 1 — PSU control-loop capacitor beside RP1 — the “EVS” cap</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> Power Supply board 602-00574-01</li>
 <li><strong>Symptom:</strong> Both channels unstable at once; top rail can drift and the supply “pumps” — the documented failure mode for this exact position.</li>
 <li><strong>Evidence:</strong> RP1 (5 K trimmer) sets all secondary rail voltages inside the feedback loop (U1 → optocoupler → triac firing angle). A documented case for this supply: a leaky capacitor beside trimmer RP1 made the top rail drift despite measuring full capacitance — caught only by a leakage check. My cap sits in that exact spot; its sleeve reads only “EVS −40+85 °C” in all 43 photos — value and voltage illegible, top flat. Electrolytic leakage is not photographable, so the photos cannot clear it. Suspect #1.</li>
 <li><strong>Steps (5), in order:</strong></li>
-<li><strong>SAFETY</strong> — Clear the safety gate above in full: discharge all six main caps individually (1 kΩ 25 W assembly), verify &lt;1 V on each, wait, re-verify for rebound.<ul>
+<li><strong>SAFETY</strong> — Clear the safety gate above in full: discharge all six main caps individually (1 kΩ 25 W assembly), verify &lt;1 V on each, wait, re-verify for rebound.<ul class="check">
 <li><em>Part IDs (see consolidated parts list below):</em> A1</li>
 </ul>
 </li>
 <li><strong>DO</strong> — Read the value and voltage off the fitted capacitor beside the 5 K trimmer RP1 on the PSU board, in hand, under good light. Photograph the sleeve.</li>
-<li><strong>TEST</strong> — First read the fitted cap's value and voltage in hand (step 2 above). If — and only if — that rating is legible, lift one leg and test the cap out of circuit for capacitance AND leakage at its rated voltage. If the rating cannot be read, do NOT leakage-test: there is no rated voltage to test at, the cap's stored energy cannot be shown small, and guessing a test voltage is not a test — the part stays suspect on the evidence above and this card stops at the in-hand read. Capacitance alone does not clear this part — the documented failure passed a capacitance check. After any leakage test that is performed, discharge the cap individually and meter-verify &lt;1 V, per the gate, before handling it further — the test charges it.<ul>
+<li><strong>TEST</strong> — First read the fitted cap's value and voltage in hand (step 2 above). If — and only if — that rating is legible, lift one leg and test the cap out of circuit for capacitance AND leakage at its rated voltage. If the rating cannot be read, do NOT leakage-test: there is no rated voltage to test at, the cap's stored energy cannot be shown small, and guessing a test voltage is not a test — the part stays suspect on the evidence above and this card stops at the in-hand read. Capacitance alone does not clear this part — the documented failure passed a capacitance check. After any leakage test that is performed, discharge the cap individually and meter-verify &lt;1 V, per the gate, before handling it further — the test charges it.<ul class="check">
 <li><em>Expect:</em> Where the rating was legible: leakage at rated voltage is the deciding reading; any significant leakage = failed. Where it was not legible: no leakage reading exists, and none is to be invented.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B1</li>
 </ul>
 </li>
-<li><strong>REPLACE</strong> — If leakage or value is off: replace with the same value/voltage read off the fitted part in step 2. Do not order from a guessed value — the sources do not state it.<ul>
+<li><strong>REPLACE</strong> — If leakage or value is off: replace with the same value/voltage read off the fitted part in step 2. Do not order from a guessed value — the sources do not state it.<ul class="check">
 <li><em>Expect:</em> Part detail: PSU control-loop capacitor beside RP1 (the “EVS” cap), qty 1 — its value and voltage are NOT stated in the manual digest or any photo (the sleeve reads only “EVS −40+85 °C”), so the exact value/voltage to order is the one I read off the fitted part in step 2. Buy only on a failed leakage test.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B1</li>
 </ul>
 </li>
 <li><strong>CHECK</strong> — Record the fitted value, voltage, brand, and the leakage result in my bench notes. This closes the audit's open item on this part's identity.</li>
-</ul>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 2 — Primary drive chain — regulator board + triac</span><span class="hint">Regulator board + triac</span></summary>
-      <div class="body">
-<ul>
+</ul></div></details>
+
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 2 — Primary drive chain — regulator board + triac</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> Regulator board 602-00580-00 + chassis triac</li>
 <li><strong>Symptom:</strong> Loud mechanical hum — the character of a transformer driven asymmetrically by a misfiring triac.</li>
 <li><strong>Evidence:</strong> Manual Fault 9, item 5: “Triac misfiring causes excessive noise.” Fault 1 names this board's CNY17-2 optocoupler and Q2/Q3 steering transistors for supply misbehaviour, and the model's ECO history is a trail of triac-firing fixes (ECO 888 R68 20 K across the bridge, ECO 1151 triac uprated 25 A → 35 A “to reduce triac failures”, ECO 1347-2 R11). My regulator board shows heat-tinted laminate around the selector / Q1–Q3 area. The optocoupler reads CNY17-2 ISOCOM — the correct part. The triac itself is not visible in any photo, so the chain is indicted as a system, not a part.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>SAFETY</strong> — Discharge and verify &lt;1 V per the gate before touching this board. The primary area is mains-referenced.</li>
-<li><strong>TEST</strong> — Cold diode/Ω checks, board-to-board comparison where possible: steering transistors Q1/Q3 (MPSA06) and Q2/Q4 (MPSA56), diodes D1–D6 (1N4004), and phase-shift resistor R8 (Fault 1 names an open R8 as a no-fire cause).<ul>
+<li><strong>TEST</strong> — Cold diode/Ω checks, board-to-board comparison where possible: steering transistors Q1/Q3 (MPSA06) and Q2/Q4 (MPSA56), diodes D1–D6 (1N4004), and phase-shift resistor R8 (Fault 1 names an open R8 as a no-fire cause).<ul class="check">
 <li><em>Expect:</em> No shorted junction, no open R8. Any device reading near-zero both ways = isolate and retest out of circuit.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B7</li>
 </ul>
 </li>
-<li><strong>TEST</strong> — Cold test only — the CNY17-2 optocoupler (Carver P/N 330-40002-00): LED side diode drop, phototransistor side response, both read with the meter's diode mode, which is what supplies the LED drive for the response check — no external supply and no bench power is applied to the part. A defective CNY17-2 is Fault 1's named cause of all supplies staying low.<ul>
+<li><strong>TEST</strong> — Cold test only — the CNY17-2 optocoupler (Carver P/N 330-40002-00): LED side diode drop, phototransistor side response, both read with the meter's diode mode, which is what supplies the LED drive for the response check — no external supply and no bench power is applied to the part. A defective CNY17-2 is Fault 1's named cause of all supplies staying low.<ul class="check">
 <li><em>Expect:</em> LED ≈ normal diode drop; output side switches under the meter's diode-mode LED drive.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B6</li>
 </ul>
 </li>
-<li><strong>TEST</strong> — Locate the triac (Q3 on the PSU schematic; Q13 in the wiring diagram) — it was not visible in the photo set. Identify which rating is fitted: current part 319-00063-00 is 35 A 600 V TO-3; the superseded part is 25 A 600 V. Cold-test it for shorts.<ul>
+<li><strong>TEST</strong> — Locate the triac (Q3 on the PSU schematic; Q13 in the wiring diagram) — it was not visible in the photo set. Identify which rating is fitted: current part 319-00063-00 is 35 A 600 V TO-3; the superseded part is 25 A 600 V. Cold-test it for shorts.<ul class="check">
 <li><em>Expect:</em> No MT1–MT2 short. Note: the manual prints NO generic triac part number — a Q6040K7 alternistor is not a substitute (100 mA gate, wrong class for this sensitive-gate drive).</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B5</li>
 </ul>
 </li>
-<li><strong>REPLACE</strong> — Replace only what a test indicts: failed steering transistor(s), failed optocoupler, or a shorted triac with Carver P/N 319-00063-00 (35 A 600 V TO-3).<ul>
+<li><strong>REPLACE</strong> — Replace only what a test indicts: failed steering transistor(s), failed optocoupler, or a shorted triac with Carver P/N 319-00063-00 (35 A 600 V TO-3).<ul class="check">
 <li><em>Expect:</em> Part details: triac = 35 A 600 V TO-3, Carver P/N 319-00063-00 (supersedes the 25 A 318-00077-00 per ECO 1151; the manual prints no generic substitute) · optocoupler = CNY17-2, Carver P/N 330-40002-00 · steering transistors Q1/Q3 = MPSA06, Q2/Q4 = MPSA56, diodes D1–D6 = 1N4004 if indicted. Qty: 1 each, as indicted.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B5, B6, B7</li>
 </ul>
 </li>
-<li><strong>CHECK</strong> — Confirm the across-the-bridge resistor is present at CR1 and read its bands in hand before naming it: a blue-bodied resistor hand-soldered across the chassis bridge beside the big cans matches the documented R68 20 K (ECO 888 / Bulletin M-4.0t-1A) modification in position and form, but photos could not confirm the value — the in-hand band read is what settles the identification.<ul>
+<li><strong>CHECK</strong> — Confirm the across-the-bridge resistor is present at CR1 and read its bands in hand before naming it: a blue-bodied resistor hand-soldered across the chassis bridge beside the big cans matches the documented R68 20 K (ECO 888 / Bulletin M-4.0t-1A) modification in position and form, but photos could not confirm the value — the in-hand band read is what settles the identification.<ul class="check">
 <li><em>Expect:</em> 20 K 1 W across the bridge AC terminals.</li>
 </ul>
 </li>
-</ul>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 3 — Main ±118 V filter cans C26 / C27</span><span class="hint">Main ±118 V filter cans</span></summary>
-      <div class="body">
-<ul>
+</ul></div></details>
+
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 3 — Main ±118 V filter cans C26 / C27</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> Chassis cans (final assembly)</li>
 <li><strong>Symptom:</strong> Both-channel hum and meter swing — a leaky top-rail can injects ripple into every downstream rail.</li>
 <li><strong>Evidence:</strong> Specification (final-assembly parts list, P/N 205-00081-00): 9000 µF, 125 V. My cans show amber/brown droplet deposits at one can's terminal area and amber residue on lugs — the only deposit anomaly in the unit — while both sleeves are entirely illegible, so value, rating, and date are unverified. Deposits are consistent with electrolyte weepage or with aged flux/glue; photos cannot distinguish, and leakage is unmeasurable from a photo.</li>
 <li><strong>Steps (5), in order:</strong></li>
 <li><strong>SAFETY</strong> — These are the highest-energy parts in the chassis. My bench research estimate puts ~60–70 J on the pair of cans — an external estimate; the manual states no stored-energy figure. Recomputed per can, each can holds ≈63 J at the 118 V operating rail and ≈70 J at its 125 V rating (≈126–141 J the pair), so treat every can as that class of stored energy. Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
 <li><strong>DO</strong> — In hand, read and record each can's value, voltage, brand, and date code from the sleeve. Compare against the 9000 µF / 125 V specification.</li>
-<li><strong>TEST</strong> — Test each can out of circuit (or one leg lifted) for capacitance, ESR, and leakage at rated voltage.<ul>
+<li><strong>TEST</strong> — Test each can out of circuit (or one leg lifted) for capacitance, ESR, and leakage at rated voltage.<ul class="check">
 <li><em>Expect:</em> Any leakage, low capacitance, or high ESR = failed. One can failing = replace the pair.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B2</li>
 </ul>
 </li>
 <li><strong>DISCHARGE — after the test, before any handling</strong> — The leakage test has just charged the can under test to its rated voltage. Before any terminal, lug, or buss link is touched — and before a passing can is refitted or set down as cleared — discharge that can individually with the 1 kΩ 25 W resistor assembly on insulated leads, meter-verify &lt;1 V, wait, and re-check for rebound, per the gate. Repeat after every leakage test, on every can tested. A can that passed the test is a charged can until this step is done.</li>
-<li><strong>REPLACE</strong> — If indicted: replace C26/C27 as a pair, 9000 µF 125 V (Carver P/N 205-00081-00). Match or exceed the voltage rating; never fit a lower-voltage part on the top rail.<ul>
+<li><strong>REPLACE</strong> — If indicted: replace C26/C27 as a pair, 9000 µF 125 V (Carver P/N 205-00081-00). Match or exceed the voltage rating; never fit a lower-voltage part on the top rail.<ul class="check">
 <li><em>Expect:</em> Part detail: main filter cans C26/C27 = 9000 µF 125 V, Carver P/N 205-00081-00, qty 2 (replace as a pair). Buy only on a failed capacitance/ESR/leakage test.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B2</li>
 </ul>
 </li>
 <li><strong>CHECK</strong> — Inspect the terminal lugs and the bare buss link between the cans while they are out; clean the amber residue and note whether it was under a terminal (weepage) or on the surface (flux/glue).</li>
-</ul>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 4 — ±31 V tier pair — 3900 µF fitted vs 3300 µF specified (C14 / C15)</span><span class="hint">±31 V tier pair</span></summary>
-      <div class="body">
-<ul>
+</ul></div></details>
+
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 4 — ±31 V tier pair — 3900 µF fitted vs 3300 µF specified (C14 / C15)</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> PSU board bank, under C14–C21 silkscreen</li>
 <li><strong>Symptom:</strong> The ±31 V rails feed the ±11.4 V regulators — and the manual states any +11.4 V supply fault causes DC offset at the outputs.</li>
 <li><strong>Evidence:</strong> Parts list specifies C14/C15 = 3300 µF 35 V (205-00079-00). My fitted pair reads 3900 µF “TYPE LP” with voltage and brand illegible — a value deviation (prior replacement or undocumented variant) of unknown rating and health. The companion pair reads Sprague 2200 µF: the TFM schematic reads C20 = 2200 µF 80 V, C21 = 2200 µF 50 V while the parts list says 200 µF 80 V — the manual contradicts itself there, so no deviation is charged on that pair; read the fitted parts. Fault 3's both-channels lists include C14–C17, D14–D17, D22/D23 on this board.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>SAFETY</strong> — Per the gate, in full: discharge each of the six main caps individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap, wait, and re-check for rebound, before testing. The ±31 V bank holds charge independently of the big cans — no bank is cleared by another bank's reading.</li>
 <li><strong>DO</strong> — Read the fitted 3900 µF pair's voltage rating and brand in hand. A 3900 µF part is only acceptable here if its voltage rating meets the ±31 V rail with margin — the photos could not verify that.</li>
-<li><strong>TEST</strong> — Test C14/C15 for capacitance, ESR, and leakage. If any cap is leakage-tested at voltage, discharge it individually and meter-verify &lt;1 V, per the gate, before handling it further — the test charges it. In the same session, cold-test the Fault 3 both-channels parts on the PSU board: C16, C17, D14, D15, D16, D17, and zeners D22/D23 (1N4742, 12 V).<ul>
+<li><strong>TEST</strong> — Test C14/C15 for capacitance, ESR, and leakage. If any cap is leakage-tested at voltage, discharge it individually and meter-verify &lt;1 V, per the gate, before handling it further — the test charges it. In the same session, cold-test the Fault 3 both-channels parts on the PSU board: C16, C17, D14, D15, D16, D17, and zeners D22/D23 (1N4742, 12 V).<ul class="check">
 <li><em>Expect:</em> No shorted diode or zener; no leaky cap. A short here maps directly to the manual's offset lists (positive offset: D23, C17, D14/D15, C14; negative: D22, C16, D16/D17, C15).</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B3, B9</li>
 </ul>
 </li>
-<li><strong>TEST</strong> — Cold-test the ±11.4 V regulators Q9 (2SC3423) and Q10 (2SA1360) for shorted junctions.<ul>
+<li><strong>TEST</strong> — Cold-test the ±11.4 V regulators Q9 (2SC3423) and Q10 (2SA1360) for shorted junctions.<ul class="check">
 <li><em>Expect:</em> No C–E near-zero reading. Near-zero = stop and isolate that device.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B9</li>
 </ul>
 </li>
-<li><strong>REPLACE</strong> — Replace indicted parts only. If the 3900 µF pair fails or its rating can't be verified, fit the specified C14/C15 value: 3300 µF 35 V (205-00079-00).<ul>
+<li><strong>REPLACE</strong> — Replace indicted parts only. If the 3900 µF pair fails or its rating can't be verified, fit the specified C14/C15 value: 3300 µF 35 V (205-00079-00).<ul class="check">
 <li><em>Expect:</em> Part details: C14/C15 = 3300 µF 35 V, Carver P/N 205-00079-00, qty 2 (pair) · mid-tier C20/C21 if indicted = match the fitted part I remove (the manual conflicts with itself: parts list 200 µF 80 V vs schematic C20 = 2200 µF 80 V, C21 = 2200 µF 50 V; my fitted pair reads Sprague 2200 µF; Carver P/N 205-00080-00) · ±11.4 V parts as indicted: Q9 = 2SC3423, Q10 = 2SA1360, D22/D23 = 1N4742 (12 V zener), C16/C17 as indicted — no value or voltage for C16/C17 is stated anywhere on this page or in my records; read the fitted part in hand before ordering anything for those positions.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B3, B4, B9</li>
 </ul>
 </li>
 <li><strong>CHECK</strong> — Note the two hand-soldered-looking blue resistors at the R49 position (±11.4 V network: R44, R46, R49, R54) — origin undetermined in the audit. Read their value in hand and record it; replace only if off-value or heat-damaged.</li>
-</ul>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 5 — PSU solder-side joint condition</span><span class="hint">PSU solder side</span></summary>
-      <div class="body">
-<ul>
+</ul></div></details>
+
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 5 — PSU solder-side joint condition</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> PSU board 602-00574-01, foil side</li>
 <li><strong>Symptom:</strong> Global, both-channel instability — a resistive or intermittent joint in the common supply produces exactly this class of fault.</li>
 <li><strong>Evidence:</strong> The photo inspection found one blackened joint near the centre of the PSU solder side and a population of dull/granular joints, among mostly bright joints. The blackened joint's circuit identity cannot be determined from photos — that takes the board in hand and trace identification.</li>
 <li><strong>Steps (5), in order:</strong></li>
 <li><strong>SAFETY</strong> — Per the gate, in full: discharge each cap individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap — not across a bank as a whole — wait, and re-check for rebound, before the board comes out.</li>
 <li><strong>DO</strong> — With the board in hand, identify the blackened joint's net against the schematic (sheets for 605-00574-XX) and record which circuit it belongs to before reflowing anything.</li>
-<li><strong>DO</strong> — Reflow the blackened joint and every dull/granular joint on the PSU solder side with fresh solder; inspect for a lifted or eaten pad underneath the blackened joint.<ul>
+<li><strong>DO</strong> — Reflow the blackened joint and every dull/granular joint on the PSU solder side with fresh solder; inspect for a lifted or eaten pad underneath the blackened joint.<ul class="check">
 <li><em>Part IDs (see consolidated parts list below):</em> A9</li>
 </ul>
 </li>
-<li><strong>TEST</strong> — Continuity-check each reflowed joint to its nearest via/pad on both sides of the board.<ul>
+<li><strong>TEST</strong> — Continuity-check each reflowed joint to its nearest via/pad on both sides of the board.<ul class="check">
 <li><em>Expect:</em> Dead continuity (&lt;1 Ω) on every reworked joint; no solder bridges to adjacent traces.</li>
 </ul>
 </li>
 <li><strong>CHECK</strong> — If the blackened joint's pad or trace is eaten through, repair the trace with a wire jumper on the foil side and record the net in my notes — do not leave a pressure-only connection.</li>
-</ul>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 6 — Transformer end-winding insulation damage</span><span class="hint">Transformer insulation</span></summary>
-      <div class="body">
-<ul>
+</ul></div></details>
+
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 6 — Transformer end-winding insulation damage</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> Power transformer 617-10032-00</li>
 <li><strong>Symptom:</strong> The component that is audibly humming has torn/frayed end-winding wrap at the bottom edge of one end winding, varnish streaking, and a rust ring on one mounting-foot bolt hole.</li>
 <li><strong>Evidence:</strong> A genuine physical defect regardless of causality — the photos cannot order cause and effect: a mechanically compromised transformer hums, and a transformer pumped by a faulting supply also hums and runs hot. The model's history is buzz-sensitive (ECO 851 mounting/weatherstripping, ECO 900-1, ECO 1643 / Bulletin TFM-45-5 transformer shield — no shield is identifiable in my photos).</li>
 <li><strong>Steps (5), in order:</strong></li>
 <li><strong>SAFETY</strong> — Unit unplugged, and per the gate, in full: discharge each cap individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap, wait, and re-check for rebound, before hands near the transformer.</li>
 <li><strong>DO</strong> — Inspect the torn wrap closely: confirm no bare copper is exposed or touching the core/frame, and that the damage is wrap-only, not conductor damage. Photograph it.</li>
-<li><strong>TEST</strong> — Cold-test the transformer: primary continuity, each secondary winding continuity, and winding-to-core/frame resistance on every winding.<ul>
+<li><strong>TEST</strong> — Cold-test the transformer: primary continuity, each secondary winding continuity, and winding-to-core/frame resistance on every winding.<ul class="check">
 <li><em>Expect:</em> No winding open, no winding shorted to core/frame. Any winding-to-frame leakage = the transformer is a replacement item, not a repair item.</li>
 </ul>
 </li>
-<li><strong>DO</strong> — If the windings test clean: re-insulate the torn wrap area with high-temperature electrical tape / insulating varnish rated for transformer use, and clean the rust ring at the foot bolt so the mounting is solid. Do not power the amp to “test the hum” at this stage.<ul>
+<li><strong>DO</strong> — If the windings test clean: re-insulate the torn wrap area with high-temperature electrical tape / insulating varnish rated for transformer use, and clean the rust ring at the foot bolt so the mounting is solid. Do not power the amp to “test the hum” at this stage.<ul class="check">
 <li><em>Part IDs (see consolidated parts list below):</em> A9</li>
 </ul>
 </li>
 <li><strong>CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in my notes. Causality (victim vs cause) is NOT settled by the Issue 8 procedure — Issue 8 is reference only, it is not power-up clearance, and it is not to be run. The cold evidence is what can be had while the unit stays off: the winding and insulation tests in this issue can indict the transformer outright, or clear it of gross opens and winding-to-frame shorts — the only faults cold continuity and resistance tests can see — read alongside the power-supply cold checks in Issues 1 and 7. If the cold evidence clears it on those terms, the wrap damage still stands as a defect to repair. Ordering victim versus cause waits for a verified bench procedure — until one exists, the question stays open.</li>
-</ul>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Issue 7 — Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</span><span class="hint">Amp-board asymmetry</span></summary>
-      <div class="body">
-<ul>
+</ul></div></details>
+
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 7 — Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
 <li><strong>Board:</strong> Amplifier boards 602-00582-00 (both channels)</li>
 <li><strong>Symptom:</strong> Not the presenting fault — under Fault 3's logic a one-board defect faults one channel. Recorded because the boards are not configured alike and someone has hunted a fault here before.</li>
 <li><strong>Evidence:</strong> The manual builds both channel boards identically: RP1 = 1 K (idle), RP2 = 500 Ω after ECO 1517 / Bulletin TFM-45-4 (2.0 K before). My boards carry differently-marked trimmers (1K on one, 2K on the other — position not established by photos) and each carries one red-X'd PACCOM 5 W 0.05 Ω emitter resistor (the R94/R95 current-limiter sense parts). Cleared by the audit: outputs are genuine Toshiba 2SC3281/2SA1302, full 5+5 per board; only Q20/Q22 are true outputs (the rest are drivers/commutators); the meter board's foil-side resistor is the factory R453 modification (Bulletin TFM-45-1), not hack work. Board-placement note: the empty Q5/Q6/Q7 TO-220 outlines are a Power Supply board (602-00574-01) configuration — around C10 on the PSU board, Q4–Q7 are not installed on a TFM-45 by design. On these amp boards Q5/Q6 are the fitted bias network, so an empty amp-board Q5/Q6 would NOT be correct.</li>
 <li><strong>Steps (6), in order:</strong></li>
 <li><strong>SAFETY</strong> — Discharge every bank and the amp-board C5 caps (470 µF, one per amp board — Bulletin TFM-45-6 prints C5 as 470 µF/16 V; my fitted caps read 470 µF/40 V) individually, verify &lt;1 V each, wait, and re-check for rebound, before any device test. Ω/diode tests are only valid on a discharged unit.</li>
-<li><strong>TEST</strong> — Cold diode-test every power device on both boards, comparing the same designator board-to-board: 5× 2SC3281 + 5× 2SA1302 per board. Remember only Q20/Q22 are outputs — the rest are drivers/commutators, so compare like-for-like designators.<ul>
+<li><strong>TEST</strong> — Cold diode-test every power device on both boards, comparing the same designator board-to-board: 5× 2SC3281 + 5× 2SA1302 per board. Remember only Q20/Q22 are outputs — the rest are drivers/commutators, so compare like-for-like designators.<ul class="check">
 <li><em>Expect:</em> Matched readings board-to-board. A near-zero C–E reading is stop-and-isolate, not proof that device is shorted.</li>
 </ul>
 </li>
-<li><strong>TEST</strong> — Measure collector/tab-to-heatsink resistance on every power device, both boards. This outranks several other checks: a bad insulator is a manual-named offset cause (Fault 3 names a defective or missing insulator).<ul>
+<li><strong>TEST</strong> — Measure collector/tab-to-heatsink resistance on every power device, both boards. This outranks several other checks: a bad insulator is a manual-named offset cause (Fault 3 names a defective or missing insulator).<ul class="check">
 <li><em>Expect:</em> High resistance (open) tab-to-heatsink on every device. A low reading is a hard stop — find that device's insulator before anything else.</li>
 </ul>
 </li>
-<li><strong>TEST</strong> — Measure both red-X'd emitter resistors in circuit (lift one leg if the reading is ambiguous): R94/R95 class, 0.05 Ω 5 W.<ul>
+<li><strong>TEST</strong> — Measure both red-X'd emitter resistors in circuit (lift one leg if the reading is ambiguous): R94/R95 class, 0.05 Ω 5 W.<ul class="check">
 <li><em>Expect:</em> ≈0.05 Ω each. An open or drifted sense resistor also breaks the idle-current setting recorded in Issue 8 — which is reference only, not a stage to run; the cold reading is the whole of this step.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B11</li>
 </ul>
 </li>
-<li><strong>DO</strong> — Identify which trimmer position (RP1 vs RP2) each board's photographed pot occupies, and record both values. If a 2K pot is in the RP2 position it is the pre-ECO 1517 value; if it is in the RP1 position it deviates from the 1 K specification outright.<ul>
+<li><strong>DO</strong> — Identify which trimmer position (RP1 vs RP2) each board's photographed pot occupies, and record both values. If a 2K pot is in the RP2 position it is the pre-ECO 1517 value; if it is in the RP1 position it deviates from the 1 K specification outright.<ul class="check">
 <li><em>Expect:</em> Bulletin TFM-45-4 (RP2 → 500 Ω + R9 750 Ω) is serial-gated (header S/N 02760) and my serial is unrecorded — read the rear plate first. Part detail if the update applies: RP2 = 500 Ω pot, Carver P/N 259-30001-00, plus R9 = 750 Ω ¼ W, Carver P/N 251-00067-00 — 2 sets (one per amp board).</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B12</li>
 </ul>
 </li>
-<li><strong>REPLACE</strong> — Replace only what a test indicts: a shorted device (genuine Toshiba 2SC3281/2SA1302 or verified equivalent), a failed insulator, or an open/drifted emitter resistor (0.05 Ω 5 W).<ul>
+<li><strong>REPLACE</strong> — Replace only what a test indicts: a shorted device (genuine Toshiba 2SC3281/2SA1302 or verified equivalent), a failed insulator, or an open/drifted emitter resistor (0.05 Ω 5 W).<ul class="check">
 <li><em>Expect:</em> Part details: power devices = 2SC3281 (NPN) / 2SA1302 (PNP), genuine Toshiba or verified equivalent, qty as indicted — only Q20/Q22 are outputs, the rest are drivers/commutators · emitter resistors R94/R95 = 0.05 Ω 5 W (PACCOM-type cement), qty 2 per affected board. Buy only for a part the cold tests isolate.</li>
 <li><em>Part IDs (see consolidated parts list below):</em> B10, B11</li>
 </ul>
 </li>
-</ul>
-      </div>
-    </details>
-  </section>
+</ul></div></details>
 
-  <section class="sect" aria-label="Issue 8">
-    <div class="sect-head">
-      <span class="kicker">Level 1 · Always visible · Reference only — do not run</span>
-      <h2 class="sect-t">Issue 8 — The manual's own Test Procedure — reference only, do not run</h2>
-    </div>
-    <div class="safety" role="alert">
-      <p><strong>STOP — DO NOT RUN THIS PROCEDURE.</strong> Unit stays OFF — no speakers connected, no live probing. Issue 8 is reference only: it reproduces the manual's factory Test Procedure so its values are on record. It is not power-up clearance, no step below is to be executed, and a cold-test pass is not clearance either. The unit stays off until a verified bench procedure exists.</p>
-      <p><strong>REFERENCE ONLY — every step below.</strong> Each step in this card is marked reference-only because the card is a record of the manual's procedure, not a work list. If you landed here mid-card — by search, anchor, or find — go back to the STOP gate above first: no step below is to be executed, in any order, and none of them is power-up clearance.</p>
-    </div>
-    <div class="card">
-<ul>
-
-
+<details class="l2"><summary><span class="lvl">L2</span><span class="t"><span class="lvl">L2</span><span class="t">Issue 8 — The manual's own Test Procedure — reference only, do not run</span><span class="hint">Open to read</span></span><span class="hint">Open to read</span></summary><div class="body"><ul class="check">
+<li><strong>STOP — DO NOT RUN THIS PROCEDURE.</strong> Unit stays OFF — no speakers connected, no live probing. Issue 8 is reference only: it reproduces the manual's factory Test Procedure so its values are on record. It is not power-up clearance, no step below is to be executed, and a cold-test pass is not clearance either. The unit stays off until a verified bench procedure exists.</li>
+<li><strong>REFERENCE ONLY — every step below.</strong> Each step in this card is marked reference-only because the card is a record of the manual's procedure, not a work list. If you landed here mid-card — by search, anchor, or find — go back to the STOP gate above first: no step below is to be executed, in any order, and none of them is power-up clearance.</li>
 <li><strong>Board:</strong> Whole unit</li>
 <li><strong>Symptom:</strong> This is the gate, not a repair. Every value below is the service manual's Test Procedure (Section 5) as transcribed in the digest, under its specified presets and loads. The transcription is not the manual verbatim: the ABORT instruction, the rail-watch wording, and the fuse-verification preset are this guide's additions, and Step 6's expectation expressly overrides the manual's 15 A fuse note — the manual's values themselves are unchanged.</li>
 <li><strong>Evidence:</strong> Required equipment per the manual: variac (20–30 A), AC line current monitor, AC line voltage monitor, digital voltmeter, two 8 Ω 500 W load resistors, distortion analyzer / signal source, oscilloscope (an isolated scope for any primary waveform). No speakers at any point in this procedure. A cold-test pass was not clearance, and neither is this procedure — Issue 8 reproduces the manual's factory Test Procedure for reference only, it is not power-up clearance, and the unit stays OFF until a verified bench procedure exists.</li>
 <li><strong>Steps (9), in order:</strong></li>
-<li><strong>SAFETY (reference only — do not run)</strong> — Presets, as printed: input cable to each channel from the signal source set to 2 kHz; variac at minimum; RP1 on the Power Supply Board set for minimum VDC (fully counter-clockwise); RP1 on both Amplifier Boards set for minimum idle current (fully clockwise); audio generator at minimum. Verify the fitted line fuse is MDA 12 A slo-blo — read the unit's own panel marking; never upsize.<ul>
+<li><strong>SAFETY (reference only — do not run)</strong> — Presets, as printed: input cable to each channel from the signal source set to 2 kHz; variac at minimum; RP1 on the Power Supply Board set for minimum VDC (fully counter-clockwise); RP1 on both Amplifier Boards set for minimum idle current (fully clockwise); audio generator at minimum. Verify the fitted line fuse is MDA 12 A slo-blo — read the unit's own panel marking; never upsize.<ul class="check">
 <li><em>Part IDs (see consolidated parts list below):</em> A4</li>
 </ul>
 </li>
-<li><strong>TEST (reference only — do not run)</strong> — Step 1 — bring the variac up slowly to approximately 60 VAC line.<ul>
+<li><strong>TEST (reference only — do not run)</strong> — Step 1 — bring the variac up slowly to approximately 60 VAC line.<ul class="check">
 <li><em>Expect:</em> Line current &lt; 0.25 A · startup voltages ≈ 20 Vdc on the 118 V supplies and ≈ 2–3 Vdc on the 11.4 V supplies · both channel outputs DC offset &lt; 100 mV. ABORT on any miss: power off, discharge, verify &lt;1 V, stop.</li>
 </ul>
 </li>
-<li><strong>TEST (reference only — do not run)</strong> — Step 2 — bring the variac to approximately 85 VAC line. The triac fires (momentary surge). Increase audio input for a 1 Vrms 2 kHz signal at the outputs (into the dummy loads); check triac firing symmetry on the isolated scope.<ul>
+<li><strong>TEST (reference only — do not run)</strong> — Step 2 — bring the variac to approximately 85 VAC line. The triac fires (momentary surge). Increase audio input for a 1 Vrms 2 kHz signal at the outputs (into the dummy loads); check triac firing symmetry on the isolated scope.<ul class="check">
 <li><em>Expect:</em> Line current &lt; 0.5 A · rails: 118 V supplies ≈ 92 VDC · 67 V ≈ 51 VDC · 31 V ≈ 23 VDC · 11.4 V ≈ 11.4 VDC · 13 V ≈ 8–9 VDC · amplifier offset &lt; 30 mV. Watch each rail for minutes, not seconds — the documented pumping fault drifts slowly. ABORT if any rail is missing, asymmetric, drifting, collapsing, or the hum/vibration returns.</li>
 </ul>
 </li>
-<li><strong>TEST (reference only — do not run)</strong> — Step 3 — increase the variac to 120 VAC line.<ul>
+<li><strong>TEST (reference only — do not run)</strong> — Step 3 — increase the variac to 120 VAC line.<ul class="check">
 <li><em>Expect:</em> Line current &lt; 1.0 A · 118 V supply ≈ 97 Vdc (this is before the Step 4 adjustment, RP1 still at preset).</li>
 </ul>
 </li>
 <li><strong>DO (reference only — do not run)</strong> — Step 4 — adjust RP1 on the Power Supply Board to obtain a top rail voltage of 118 Vdc.</li>
-<li><strong>TEST (reference only — do not run)</strong> — Step 5 — idle current, only after the unit has been on at least two minutes at idle, input signal off, no loads on the outputs: adjust RP1 on the left Amplifier Board, then repeat for the right.<ul>
+<li><strong>TEST (reference only — do not run)</strong> — Step 5 — idle current, only after the unit has been on at least two minutes at idle, input signal off, no loads on the outputs: adjust RP1 on the left Amplifier Board, then repeat for the right.<ul class="check">
 <li><em>Expect:</em> 2.5 mV across both 0.05 Ω 5 W emitter resistors R94 and R95 (in series) per channel.</li>
 </ul>
 </li>
-<li><strong>TEST (reference only — do not run)</strong> — Step 6A1 — damping (TFM-45): connect an 8 Ω load to each channel output, set the generator for −29 dBV (35.5 mV rms) at 2 kHz, adjust RP2 on each amp board.<ul>
+<li><strong>TEST (reference only — do not run)</strong> — Step 6A1 — damping (TFM-45): connect an 8 Ω load to each channel output, set the generator for −29 dBV (35.5 mV rms) at 2 kHz, adjust RP2 on each amp board.<ul class="check">
 <li><em>Expect:</em> 0 dBV (1 Vrms) output into the 8 Ω load, each channel.</li>
 </ul>
 </li>
-<li><strong>TEST (reference only — do not run)</strong> — Meter calibration (TFM-45): no input — both meters read zero. Set 54.8 Vrms output from the left channel into 8 Ω (375 W), adjust VR401 on the meter driver board for a 375 W meter reading; repeat right channel with VR402. Check both meter lamps and the dimmer.<ul>
+<li><strong>TEST (reference only — do not run)</strong> — Meter calibration (TFM-45): no input — both meters read zero. Set 54.8 Vrms output from the left channel into 8 Ω (375 W), adjust VR401 on the meter driver board for a 375 W meter reading; repeat right channel with VR402. Check both meter lamps and the dimmer.<ul class="check">
 <li><em>Expect:</em> Do NOT follow the manual's Step 6E note about temporarily fitting a 15 A fuse for full-power tests — this guide does not authorise full-power testing, and no fuse in any unit is ever upsized.</li>
 </ul>
 </li>
 <li><strong>SAFETY (reference only — do not run)</strong> — Recorded with the rest of this card, not a step to run and not a presupposition that the unit was just powered: the discharge rule that applies after any power-off to work on the unit is — discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer. They stand on the same terms as the rest of this card — reference only, not steps to run — and nothing in this card returns the unit to service.</li>
-</ul>
-    </div>
-    <p class="note"><b>Bench note —</b> Eight issues, one parts list, and a gate that stays shut until a verified procedure exists. That is what a fault looks like when it gets documented instead of chased — the paperwork is the patience, printed.</p>
-  </section>
+</ul></div></details>
 
-  <section class="sect" aria-label="Boards">
-    <div class="sect-head">
-      <span class="kicker">Level 2 · Board groups → Level 3 boards</span>
-      <h2 class="sect-t">Boards</h2>
-      <p class="note">The boards this guide works on, as named in the issue cards. Component-level data lives in the cards and the consolidated parts list; where the source page carries no per-board component table, that gap is stated in the panel, not filled.</p>
-    </div>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Boards named in the issue cards</span><span class="hint">5 boards / assemblies</span></summary>
-      <div class="body">
-        <div class="boardgrid">
-        <details class="l3">
-          <summary><span class="lvl">L3</span><span class="t">PSU board 602-00574-01 — Power Supply</span><span class="hint">Issues 1, 4, 5</span></summary>
-          <div class="body">
-            <p><b>Board:</b> Power Supply board 602-00574-01</p>
-            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
-          </div>
-        </details>
-        <details class="l3">
-          <summary><span class="lvl">L3</span><span class="t">Regulator board 602-00580-00 + chassis triac</span><span class="hint">Issue 2</span></summary>
-          <div class="body">
-            <p><b>Board:</b> Regulator board 602-00580-00 + chassis triac</p>
-            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
-          </div>
-        </details>
-        <details class="l3">
-          <summary><span class="lvl">L3</span><span class="t">Chassis cans (final assembly) — C26 / C27</span><span class="hint">Issue 3</span></summary>
-          <div class="body">
-            <p><b>Board:</b> Chassis cans (final assembly)</p>
-            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
-          </div>
-        </details>
-        <details class="l3">
-          <summary><span class="lvl">L3</span><span class="t">Power transformer 617-10032-00</span><span class="hint">Issue 6</span></summary>
-          <div class="body">
-            <p><b>Board:</b> Power transformer 617-10032-00</p>
-            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
-          </div>
-        </details>
-        <details class="l3">
-          <summary><span class="lvl">L3</span><span class="t">Amplifier boards 602-00582-00 (both channels)</span><span class="hint">Issue 7</span></summary>
-          <div class="body">
-            <p><b>Board:</b> Amplifier boards 602-00582-00 (both channels)</p>
-            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
-          </div>
-        </details>
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <section class="sect" aria-label="Consolidated parts list">
-    <div class="sect-head">
-      <span class="kicker">Level 2 · Parts tiers</span>
-      <h2 class="sect-t" id="parts">Consolidated Parts List</h2>
-    </div>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Tier A — Discharge assembly, line fuse, bench consumables</span><span class="hint">3 rows · A1, A4, A9</span></summary>
-      <div class="body">
-        <p class="small">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
-        <div class="tbl-wrap"><table class="comp"><thead>
+<aside class="note"><span>Bench note</span> Eight issues, one parts list, and a gate that stays shut until a verified procedure exists. That is what a fault looks like when it gets documented instead of chased — the paperwork is the patience, printed.</aside></section>
+<section aria-labelledby="parts" class="sect">
+<h2 class="sect-t" id="parts">Consolidated Parts List</h2>
+<details class="l2"><summary><span class="lvl">L2</span><span class="t">Consolidated Parts List</span><span class="hint">Open to read</span></summary><div class="body">
+<p>Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
+<div class="tbl-wrap"><table class="comp">
+<thead>
 <tr>
 <th>ID</th>
 <th>Tier</th>
@@ -434,7 +287,9 @@
 <th>Issue</th>
 <th>Note</th>
 </tr>
-</thead><tbody><tr>
+</thead>
+<tbody>
+<tr>
 <td>A1</td>
 <td>A</td>
 <td>Discharge resistor assembly</td>
@@ -444,7 +299,8 @@
 <td>TFM-45</td>
 <td>Safety gate · Issues 1–8</td>
 <td>The ≈45 s per 9000 µF cap to &lt;1% and peak ≈14 W figures are arithmetic from the 1 kΩ value (118²/1000 ≈ 14 W; RC ≈ 9 s, ×5 ≈ 45 s), not figures from my records — and the 25 W wirewound rating itself does not appear in my records either: they specify only the complete 1 kΩ resistor assembly / discharge stick. The rating is retained as a conservative-direction bench choice, labelled unsourced here, not as a sourced specification. Never discharge with a plain wire or clip short.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>A4</td>
 <td>A</td>
 <td>Line fuse, TFM-45</td>
@@ -454,7 +310,8 @@
 <td>TFM-45</td>
 <td>Issue 8</td>
 <td>The only fuse in the design. Verify against the unit's own rear-panel marking. Never upsize — and ignore the manual Step 6E note about a temporary 15 A fuse; this guide does not authorise it.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>A9</td>
 <td>A</td>
 <td>Bench consumables</td>
@@ -464,26 +321,8 @@
 <td>TFM-45</td>
 <td>Issue 5 · Issue 6</td>
 <td>For the PSU reflows and the TFM-45 transformer wrap re-insulation.</td>
-</tr></tbody></table></div>
-      </div>
-    </details>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Tier B — Buy only on a failed test / on indictment</span><span class="hint">12 rows · B1–B12</span></summary>
-      <div class="body">
-        <p class="small">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
-        <div class="tbl-wrap"><table class="comp"><thead>
-<tr>
-<th>ID</th>
-<th>Tier</th>
-<th>Part</th>
-<th>Spec</th>
-<th>Carver P/N</th>
-<th>Qty</th>
-<th>Unit</th>
-<th>Issue</th>
-<th>Note</th>
 </tr>
-</thead><tbody><tr>
+<tr>
 <td>B1</td>
 <td>B</td>
 <td>PSU control-loop capacitor beside RP1 (the “EVS” cap)</td>
@@ -493,7 +332,8 @@
 <td>TFM-45</td>
 <td>Issue 1</td>
 <td>Buy only if the leakage test in Issue 1 indicts it. The documented failure mode is leakage with full capacitance — a capacitance reading alone does not clear it.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B2</td>
 <td>B</td>
 <td>Main filter cans C26 / C27</td>
@@ -503,7 +343,8 @@
 <td>TFM-45</td>
 <td>Issue 3</td>
 <td>Buy only on a failed capacitance/ESR/leakage test. My cans' sleeves are illegible — record the fitted values in Issue 3 step 2 either way.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B3</td>
 <td>B</td>
 <td>±31 V tier caps C14 / C15</td>
@@ -513,7 +354,8 @@
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>My fitted pair reads 3900 µF with rating illegible. Buy if the fitted pair fails test OR its voltage rating cannot be verified in hand.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B4</td>
 <td>B</td>
 <td>Mid-tier caps C20 / C21</td>
@@ -523,7 +365,8 @@
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>Buy only on a failed test, and match the fitted part I remove — do not order from either manual reading alone.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B5</td>
 <td>B</td>
 <td>Triac</td>
@@ -533,7 +376,8 @@
 <td>TFM-45</td>
 <td>Issue 2</td>
 <td>Supersedes the 25 A part (318-00077-00) per ECO 1151. The triac is not established faulty and has never been seen in any photo; buy only on a failed cold test in Issue 2 — i.e. only if the fitted triac tests shorted/failed in Issue 2.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B6</td>
 <td>B</td>
 <td>Optocoupler U1 (regulator board 602-00580-00)</td>
@@ -543,7 +387,8 @@
 <td>TFM-45</td>
 <td>Issue 2</td>
 <td>Fault 1's named cause of all supplies staying low. Buy only on a failed optocoupler test.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B7</td>
 <td>B</td>
 <td>Regulator steering transistors Q1–Q4 (regulator board 602-00580-00)</td>
@@ -553,7 +398,8 @@
 <td>TFM-45</td>
 <td>Issue 2</td>
 <td>—</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B8</td>
 <td>B</td>
 <td>PSU op-amps U1 / U2</td>
@@ -563,7 +409,8 @@
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>Buy only if the cold evidence indicts the control loop. The Test Procedure values in Issue 8 are reference figures, not a planned measurement stage — any decision that would need powered measurements waits for a verified bench procedure.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B9</td>
 <td>B</td>
 <td>±11.4 V regulator parts</td>
@@ -573,7 +420,8 @@
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>Fault 3's both-channels offset lists live here. Buy only on a short/leak found in the Issue 4 cold tests.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B10</td>
 <td>B</td>
 <td>Power devices, amp boards</td>
@@ -583,7 +431,8 @@
 <td>TFM-45</td>
 <td>Issue 7</td>
 <td>Buy only for a device the Issue 7 cold tests isolate as shorted. My fitted devices are all genuine Toshiba and none is visibly damaged.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B11</td>
 <td>B</td>
 <td>Emitter resistors R94 / R95</td>
@@ -593,7 +442,8 @@
 <td>TFM-45</td>
 <td>Issue 7</td>
 <td>Buy only if a red-X'd resistor measures open or drifted. An open sense resistor also breaks the idle setting recorded in Issue 8 — reference only, not a stage to run.</td>
-</tr><tr>
+</tr>
+<tr>
 <td>B12</td>
 <td>B</td>
 <td>Damping pot update (Bulletin TFM-45-4)</td>
@@ -603,21 +453,16 @@
 <td>TFM-45</td>
 <td>Issue 7</td>
 <td>Serial-gated (bulletin header S/N 02760) and my serial is unrecorded — read the rear plate first. Only relevant if a 2K pot proves to sit in the RP2 position.</td>
-</tr></tbody></table></div>
-      </div>
-    </details>
-  </section>
-
-  <section class="sect" aria-label="Unverified flags">
-    <div class="sect-head">
-      <span class="kicker">Level 2 · Open items stay open</span>
-      <h2 class="sect-t" id="flags">Manual-internal contradictions / unverified flags</h2>
-    </div>
-    <details class="l2">
-      <summary><span class="lvl">L2</span><span class="t">Manual-internal contradictions / unverified flags</span><span class="hint">Collected from the issue evidence and step text</span></summary>
-      <div class="body">
-        <p>Collected from the issue evidence and step text above:</p>
-<ul>
+</tr>
+</tbody>
+</table></div>
+</div></details>
+</section>
+<section aria-labelledby="flags" class="sect">
+<h2 class="sect-t" id="flags">Manual-internal contradictions / unverified flags</h2>
+<details class="l2"><summary><span class="lvl">L2</span><span class="t">Manual-internal contradictions / unverified flags</span><span class="hint">Open to read</span></summary><div class="body">
+<p>Collected from the issue evidence and step text above:</p>
+<ul class="check">
 <li><strong>TFM-45 serial:</strong> "Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read." (Unit serial field, Issues 1–8 gate context)</li>
 <li><strong>Issue 1 — EVS cap:</strong> value/voltage illegible — sleeve reads only “EVS −40+85 °C”; do not order from a guessed value.</li>
 <li><strong>Issue 2 — AZ14 device:</strong> AZ14-marked relay-form device under the regulator board — in no manual parts list or wiring diagram, function unknown.</li>
@@ -628,10 +473,9 @@
 <li><strong>Discharge assembly spec:</strong> the complete 1 kΩ resistor assembly is my records' spec; the “25 W wirewound” rating and its ≈45 s / ≈14 W figures are unsourced in my records (the arithmetic checks out; the specification does not appear in them) — see row A1.</li>
 <li><strong>MXR-130 units:</strong> their issue cards and parts rows now live in the MXR-130 guide (guide-mxr-130.html, §10 Issue cards) — their conflicts are preserved there, not merged here.</li>
 </ul>
-      </div>
-    </details>
-  </section>
-
+</div></details>
+</section>
+<p class="small">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
 </main>
 
 <footer>
