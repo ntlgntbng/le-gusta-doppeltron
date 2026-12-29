@@ -6,117 +6,33 @@
 <title>Swap Consequence Checker — The Bench Tools — ntlgntbng</title>
 <meta name="description" content="What actually changes if you put this tube in that socket: heater load, pinout hard stops, B+ shift, dissipation, first-cap limits — each check with its number, or an honest cannot-verify.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* tool-local */
-.lede{font-size:19px;max-width:46em}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
-.field label{display:block;margin-bottom:4px}
-.field .hint{font-size:13.5px;color:#8b8578;margin-top:3px}
-fieldset{border:3px solid #ece7db;padding:14px 16px 16px;margin:18px 0;background:#151816}
-legend{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#ece7db;color:#0d0f0e;padding:4px 10px}
-.check{border:3px solid #ece7db;padding:12px 14px;margin:12px 0;background:#151816}
-.check h3{margin:0 0 4px;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
-.check p{margin:4px 0}
-.check .num{font-family:ui-monospace,monospace;font-weight:700}
-.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;padding:2px 9px;border:2px solid #ece7db;vertical-align:middle;margin-right:8px;text-transform:uppercase}
-.tag.stop{background:var(--tq-red);color:#151816}
-.tag.warn{background:var(--tq-orange);color:#ece7db}
-.tag.ok{background:var(--tq-green);color:#ece7db}
-.tag.unk{background:#333935;color:#ece7db;border-style:dashed}
-.tag.info{background:var(--tq-yellow-soft);color:#ece7db}
-.check.stop{border-color:#ff6a4d;box-shadow:5px 5px 0 #ff6a4d}
-.check.warn{box-shadow:5px 5px 0 var(--tq-orange)}
-.check.unk{background:#1a1e1b}
-.summary{border:var(--tq-border);padding:14px 16px;margin:16px 0;font-weight:700}
-.summary.stop{background:#4a241c}
-.summary.warn{background:#4a3319}
-.summary.ok{background:#223c2e}
-.summary.unk{background:#1a1e1b}
-.small{font-size:14.5px}
-.mono{font-family:ui-monospace,monospace;font-size:13.5px}
-details{margin:10px 0}
-summary{cursor:pointer;font-weight:700}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-<p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p>
-<h1>Swap Consequence Checker</h1>
-<p class="lede">“Can I put this tube in that socket?” is not a yes/no question. It is five or six numbers wearing a trench coat: heater current, pin wiring, B+, dissipation, a filter cap's limit. Pick the tube that's in there, pick the tube you're holding, tell it what you know about your amp — and it shows you each consequence with its number attached. What you leave blank, it refuses to guess: that check comes back <em>cannot verify</em>, never green.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
+<main id="main" class="wrap">
 
 
-<section class="card" aria-label="Swap Consequence Checker tool">
+
+
+
+
+<section class="hero">
+<p class="kicker" style="margin-top:26px">The Bench Tools · At the Bench</p><h1 class="page">Swap Consequence Checker</h1><p class="lede">“Can I put this tube in that socket?” is not a yes/no question. It is five or six numbers wearing a trench coat: heater current, pin wiring, B+, dissipation, a filter cap's limit. Pick the tube that's in there, pick the tube you're holding, tell it what you know about your amp — and it shows you each consequence with its number attached. What you leave blank, it refuses to guess: that check comes back <em>cannot verify</em>, never green.</p><div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
+</section><section class="card sect" aria-label="Swap Consequence Checker tool">
 <h2 class="fl-bar" style="margin-top:0">The checker</h2>
 
 <div class="grid">
@@ -231,7 +147,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <div id="out" aria-live="polite"></div>
 </section>
 
-<section class="card" aria-label="Worked examples">
+<section class="card sect" aria-label="Worked examples">
 <h2 class="fl-bar" style="margin-top:0">Worked example</h2>
 <p>Two swaps, pre-filled. Load one and run it — every number below is computed live from the same dataset the checker uses, nothing is hard-coded into the prose.</p>
 <p><button class="btn" id="ex1" type="button">Example 1 — 5AR4 into a 5U4 socket</button>
@@ -240,34 +156,29 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <p class="small"><strong>Example 2, what to look for:</strong> a KT66 drops into a 6L6GC socket with no pinout fight — and draws 1.3 A of heater current against the 6L6GC's 0.9 A. That is +0.4 A per tube, +0.8 A for a pair, a 44% rise. With no transformer rating entered, that check cannot verify — it does not turn green. Dissipation at the same 45 mA bias point is the same 20.3 W, but that is 68% of a 6L6GC's 30 W rating and 81% of a KT66's 25 W rating. The tube fits. The numbers still moved.</p>
 </section>
 
-<section class="card" aria-label="Why this exists">
-<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
-<p>Because the best substitution chart on the internet still has to hedge. Ruby Tubes' chart — genuinely the best current one — lists 6L6GC to KT66 as “Often… draws more heater current (about 1.3 A vs 0.9 A)… Check your power transformer,” and its own rules concede that <em>“whether it should go in depends on your amp's circuit, its power transformer and its bias.”</em> That is an honest chart admitting the answer lives in your amp, not in the chart. (<a href="https://rubytubes.com/pages/tube-substitution-chart">Ruby Tubes substitution chart</a>.)</p>
+<details class="l2 card" aria-label="Why this exists"><summary><span class="lvl">L2</span><span class="t">Why this exists</span><span class="hint"></span></summary><div class="body"><p>Because the best substitution chart on the internet still has to hedge. Ruby Tubes' chart — genuinely the best current one — lists 6L6GC to KT66 as “Often… draws more heater current (about 1.3 A vs 0.9 A)… Check your power transformer,” and its own rules concede that <em>“whether it should go in depends on your amp's circuit, its power transformer and its bias.”</em> That is an honest chart admitting the answer lives in your amp, not in the chart. (<a href="https://rubytubes.com/pages/tube-substitution-chart">Ruby Tubes substitution chart</a>.)</p>
 <p>Premier Guitar's substitution explainer walks the same checklist in prose — EL34 pin 1 must tie to pin 8, an EL34 pair can exceed a small amp's whole filament budget — with no calculator attached. (<a href="https://www.premierguitar.com/gear/dimed-dangerous-so-many-tubes-so-little-time">Premier Guitar, “So Many Tubes, So Little Time”</a>.) On rectifiers the stakes are plainer: swapping a 5AR4 into a circuit designed for a 5U4 raises B+ by approximately 20–40 V (<a href="https://tcguitar.com/tubes/5u4-rectifier-tube/">tcguitar.com, 5U4 rectifier guide</a>), and a 5U4 in a GZ34 socket asks the winding for over 50% more heater current — 3.0 A against 1.9 A (<a href="https://hificatalog.com/articles/rectifier-rolling-gz34-5ar4-5u4g/">TubeMaze rectifier guide, via hificatalog.com</a>). Solid-state plug-in rectifiers drop under a volt, so B+ rises by roughly what the valve used to lose — around 60 V in the case of a 5Y3 (same guide).</p>
-<p>So this tool does the arithmetic the charts leave to you, per check, with the number shown — and where your amp's facts are missing, it says so instead of rounding an unknown up to a yes. I built it after one too many forum threads where the answer to a five-number question was a single word. — ntlgntbng</p>
-</section>
+<p>So this tool does the arithmetic the charts leave to you, per check, with the number shown — and where your amp's facts are missing, it says so instead of rounding an unknown up to a yes. I built it after one too many forum threads where the answer to a five-number question was a single word. — ntlgntbng</p></div></details>
 
-<section class="card" aria-label="Data and limits">
-<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
-<p><strong>Compiled 2026-12-27</strong> from published manufacturer datasheets as archived at Frank's Electron Tube Pages (Philips/Mullard, RCA, GE, Tung-Sol, Sylvania and Genalex/GEC data), read alongside the substitution and rectifier guides cited above. Full per-tube provenance is in the repo notes.</p>
+<details class="l2 card" aria-label="Data and limits"><summary><span class="lvl">L2</span><span class="t">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><p><strong>Compiled 2026-12-27</strong> from published manufacturer datasheets as archived at Frank's Electron Tube Pages (Philips/Mullard, RCA, GE, Tung-Sol, Sylvania and Genalex/GEC data), read alongside the substitution and rectifier guides cited above. Full per-tube provenance is in the repo notes.</p>
 <p><strong>Certification note:</strong> several standard datasheet fields in this dataset were <strong>not certified against live datasheets</strong> at build time. The figures were compiled from the archived datasheets and guides named above; they were not verified field-by-field against the manufacturers&rsquo; live datasheets. Check any single rating against the current manufacturer datasheet for your exact tube before you rely on it in a real amp.</p>
 <p><strong>Coverage, honestly:</strong> 39 tube rows — 16 power types (with the 6L6 family split by suffix: 6L6, 6L6G, 6L6GB and 6L6GC are separate rows with separate ratings, because they are separate tubes for rating purposes), 10 rectifier rows including a solid-state plug-in, and 13 small-signal types. If your tube is not in the list, the tool has nothing to say about it — it will not borrow a cousin's numbers.</p>
 <p><strong>What the numbers are:</strong> heater currents, maximum ratings and typical operating values are compiled datasheet figures &mdash; compiled, not certified field-by-field against live datasheets; see the certification note above. Rectifier voltage drops are single-point estimates at typical guitar/hi-fi load currents taken from datasheet curves and the published rectifier tables — your transformer's winding resistance moves the real drop, so treat a B+ estimate as a class (±10 V), not a promise. Dissipation percentages use plate-to-cathode voltage approximated by the B+ you entered; with cathode bias that overstates dissipation slightly, which errs on the safe side.</p>
 <p><strong>Rating systems:</strong> the rows use design-maximum ratings where the sources give them. The 6V6GT row is the case to know: it carries 14 W plate dissipation and 350 V, the design-maximum figures. Classic design-centre datasheets (RCA/GE era) rate the same tube at 12 W and 315 V, so a dissipation percentage worked out for an original 12 W-rated 6V6GT will read low against this tool&rsquo;s 14 W denominator.</p>
 <p><strong>What this tool cannot do:</strong> it cannot certify that a specific power transformer will survive a swap — most vintage transformers have no published winding rating, which is exactly why an unknown rating produces “cannot verify” and not “safe.” It cannot predict rectifier surge peaks or arc-over in your supply (that needs winding resistance and an oscilloscope). It issues no power-up clearance for anything: a swap that passes every check here still gets re-biased, monitored on first power-up, and judged in the actual amp. If a unit has a known fault, it stays off until its own bench procedure clears it — this page does not clear units.</p>
-<details>
-<summary>The embedded dataset (exactly what the checker uses)</summary>
-<div class="tscroll"><table id="datatable"><thead><tr><th>Type</th><th>Class</th><th>Heater</th><th>Key ratings</th><th>Base / pin note</th></tr></thead><tbody></tbody></table></div>
-</details>
-</section>
+<details class="l3"><summary><span class="lvl">L3</span><span class="t">The embedded dataset (exactly what the checker uses)</span><span class="hint"></span></summary><div class="body">
+<div class="tscroll"><table id="datatable" class="comp"><thead><tr><th>Type</th><th>Class</th><th>Heater</th><th>Key ratings</th><th>Base / pin note</th></tr></thead><tbody></tbody></table></div>
+</div></details></div></details>
 
-<section class="card" aria-label="Download">
+<section class="card sect" aria-label="Download">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. The download below is this exact file — same dataset, same code, no account, no tracking, nothing fetched. Save it, put it on the bench laptop, run it with the network off; it behaves identically. Your inputs never leave your machine: there is no storage, no form submission, nothing to send.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download tool-swap-checker.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/swap-checker.md">Read the repo notes</a></p>
 </section>
+
 </main>
+
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -275,6 +186,8 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
+
 <script>
 "use strict";
 /* Dataset compiled 2026-12-27 from manufacturer datasheets (Frank's Electron Tube Pages:
@@ -549,5 +462,6 @@ $("ex2").addEventListener("click",function(){
 });
 fillSelects();
 </script>
+
 </body>
 </html>
