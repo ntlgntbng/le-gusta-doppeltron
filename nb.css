@@ -1,0 +1,244 @@
+/* ==========================================================================
+   OHM SWEET OHM — "NIGHT BENCH" theme (PROOF, Dec 28, 2026)
+   One local stylesheet. Zero external requests. System font stack only.
+   Palette: warm charcoal bench at night, one amber VU-glow accent.
+   ========================================================================== */
+:root{
+  --bg:#0d0f0e;            /* bench top, near-black warm charcoal */
+  --bg2:#101312;
+  --panel:#151816;         /* card face */
+  --panel2:#1a1e1b;        /* raised face */
+  --line:#262b27;          /* hairlines */
+  --line2:#333935;
+  --ink:#ece7db;           /* warm off-white */
+  --ink2:#b7b1a2;
+  --muted:#8b8578;
+  --amber:#ffb000;         /* VU-meter amber — the one accent */
+  --amber-dim:#8a6100;
+  --amber-glow:rgba(255,176,0,.14);
+  --danger:#ff6a4d;        /* safety / fault only */
+  --danger-bg:rgba(255,90,60,.08);
+  --ok:#9dc08b;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --nav-h:54px;
+  --wrap:1180px;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--amber);color:#141414}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:20px}
+.mono{font-family:var(--mono)}
+.small{font-size:.875rem;color:var(--ink2)}
+
+/* ---------- texture: fine blueprint dots, hero only, sparingly ---------- */
+.gridtex{background-image:radial-gradient(rgba(255,176,0,.055) 1px,transparent 1.4px);
+  background-size:24px 24px}
+
+/* ---------- type: big condensed-feel display, system stack only --------- */
+.display{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;line-height:.98;
+  letter-spacing:-.015em;text-transform:uppercase;margin:0}
+.display .amp{color:var(--amber)}
+h1.page{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;line-height:1.02;
+  letter-spacing:-.015em;text-transform:uppercase;margin:0 0 14px}
+h2.sect-t{font-size:clamp(1.45rem,3vw,2rem);font-weight:750;line-height:1.12;
+  letter-spacing:-.01em;text-transform:uppercase;margin:0 0 6px}
+h2.sect-t .no{color:var(--amber);font-family:var(--mono);font-weight:600}
+h3{font-size:1.16rem;font-weight:700;line-height:1.3;margin:0 0 6px}
+.kicker{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--amber);display:block;margin-bottom:12px}
+.lede{font-size:clamp(1.06rem,1.6vw,1.25rem);line-height:1.55;color:var(--ink2);max-width:64ch}
+.note{font-size:.94rem;color:var(--ink2);border-left:3px solid var(--amber-dim);
+  padding:2px 0 2px 14px;margin:14px 0;max-width:70ch}
+.note b{color:var(--ink)}
+
+/* ---------- sticky slim nav (wraps instead of covering content) -------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(13,15,14,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--wrap);margin-inline:auto;padding:6px 20px;min-height:var(--nav-h);
+  display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);
+  font-size:1.02rem;white-space:nowrap;line-height:1.1}
+.logo i{color:var(--amber);font-style:normal}
+.logo small{display:block;font-family:var(--mono);font-weight:600;font-size:.56rem;
+  letter-spacing:.34em;color:var(--muted)}
+.nav nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{color:var(--ink2);font-size:.92rem;font-weight:550;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.nav nav a:hover{color:var(--ink);background:var(--panel2);text-decoration:none}
+.nav nav a[aria-current="page"]{color:var(--amber);box-shadow:inset 0 -2px 0 var(--amber);border-radius:8px 8px 0 0}
+
+/* ---------- hero -------------------------------------------------------- */
+.hero{position:relative;padding:64px 0 44px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#101312 0%,var(--bg) 90%)}
+.hero .gridtex{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 78%);
+  mask-image:linear-gradient(180deg,#000 0%,transparent 78%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.mascot{font-family:var(--mono);font-size:clamp(3.4px,0.92vw,7.2px);line-height:1.25;
+  color:var(--amber);opacity:.9;white-space:pre;margin:0;text-shadow:0 0 14px var(--amber-glow)}
+@media (max-width:760px){.hero-in{grid-template-columns:1fr}.mascot{display:none}}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.stat{flex:1 1 150px;padding:14px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:1.5rem;font-weight:800;line-height:1.05;color:var(--ink)}
+.stat b .u{color:var(--amber)}
+.stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted)}
+
+/* ---------- sections & cards (L1) --------------------------------------- */
+.sect{padding:44px 0 6px;content-visibility:auto;contain-intrinsic-size:auto 600px}
+.sect-head{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;position:relative}
+.card:hover{border-color:var(--line2)}
+a.card{display:block;color:inherit}
+a.card:hover{text-decoration:none;border-color:var(--amber-dim)}
+.card .meta{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+.card .meta .amber{color:var(--amber)}
+.card p{margin:0 0 10px;color:var(--ink2)}
+.card p:last-child{margin-bottom:0}
+.card .go{font-family:var(--mono);font-size:.78rem;color:var(--amber);letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chip{font-family:var(--mono);font-size:.74rem;color:var(--ink2);border:1px solid var(--line2);
+  border-radius:999px;padding:5px 12px;max-width:100%}
+.chip b{color:var(--ink);font-weight:600}
+.chip.warn{border-color:var(--amber-dim);color:var(--amber)}
+
+/* ---------- safety banner: ALWAYS L1, never folded ---------------------- */
+.safety{border:1px solid var(--danger);background:var(--danger-bg);border-radius:var(--r);
+  padding:20px 22px;margin:26px 0}
+.safety .kicker{color:var(--danger)}
+.safety h2{margin:0 0 8px;font-size:1.3rem;text-transform:uppercase;letter-spacing:.01em}
+.safety p{margin:0;color:var(--ink)}
+.safety p + p{margin-top:8px}
+
+/* ---------- status strip ------------------------------------------------- */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.strip div{background:var(--panel);padding:14px 16px}
+.strip .t{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.strip .v{font-weight:650}
+.strip .v.hot{color:var(--danger)}
+.strip .v.amber{color:var(--amber)}
+
+/* ---------- the depth ladder: L2 panels / L3 boards / L4 components ----- */
+details.l2,details.l3,details.l4{border:1px solid var(--line);border-radius:var(--r);
+  background:var(--panel);margin:0 0 14px;overflow:hidden}
+details.l2>summary,details.l3>summary,details.l4>summary{cursor:pointer;list-style:none;
+  display:flex;align-items:baseline;gap:12px;padding:16px 20px;user-select:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--mono);color:var(--amber);
+  font-weight:700;flex:0 0 auto;transform:translateY(1px)}
+details[open]>summary::before{content:"–"}
+details>summary:hover{background:var(--panel2)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.lvl{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.14em;
+  color:#141414;background:var(--amber);border-radius:5px;padding:2px 7px;flex:0 0 auto;
+  transform:translateY(-1px)}
+details.l3 .lvl{background:var(--panel2);color:var(--amber);border:1px solid var(--amber-dim)}
+details.l4 .lvl{background:transparent;color:var(--muted);border:1px solid var(--line2)}
+details>summary .t{font-weight:700;font-size:1.05rem}
+details.l3>summary .t{font-family:var(--mono);font-size:.98rem;letter-spacing:.02em}
+details.l4>summary .t{font-size:.95rem;font-weight:600}
+details>summary .hint{margin-left:auto;font-size:.82rem;color:var(--muted);text-align:right}
+@media (max-width:560px){details>summary .hint{display:none}}
+.body{padding:18px 20px 20px}
+.body > *:first-child{margin-top:0}
+details.l3,details.l4{background:var(--bg2)}
+details.l4{border-radius:10px}
+.boardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:14px}
+
+/* ---------- component tables (inside scroll wrapper — phone-safe) ------- */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);
+  border-radius:10px;margin:12px 0}
+table.comp{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+table.comp th,table.comp td{padding:8px 12px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line)}
+table.comp tr:last-child td{border-bottom:0}
+table.comp th{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);background:var(--panel)}
+table.comp td.d{font-family:var(--mono);font-size:.84rem;color:var(--amber);white-space:nowrap}
+table.comp td{color:var(--ink2)}
+table.comp td b{color:var(--ink);font-weight:600}
+.src{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--line2);border-radius:5px;padding:1px 6px;white-space:nowrap;color:var(--ink2)}
+.src.sm{color:var(--amber);border-color:var(--amber-dim)}
+.src.photo{color:var(--ok);border-color:#3d4a38}
+.src.conflict{color:var(--danger);border-color:var(--danger)}
+.nyv{color:var(--amber);font-weight:600}  /* "not yet verified" — printed in place */
+
+/* ---------- checklists, steps, gallery ----------------------------------- */
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid var(--line);color:var(--ink2)}
+ul.check li:last-child{border-bottom:0}
+ul.check li::before{content:"▸";position:absolute;left:2px;color:var(--amber)}
+ul.check li b{color:var(--ink)}
+ol.steps{margin:0;padding-left:1.3em;color:var(--ink2)}
+ol.steps li{margin-bottom:10px}
+ol.steps li b{color:var(--ink)}
+.chain{font-family:var(--mono);font-size:.86rem;line-height:1.75;color:var(--ink2);
+  background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto}
+.chain b{color:var(--amber);font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.gallery figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:10px 12px;font-size:.82rem;line-height:1.5;color:var(--ink2)}
+
+/* ---------- rollout additions: buttons, data tables, forms, diagrams --- */
+.btn{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:600;
+  letter-spacing:.05em;color:#141414;background:var(--amber);border:1px solid var(--amber);
+  border-radius:9px;padding:9px 16px}
+.btn:hover{text-decoration:none;background:#ffc233}
+.btn.ghost{background:transparent;color:var(--amber)}
+.btn.ghost:hover{background:var(--amber-glow)}
+table.data{border-collapse:collapse;width:100%;font-size:.93rem}
+table.data th,table.data td{padding:9px 12px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line)}
+table.data tr:last-child td{border-bottom:0}
+table.data th{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);background:var(--panel)}
+table.data td{color:var(--ink2)}
+table.data td b,table.data td strong{color:var(--ink)}
+.diagram{margin:18px 0}
+.diagram svg{max-width:100%;height:auto}
+.diagram figcaption{font-size:.86rem;color:var(--ink2);margin-top:8px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg2);
+  border:1px solid var(--line2);border-radius:8px;padding:8px 10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
+button{font:inherit;cursor:pointer}
+label{color:var(--ink2)}
+
+/* ---------- slim nav at phone widths (rollout refinement) --------------- */
+@media (max-width:760px){
+  .nav-in{gap:4px 10px;padding:5px 12px;min-height:44px}
+  .logo{font-size:.9rem}
+  .logo small{display:none}
+  .nav nav{gap:0}
+  .nav nav a{font-size:.82rem;padding:5px 7px}
+  .hero{padding:40px 0 30px}
+  .sect{padding:32px 0 4px}
+  .card{padding:17px}
+  .safety{padding:16px}
+}
+
+/* ---------- footer -------------------------------------------------------- */
+footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2)}
+.foot-in{max-width:var(--wrap);margin-inline:auto;padding:30px 20px 40px;
+  display:flex;flex-wrap:wrap;gap:14px 34px;align-items:baseline}
+.foot-in .brand{font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.foot-in .brand i{color:var(--amber);font-style:normal}
+.contact{font-family:var(--mono);font-size:.84rem;color:var(--ink2)}
+.contact b{color:var(--ink)}
+.foot-in .fine{flex-basis:100%;font-size:.8rem;color:var(--muted)}
