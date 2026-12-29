@@ -6,119 +6,33 @@
 <title>Multimeter-Only T/S Wizard — Bench Tools — ntlgntbng</title>
 <meta name="description" content="Measure Thiele-Small parameters (Fs, Qms, Qes, Qts, Vas, Mms, Cms, Sd, Bl, EBP) with only a multimeter, an amp, and a known test resistor. Guided Elliott/Steele constant-current method with a sanity gate and an offline tone generator.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* tool-local */
-.lede{font-size:19px;max-width:46em}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.progress{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
-.progress li{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.06em;padding:6px 9px;border:2px solid #ece7db;background:#151816}
-.progress li.on{background:var(--tq-yellow);font-weight:700}
-.progress li.done{background:var(--tq-yellow-soft)}
-.step{display:none}
-.step.on{display:block}
-.step h3{font-family:"Arial Black",sans-serif;font-size:21px;text-transform:uppercase;margin:.2em 0 .4em}
-.field{margin:14px 0}
-.field input{width:220px}
-.field .hint{display:block;font-weight:400;font-size:14px;margin-top:4px;max-width:44em}
-.live{background:#ece7db;color:#0d0f0e;padding:12px 14px;margin:14px 0;font-family:ui-monospace,monospace;font-size:15px;line-height:1.7;overflow-x:auto}
-.live b{color:var(--tq-yellow)}
-.err{display:none;border:3px solid var(--tq-red);background:#151816;padding:12px 14px;margin:14px 0;font-weight:600}
-.err.show{display:block}
-.gatefail{border:3px solid var(--tq-red);background:#151816;padding:14px 16px;margin:14px 0}
-.gatepass{border:3px solid var(--tq-teal);background:#151816;padding:14px 16px;margin:14px 0}
-.navrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.checklist li{margin:8px 0}
-.bigtarget{font-family:ui-monospace,monospace;font-size:clamp(20px,4vw,30px);font-weight:700;background:var(--tq-yellow);border:3px solid #ece7db;padding:12px 16px;display:inline-block;margin:8px 0}
-.tone input[type=range]{width:min(420px,100%)}
-.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.rescell{border:2px solid #ece7db;background:#151816;padding:10px 12px}
-.rescell .v{font-family:ui-monospace,monospace;font-size:21px;font-weight:700;display:block}
-.rescell .n{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-textarea.copybox{width:100%;min-height:210px;font-family:ui-monospace,monospace;font-size:13px}
-.warnbox{border:3px solid var(--tq-orange);background:#151816;padding:12px 14px;margin:12px 0}
-.small{font-size:14px}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
-<h1>Multimeter-Only T/S Wizard</h1>
-<p class="lede">Thiele-Small parameters for a mystery or freshly refoamed driver, measured with the gear already on most benches: a multimeter, a small amp, and one known test resistor. This is the classic constant-current method from Elliott Sound Products and Brian Steele, turned into a guided flow — one reading per step, the target voltage for the f1/f2 hunt computed for you, and a sanity gate that refuses to hand you Q values when the readings do not agree with each other. No DATS, no soundcard jig, no sweep.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-ts-wizard.html" download>Download for offline use</a></div>
+<main id="main" class="wrap">
+
+
+
+<section class="hero">
+<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p><h1 class="page">Multimeter-Only T/S Wizard</h1><p class="lede">Thiele-Small parameters for a mystery or freshly refoamed driver, measured with the gear already on most benches: a multimeter, a small amp, and one known test resistor. This is the classic constant-current method from Elliott Sound Products and Brian Steele, turned into a guided flow — one reading per step, the target voltage for the f1/f2 hunt computed for you, and a sanity gate that refuses to hand you Q values when the readings do not agree with each other. No DATS, no soundcard jig, no sweep.</p><div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-ts-wizard.html" download>Download for offline use</a></div>
 
 
 <!-- ============ TONE GENERATOR ============ -->
-<section class="card" aria-labelledby="tone-h">
+</section><section class="card sect" aria-labelledby="tone-h">
 <h2 class="fl-bar" id="tone-h" style="margin-top:0">Bench tone generator</h2>
 <p>The method needs a sine oscillator whose level does not wander as you change frequency. This one runs in your browser (WebAudio) and works fully offline — put this page on a phone next to the bench, feed the phone into the amp, and the phone is your oscillator. Keep the level low and set it once; do not touch the amp volume again during a run.</p>
 <div class="field">
@@ -139,7 +53,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </section>
 
 <!-- ============ WIZARD ============ -->
-<section class="card" aria-labelledby="wiz-h">
+<section class="card sect" aria-labelledby="wiz-h">
 <h2 class="fl-bar" id="wiz-h" style="margin-top:0">The wizard</h2>
 <ol class="progress" id="progress">
 <li data-p="0">0 · Prep</li><li data-p="1">1 · Re &amp; Rs</li><li data-p="2">2 · Drive level</li><li data-p="3">3 · Fs &amp; Zmax</li><li data-p="4">4 · f1 / f2 hunt</li><li data-p="5">5 · Sanity gate</li><li data-p="6">6 · Vas</li><li data-p="7">7 · Results</li>
@@ -256,7 +170,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </section>
 
 <!-- ============ WORKED EXAMPLE ============ -->
-<section class="card" aria-labelledby="ex-h">
+<section class="card sect" aria-labelledby="ex-h">
 <h2 class="fl-bar" id="ex-h" style="margin-top:0">Worked example</h2>
 <p>One full run, end to end, so you can see what a finished result looks like before you trust the wizard with a real driver. <strong>This is a clearly labelled synthetic walkthrough driver</strong> — no such physical driver was measured. Its added-mass leg uses Rod Elliott's own published example numbers verbatim (Fs 27&nbsp;Hz, 200&nbsp;mm effective diameter, 45.8&nbsp;g added mass, Fs′ 23&nbsp;Hz), and its electrical leg was constructed to be internally consistent with them, so every check in the wizard passes on it exactly the way it should on a clean real run.</p>
 <div class="tscroll"><table>
@@ -273,9 +187,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </section>
 
 <!-- ============ WHY ============ -->
-<section class="card" aria-labelledby="why-h">
-<h2 class="fl-bar" id="why-h" style="margin-top:0">Why this exists</h2>
-<p>I kept meeting the same wall: a driver with no data — second-hand, refoamed, or older than its datasheet — and no honest way to find out what box it belongs in without buying measurement hardware for a one-off job. The method itself is old, public, and needs almost nothing. What was missing was never the maths; it was a guide that walks the readings in order and checks them before printing answers.</p>
+<details class="l2 card" aria-labelledby="why-h"><summary><span class="lvl">L2</span><span class="t" id="why-h">Why this exists</span><span class="hint"></span></summary><div class="body"><p>I kept meeting the same wall: a driver with no data — second-hand, refoamed, or older than its datasheet — and no honest way to find out what box it belongs in without buying measurement hardware for a one-off job. The method itself is old, public, and needs almost nothing. What was missing was never the maths; it was a guide that walks the readings in order and checks them before printing answers.</p>
 <p>The evidence, as read during research on 2026-12-27:</p>
 <ul>
 <li><strong>Elliott Sound Products</strong>, <a href="https://www.sound-au.com/tsp.htm">“Measuring Loudspeaker Driver Parameters”</a> — promises measurement “without any expensive or specialised equipment” for “the beginner and DIY enthusiast,” then buries the user in r0/√r0 derivations with the warning that f1/f2 readings “are critical, and even a small error will cause large deviations.” Its only calculator is a downloadable .xls spreadsheet, with no step sequencing and no sanity checks. This wizard is that article, sequenced — with its own √(f1·f2) check promoted to a gate.</li>
@@ -283,19 +195,15 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li><strong>REW</strong> is free, but its T/S window works only from impedance measurements REW itself made, which require building and calibrating a soundcard jig — with warnings about damaging soundcard inputs. A fine tool that asks for a build project before it answers a bench question.</li>
 <li><strong>SB Acoustics' technical note</strong> confirms manufacturers use the added-mass method and lists the procedural traps this wizard enforces as Step 0 checkpoints: break-in first (Fs drops ~10–15%), driver vertical, vent unblocked, and Re measured with better than ±0.1&nbsp;Ω care.</li>
 <li>A DIYAudio poster with second-hand Seas/Vifa/Peerless drivers and no T/S data bought a DATS V3 and still could not interpret the sweep (reported in the research file from a search snippet — labelled thin there, and repeated here with the same label).</li>
-</ul>
-</section>
+</ul></div></details>
 
 <!-- ============ DATA & LIMITS ============ -->
-<section class="card" aria-labelledby="data-h">
-<h2 class="fl-bar" id="data-h" style="margin-top:0">Data &amp; limits</h2>
-<p class="mono small">Compiled 2026-12-27 from: Elliott Sound Products, “Measuring Loudspeaker Driver Parameters” (updated June 2018); Brian Steele / The Subwoofer DIY Page, “Measurements”; Dick Pierce's constant-current worked example via the DIY speakers mailing-list archive; SB Acoustics technical note (Midwest Audio Club PDF); REW T/S help (added-mass guidance). Formulae are textbook/public (Elliott, Pierce, Small).</p>
+<details class="l2 card" aria-labelledby="data-h"><summary><span class="lvl">L2</span><span class="t" id="data-h">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><p class="mono small">Compiled 2026-12-27 from: Elliott Sound Products, “Measuring Loudspeaker Driver Parameters” (updated June 2018); Brian Steele / The Subwoofer DIY Page, “Measurements”; Dick Pierce's constant-current worked example via the DIY speakers mailing-list archive; SB Acoustics technical note (Midwest Audio Club PDF); REW T/S help (added-mass guidance). Formulae are textbook/public (Elliott, Pierce, Small).</p>
 <p><strong>Formula variant — stated plainly, because it changes the answer.</strong> This wizard's r0 is the series-resistor method's r0: <span class="mono">r0 = Is/Im</span>, with <span class="mono">Is = Vs/(Re+Rs)</span>. It is <em>not</em> the constant-current (large-series-resistor) method's <span class="mono">r0 = Zmax/Re</span> used in Pierce's worked example — the two r0 values are different numbers and their formulae must never be mixed. The headline Qes is Elliott's <strong>Alternate</strong> variant, which is Brian Steele's original formula: <span class="mono">Qes = (Qms/(r0−1)) × (Re/(Rs+Re))</span>. Elliott also publishes an <strong>Original</strong> variant without the correction factor, <span class="mono">Qes = Qms/(r0−1)</span>, notes it is “supposed to be the correct formula,” and notes that many have found it reads much too high; his article's own history shows the calculation changed in 2014 and reverted in 2018. Because honest sources disagree, the results screen always names the variant and prints <em>both</em> Qes values (and both Qts values) whenever they diverge by more than 10%.</p>
-<p><strong>Known limitations.</strong> (1) Method variance is real: two careful runs, or this method against a DATS sweep, will not agree to the last decimal — treat the second digit of Q as an estimate, not a measurement. (2) The sanity-gate tolerance used here is the larger of 1&nbsp;Hz and 2% of Fs, following Elliott's “within 1&nbsp;Hz or less” check; passing the gate means the readings are internally consistent, not that they are accurate — a wrong Rs or an unbroken-in driver passes the gate and still shifts everything. (3) Added-mass Vas inherits your scale and your diameter measurement; the test-box path is, in Elliott's judgement, probably more accurate, and needs an honest total volume including the cone volume. (4) Bl is an estimate derived from Qes, Mms and Re (<span class="mono">Bl = √(2π·Fs·Mms·Re/Qes)</span>) — it is only as good as the Qes variant behind it, and the results block says which one it used. (5) Air constants follow Elliott: density 1.204&nbsp;kg/m³, speed of sound 345&nbsp;m/s (about 24&nbsp;°C); cold or hot rooms move Vas slightly. (6) Nothing is stored: close the page and the readings are gone — copy the results block if you want to keep them. (7) This tool measures drivers on a bench at small signal. It says nothing about power handling, and no result here is a clearance to do anything except design a box.</p>
-</section>
+<p><strong>Known limitations.</strong> (1) Method variance is real: two careful runs, or this method against a DATS sweep, will not agree to the last decimal — treat the second digit of Q as an estimate, not a measurement. (2) The sanity-gate tolerance used here is the larger of 1&nbsp;Hz and 2% of Fs, following Elliott's “within 1&nbsp;Hz or less” check; passing the gate means the readings are internally consistent, not that they are accurate — a wrong Rs or an unbroken-in driver passes the gate and still shifts everything. (3) Added-mass Vas inherits your scale and your diameter measurement; the test-box path is, in Elliott's judgement, probably more accurate, and needs an honest total volume including the cone volume. (4) Bl is an estimate derived from Qes, Mms and Re (<span class="mono">Bl = √(2π·Fs·Mms·Re/Qes)</span>) — it is only as good as the Qes variant behind it, and the results block says which one it used. (5) Air constants follow Elliott: density 1.204&nbsp;kg/m³, speed of sound 345&nbsp;m/s (about 24&nbsp;°C); cold or hot rooms move Vas slightly. (6) Nothing is stored: close the page and the readings are gone — copy the results block if you want to keep them. (7) This tool measures drivers on a bench at small signal. It says nothing about power handling, and no result here is a clearance to do anything except design a box.</p></div></details>
 
 <!-- ============ DOWNLOAD ============ -->
-<section class="card" aria-labelledby="dl-h">
+<section class="card sect" aria-labelledby="dl-h">
 <h2 class="fl-bar" id="dl-h" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool — one single HTML file, no accounts, no tracking, nothing loaded from anywhere else. Save it and it works identically from your bench laptop with the network off, tone generator included. Your readings never leave your machine; they are not even saved.</p>
 <div class="navrow">
@@ -303,7 +211,9 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/ts-wizard.md">Read the repo notes</a>
 </div>
 </section>
+
 </main>
+
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -311,6 +221,8 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
+
 <script>
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -445,5 +357,6 @@ $("tone-send").addEventListener("click",function(){
 });
 refreshLive();
 </script>
+
 </body>
 </html>
