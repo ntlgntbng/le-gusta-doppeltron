@@ -5,373 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EQ — ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="Lesson 5 of the Guide: what EQ can and cannot fix, a dedicated active EQ as part of a speaker system versus EQ as tone control, and the Bose 901 Active EQ placement rules — tape loop or between preamp and power amp, with nothing between EQ and power amp.">
-<script>document.documentElement.classList.add('v3js');</script>
-<style id="v3-kit">/* ==========================================================================
-   v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
-   Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
-   Embed in proofs as: <style id="v3-kit"> …this file, verbatim… <\/style>
-   Tabs gate: panels/tablist behaviour is keyed to html.v3js (see
-   design-system.md §7). Without that class, EVERYTHING renders visible.
-   ========================================================================== */
-
-/* ---------- 00 · TOKENS (on body.v3 so the kit is self-contained) ------ */
-body.v3{
-  --paper:#fbfbfa; --paper-2:#f4f4f2; --surface:#ffffff; --surface-2:#f7f7f5;
-  --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280; --faint:#9aa1ad;
-  --line:#e6e6e3; --line-2:#d9d9d6;
-  --red:#c1271b; --red-dark:#9c1f15; --red-tint:#fdf0ee; --red-line:#f0c9c4;
-  /* Amber is NOT a token for UI use. It exists only inside mesh/glow
-     gradients below, at low opacity. Do not reference it for text,
-     borders, buttons, chips, or states. */
-  --mesh-amber:rgba(255,176,66,.16); --mesh-red:rgba(193,39,27,.10);
-  --mesh-cool:rgba(70,110,180,.07);
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
-  --s7:32px; --s8:40px; --s9:56px; --s10:80px;
-  --r-sm:8px; --r-md:12px; --r-card:18px; --r-lg:24px; --r-pill:999px;
-  --sh-card:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.14);
-  --sh-lift:0 2px 4px rgba(20,22,26,.06),0 16px 36px -14px rgba(20,22,26,.20),0 24px 48px -24px rgba(193,39,27,.10);
-  --sh-nav:0 1px 0 rgba(20,22,26,.06),0 12px 32px -20px rgba(20,22,26,.25);
-  --sh-inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
-  --ease:cubic-bezier(.22,.68,.32,1); --t-fast:160ms; --t-med:220ms;
-  --nav-h:60px; --container:1200px; --rail-w:248px;
-}
-
-/* ---------- 01 · BASE --------------------------------------------------- */
-body.v3{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:clip;text-rendering:optimizeLegibility}
-body.v3 *,body.v3 *::before,body.v3 *::after{box-sizing:border-box}
-body.v3 ::selection{background:var(--red);color:#fff}
-body.v3 img,body.v3 svg,body.v3 video{max-width:100%;height:auto}
-body.v3 p{margin:0 0 var(--s4)} body.v3 p:last-child{margin-bottom:0}
-body.v3 ul,body.v3 ol{margin:0 0 var(--s4);padding-left:1.25em}
-body.v3 li{margin-bottom:var(--s1)}
-body.v3 a{color:var(--ink);text-decoration-color:var(--red-line);text-underline-offset:3px;
-  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
-body.v3 a:hover{color:var(--red-dark);text-decoration-color:var(--red)}
-body.v3 :focus{outline:none}
-body.v3 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
-body.v3 .v3-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--s6)}
-body.v3 .v3-section{padding-block:var(--s9)}
-body.v3 .v3-section + .v3-section{padding-top:0}
-body.v3 .v3-prose{max-width:68ch}
-body.v3 .v3-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-
-/* ---------- 02 · TYPE SCALE (one scale, system stack only) -------------- */
-body.v3 .v3-display{font-size:clamp(2.75rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 var(--s5)}
-body.v3 h1,body.v3 .v3-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:720;margin:0 0 var(--s4)}
-body.v3 h2,body.v3 .v3-h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.024em;font-weight:700;margin:0 0 var(--s3)}
-body.v3 h3,body.v3 .v3-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.014em;font-weight:650;margin:0 0 var(--s2)}
-body.v3 .v3-lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;max-width:62ch}
-body.v3 .v3-small,body.v3 small{font-size:.875rem;line-height:1.55;color:var(--muted)}
-body.v3 .v3-kicker,body.v3 .v3-label{font-family:var(--mono);font-size:.6875rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-body.v3 .v3-kicker{ display:block;margin-bottom:var(--s3)}
-body.v3 code,body.v3 .v3-mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
-
-/* ---------- 03 · STICKY SLIM NAV ---------------------------------------- */
-body.v3 .v3-nav{position:sticky;top:0;z-index:60;height:var(--nav-h);
-  background:rgba(251,251,250,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-  border-bottom:1px solid var(--line);box-shadow:var(--sh-nav)}
-body.v3 .v3-nav-in{max-width:var(--container);margin-inline:auto;height:100%;
-  padding-inline:var(--s6);display:flex;align-items:center;gap:var(--s7)}
-body.v3 .v3-logo{font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink);
-  text-decoration:none;white-space:nowrap;display:flex;flex-direction:column;line-height:1.05}
-body.v3 .v3-logo small{font-family:var(--mono);font-size:.5625rem;font-weight:600;
-  letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
-body.v3 .v3-logo:hover{color:var(--ink)} body.v3 .v3-logo i{color:var(--red);font-style:normal}
-body.v3 .v3-nav-links{display:flex;align-items:center;gap:var(--s2);margin-left:auto;
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-body.v3 .v3-nav-links::-webkit-scrollbar{display:none}
-body.v3 .v3-nav-links a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;
-  color:var(--ink-2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);white-space:nowrap;
-  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-nav-links a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-nav-links a[aria-current="page"]{color:var(--ink);font-weight:650;
-  box-shadow:inset 0 -2px 0 var(--red)}
-
-/* ---------- 04 · HERO + GRADIENT MESH ----------------------------------- */
-body.v3 .v3-hero{position:relative;overflow:hidden;isolation:isolate;
-  padding-block:var(--s10) var(--s9);border-bottom:1px solid var(--line)}
-body.v3 .v3-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(640px 340px at 12% -60px,var(--mesh-red),transparent 68%),
-  radial-gradient(720px 420px at 88% -80px,var(--mesh-amber),transparent 70%),
-  radial-gradient(560px 380px at 62% 118%,var(--mesh-cool),transparent 70%),
-  linear-gradient(180deg,#fff 0%,var(--paper) 78%)}
-body.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:radial-gradient(rgba(20,22,26,.055) 1px,transparent 1.3px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
-body.v3 .v3-hero .v3-display em{font-style:normal;color:var(--red)}
-body.v3 .v3-hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
-
-/* ---------- 05 · CARDS, GRID, CHIPS, STATS ------------------------------- */
-body.v3 .v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5)}
-body.v3 .v3-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-body.v3 .v3-card{position:relative;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);
-  transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
-body.v3 .v3-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-inset-hi);border-color:var(--line-2)}
-body.v3 .v3-card > h3:first-child,body.v3 .v3-card .v3-card-title{margin-top:0}
-body.v3 .v3-card .v3-card-meta{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s3)}
-body.v3 .v3-card .v3-card-foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
-body.v3 a.v3-card{display:block;text-decoration:none;color:inherit}
-body.v3 .v3-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
-body.v3 .v3-chip{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);
-  font-size:.75rem;font-weight:550;letter-spacing:.02em;color:var(--ink-2);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);
-  padding:6px var(--s3);box-shadow:var(--sh-inset-hi);white-space:nowrap}
-body.v3 .v3-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
-body.v3 .v3-chip--plain::before{display:none}
-body.v3 .v3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
-  gap:var(--s5);border-top:1px solid var(--line);padding-top:var(--s6);margin-top:var(--s8)}
-body.v3 .v3-stat .v3-stat-num{display:block;font-size:clamp(2rem,3.6vw,2.875rem);line-height:1;
-  letter-spacing:-.03em;font-weight:730;font-variant-numeric:tabular-nums}
-body.v3 .v3-stat .v3-stat-num i{font-style:normal;color:var(--red)}
-body.v3 .v3-stat .v3-stat-label{display:block;margin-top:var(--s2);font-family:var(--mono);
-  font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-
-/* Safety / fault / gate — ALWAYS L1, never inside a panel or accordion.
-   Deliberately NOT red-filled: a calm, unmissable, permanent banner. */
-body.v3 .v3-safety{background:var(--red-tint);border:1px solid var(--red-line);
-  border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s4) var(--s5);
-  color:var(--ink);font-size:.96875rem}
-body.v3 .v3-safety strong{color:var(--red-dark)}
-body.v3 .v3-safety .v3-label{display:block;margin-bottom:var(--s1);color:var(--red-dark)}
-
-/* ---------- 06 · BUTTONS & LINKS ----------------------------------------- */
-body.v3 .v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  min-height:44px;padding:10px var(--s5);border-radius:var(--r-pill);border:1px solid var(--ink);
-  background:var(--ink);color:#fff;font:inherit;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;
-  text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease),
-  background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-body.v3 .v3-btn:hover{background:#000;color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,22,26,.4)}
-body.v3 .v3-btn:active{transform:translateY(0)}
-body.v3 .v3-btn--red{background:var(--red);border-color:var(--red)}
-body.v3 .v3-btn--red:hover{background:var(--red-dark);border-color:var(--red-dark)}
-body.v3 .v3-btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-body.v3 .v3-btn--ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
-body.v3 .v3-more{font-weight:600;text-decoration:none;color:var(--ink)}
-body.v3 .v3-more::after{content:" →";color:var(--red);transition:transform var(--t-fast) var(--ease);display:inline-block}
-body.v3 .v3-more:hover::after{transform:translateX(3px)}
-
-/* ---------- 07 · TABS — progressive enhancement ONLY ---------------------
-   DEFAULT (no html.v3js): .v3-tablist is display:none; every .v3-panel is
-   visible, stacked in source order, each headed by .v3-panel-head.
-   WITH html.v3js: tablist appears; JS sets hidden / .is-active; only the
-   active panel shows. CSS never hides a panel on its own authority alone —
-   hiding requires BOTH html.v3js AND the JS-set state. */
-body.v3 .v3-tabs{margin-block:var(--s6)}
-body.v3 .v3-tablist{display:none}
-html.v3js body.v3 .v3-tablist{display:flex;flex-wrap:wrap;gap:var(--s1);
-  border-bottom:1px solid var(--line);margin-bottom:var(--s6);overflow-x:auto;scrollbar-width:none}
-html.v3js body.v3 .v3-tablist::-webkit-scrollbar{display:none}
-body.v3 .v3-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;
-  flex:0 0 auto;font-size:.96875rem;font-weight:550;color:var(--muted);white-space:nowrap;
-  padding:var(--s3) var(--s4);margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;
-  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
-body.v3 .v3-tab:hover{color:var(--ink);background:var(--paper-2)}
-body.v3 .v3-tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--red)}
-body.v3 .v3-panel{padding-block:var(--s2)}
-body.v3 .v3-panel + .v3-panel{margin-top:var(--s7)} /* no-JS stacked rhythm */
-html.v3js body.v3 .v3-panel{margin-top:0}
-html.v3js body.v3 .v3-panel[hidden]{display:none!important}
-html.v3js body.v3 .v3-panel.is-active{display:block;animation:v3-panel-in var(--t-med) var(--ease)}
-@keyframes v3-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-body.v3 .v3-panel-head{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin:0 0 var(--s4)}
-html.v3js body.v3 .v3-panel-head{position:absolute;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap} /* tab button already names it */
-
-/* ---------- 08 · ACCORDIONS — native <details>, closed by default -------- */
-body.v3 .v3-acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--sh-inset-hi);margin-bottom:var(--s3);overflow:hidden}
-body.v3 .v3-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);
-  padding:var(--s4) var(--s5);font-weight:600;letter-spacing:-.01em;min-height:52px;
-  transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary::-webkit-details-marker{display:none}
-body.v3 .v3-acc > summary::marker{content:""}
-body.v3 .v3-acc > summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;
-  background:transparent;border:1.5px solid var(--line-2);transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc[open ] > summary::before{background:var(--red);border-color:var(--red)} /* open-state tick */
-body.v3 .v3-acc > summary::after{content:"";flex:0 0 auto;margin-left:auto;width:9px;height:9px;
-  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
-  transform:rotate(45deg) translateY(-2px);transition:transform var(--t-med) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary:hover{background:var(--surface-2)}
-body.v3 .v3-acc > summary:hover::after{border-color:var(--red)}
-body.v3 .v3-acc[open ] > summary{border-bottom:1px solid var(--line)}
-body.v3 .v3-acc[open ] > summary::after{transform:rotate(225deg) translateY(-2px)}
-body.v3 .v3-acc-body{padding:var(--s5)}
-body.v3 .v3-acc-body > :last-child{margin-bottom:0}
-body.v3 .v3-acc .v3-acc{margin:var(--s3) 0 0} /* nested L3-in-L3 / L3-in-L2 */
-body.v3 .v3-acc .v3-acc > summary{padding:var(--s3) var(--s4);font-size:.96875rem}
-
-/* ---------- 09 · SIDE RAIL (towers-style) --------------------------------
-   ≥1024px: sticky left rail + content. <1024px: rail becomes a horizontal
-   bar above content (same markup, no JS). */
-body.v3 .v3-rail-layout{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
-body.v3 .v3-rail{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
-  padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-  box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-rail::-webkit-scrollbar{display:none}
-body.v3 .v3-rail a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;color:var(--ink-2);
-  padding:var(--s2) var(--s4);border-radius:var(--r-pill);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-rail a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--ink);color:#fff}
-body.v3 .v3-rail .v3-rail-label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);align-self:center;flex:0 0 auto}
-@media (min-width:1024px){
-  body.v3 .v3-rail-layout{grid-template-columns:var(--rail-w) minmax(0,1fr);gap:var(--s8)}
-  body.v3 .v3-rail{position:sticky;top:calc(var(--nav-h) + var(--s5));flex-direction:column;overflow:visible;padding:var(--s3)}
-  body.v3 .v3-rail a{white-space:normal;border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-  body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--paper-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
-}
-
-/* ---------- 10 · PHOTO PLATE --------------------------------------------- */
-body.v3 .v3-plate{margin:0;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
-body.v3 .v3-plate--wide img{aspect-ratio:16/9}
-body.v3 .v3-plate figcaption{padding:var(--s3) var(--s4);font-family:var(--mono);font-size:.75rem;
-  letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
-body.v3 .v3-plate figcaption b{color:var(--ink);font-weight:600}
-
-/* ---------- 11 · COMPACT TABLE ------------------------------------------- */
-body.v3 .v3-tablewrap{overflow:auto;max-height:70vh;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5;
-  font-variant-numeric:tabular-nums}
-body.v3 .v3-table caption{text-align:left;padding:var(--s4) var(--s5);font-weight:650;letter-spacing:-.01em}
-body.v3 .v3-table th,body.v3 .v3-table td{padding:10px var(--s4);text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-body.v3 .v3-table thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);
-  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line-2);white-space:nowrap}
-body.v3 .v3-table tbody tr{transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-table tbody tr:hover{background:var(--surface-2)}
-body.v3 .v3-table tbody tr:last-child td{border-bottom:0}
-body.v3 .v3-table td.v3-num,body.v3 .v3-table th.v3-num{text-align:right}
-body.v3 .v3-table .v3-rowhead{font-weight:620;color:var(--ink)}
-
-/* ---------- 12 · FOOTER --------------------------------------------------- */
-body.v3 .v3-footer{margin-top:var(--s10);border-top:1px solid var(--line);background:#fff}
-body.v3 .v3-footer-in{max-width:var(--container);margin-inline:auto;padding:var(--s8) var(--s6);
-  display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:flex-start;justify-content:space-between}
-body.v3 .v3-footer .v3-foot-brand{font-weight:750;letter-spacing:-.02em;font-size:1.0625rem}
-body.v3 .v3-footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-body.v3 .v3-footer nav a{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:550}
-body.v3 .v3-footer nav a:hover{color:var(--red-dark)}
-body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint)}
-
-/* ---------- 13 · RESPONSIVE ---------------------------------------------- */
-@media (max-width:1023px){
-  body.v3 .v3-hero{padding-block:var(--s9) var(--s8)}
-}
-@media (max-width:768px){
-  body.v3{font-size:16px}
-  body.v3 .v3-container{padding-inline:var(--s5)}
-  body.v3 .v3-nav-in{padding-inline:var(--s5);gap:var(--s5)}
-  body.v3 .v3-section{padding-block:var(--s8)}
-  body.v3 .v3-card{padding:var(--s5)}
-  body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
-}
-@media (max-width:640px){
-  /* Labelled-card table reflow: every cell carries data-label in markup. */
-  body.v3 .v3-tablewrap{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}
-  body.v3 .v3-table,body.v3 .v3-table tbody,body.v3 .v3-table tr,body.v3 .v3-table td{display:block;width:100%}
-  body.v3 .v3-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
-  body.v3 .v3-table tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-    box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
-  body.v3 .v3-table td{border-bottom:1px solid var(--line);padding:var(--s2) 0;text-align:left!important}
-  body.v3 .v3-table tr td:last-child{border-bottom:0}
-  body.v3 .v3-table td::before{content:attr(data-label);display:block;font-family:var(--mono);
-    font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
-  body.v3 .v3-table td:not([data-label])::before{content:none}
-}
-@media (max-width:480px){
-  body.v3 .v3-nav{--nav-h:56px}
-  body.v3 .v3-logo small{display:none}
-  body.v3 .v3-hero-actions .v3-btn{flex:1 1 auto}
-  body.v3 .v3-stats{grid-template-columns:1fr 1fr}
-  body.v3 .v3-acc > summary{padding:var(--s4)}
-  body.v3 .v3-acc-body{padding:var(--s4)}
-  body.v3 .v3-footer-in{padding:var(--s7) var(--s5)}
-}
-
-/* ---------- 14 · REDUCED MOTION ------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
-  body.v3 *,body.v3 *::before,body.v3 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  body.v3 .v3-card:hover,body.v3 .v3-btn:hover{transform:none}
-}
-
-/* ---------- 15 · PRINT ------------------------------------------------------
-   White ground; nav/rail/footer-nav hidden. CSS cannot force closed
-   <details> open and cannot un-hide an inactive tab panel — print shows
-   L1 + whatever layers are open/active on screen. Accepted limitation,
-   documented in design-system.md §11. */
-@media print{
-  body.v3{background:#fff;color:#000;font-size:11pt}
-  body.v3 .v3-nav,body.v3 .v3-rail,body.v3 .v3-tablist,body.v3 .v3-hero-actions{display:none!important}
-  body.v3 .v3-hero{padding-block:24pt;border-bottom:1pt solid #000}
-  body.v3 .v3-hero::before,body.v3 .v3-hero::after{display:none}
-  body.v3 .v3-card,body.v3 .v3-plate,body.v3 .v3-acc,body.v3 .v3-tablewrap{
-    box-shadow:none!important;border:1pt solid #999;break-inside:avoid}
-  body.v3 .v3-footer{background:#fff}
-  body.v3 a{color:#000;text-decoration:none}
-}
-</style>
-<style id="v3-page">
-/* page-local: legacy content classes from the live page, restyled with kit tokens only */
-body.v3 .tq-section-no{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:var(--s2)}
-body.v3 .pathstrip,body.v3 .ev-onpage{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5)}
-body.v3 .pathstrip a,body.v3 .ev-onpage a{font-size:.9375rem;font-weight:550;color:var(--ink-2);text-decoration:none}
-body.v3 .pathstrip a:hover,body.v3 .ev-onpage a:hover{color:var(--red-dark)}
-body.v3 .pathline{font-size:.875rem;color:var(--muted);margin-top:var(--s4)}
-body.v3 .chainrow{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:stretch;margin-block:var(--s5)}
-body.v3 .chainnode{border:1px solid var(--line-2);border-radius:var(--r-md);padding:var(--s3) var(--s4);background:var(--surface);font-family:var(--mono);font-size:.85rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.15rem}
-body.v3 .chainnode.hot{border-color:var(--red);color:var(--red-dark);font-weight:700}
-body.v3 .chainarrow{display:flex;align-items:center;color:var(--muted)}
-body.v3 .fl-note{border-left:3px solid var(--red);background:var(--paper-2);border-radius:var(--r-sm);padding:var(--s4) var(--s5);margin-block:var(--s5)}
-body.v3 .panel{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);margin-block:var(--s5)}
-body.v3 .tq-safety{background:var(--red-tint);border:1px solid var(--red-line);border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s5);margin-block:var(--s5)}
-body.v3 .tq-safety-head{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red-dark);margin-bottom:var(--s3)}
-body.v3 .tq-figure{margin:var(--s5) 0}
-body.v3 .tq-figure figcaption{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-top:var(--s2);line-height:1.55}
-body.v3 .altblock .lab{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s3)}
-body.v3 .fl-ghost{display:none}body.v3 .fl-bandhead{margin-bottom:var(--s4)}
-</style>
+<link rel="stylesheet" href="nb.css">
 </head>
-<body class="v3">
-<header class="v3-nav">
-  <div class="v3-nav-in">
-    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-    <nav class="v3-nav-links" aria-label="Main">
-      <a href="learn.html" aria-current="page">LEARN</a>
-      <a href="rig.html">THE RIG</a>
-      <a href="tools.html">TOOLS</a>
-      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
-      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
+    <nav aria-label="Site">
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="rig.html">The Rig</a>
+      <a href="guide-mxr-2000.html">Guides</a>
+      <a href="tools.html">Bench Tools</a>
+      <a href="ampmatch.html">AmpMatch</a>
+      <a href="quiz.html">Quiz</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="v3-hero">
-  <div class="v3-container">
-    <span class="v3-kicker">Learn · Stage 2 · EQ</span>
-    <h1 class="v3-display">EQ</h1>
-    <p class="v3-lede">What EQ can fix, what it cannot, and the design where the EQ is half the speaker — the Bose 901’s dedicated Active EQ, taught as a system component, not a tone knob.</p>
-    <p class="v3-small">Learn · Stage 2 · EQ — Read before: <a href="learn-speakers.html">Speakers</a> · Read next: <a href="learn-power-cables.html">Power, Cables &amp; Protection</a><br/>Crossover basics are summarised and linked on this page, not duplicated — the full treatment is the separate crossover lesson.</p>
-    <nav aria-label="Learning path" class="pathstrip"><a class="tq-chip" href="learn-start-here.html">Start Here</a><a class="tq-chip" href="learn-fundamentals.html">Fundamentals</a><span aria-current="true" class="tq-chip on">Design &amp; Build</span><a class="tq-chip" href="learn-bench-skills.html">Bench Skills</a>
-<a class="tq-chip" href="quiz.html">Quiz — Test Yourself</a></nav>
-    <p class="pathline">Before: <a href="learn-speakers.html">Speakers</a> · Next: <a href="learn-power-cables.html">Power, Cables &amp; Protection</a></p>
-    <nav aria-label="On this page" class="ev-onpage"><a href="#what-this-stage-does">What this stage does</a><a href="#why-this-matters">Why this matters</a><a href="#fundamentals">Fundamentals</a><a href="#design-decisions">The design decisions</a><a href="#reference-class">The reference class</a><a href="#alternatives">Alternatives</a><a href="#key-takeaways">Key takeaways</a><a href="#myth-vs-fact">Myth vs fact</a><a href="#safety-limits">Safety / limits</a></nav>
-  </div>
-</section>
-<div class="v3-container">
-<section class="v3-section" id="what-this-stage-does"><span class="tq-section-no">01</span><h2 class="tq-band ev-bandhead">What this stage does</h2><p><strong>EQ — equalisation</strong> — adjusts the level of chosen frequency bands relative to the rest: more bass, less treble, a lift exactly where a design needs one (frequency and level are defined in <a href="learn-fundamentals.html#frequency">Fundamentals</a>). That one sentence covers two completely different jobs, and confusing them is the mistake this lesson exists to prevent:</p><div class="chainrow"><div class="chainnode">EQ as tone control<br/><span class="small">your preference, adjustable, optional</span></div><div class="chainarrow">vs</div><div class="chainnode hot">EQ as part of a speaker system<br/><span class="small">the designer’s correction, fixed purpose, required</span></div></div><p>A tone control shapes sound to taste. A dedicated active EQ that ships as part of a speaker system shapes the speaker into the speaker it was designed to be. Same knobs, opposite authority.</p></section><section class="v3-section" id="why-this-matters"><span class="tq-section-no">02</span><h2 class="tq-band ev-bandhead">Why this matters</h2><blockquote class="why"><p><strong>Why this matters —</strong> run a system-EQ speaker without its EQ and you have not simplified the chain, you have removed part of the speaker. Run a tone-control EQ expecting it to repair a room, a placement, or a damaged driver, and you will boost and cut everything except the actual problem. Knowing which job an EQ is doing decides where it belongs — and whether it belongs at all.</p></blockquote></section><section class="v3-section" id="fundamentals"><span class="tq-section-no">03</span><h2 class="tq-band ev-bandhead">Fundamentals</h2><div class="v3-tabs" data-v3-tabs><div class="v3-tablist" role="tablist" aria-label="Fundamentals"><button class="v3-tab" type="button" role="tab" id="eq-tab-1" aria-selected="true" aria-controls="eq-panel-1">What EQ can do</button><button class="v3-tab" type="button" role="tab" id="eq-tab-2" aria-selected="false" aria-controls="eq-panel-2" tabindex="-1">What EQ cannot do</button><button class="v3-tab" type="button" role="tab" id="eq-tab-3" aria-selected="false" aria-controls="eq-panel-3" tabindex="-1">Where crossovers fit</button></div><section class="v3-panel" role="tabpanel" id="eq-panel-1" aria-labelledby="eq-tab-1" tabindex="0"><h3 class="v3-panel-head">What EQ can do</h3><p>EQ changes level by band. It can implement a designer’s intended response correction (the 901 case), trim a consistent excess, or set a preference. One documented point from the reference system shows the scale a system EQ works at: the Bose 901 Series I/II service manual documents <strong>maximum gain of 18 dB at 35 Hz</strong> for its Active EQ — that figure is the only EQ curve point claimed on this page, because it is the one in the record; no sweep of any individual unit is documented here.</p><figure class="tq-figure"><svg aria-label="EQ curve with the one documented point marked: maximum gain of 18 decibels at 35 hertz" role="img" style="font-family:'JetBrains Mono',monospace" viewBox="0 0 920 320">
+<section class="hero"><div class="gridtex" aria-hidden="true"></div><div class="wrap" style="position:relative"><span class="kicker">Learn · Stage 2 · EQ</span><h1 class="page">EQ</h1><p class="lede">What EQ can fix, what it cannot, and the design where the EQ is half the speaker — the Bose 901’s dedicated Active EQ, taught as a system component, not a tone knob.</p><p class="small">Learn · Stage 2 · EQ — Read before: <a href="learn-speakers.html">Speakers</a> · Read next: <a href="learn-power-cables.html">Power, Cables &amp; Protection</a><br/>Crossover basics are summarised and linked on this page, not duplicated — the full treatment is the separate crossover lesson.</p><ul class="chips"><li class="chip"><a href="learn-start-here.html">Start Here</a></li><li class="chip"><a href="learn-fundamentals.html">Fundamentals</a></li><li class="chip"><span aria-current="true">Design &amp; Build</span></li><li class="chip"><a href="learn-bench-skills.html">Bench Skills</a></li><li class="chip"><a href="quiz.html">Quiz — Test Yourself</a></li></ul><p class="small">Before: <a href="learn-speakers.html">Speakers</a> · Next: <a href="learn-power-cables.html">Power, Cables &amp; Protection</a></p></div></section>
+<main class="wrap">
+<section class="sect" id="what-this-stage-does"><div class="sect-head"><span class="kicker">EQ · Lesson core</span><h2 class="sect-t">What this stage does</h2></div><p><strong>EQ — equalisation</strong> — adjusts the level of chosen frequency bands relative to the rest: more bass, less treble, a lift exactly where a design needs one (frequency and level are defined in <a href="learn-fundamentals.html#frequency">Fundamentals</a>). That one sentence covers two completely different jobs, and confusing them is the mistake this lesson exists to prevent:</p><div class="chain"><div>EQ as tone control<br/><span class="small">your preference, adjustable, optional</span></div><div>vs</div><div>EQ as part of a speaker system<br/><span class="small">the designer’s correction, fixed purpose, required</span></div></div><p>A tone control shapes sound to taste. A dedicated active EQ that ships as part of a speaker system shapes the speaker into the speaker it was designed to be. Same knobs, opposite authority.</p></section>
+<section class="sect" id="why-this-matters"><div class="sect-head"><span class="kicker">EQ · Lesson core</span><h2 class="sect-t">Why this matters</h2></div><blockquote class="note"><p><strong>Why this matters —</strong> run a system-EQ speaker without its EQ and you have not simplified the chain, you have removed part of the speaker. Run a tone-control EQ expecting it to repair a room, a placement, or a damaged driver, and you will boost and cut everything except the actual problem. Knowing which job an EQ is doing decides where it belongs — and whether it belongs at all.</p></blockquote></section>
+<details class="l2" id="fundamentals"><summary><span class="lvl">L2</span><span class="t">Fundamentals</span><span class="hint">What EQ can do · cannot do · where crossovers fit</span></summary><div class="body"><details class="l3"><summary><span class="lvl">L3</span><span class="t">What EQ can do</span></summary><div class="body"><p>EQ changes level by band. It can implement a designer’s intended response correction (the 901 case), trim a consistent excess, or set a preference. One documented point from the reference system shows the scale a system EQ works at: the Bose 901 Series I/II service manual documents <strong>maximum gain of 18 dB at 35 Hz</strong> for its Active EQ — that figure is the only EQ curve point claimed on this page, because it is the one in the record; no sweep of any individual unit is documented here.</p><figure class="diagram"><svg aria-label="EQ curve with the one documented point marked: maximum gain of 18 decibels at 35 hertz" role="img" style="font-family:ui-monospace,Menlo,Consolas,monospace;background:#ece7db;border-radius:8px" viewBox="0 0 920 320">
 <text fill="#b42318" font-size="12" font-weight="700" letter-spacing="2" x="20" y="24">BOSE 901 ACTIVE EQ — THE ONE DOCUMENTED POINT</text>
 <line stroke="#16120c" stroke-width="2.5" x1="90" x2="860" y1="260" y2="260"></line>
 <line stroke="#16120c" stroke-width="2.5" x1="90" x2="90" y1="260" y2="45"></line>
@@ -387,82 +41,45 @@ body.v3 .fl-ghost{display:none}body.v3 .fl-bandhead{margin-bottom:var(--s4)}
 <text fill="#16120c" font-size="12" x="455" y="106">rest of curve drawn dashed —</text>
 <text fill="#16120c" font-size="12" x="455" y="124">not documented, not claimed</text>
 <text fill="#16120c" font-size="11" x="150" y="282">35 Hz</text>
-</svg><figcaption>The one documented curve point, claimed exactly as documented: maximum gain of 18 dB at 35 Hz, from the Bose 901 Series I/II service manual. The rest of the curve is dashed because no sweep of any individual unit is documented on this page — the shape is a sketch, the point is the record.</figcaption></figure></section><section class="v3-panel" role="tabpanel" id="eq-panel-2" aria-labelledby="eq-tab-2" tabindex="0"><h3 class="v3-panel-head">What EQ cannot do</h3><ul>
+</svg><figcaption>The one documented curve point, claimed exactly as documented: maximum gain of 18 dB at 35 Hz, from the Bose 901 Series I/II service manual. The rest of the curve is dashed because no sweep of any individual unit is documented on this page — the shape is a sketch, the point is the record.</figcaption></figure></div></details>
+<details class="l3"><summary><span class="lvl">L3</span><span class="t">What EQ cannot do</span></summary><div class="body"><ul>
 <li><strong>It cannot fix placement.</strong> If a speaker is designed to use a wall or a corner and it has neither, EQ boosts a signal the geometry is not delivering. Placement first (previous lesson: <a href="learn-speakers.html">Speakers</a>).</li>
 <li><strong>It cannot repair a fault.</strong> A damaged driver, a failing crossover component, or a distorted source stays damaged; EQ only re-voices the damage.</li>
 <li><strong>It cannot create headroom.</strong> Boost is a demand for more power in that band. An 18 dB lift at 35 Hz is an arithmetic claim on the amplifier’s reserve at 35 Hz — EQ decisions are also power decisions (see <a href="learn-fundamentals.html#power">Fundamentals: power</a>).</li>
 <li><strong>It cannot be two places.</strong> Where an EQ sits in the chain decides what it acts on and what can disturb it — which is why the placement rules in the next section are rules, not suggestions.</li>
-</ul></section><section class="v3-panel" role="tabpanel" id="eq-panel-3" aria-labelledby="eq-tab-3" tabindex="0"><h3 class="v3-panel-head">Where crossovers fit</h3><p>A <strong>crossover</strong> also shapes frequency — by routing bands to different drivers rather than by boosting or cutting level. The fundamentals, orders, and component roles are summarised here in one line — a crossover divides; an EQ levels — and taught in full in the separate lesson: <a href="learn-crossovers.html">Crossovers, Taught</a>. This page does not duplicate that material.</p></section></div></section><section class="v3-section" id="design-decisions"><span class="tq-section-no">04</span><h2 class="tq-band ev-bandhead">The design decisions</h2><ul>
+</ul></div></details>
+<details class="l3"><summary><span class="lvl">L3</span><span class="t">Where crossovers fit</span></summary><div class="body"><p>A <strong>crossover</strong> also shapes frequency — by routing bands to different drivers rather than by boosting or cutting level. The fundamentals, orders, and component roles are summarised here in one line — a crossover divides; an EQ levels — and taught in full in the separate lesson: <a href="learn-crossovers.html">Crossovers, Taught</a>. This page does not duplicate that material.</p></div></details></div></details>
+<details class="l2" id="design-decisions"><summary><span class="lvl">L2</span><span class="t">The design decisions</span><span class="hint">System EQ vs tone control · placement in the chain</span></summary><div class="body"><ul>
 <li><strong>System EQ or tone control?</strong> Decide which job you are buying. A system EQ is matched to one speaker design and is not a general-purpose tone tool; a tone control is not a substitute for a missing system EQ.</li>
 <li><strong>Matched series, matched EQ.</strong> The 901’s requirement in the catalogue is series-specific — a Series I speaker’s record names the Series I Active Equalizer. “A 901 EQ” is not a complete description.</li>
 <li><strong>Placement in the chain.</strong> The 901 EQ’s documented positions are the <strong>tape-monitor loop</strong> or <strong>between preamp and power amp</strong>. Those are the two sanctioned seats; the reference section below states the rule that comes with the second one.</li>
 <li><strong>What stays out.</strong> Processors, dynamics, and extra stages are upstream decisions (Stage 2: <a href="learn-preamp-processing.html">Preamps &amp; Processing</a>). They never take the seat between a system EQ and its power amp.</li>
 <li><strong>Settings discipline.</strong> On the documented reference rig: loudness OFF (the EQ already boosts bass), tone defeated, contour controls at centre detent for maximum clean level. The point generalises: stacking a second bass lift on top of a system EQ’s designed lift is double-counting, in level.</li>
-</ul></section><section class="v3-section" id="reference-class"><div class="fl-bandhead"><span aria-hidden="true" class="fl-ghost">CURVE</span><span class="tq-section-no">05</span>
-<h2 class="tq-band ev-bandhead">The reference class</h2></div><h3>Bose 901 Active EQ — the EQ is half the speaker</h3><p>The reference design: nine drivers per cabinet on the Series I (eight rear-facing, one front), cloth surrounds, and an Active EQ carrying the frequency shaping the cabinet does not. The catalogue record for the speaker states the requirement in full: it <strong>requires its dedicated Bose 901 Series I Active Equalizer in the chain (tape-monitor loop or between preamp and power amp); the speakers will not perform correctly without it</strong>. The speaker’s window on the same record: 8 ohms, 25–270 W. Bose published no sensitivity for the Series I.</p><p>On my own documented rig the EQ sits in the receiver’s TAPE 1 loop, Tape Monitor on — and the standing rule, stated here exactly as it is stated there, is: <strong>PRE OUT straight to the power amp. Nothing sits between the 901 EQ and the power amp — no processors, nothing.</strong> My 901s are stored, not in the standing system; the rule is documented from the rig they were run in, and stored is the status this page claims for them — no more.</p><aside class="fl-note"><span class="fl-note-tag">Bench note</span> My 901s are stored, and their EQ is stored with them — a system EQ without its speakers is a correction with nothing to correct. When they come back out, the EQ goes back into the TAPE 1 loop before anything plays. That order is not negotiable, and the section above is why.</aside><div class="panel ticket tq-card rig-pointer">
+</ul></div></details>
+<details class="l2" id="reference-class"><summary><span class="lvl">L2</span><span class="t">The reference class</span><span class="hint">Bose 901 Active EQ · the EQ is half the speaker</span></summary><div class="body"><h3>Bose 901 Active EQ — the EQ is half the speaker</h3><p>The reference design: nine drivers per cabinet on the Series I (eight rear-facing, one front), cloth surrounds, and an Active EQ carrying the frequency shaping the cabinet does not. The catalogue record for the speaker states the requirement in full: it <strong>requires its dedicated Bose 901 Series I Active Equalizer in the chain (tape-monitor loop or between preamp and power amp); the speakers will not perform correctly without it</strong>. The speaker’s window on the same record: 8 ohms, 25–270 W. Bose published no sensitivity for the Series I.</p><p>On my own documented rig the EQ sits in the receiver’s TAPE 1 loop, Tape Monitor on — and the standing rule, stated here exactly as it is stated there, is: <strong>PRE OUT straight to the power amp. Nothing sits between the 901 EQ and the power amp — no processors, nothing.</strong> My 901s are stored, not in the standing system; the rule is documented from the rig they were run in, and stored is the status this page claims for them — no more.</p><p class="note"><b>Bench note —</b> My 901s are stored, and their EQ is stored with them — a system EQ without its speakers is a correction with nothing to correct. When they come back out, the EQ goes back into the TAPE 1 loop before anything plays. That order is not negotiable, and the section above is why.</p><div class="card">
 <p><strong>See it applied — the rig section.</strong> The 901 Series I, its EQ, its placement rules and its fused cables, as one system: <a href="bose-901-eq.html">Bose 901 Series I + Active EQ</a>.</p>
 <p>The crossover half of frequency work: <a href="learn-crossovers.html">Crossovers, Taught</a>.</p>
-</div></section><section class="v3-section" id="alternatives"><span class="tq-section-no">06</span><h2 class="tq-band ev-bandhead">Alternatives</h2><p>Alternatives here are EQ <em>positions</em> — the same block shape as every Guide page, with the model that defines the position. No priced evidence for these models exists in the redesign’s price research, so every cost field is marked † for the fallback line: price varies — check sold listings.</p><details class="v3-acc"><summary><a href="ampmatch.html">Bose 901 Series VI</a> (1987–2017)</summary><div class="v3-acc-body"><p class="lab">Design position — Dedicated system EQ, later series — same requirement, bigger window</p><p><strong>What you’d gain:</strong> Continuity of the design position across decades, with a wider documented window: 10–450 W, and a manufacturer rating of 250 W IEC on the record.</p><p><strong>What you’d give up:</strong> The requirement does not soften with age: the Series VI record also requires its dedicated Series VI Active Equalizer. And Bose published no sensitivity for the Series VI either — the 89 dB figure in some resale listings is not in Bose documentation and is unverified, per the record.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="v3-acc"><summary><a href="ampmatch.html">KEF 104/2 with KUBE equalizer</a> (1984–1996)</summary><div class="v3-acc-body"><p class="lab">Design position — Optional EQ — extension, not existence</p><p><strong>What you’d gain:</strong> A documented contrast case: the matching KUBE is <strong>optional</strong> — it extends low-frequency response to 35 Hz ±2 dB (−6 dB at 20 Hz) versus 55 Hz ±2 dB without it, per the record. You gain extension you can audition with and without.</p><p><strong>What you’d give up:</strong> You give up the simplicity of one fixed system: the speaker also presents a flat, resistive 4-ohm load, so the amplifier must be rated into 4 ohms — and “optional” cuts both ways, because a missing KUBE is a missing option, not a missing half. That is exactly the difference from the 901 position.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="v3-acc"><summary><a href="learn-speakers.html">The DX-9 position (Speakers lesson)</a></summary><div class="v3-acc-body"><p class="lab">Design position — No dedicated EQ — conventional multi-way design</p><p><strong>What you’d gain:</strong> The frequency shaping lives in a passive factory crossover (250 Hz / 5,000 Hz, 12 dB/octave on the reference pair) — nothing to insert, nothing to seat correctly, no chain rule to keep.</p><p><strong>What you’d give up:</strong> You give up the designer-correction an active system EQ can apply: if the design’s response is what it is, your remaining tools are placement and upstream tone decisions, with the limits stated in the Fundamentals section above.</p><p><strong>Estimated cost:</strong> price varies †</p><p><strong>In the Rig?</strong> Yes — <a href="rig-dx9-towers.html">See it applied: the DX-9 tower build →</a></p></div></details></section><section class="v3-section" id="key-takeaways"><span class="tq-section-no">07</span><h2 class="tq-band ev-bandhead">Key takeaways</h2><div class="panel ticket tq-card takeaways"><ul>
+</div></div></details>
+<details class="l2" id="alternatives"><summary><span class="lvl">L2</span><span class="t">Alternatives</span><span class="hint">Three EQ positions</span></summary><div class="body"><p>Alternatives here are EQ <em>positions</em> — the same block shape as every Guide page, with the model that defines the position. No priced evidence for these models exists in the redesign’s price research, so every cost field is marked † for the fallback line: price varies — check sold listings.</p><details class="l3"><summary><span class="lvl">L3</span><span class="t"><a href="ampmatch.html">Bose 901 Series VI</a> (1987–2017)</span></summary><div class="body"><p class="small">Design position — Dedicated system EQ, later series — same requirement, bigger window</p><p><strong>What you’d gain:</strong> Continuity of the design position across decades, with a wider documented window: 10–450 W, and a manufacturer rating of 250 W IEC on the record.</p><p><strong>What you’d give up:</strong> The requirement does not soften with age: the Series VI record also requires its dedicated Series VI Active Equalizer. And Bose published no sensitivity for the Series VI either — the 89 dB figure in some resale listings is not in Bose documentation and is unverified, per the record.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="l3"><summary><span class="lvl">L3</span><span class="t"><a href="ampmatch.html">KEF 104/2 with KUBE equalizer</a> (1984–1996)</span></summary><div class="body"><p class="small">Design position — Optional EQ — extension, not existence</p><p><strong>What you’d gain:</strong> A documented contrast case: the matching KUBE is <strong>optional</strong> — it extends low-frequency response to 35 Hz ±2 dB (−6 dB at 20 Hz) versus 55 Hz ±2 dB without it, per the record. You gain extension you can audition with and without.</p><p><strong>What you’d give up:</strong> You give up the simplicity of one fixed system: the speaker also presents a flat, resistive 4-ohm load, so the amplifier must be rated into 4 ohms — and “optional” cuts both ways, because a missing KUBE is a missing option, not a missing half. That is exactly the difference from the 901 position.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="l3"><summary><span class="lvl">L3</span><span class="t"><a href="learn-speakers.html">The DX-9 position (Speakers lesson)</a></span></summary><div class="body"><p class="small">Design position — No dedicated EQ — conventional multi-way design</p><p><strong>What you’d gain:</strong> The frequency shaping lives in a passive factory crossover (250 Hz / 5,000 Hz, 12 dB/octave on the reference pair) — nothing to insert, nothing to seat correctly, no chain rule to keep.</p><p><strong>What you’d give up:</strong> You give up the designer-correction an active system EQ can apply: if the design’s response is what it is, your remaining tools are placement and upstream tone decisions, with the limits stated in the Fundamentals section above.</p><p><strong>Estimated cost:</strong> price varies †</p><p><strong>In the Rig?</strong> Yes — <a href="rig-dx9-towers.html">See it applied: the DX-9 tower build →</a></p></div></details></div></details>
+<section class="sect" id="key-takeaways"><div class="sect-head"><span class="kicker">EQ</span><h2 class="sect-t">Key takeaways</h2></div><div class="card"><ul>
 <li>Ask which job an EQ is doing — designer’s correction or your preference — before asking where it goes.</li>
 <li>A dedicated system EQ is part of the speaker. The 901 without its EQ is an incomplete speaker, by its own service record.</li>
 <li>EQ cannot fix placement, repair faults, or create headroom. Boost is a power demand.</li>
 <li>Crossovers divide; EQ levels. The dividing is taught in the crossover lesson, not repeated here.</li>
-</ul></div></section><section class="v3-section" id="myth-vs-fact"><span class="tq-section-no">08</span><h2 class="tq-band ev-bandhead">Myth vs fact</h2><div class="v3-tablewrap"><table class="v3-table"><thead><tr><th>Claim</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>
+</ul></div></section>
+<section class="sect" id="myth-vs-fact"><div class="sect-head"><span class="kicker">EQ</span><h2 class="sect-t">Myth vs fact</h2></div><div class="tbl-wrap"><table class="data"><thead><tr><th>Claim</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>
 <tr><td data-l="Claim" data-label="Claim">“The 901 EQ is a tone tweak — run the speakers without it if you prefer a simpler chain.”</td><td data-l="Verdict" data-label="Verdict"><strong>Fact: it is a requirement.</strong></td><td data-l="Evidence" data-label="Evidence">Bose 901 Series I &amp; II Service Manual, carried in the catalogue record: the speakers require their dedicated Active Equalizer and will not perform correctly without it.</td></tr>
 <tr><td data-l="Claim" data-label="Claim">“Any 901 EQ works with any 901.”</td><td data-l="Verdict" data-label="Verdict"><strong>Fact: the records are series-specific.</strong></td><td data-l="Evidence" data-label="Evidence">The catalogue carries the Series I, Series II, and Series VI as separate records, each naming its own series’ dedicated Active Equalizer.</td></tr>
 <tr><td data-l="Claim" data-label="Claim">“Enough boost can make up for where a speaker is standing.”</td><td data-l="Verdict" data-label="Verdict"><strong>Fact: unsupported as stated — and the documented boost shows the cost.</strong> The one documented curve point, 18 dB at 35 Hz (Series I/II service manual), is a level demand on the amplifier in that band; no manual or measurement in the record presents EQ as a placement remedy.</td><td data-l="Evidence" data-label="Evidence">Bose 901 Series I/II Service Manual (documented EQ gain point); placement-as-design, Speakers lesson.</td></tr>
-</tbody></table></div></section><section class="v3-section" id="safety-limits"><span class="tq-section-no">09</span><h2 class="tq-band ev-bandhead">Safety / limits</h2><div class="tq-safety"><p class="tq-safety-head">The EQ-in-path rules</p>
-<p>Nothing sits between a 901 Active EQ and the power amp. No processors, no dynamics, nothing. The EQ takes one of its two documented seats — the tape-monitor loop, or between preamp and power amp — and the run from EQ to power amp is direct.</p>
-<p>The EQ is always in for a 901 system. Bypassing it, substituting a different series’ EQ, or running the speakers without it are all outside the manufacturer’s documented design.</p>
-<p>Boost consumes amplifier headroom. Set levels with the EQ in the chain, as it will be used — a chain levelled with the EQ out is not levelled.</p>
-<p>This page does not cover modifying an EQ, substituting components in one, or working inside one. Those are bench procedures, not lesson content.</p></div><p class="pathline">Previous lesson: <a href="learn-speakers.html">Speakers</a> · Next lesson: <a href="learn-power-cables.html">Power, Cables &amp; Protection</a> · The Rig case study for this stage: <a href="bose-901-eq.html">901 + Active EQ</a></p></section>
-</div>
+</tbody></table></div></section>
+<section class="sect" id="safety-limits"><div class="sect-head"><span class="kicker">EQ</span><h2 class="sect-t">Safety / limits</h2></div><div class="safety" role="note"><span class="kicker">Safety / limits</span><h2>The EQ-in-path rules</h2><p>Nothing sits between a 901 Active EQ and the power amp. No processors, no dynamics, nothing. The EQ takes one of its two documented seats — the tape-monitor loop, or between preamp and power amp — and the run from EQ to power amp is direct.</p><p>The EQ is always in for a 901 system. Bypassing it, substituting a different series’ EQ, or running the speakers without it are all outside the manufacturer’s documented design.</p><p>Boost consumes amplifier headroom. Set levels with the EQ in the chain, as it will be used — a chain levelled with the EQ out is not levelled.</p><p>This page does not cover modifying an EQ, substituting components in one, or working inside one. Those are bench procedures, not lesson content.</p></div><p class="small">Previous lesson: <a href="learn-speakers.html">Speakers</a> · Next lesson: <a href="learn-power-cables.html">Power, Cables &amp; Protection</a> · The Rig case study for this stage: <a href="bose-901-eq.html">901 + Active EQ</a></p></section>
 </main>
-<footer class="v3-footer">
-  <div class="v3-footer-in">
-    <div>
-      <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">Ohm Sweet Ohm</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
-    </nav>
-    
-    <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+<footer>
+  <div class="foot-in">
+    <span class="brand">Ohm <i>Sweet</i> Ohm</span>
+    <span class="contact">Ask My AI Audio Expert: <b>COUNT COUILLON</b> · countcouillon@gmail.com · (504) 321-1888</span>
+    <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
-<script>
-(function () {
-  function initTabs(root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    if (!tabs.length) return;
-    function panelFor(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab, p = panelFor(t);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (p) { p.hidden = !on; p.classList.toggle('is-active', on); }
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab, false); });
-      tab.addEventListener('keydown', function (e) {
-        var j = null;
-        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = tabs.length - 1;
-        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
-      });
-    });
-    var start = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
-    select(start, false);
-  }
-  document.querySelectorAll('[data-v3-tabs]').forEach(initTabs);
-})();
-</script>
-
 </body>
 </html>
