@@ -6,136 +6,136 @@
 <title>The Bench Tools — ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="Ten single-file bench tools from ntlgntbng: restoration tracking, spec reconciliation, transistor substitution, capacitor verdicts, tube-swap math, Thiele-Small measurement, gain staging, room placement, restoration economics and EQ refitting. Every tool works offline, no account, no tracking, your data never leaves your machine.">
 <link rel="stylesheet" href="nb.css">
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
+<main id="main" class="wrap">
 
-<main class="wrap">
 
-<section class="sect" aria-label="The Bench Tools">
-  <span class="kicker">The Bench Tools</span>
-  <h1 class="page">The Bench Tools</h1>
-  <p class="lede">Ten tools I built for the jobs the bench actually hands me — the ones that used to live in forum post #47, a spreadsheet I no longer trusted, and my own memory, which edits itself within weeks. Each one is a single HTML file: the page you open <em>is</em> the download, view-source honest, no build, no install.</p>
-  <div class="card" style="margin-top:22px"><p><strong>The standing promise:</strong> every tool works offline, no account, no tracking, your data never leaves your machine. Download a tool, unplug the network, and it works exactly the same — because there is nothing in it that phones home, including this page.</p></div>
-  <p style="margin-top:22px">How the shelves are arranged: <strong>At the Bench</strong> is for a unit already open in front of you. <strong>Design &amp; Set Up</strong> is for measuring, staging and placing things before they play. <strong>Decide &amp; Dial In</strong> is for the money call and the final fit. Every card below opens the tool and carries its own &ldquo;Download for offline use&rdquo; link to that same file in the GitHub repo — take whichever copy you like, they are the same file.</p>
-  <ul class="chips">
-    <li class="chip"><a href="#g-bench">At the Bench</a></li>
-    <li class="chip"><a href="#g-design">Design &amp; Set Up</a></li>
-    <li class="chip"><a href="#g-decide">Decide &amp; Dial In</a></li>
-  </ul>
+
+<div class="hero">
+<p class="kicker">The Bench Tools</p>
+<h1 class="page">The Bench Tools</h1>
+<p class="lede">Ten tools I built for the jobs the bench actually hands me — the ones that used to live in forum post #47, a spreadsheet I no longer trusted, and my own memory, which edits itself within weeks. Each one is a single HTML file: the page you open <em>is</em> the download, view-source honest, no build, no install.</p>
+<div class="promise"><strong>The standing promise:</strong> every tool works offline, no account, no tracking, your data never leaves your machine. Download a tool, unplug the network, and it works exactly the same — because there is nothing in it that phones home, including this page.</div>
+<p>How the shelves are arranged: <strong>At the Bench</strong> is for a unit already open in front of you. <strong>Design &amp; Set Up</strong> is for measuring, staging and placing things before they play. <strong>Decide &amp; Dial In</strong> is for the money call and the final fit. Every card below opens the tool and carries its own &ldquo;Download for offline use&rdquo; link to that same file in the GitHub repo — take whichever copy you like, they are the same file.</p>
+</div><nav class="tools-onpage" aria-label="On this page"><a href="#g-bench">At the Bench</a><a href="#g-design">Design &amp; Set Up</a><a href="#g-decide">Decide &amp; Dial In</a></nav><section aria-labelledby="g-bench" class="sect">
+<h2 class="fl-bar" id="g-bench">At the Bench</h2>
+<p class="group-note">A unit is on the bench, the cover is off, and the question is what state things are actually in — not what anybody remembers them being in.</p>
+<div class="tool-grid">
+
+<article class="card tool-card">
+<h3>BenchLog</h3>
+<p>Tracks a restoration designator by designator — measured, replaced, verified after work, deliberately left original, or gated do-not-power — so &ldquo;looked at&rdquo; never gets mistaken for &ldquo;cleared.&rdquo;</p>
+<p class="who"><b>For</b> — Vintage restorers running a multi-session repair, especially anyone with two near-identical units that must never merge into one record. That population includes me, twice over.</p>
+<div class="links"><a class="btn" href="tool-benchlog.html">Open BenchLog</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>SpecLedger</h3>
+<p>Lines up every claimant for one disputed value — parts list, schematic, bulletin, forum post, vendor kit, the part actually fitted — does the unit math, catches the 10&times; and 1000&times; traps, and records which value governs, or leaves it honestly UNRESOLVED.</p>
+<p class="who"><b>For</b> — Restorers working from imperfect documentation, where revisions and bulletins disagree and picking a winner from memory is how values from two different designs get mixed.</p>
+<div class="links"><a class="btn" href="tool-specledger.html">Open SpecLedger</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-specledger.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>SubRight</h3>
+<p>Checks a 1970s transistor against the known-bad, replace-on-sight list first, then gives community-validated modern substitutes with pinout, gain-rank and current-rating traps — including where the right answer changes by circuit position.</p>
+<p class="who"><b>For</b> — Vintage solid-state restorers (receivers, amps, tuners) tired of reconciling a 100-page forum thread, a brand spreadsheet and two datasheets by hand.</p>
+<div class="links"><a class="btn" href="tool-subright.html">Open SubRight</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-subright.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Bench Verdict</h3>
+<p>Interprets measured ESR, capacitance and leakage for the cap&rsquo;s actual size, voltage and circuit role, and returns a keep / suspect / replace verdict with the reason — because ESR that is fatal for a big filter cap is normal for a 1 &micro;F part.</p>
+<p class="who"><b>For</b> — Anyone triaging electrolytics on vintage or modern gear who has watched three web tables give three different &ldquo;good&rdquo; numbers for the same capacitor.</p>
+<div class="links"><a class="btn" href="tool-bench-verdict.html">Open Bench Verdict</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-bench-verdict.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Swap Consequence Checker</h3>
+<p>Answers &ldquo;what actually changes if I put this tube in that socket?&rdquo; with numbers for your amp — heater-winding load, B+ shift, dissipation at your existing bias, first-cap limits and pinout hard stops — instead of a chart&rsquo;s one-word shrug.</p>
+<p class="who"><b>For</b> — Tube-gear owners, vintage and current-production alike, who would rather do the arithmetic before the swap than smell why it mattered after.</p>
+<div class="links"><a class="btn" href="tool-swap-checker.html">Open Swap Consequence Checker</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></div>
+</article>
+
+</div>
 </section>
 
-<section class="sect" aria-labelledby="g-bench">
-  <div class="sect-head">
-    <h2 class="sect-t" id="g-bench">At the Bench</h2>
-    <p class="note">A unit is on the bench, the cover is off, and the question is what state things are actually in — not what anybody remembers them being in.</p>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <h3>BenchLog</h3>
-      <p>Tracks a restoration designator by designator — measured, replaced, verified after work, deliberately left original, or gated do-not-power — so &ldquo;looked at&rdquo; never gets mistaken for &ldquo;cleared.&rdquo;</p>
-      <p><b>For</b> — Vintage restorers running a multi-session repair, especially anyone with two near-identical units that must never merge into one record. That population includes me, twice over.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-benchlog.html">Open BenchLog</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>SpecLedger</h3>
-      <p>Lines up every claimant for one disputed value — parts list, schematic, bulletin, forum post, vendor kit, the part actually fitted — does the unit math, catches the 10&times; and 1000&times; traps, and records which value governs, or leaves it honestly UNRESOLVED.</p>
-      <p><b>For</b> — Restorers working from imperfect documentation, where revisions and bulletins disagree and picking a winner from memory is how values from two different designs get mixed.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-specledger.html">Open SpecLedger</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-specledger.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>SubRight</h3>
-      <p>Checks a 1970s transistor against the known-bad, replace-on-sight list first, then gives community-validated modern substitutes with pinout, gain-rank and current-rating traps — including where the right answer changes by circuit position.</p>
-      <p><b>For</b> — Vintage solid-state restorers (receivers, amps, tuners) tired of reconciling a 100-page forum thread, a brand spreadsheet and two datasheets by hand.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-subright.html">Open SubRight</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-subright.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>Bench Verdict</h3>
-      <p>Interprets measured ESR, capacitance and leakage for the cap&rsquo;s actual size, voltage and circuit role, and returns a keep / suspect / replace verdict with the reason — because ESR that is fatal for a big filter cap is normal for a 1 &micro;F part.</p>
-      <p><b>For</b> — Anyone triaging electrolytics on vintage or modern gear who has watched three web tables give three different &ldquo;good&rdquo; numbers for the same capacitor.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-bench-verdict.html">Open Bench Verdict</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-bench-verdict.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>Swap Consequence Checker</h3>
-      <p>Answers &ldquo;what actually changes if I put this tube in that socket?&rdquo; with numbers for your amp — heater-winding load, B+ shift, dissipation at your existing bias, first-cap limits and pinout hard stops — instead of a chart&rsquo;s one-word shrug.</p>
-      <p><b>For</b> — Tube-gear owners, vintage and current-production alike, who would rather do the arithmetic before the swap than smell why it mattered after.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-swap-checker.html">Open Swap Consequence Checker</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-swap-checker.html" download>Download for offline use</a></p>
-    </article>
-  </div>
+<section aria-labelledby="g-design" class="sect">
+<h2 class="fl-bar" id="g-design">Design &amp; Set Up</h2>
+<p class="group-note">Before anything plays: measure the driver, stage the chain, place the furniture. Three different jobs, one shared rule — get the numbers first.</p>
+<div class="tool-grid">
+
+<article class="card tool-card">
+<h3>Multimeter-Only T/S Wizard</h3>
+<p>Walks you, one reading per screen, through measuring a driver&rsquo;s Thiele-Small parameters with just a multimeter and an amp — with the sanity gate that sends you back when your f1/f2 readings don&rsquo;t square with Fs, instead of handing you garbage Q values.</p>
+<p class="who"><b>For</b> — Speaker builders and repairers with a mystery or freshly refoamed driver, no DATS, and no interest in building a soundcard jig.</p>
+<div class="links"><a class="btn" href="tool-ts-wizard.html">Open T/S Wizard</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-ts-wizard.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Full-Chain Gain-Staging Checker</h3>
+<p>Lays your whole chain — source, DSP, preamp, power amp — out in one set of units and tells you which interface clips first, and how much excess gain is sitting there hissing at the seat.</p>
+<p class="who"><b>For</b> — Anyone mixing consumer and pro gear: streamer and DSP owners, and vintage-amp owners running pro processors in a home chain. I have shipped a dBu error in my own design docs; this is the tool that would have caught it.</p>
+<div class="links"><a class="btn" href="tool-gain-staging.html">Open Gain-Staging Checker</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-gain-staging.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Seat &amp; Speaker Placement Decider</h3>
+<p>Puts axial room modes, speaker-boundary interference (SBIR) and seat nulls on one to-scale room plan, then ranks the three moves to try first — so you don&rsquo;t fix one bass problem by walking into another.</p>
+<p class="who"><b>For</b> — Anyone with a room and a bass complaint, home-theatre or 2-channel, modern or vintage system. Rectangular rooms get real math; odd-shaped rooms get an honest &ldquo;first guess&rdquo; label, not a pretend answer.</p>
+<div class="links"><a class="btn" href="tool-placement.html">Open Placement Decider</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></div>
+</article>
+
+</div>
 </section>
 
-<section class="sect" aria-labelledby="g-design">
-  <div class="sect-head">
-    <h2 class="sect-t" id="g-design">Design &amp; Set Up</h2>
-    <p class="note">Before anything plays: measure the driver, stage the chain, place the furniture. Three different jobs, one shared rule — get the numbers first.</p>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <h3>Multimeter-Only T/S Wizard</h3>
-      <p>Walks you, one reading per screen, through measuring a driver&rsquo;s Thiele-Small parameters with just a multimeter and an amp — with the sanity gate that sends you back when your f1/f2 readings don&rsquo;t square with Fs, instead of handing you garbage Q values.</p>
-      <p><b>For</b> — Speaker builders and repairers with a mystery or freshly refoamed driver, no DATS, and no interest in building a soundcard jig.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-ts-wizard.html">Open T/S Wizard</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-ts-wizard.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>Full-Chain Gain-Staging Checker</h3>
-      <p>Lays your whole chain — source, DSP, preamp, power amp — out in one set of units and tells you which interface clips first, and how much excess gain is sitting there hissing at the seat.</p>
-      <p><b>For</b> — Anyone mixing consumer and pro gear: streamer and DSP owners, and vintage-amp owners running pro processors in a home chain. I have shipped a dBu error in my own design docs; this is the tool that would have caught it.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-gain-staging.html">Open Gain-Staging Checker</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-gain-staging.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>Seat &amp; Speaker Placement Decider</h3>
-      <p>Puts axial room modes, speaker-boundary interference (SBIR) and seat nulls on one to-scale room plan, then ranks the three moves to try first — so you don&rsquo;t fix one bass problem by walking into another.</p>
-      <p><b>For</b> — Anyone with a room and a bass complaint, home-theatre or 2-channel, modern or vintage system. Rectangular rooms get real math; odd-shaped rooms get an honest &ldquo;first guess&rdquo; label, not a pretend answer.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-placement.html">Open Placement Decider</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-placement.html" download>Download for offline use</a></p>
-    </article>
-  </div>
+<section aria-labelledby="g-decide" class="sect">
+<h2 class="fl-bar" id="g-decide">Decide &amp; Dial In</h2>
+<p class="group-note">The money call and the final fit. Both of these do arithmetic around numbers you bring — neither one pretends to fetch a live price or a measurement that only exists on your bench.</p>
+<div class="tool-grid">
+
+<article class="card tool-card">
+<h3>Restoration Decision Calculator</h3>
+<p>Runs purchase price, bench fee, labour, parts and freight against the working / restored / parts values you enter for that exact model, and returns the verdict: fix it, buy it already restored, enjoy it as-is, or walk away — with separate math for keepers and resellers.</p>
+<p class="who"><b>For</b> — Vintage buyers, sellers and owners pricing a used-gear decision, including the documented trap this exists to expose: the median restored premium is smaller than a typical shop bill.</p>
+<div class="links"><a class="btn" href="tool-resto-calc.html">Open Restoration Decision Calculator</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-resto-calc.html" download>Download for offline use</a></div>
+</article>
+
+<article class="card tool-card">
+<h3>Device-Fit Refitter</h3>
+<p>Takes an EQ preset you already have and refits it to hardware that can&rsquo;t take it verbatim — fewer bands, tighter gain limits, shelves unsupported, no preamp — then shows the overlay and a plain-English report of exactly what curve you lost.</p>
+<p class="who"><b>For</b> — Headphone and DSP users with constrained dongles, DSP cables and players, who are done silently truncating 10-band presets to 5 bands and calling the result the same curve.</p>
+<div class="links"><a class="btn" href="tool-refitter.html">Open Device-Fit Refitter</a><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-refitter.html" download>Download for offline use</a></div>
+</article>
+
+</div>
 </section>
 
-<section class="sect" aria-labelledby="g-decide">
-  <div class="sect-head">
-    <h2 class="sect-t" id="g-decide">Decide &amp; Dial In</h2>
-    <p class="note">The money call and the final fit. Both of these do arithmetic around numbers you bring — neither one pretends to fetch a live price or a measurement that only exists on your bench.</p>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <h3>Restoration Decision Calculator</h3>
-      <p>Runs purchase price, bench fee, labour, parts and freight against the working / restored / parts values you enter for that exact model, and returns the verdict: fix it, buy it already restored, enjoy it as-is, or walk away — with separate math for keepers and resellers.</p>
-      <p><b>For</b> — Vintage buyers, sellers and owners pricing a used-gear decision, including the documented trap this exists to expose: the median restored premium is smaller than a typical shop bill.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-resto-calc.html">Open Restoration Decision Calculator</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-resto-calc.html" download>Download for offline use</a></p>
-    </article>
-    <article class="card">
-      <h3>Device-Fit Refitter</h3>
-      <p>Takes an EQ preset you already have and refits it to hardware that can&rsquo;t take it verbatim — fewer bands, tighter gain limits, shelves unsupported, no preamp — then shows the overlay and a plain-English report of exactly what curve you lost.</p>
-      <p><b>For</b> — Headphone and DSP users with constrained dongles, DSP cables and players, who are done silently truncating 10-band presets to 5 bands and calling the result the same curve.</p>
-      <p style="margin-top:14px"><a class="btn" href="tool-refitter.html">Open Device-Fit Refitter</a> <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-refitter.html" download>Download for offline use</a></p>
-    </article>
-  </div>
-</section>
-
-<section class="sect" aria-label="Take the whole shelf offline">
-  <div class="card">
-    <h2 class="sect-t" style="margin-bottom:12px">Take the whole shelf offline</h2>
-<p>Every download link above points at the single file that tool&rsquo;s page runs, straight from the GitHub repo — <span class="mono">github.com/ntlgntbng/ohm-sweet-ohm</span>. Save the file anywhere, open it from disk with the network off, and the tool is all there: no account, no tracking, your data never leaves your machine. Each tool&rsquo;s repo notes — what it does, its data sources with dates, and its known limits — live in the repo&rsquo;s <span class="mono">tools-notes/</span> folder, linked from inside each tool.</p>
+<div class="card">
+<h2 class="fl-bar" style="margin-top:0">Take the whole shelf offline</h2>
+<p>Every download link above points at the single file that tool&rsquo;s page runs, straight from the GitHub repo — <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">github.com/ntlgntbng/ohm-sweet-ohm</span>. Save the file anywhere, open it from disk with the network off, and the tool is all there: no account, no tracking, your data never leaves your machine. Each tool&rsquo;s repo notes — what it does, its data sources with dates, and its known limits — live in the repo&rsquo;s <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px">tools-notes/</span> folder, linked from inside each tool.</p>
 <p>One more unit, I swear — that&rsquo;s how collections start. Tools are cheaper than receivers, and these don&rsquo;t even need a shelf. Yet.</p>
-  </div>
-</section>
+</div>
 
 </main>
 
-<footer>
+  <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
     <span class="contact">Ask My AI Audio Expert: <b>COUNT COUILLON</b> · countcouillon@gmail.com · (504) 321-1888</span>
