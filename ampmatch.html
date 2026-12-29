@@ -6,6 +6,7 @@
 <title>AmpMatch — Will It Slam, Or Will It Smoke? · ntlgntbng</title>
 <meta name="description" content="AmpMatch by ntlgntbng: 102 amplifiers, 100 verified, against 100 speakers, five stages, one verdict — GOOD, BAD, or JUST PLAIN WRONG.">
 <script>document.documentElement.classList.add('v3js');</script>
+<link rel="stylesheet" href="nb.css">
 <style id="v3-kit">/* ==========================================================================
    v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
    Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
@@ -322,9 +323,6 @@ body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint
   body.v3 a{color:#000;text-decoration:none}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#f2e8d5; --ink:#16120c; --red:#e43d2b; --orange:#ff7a1a;
@@ -628,7 +626,6 @@ footer{border-top:var(--bd);background:var(--ink);color:var(--cream)}
 .path-strip .tq-chip.on{background:var(--tq-ink);color:var(--tq-yellow)}
 .path-line{max-width:920px;margin:10px auto 0;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
 <style id="qa-unified-chrome">
 html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 .qa-topbar{position:sticky;top:0;z-index:80;background:#16120c;color:#f2e8d5;border-bottom:4px solid #e43d2b}
@@ -645,7 +642,6 @@ html{scroll-padding-top:92px}*{scroll-margin-top:0!important}
 @media(max-width:640px){html{scroll-padding-top:134px}.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}}
 .qa-topbar nav span.kicker,.qa-topbar nav a.kicker{align-self:center;flex:0 0 auto;color:#ffc928;background:transparent;padding:0;transform:none;scroll-snap-align:start}
 </style>
-<script>window.addEventListener("load",function(){var n=document.querySelector(".qa-topbar nav");if(n){n.scrollLeft=0}});</script>
 <style id="elevation-kit">/* ================================================================
    ELEVATION KIT v2 — "THE LIT BENCH, ELEVATED" — canonical kit for
    ntlgntbng.com. Evolves Facelift Kit v1 ("The Lit Bench"): every
@@ -1242,22 +1238,32 @@ body.tq-theme .bp table.cmp th{background:#131009;color:#ffc928}
 .am-note-tag{display:block;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b42318;margin-bottom:4px}
 #wiring{border-top:6px solid #16120c;padding-top:32px}
 </style>
+<style id="nb-compat">#console .src{white-space:normal}
+body.tq-ampmatch .hero{padding:0}
+body.tq-ampmatch .hero-in{display:block}
+.hero .lede{color:inherit}
+.hero .kicker{display:inline-block;margin:0}
+.hero-cta .btn{font-family:inherit;letter-spacing:normal}
+body.tq-ampmatch .nav .logo{color:#ece7db}
+body.tq-ampmatch .nav .logo small{color:#8b8578}
+body.tq-ampmatch .nav nav a{color:#b7b1a2}
+body.tq-ampmatch .nav nav a:hover{color:#ece7db}
+body.tq-ampmatch .nav nav a[aria-current="page"]{color:#ffb000}</style>
 </head>
 <body class="v3 tq-theme tq-ampmatch">
-<header class="v3-nav">
-    <div class="v3-nav-in">
-      <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-      <nav class="v3-nav-links" aria-label="Main">
-        <a href="learn.html">LEARN</a>
-        <a href="rig.html">THE RIG</a>
-        <a href="tools.html">TOOLS</a>
-        <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-        <a class="v3-nav-secondary" href="ampmatch.html" aria-current="page">AmpMatch</a>
-        <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
-      </nav>
-    </div>
-  </header>
-
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
+    <nav aria-label="Site">
+      <a href="learn.html">Learn</a>
+      <a href="rig.html">The Rig</a>
+      <a href="guide-mxr-2000.html">Guides</a>
+      <a href="tools.html">Bench Tools</a>
+      <a href="ampmatch.html" aria-current="page">AmpMatch</a>
+      <a href="quiz.html">Quiz</a>
+    </nav>
+  </div>
+</header>
 <header class="hero" aria-label="AmpMatch introduction">
   <div class="halftone" aria-hidden="true"></div>
   <div class="hero-in">
@@ -6519,5 +6525,6 @@ body.tq-theme .bp table.cmp th{background:#131009;color:#ffc928}
   calcRun();
 })();
 </script>
-<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script></body>
+<script>(function(){var a=document.querySelector(".qa-topbar nav [aria-current]");if(a){var n=a.parentElement;n.scrollLeft=Math.max(0,a.offsetLeft-(n.clientWidth-a.clientWidth)/2)}})();</script>
+</body>
 </html>
