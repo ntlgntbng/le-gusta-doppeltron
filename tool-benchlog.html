@@ -6,157 +6,39 @@
 <title>BenchLog — Bench Tools · ntlgntbng</title>
 <meta name="description" content="BenchLog: a designator-level restoration tracker. Per unit, per board, per designator — measured, replaced, verified, left original, or gated. Observed is never verified. Works fully offline.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* ---- BenchLog tool-local styles ---- */
-.lede{font-size:19px;max-width:62ch}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.small{font-size:14px}
-.rowflex{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.rowflex>*{flex:0 1 auto}
-.field{display:flex;flex-direction:column;gap:4px}
-.field.grow{flex:1 1 180px}
-.btn.small{font-size:13px;padding:6px 10px;box-shadow:3px 3px 0 #000}
-.btn.danger{background:var(--tq-red);color:#151816}
-.btn.teal{background:var(--tq-teal);color:#151816}
-.unitbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
-.unitbar select{min-width:min(320px,100%)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;border:2px solid #ece7db;padding:3px 8px;background:#151816}
-.chip b{font-size:14px}
-.st-not-examined{background:#3a3f3a}
-.st-observed{background:var(--tq-yellow-soft)}
-.st-measured{background:#274058}
-.st-replaced{background:#4a3319}
-.st-verified{background:#274435}
-.st-left-original{background:#3a3355}
-.st-gate{background:var(--tq-red);color:#151816}
-select.state-sel{font-weight:700;font-size:14px;padding:5px 6px;min-width:168px}
-td input[type="text"]{font-size:14px;padding:5px 6px;width:100%;min-width:90px}
-td input.desig{min-width:64px;font-family:ui-monospace,monospace;font-weight:700}
-td input.meas{min-width:110px}
-td input.photo{min-width:110px}
-td .del{padding:4px 8px;font-size:13px}
-.boardhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:3px solid #ece7db;padding-bottom:8px;margin-bottom:10px}
-.boardhead h3{margin:0;font-size:20px;text-transform:uppercase}
-.boardcard{background:#151816;border:var(--tq-border);box-shadow:var(--tq-shadow-s);padding:16px 18px;margin:18px 0}
-.gatepanel{border:4px solid var(--tq-red);background:#1518160ec;box-shadow:8px 8px 0 var(--tq-red);padding:18px 20px;margin:22px 0}
-.gatepanel h2{color:#ff6a4d;margin-top:0}
-.gatepanel .gatecount{font-family:"Arial Black",sans-serif;font-size:clamp(22px,3.4vw,34px);text-transform:uppercase}
-.gatepanel ul{margin:8px 0 0;padding-left:20px}
-.standing{border:3px solid #ece7db;background:var(--tq-ink);color:#0d0f0e;padding:12px 16px;font-weight:700;margin:16px 0}
-.standing .mono{color:var(--tq-yellow-soft)}
-.msg{border:3px solid #ece7db;background:var(--tq-yellow-soft);padding:10px 14px;font-weight:700;margin:12px 0;display:none}
-.msg.err{background:#4a241c;border-color:var(--tq-red)}
-.passport{background:#151816;border:var(--tq-border);box-shadow:var(--tq-shadow-s);padding:20px 22px}
-.passport h3{margin:.2em 0 .4em;font-size:22px;text-transform:uppercase}
-.passport table{font-size:14px}
-details.legend summary{cursor:pointer;font-weight:700}
-.legendgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-hr.sep{border:none;border-top:3px solid #ece7db;margin:26px 0}
-a{color:#2a9d8f}
-@media print{
-  body.printing-passport .qa-topbar,body.printing-passport .qa-footer,body.printing-passport .noprint{display:none!important}
-  body.printing-passport .passport{box-shadow:none;border:none}
-  body.printing-passport .card{box-shadow:none;border:none;padding:0}
-}
-</style>
-<style id="facelift-tools-fix">
-/* BenchLog — board-table inputs stop forcing the table wide on phones:
-   the per-class min-widths are relaxed at <=640px so more columns fit
-   the card (the table keeps its .tscroll for the rest). */
-@media(max-width:640px){
-td input[type="text"],td input[type="date"]{min-width:0}
-td input.desig{min-width:46px}
-td input.meas,td input.photo{min-width:70px}
-td select{min-width:0;width:100%;max-width:132px}
-td,th{padding:6px}
-}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main id="main" class="wrap">
 
+
+
+<section class="hero">
 <section>
 <p class="kicker">The Bench Tools · At the Bench</p>
-<h1>BenchLog</h1>
+<h1 class="page">BenchLog</h1>
 <p class="lede">A restoration tracker that works at the level the work actually happens: one unit, its boards, and every designator on them — each one recorded as <em>not examined</em>, <em>observed only</em>, <em>measured</em>, <em>replaced</em>, <em>verified after work</em>, <em>deliberately left original</em>, or <strong>GATE — blocks power-up</strong>. It exists because “looked fine in the photo” and “measured fine on the meter” are two different sentences, and three weeks from now your memory will happily merge them. BenchLog won’t.</p>
 <div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-benchlog.html" download>Download for offline use</a></div>
 
 </section>
-
-<div class="standing">Standing rule, printed on every record this tool makes: <span class="mono">a cold pass or an observed pass is not power-up clearance.</span> BenchLog counts records. It does not clear units.</div>
+</section><div class="standing">Standing rule, printed on every record this tool makes: <span class="mono">a cold pass or an observed pass is not power-up clearance.</span> BenchLog counts records. It does not clear units.</div>
 
 <!-- ================= THE TOOL ================= -->
-<section class="card" id="tool" aria-label="BenchLog tool">
+<section class="card sect" id="tool" aria-label="BenchLog tool">
 <h2 class="fl-bar" style="margin-top:0">The tracker</h2>
 
 <div class="unitbar">
@@ -209,8 +91,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
   <button class="btn small teal" id="addBoardBtn" type="button">+ Add board</button>
 </div>
 
-<details class="legend" style="margin-top:18px">
-<summary>The seven states — what each one is allowed to mean</summary>
+<details class="legend l3" style="margin-top:18px"><summary><span class="lvl">L3</span><span class="t">The seven states — what each one is allowed to mean</span><span class="hint"></span></summary><div class="body">
 <div class="legendgrid" id="stateLegend"></div>
 <ul class="small">
 <li><strong>Not examined</strong> — nobody has looked yet. The honest default.</li>
@@ -221,7 +102,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li><strong>Deliberately left original</strong> — a decision, recorded as a decision, not an oversight.</li>
 <li><strong>GATE — blocks power-up</strong> — something on this row stands between this unit and power. GATE rows collect in the red Open Gates panel above.</li>
 </ul>
-</details>
+</div></details>
 
 <hr class="sep">
 
@@ -235,34 +116,28 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </section>
 
 <!-- ================= WORKED EXAMPLE ================= -->
-<section class="card">
+<section class="card sect">
 <h2 class="fl-bar" style="margin-top:0">Worked example</h2>
 <p>BenchLog pre-loads one small fictional unit — <strong>EXAMPLE — Demo Receiver DR-100, serial EXAMPLE-001</strong> — the first time you open it, so you can see every state in use before trusting it with a real unit: a measured filter cap, an observed-only tuner board, a replaced relay with its part named, one part deliberately left original, and one GATE row holding the unit off power. Poke at it. Try promoting the observed-only row straight to “Verified after work” and watch the tool refuse. When you’re done, delete it from the unit list — it’s an example, not your gear.</p>
 <p><button class="btn small ghost" id="loadExampleBtn" type="button">Load another copy of the example unit</button></p>
 </section>
 
 <!-- ================= WHY THIS EXISTS ================= -->
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
-<p>Multi-session restorations run for weeks, and the record of what actually happened to each part usually lives in photos, forum posts, and memory. The Analog Revivalist’s guide, <a href="https://analogrevivalist.com/2026/11/23/creating-a-maintenance-and-repair-history-log-for-vintage-audio-equipment">“Creating a maintenance and repair history log for vintage audio equipment,”</a> prescribes exactly the right log — one per component, identity, condition, claimed-vs-verified, service events — and then has you keep it in <em>“a plain document, a spreadsheet or a notebook page.”</em> Its worksheet stops at event level: no board level, no designator level, no gated state, no measurement fields. And its own text admits why that fails: memory <em>“edits itself within weeks.”</em></p>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Why this exists</span><span class="hint"></span></summary><div class="body"><p>Multi-session restorations run for weeks, and the record of what actually happened to each part usually lives in photos, forum posts, and memory. The Analog Revivalist’s guide, <a href="https://analogrevivalist.com/2026/11/23/creating-a-maintenance-and-repair-history-log-for-vintage-audio-equipment">“Creating a maintenance and repair history log for vintage audio equipment,”</a> prescribes exactly the right log — one per component, identity, condition, claimed-vs-verified, service events — and then has you keep it in <em>“a plain document, a spreadsheet or a notebook page.”</em> Its worksheet stops at event level: no board level, no designator level, no gated state, no measurement fields. And its own text admits why that fails: memory <em>“edits itself within weeks.”</em></p>
 <p>Shop software doesn’t fill the gap either — <a href="https://www.thequickrepairs.com/industries/audio-equipment-repair">TheQuickRepairs</a> and its kin are online, account-based ticket-and-invoice systems built for businesses, and even their pitch notes that vintage work needs <em>what was replaced and what was deliberately left original</em> recorded. That’s a bench record, not a customer ticket.</p>
-<p>So BenchLog is the log from that guide, rebuilt as a state machine: the states are enforced, the evidence each state needs is enforced, and a unit with open gates says so in red — in counts of records, never in the language of clearance.</p>
-</section>
+<p>So BenchLog is the log from that guide, rebuilt as a state machine: the states are enforced, the evidence each state needs is enforced, and a unit with open gates says so in red — in counts of records, never in the language of clearance.</p></div></details>
 
 <!-- ================= DATA & LIMITS ================= -->
-<section class="card">
-<h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
-<ul>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><ul>
 <li><strong>Your data never leaves your machine.</strong> Records are stored in this browser’s localStorage, on this device only. There is no account, no server, no tracking, and this file makes zero network requests. Clearing your browser’s site data deletes your logs — export your units as JSON if they matter.</li>
 <li><strong>One JSON per unit.</strong> Export/import moves a single unit between machines or browsers. Photo references are filename strings only — BenchLog stores no images, so keep your photos wherever you keep them and write the filename on the row.</li>
 <li><strong>Compiled stamp:</strong> board templates and the state list compiled 2026-12-27 from the research notes for this section (Analog Revivalist maintenance-log guide, read in full 2026-12-27; TheQuickRepairs industry page, search snippet read 2026-12-27). The templates are blank starting structures — generic board sections with placeholder rows. They contain no model-specific values, because a template that guessed your unit’s parts would be doing the exact thing this tool exists to stop.</li>
 <li><strong>What it does not do:</strong> it does not diagnose, it does not tell you how to repair anything, and it does not judge a measurement — “Measured” records that a value exists, not that the value is good. Judging the value is your bench skill (and what the Bench Verdict tool in this section is for).</li>
 <li><strong>The gate count is a record count.</strong> “0 open gates recorded” means nobody has logged a gate — it does not mean a unit has been checked, and it is never a statement that a unit may be powered. A cold pass or an observed pass is not power-up clearance.</li>
-</ul>
-</section>
+</ul></div></details>
 
 <!-- ================= DOWNLOAD ================= -->
-<section class="card">
+<section class="card sect">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool — one single HTML file with everything inline. Download it and it runs identically from your hard drive with the network unplugged: same tracker, same state rules, same passport. Your records live in the browser you open it with, so do your logging in one browser and export JSON backups.</p>
 <p>
@@ -271,7 +146,9 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </p>
 </section>
 
+
 </main>
+
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -279,6 +156,8 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
+
 <script>
 "use strict";
 /* ================= BenchLog =================
@@ -701,5 +580,6 @@ function init(){
 }
 document.addEventListener("DOMContentLoaded", init);
 </script>
+
 </body>
 </html>
