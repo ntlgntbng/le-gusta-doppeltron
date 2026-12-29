@@ -6,114 +6,33 @@
 <title>Full-Chain Gain-Staging Checker — Bench Tools — ntlgntbng</title>
 <meta name="description" content="Lay a whole audio chain out in Vrms and dBu at once: which interface clips first, how much excess gain is raising hiss, and what to set the source to. Works fully offline.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-/* tool-local */
-fieldset{border:3px solid #ece7db;margin:0 0 18px;padding:14px 16px;background:#151816}
-legend{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:#ece7db;color:#0d0f0e;padding:4px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 18px}
-.field label{display:block;margin-bottom:4px}
-.field .hint{font-weight:400;font-size:13.5px;line-height:1.45;margin-top:4px}
-.mono{font-family:ui-monospace,monospace}
-.small{font-size:14.5px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.presets button{font:inherit;font-size:13.5px;font-weight:700;padding:6px 10px;border:2px solid #ece7db;background:var(--tq-yellow-soft);cursor:pointer}
-.notice{border:3px solid #ece7db;background:var(--tq-yellow-soft);padding:12px 16px;margin:18px 0;font-size:15.5px}
-.refuse{border:3px solid var(--tq-red);background:#151816;padding:14px 16px;margin:18px 0}
-.verdict{border:3px solid #ece7db;padding:14px 16px;margin:14px 0;background:#151816}
-.verdict h3{margin:0 0 6px;font-size:19px;text-transform:uppercase;font-family:"Arial Black",sans-serif}
-.verdict p{margin:6px 0}
-.tag{display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;padding:2px 8px;border:2px solid #ece7db;vertical-align:middle}
-.tag.red{background:var(--tq-red);color:#151816}
-.tag.amber{background:var(--tq-orange);color:#ece7db}
-.tag.green{background:var(--tq-green);color:#ece7db}
-.tag.est{background:var(--tq-yellow);color:#ece7db}
-.neg{color:#ff6a4d;font-weight:700}
-.pos{color:#2a9d8f;font-weight:700}
-.chainflow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
-.chainflow .node{border:2px solid #ece7db;background:#151816;padding:8px 10px;font-size:14px;flex:1 1 150px}
-.chainflow .arrow{align-self:center;font-weight:700}
-details{margin:10px 0}
-summary{cursor:pointer;font-weight:700}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p>
-<h1>Full-Chain Gain-Staging Checker</h1>
-<p>Put the whole chain — streamer or DAC, DSP cut, preamp, power amp, and (if you want) the speaker — into one set of units, and this tool tells you the two things every gain-staging thread argues about: <strong>which interface clips first, and at what source level</strong>, and <strong>how much excess gain you are carrying</strong>, which is the number behind hiss at the seat. Every stage is shown in Vrms <em>and</em> dBu at the same time, because half the bad advice in this hobby is just two people quoting the same level in different units at each other. I know — my own design documents once carried a “+14.26 dBu = 1.4 Vrms” error that survived until a full review caught it. 1.4 Vrms is +5.14 dBu. This tool does the arithmetic so nobody has to trust a number typed from memory.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-gain-staging.html" download>Download for offline use</a></div>
+<main id="main" class="wrap">
 
 
-<section class="card" aria-label="Gain-staging checker tool">
+
+
+
+
+<section class="hero">
+<p class="kicker" style="margin-top:26px">The Bench Tools · Design &amp; Set Up</p><h1 class="page">Full-Chain Gain-Staging Checker</h1><p>Put the whole chain — streamer or DAC, DSP cut, preamp, power amp, and (if you want) the speaker — into one set of units, and this tool tells you the two things every gain-staging thread argues about: <strong>which interface clips first, and at what source level</strong>, and <strong>how much excess gain you are carrying</strong>, which is the number behind hiss at the seat. Every stage is shown in Vrms <em>and</em> dBu at the same time, because half the bad advice in this hobby is just two people quoting the same level in different units at each other. I know — my own design documents once carried a “+14.26 dBu = 1.4 Vrms” error that survived until a full review caught it. 1.4 Vrms is +5.14 dBu. This tool does the arithmetic so nobody has to trust a number typed from memory.</p><div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-gain-staging.html" download>Download for offline use</a></div>
+</section><section class="card sect" aria-label="Gain-staging checker tool">
 <h2 class="fl-bar" style="margin-top:0">The chain</h2>
 
 <fieldset>
@@ -279,23 +198,18 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </div>
 </section>
 
-<section class="card">
+<section class="card sect">
 <h2 class="fl-bar" style="margin-top:0">Worked example</h2>
 <p>The case from the Audio Science Review thread below: a WiiM Ultra owner with the source switchable between 1 V and 2 V maximum output, feeding power amps of 1 V input sensitivity — and a thread full of opposite advice about which setting to use. The example below is that case, with a 100 W into 8 Ω amp (which is where the 1 V sensitivity and the 29 dB gain come from — they are the same fact stated twice) and an 87 dB / 1 W / 1 m speaker at 3 m.</p>
 <p><button class="btn" type="button" id="loadExample">Load the WiiM example</button></p>
 <p>With the source at 2 Vrms, the tool’s verdict is: the amp input is the first interface to clip, when the source reaches −6.02 dBFS (1.00 Vrms at the amp input); excess gain is 6.02 dB; and the prescriptive answer is to set the source to its 1 V output — the amp still reaches full power exactly at full scale, and the 6.02 dB of unusable gain is gone. Then change the source back to 1 Vrms yourself and watch all three verdicts move. That one switch is the whole argument in the thread, settled by laying the chain out once.</p>
 </section>
 
-<section>
-<h2 class="fl-bar">Why this exists</h2>
-<p>An Audio Science Review thread is literally titled <a href="https://www.audiosciencereview.com/forum/index.php?threads/amp-gain-input-output-sensitivities-different-advice-everywhere-help.70503/">“Amp Gain, input/output sensitivities.. Different advice everywhere.. Help!!”</a> — the WiiM Ultra owner above, told opposite things about hiss and about losing signal-to-noise ratio at the 1 V setting, with a replier having to correct the claim that maximum amp gain is “unity gain” (on that amp, maximum gain is 32×). A second ASR thread, <a href="https://www.audiosciencereview.com/forum/index.php?threads%2Fmatching-pre-amp-input-sensitivities-output-voltage.30760%2F">“Matching pre-/amp, input sensitivities, output voltage,”</a> untangles an RME interface’s +4 dBu / −10 dBV options into amps of 1.4 Vrms (or 0.775 Vrms) sensitivity, with roughly 20 dB of DSP attenuation in the chain, and has to explain that maximum output only occurs at 0 dBFS. A third, <a href="https://www.audiosciencereview.com/forum/index.php?threads/amplifier-hiss-with-denon-x3700h-preout.64506/">“Amplifier hiss with Denon x3700h preout,”</a> traces hiss to an amp whose gain was listed as 28 dB but measured 35.7 dB, with sensitivity not published at all — which is why this tool can derive sensitivity from gain and rated power, and flags that number as an estimate when it does. The one-hop converters that already exist (Sengpielaudio and its successors) convert a single level between units and conclude nothing; Sengpiel itself notes there is no dB-to-dBFS conversion without a stated converter calibration, which is why this tool refuses that conversion instead of guessing it.</p>
-</section>
+<details class="l2"><summary><span class="lvl">L2</span><span class="t">Why this exists</span><span class="hint"></span></summary><div class="body"><p>An Audio Science Review thread is literally titled <a href="https://www.audiosciencereview.com/forum/index.php?threads/amp-gain-input-output-sensitivities-different-advice-everywhere-help.70503/">“Amp Gain, input/output sensitivities.. Different advice everywhere.. Help!!”</a> — the WiiM Ultra owner above, told opposite things about hiss and about losing signal-to-noise ratio at the 1 V setting, with a replier having to correct the claim that maximum amp gain is “unity gain” (on that amp, maximum gain is 32×). A second ASR thread, <a href="https://www.audiosciencereview.com/forum/index.php?threads%2Fmatching-pre-amp-input-sensitivities-output-voltage.30760%2F">“Matching pre-/amp, input sensitivities, output voltage,”</a> untangles an RME interface’s +4 dBu / −10 dBV options into amps of 1.4 Vrms (or 0.775 Vrms) sensitivity, with roughly 20 dB of DSP attenuation in the chain, and has to explain that maximum output only occurs at 0 dBFS. A third, <a href="https://www.audiosciencereview.com/forum/index.php?threads/amplifier-hiss-with-denon-x3700h-preout.64506/">“Amplifier hiss with Denon x3700h preout,”</a> traces hiss to an amp whose gain was listed as 28 dB but measured 35.7 dB, with sensitivity not published at all — which is why this tool can derive sensitivity from gain and rated power, and flags that number as an estimate when it does. The one-hop converters that already exist (Sengpielaudio and its successors) convert a single level between units and conclude nothing; Sengpiel itself notes there is no dB-to-dBFS conversion without a stated converter calibration, which is why this tool refuses that conversion instead of guessing it.</p></div></details>
 
-<section>
-<h2 class="fl-bar">Data &amp; limits</h2>
-<p><strong>Compiled 2026-12-27</strong> from the reference values cited in the project research: the gain-staging reference framing at <a href="https://cinemaconfig.com/reference/gain-staging">cinemaconfig.com/reference/gain-staging</a> and the three Audio Science Review threads linked above. No device database is compiled in — every device number in this tool is one you typed.</p>
+<details class="l2"><summary><span class="lvl">L2</span><span class="t">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><p><strong>Compiled 2026-12-27</strong> from the reference values cited in the project research: the gain-staging reference framing at <a href="https://cinemaconfig.com/reference/gain-staging">cinemaconfig.com/reference/gain-staging</a> and the three Audio Science Review threads linked above. No device database is compiled in — every device number in this tool is one you typed.</p>
 <div class="tscroll">
-<table>
+<table class="comp">
 <thead><tr><th>Reference</th><th>Value</th><th>As Vrms</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>0 dBu</td><td>0 dBu</td><td>0.7746 Vrms</td><td>The dBu reference voltage. All dBu figures in this tool use it.</td></tr>
@@ -315,16 +229,17 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li><strong>Headroom is a level arithmetic statement, not a sound-quality verdict.</strong> Hiss risk bands used by this tool (0–3 dB low, 3–10 dB moderate, above 10 dB high) are this tool’s stated rule of thumb, disclosed here, not an industry standard. Actual hiss at the seat also depends on the amp’s own noise, speaker sensitivity, and distance — the speaker tail shows why a high-sensitivity speaker makes the same excess gain easier to hear.</li>
 <li><strong>SPL is a single-speaker, free-field-style estimate</strong> from the standard distance law. Room gain, a second speaker, and boundary reinforcement will raise the in-room figure; nothing here measures your room.</li>
 <li><strong>Nominal is a convention, stated on screen.</strong> Programme nominal defaults to −14 dB below full scale in this tool. Other conventions (−18, −20 dB) exist and are selectable; the first-clip and excess-gain verdicts are referenced to full scale and do not move with that selector, by design, and the tool says so where they appear.</li>
-</ul>
-</section>
+</ul></div></details>
 
-<section class="card">
+<section class="card sect">
 <h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page is the whole tool — one file, no account, no tracking, nothing loaded from anywhere else. Save it and it works from a local disk with the network off, exactly as it works here. Your numbers are computed in your browser and never leave your machine; nothing you type is stored or sent.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-gain-staging.html" download>Download tool-gain-staging.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/gain-staging.md">Read the repo notes</a></p>
 </section>
+
 </main>
+
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -332,6 +247,8 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
+
 <script>
 (function(){
 "use strict";
@@ -532,5 +449,6 @@ function render(){
 render();
 })();
 </script>
+
 </body>
 </html>
