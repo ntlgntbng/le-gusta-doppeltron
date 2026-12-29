@@ -5,382 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crossover Builder — DX-9 · ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="The DX-9 crossover page has split in two: the crossover lesson, and the tower build itself. Pick the one you came for.">
-<script>document.documentElement.classList.add('v3js');</script>
-<style id="v3-kit">
-/* ==========================================================================
-   v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
-   Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
-   Embed in proofs as: <style id="v3-kit"> …this file, verbatim… <\/style>
-   Tabs gate: panels/tablist behaviour is keyed to html.v3js (see
-   design-system.md §7). Without that class, EVERYTHING renders visible.
-   ========================================================================== */
-
-/* ---------- 00 · TOKENS (on body.v3 so the kit is self-contained) ------ */
-body.v3{
-  --paper:#fbfbfa; --paper-2:#f4f4f2; --surface:#ffffff; --surface-2:#f7f7f5;
-  --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280; --faint:#9aa1ad;
-  --line:#e6e6e3; --line-2:#d9d9d6;
-  --red:#c1271b; --red-dark:#9c1f15; --red-tint:#fdf0ee; --red-line:#f0c9c4;
-  /* Amber is NOT a token for UI use. It exists only inside mesh/glow
-     gradients below, at low opacity. Do not reference it for text,
-     borders, buttons, chips, or states. */
-  --mesh-amber:rgba(255,176,66,.16); --mesh-red:rgba(193,39,27,.10);
-  --mesh-cool:rgba(70,110,180,.07);
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
-  --s7:32px; --s8:40px; --s9:56px; --s10:80px;
-  --r-sm:8px; --r-md:12px; --r-card:18px; --r-lg:24px; --r-pill:999px;
-  --sh-card:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.14);
-  --sh-lift:0 2px 4px rgba(20,22,26,.06),0 16px 36px -14px rgba(20,22,26,.20),0 24px 48px -24px rgba(193,39,27,.10);
-  --sh-nav:0 1px 0 rgba(20,22,26,.06),0 12px 32px -20px rgba(20,22,26,.25);
-  --sh-inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
-  --ease:cubic-bezier(.22,.68,.32,1); --t-fast:160ms; --t-med:220ms;
-  --nav-h:60px; --container:1200px; --rail-w:248px;
-}
-
-/* ---------- 01 · BASE --------------------------------------------------- */
-body.v3{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:clip;text-rendering:optimizeLegibility}
-body.v3 *,body.v3 *::before,body.v3 *::after{box-sizing:border-box}
-body.v3 ::selection{background:var(--red);color:#fff}
-body.v3 img,body.v3 svg,body.v3 video{max-width:100%;height:auto}
-body.v3 p{margin:0 0 var(--s4)} body.v3 p:last-child{margin-bottom:0}
-body.v3 ul,body.v3 ol{margin:0 0 var(--s4);padding-left:1.25em}
-body.v3 li{margin-bottom:var(--s1)}
-body.v3 a{color:var(--ink);text-decoration-color:var(--red-line);text-underline-offset:3px;
-  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
-body.v3 a:hover{color:var(--red-dark);text-decoration-color:var(--red)}
-body.v3 :focus{outline:none}
-body.v3 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
-body.v3 .v3-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--s6)}
-body.v3 .v3-section{padding-block:var(--s9)}
-body.v3 .v3-section + .v3-section{padding-top:0}
-body.v3 .v3-prose{max-width:68ch}
-body.v3 .v3-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-
-/* ---------- 02 · TYPE SCALE (one scale, system stack only) -------------- */
-body.v3 .v3-display{font-size:clamp(2.75rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 var(--s5)}
-body.v3 h1,body.v3 .v3-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:720;margin:0 0 var(--s4)}
-body.v3 h2,body.v3 .v3-h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.024em;font-weight:700;margin:0 0 var(--s3)}
-body.v3 h3,body.v3 .v3-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.014em;font-weight:650;margin:0 0 var(--s2)}
-body.v3 .v3-lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;max-width:62ch}
-body.v3 .v3-small,body.v3 small{font-size:.875rem;line-height:1.55;color:var(--muted)}
-body.v3 .v3-kicker,body.v3 .v3-label{font-family:var(--mono);font-size:.6875rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-body.v3 .v3-kicker{ display:block;margin-bottom:var(--s3)}
-body.v3 code,body.v3 .v3-mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
-
-/* ---------- 03 · STICKY SLIM NAV ---------------------------------------- */
-body.v3 .v3-nav{position:sticky;top:0;z-index:60;height:var(--nav-h);
-  background:rgba(251,251,250,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-  border-bottom:1px solid var(--line);box-shadow:var(--sh-nav)}
-body.v3 .v3-nav-in{max-width:var(--container);margin-inline:auto;height:100%;
-  padding-inline:var(--s6);display:flex;align-items:center;gap:var(--s7)}
-body.v3 .v3-logo{font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink);
-  text-decoration:none;white-space:nowrap;display:flex;flex-direction:column;line-height:1.05}
-body.v3 .v3-logo small{font-family:var(--mono);font-size:.5625rem;font-weight:600;
-  letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
-body.v3 .v3-logo:hover{color:var(--ink)} body.v3 .v3-logo i{color:var(--red);font-style:normal}
-body.v3 .v3-nav-links{display:flex;align-items:center;gap:var(--s2);margin-left:auto;
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-body.v3 .v3-nav-links::-webkit-scrollbar{display:none}
-body.v3 .v3-nav-links a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;
-  color:var(--ink-2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);white-space:nowrap;
-  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-nav-links a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-nav-links a[aria-current="page"]{color:var(--ink);font-weight:650;
-  box-shadow:inset 0 -2px 0 var(--red)}
-
-/* ---------- 04 · HERO + GRADIENT MESH ----------------------------------- */
-body.v3 .v3-hero{position:relative;overflow:hidden;isolation:isolate;
-  padding-block:var(--s10) var(--s9);border-bottom:1px solid var(--line)}
-body.v3 .v3-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(640px 340px at 12% -60px,var(--mesh-red),transparent 68%),
-  radial-gradient(720px 420px at 88% -80px,var(--mesh-amber),transparent 70%),
-  radial-gradient(560px 380px at 62% 118%,var(--mesh-cool),transparent 70%),
-  linear-gradient(180deg,#fff 0%,var(--paper) 78%)}
-body.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:radial-gradient(rgba(20,22,26,.055) 1px,transparent 1.3px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
-body.v3 .v3-hero .v3-display em{font-style:normal;color:var(--red)}
-body.v3 .v3-hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
-
-/* ---------- 05 · CARDS, GRID, CHIPS, STATS ------------------------------- */
-body.v3 .v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5)}
-body.v3 .v3-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-body.v3 .v3-card{position:relative;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);
-  transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
-body.v3 .v3-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-inset-hi);border-color:var(--line-2)}
-body.v3 .v3-card > h3:first-child,body.v3 .v3-card .v3-card-title{margin-top:0}
-body.v3 .v3-card .v3-card-meta{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s3)}
-body.v3 .v3-card .v3-card-foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
-body.v3 a.v3-card{display:block;text-decoration:none;color:inherit}
-body.v3 .v3-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
-body.v3 .v3-chip{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);
-  font-size:.75rem;font-weight:550;letter-spacing:.02em;color:var(--ink-2);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);
-  padding:6px var(--s3);box-shadow:var(--sh-inset-hi);white-space:nowrap}
-body.v3 .v3-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
-body.v3 .v3-chip--plain::before{display:none}
-body.v3 .v3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
-  gap:var(--s5);border-top:1px solid var(--line);padding-top:var(--s6);margin-top:var(--s8)}
-body.v3 .v3-stat .v3-stat-num{display:block;font-size:clamp(2rem,3.6vw,2.875rem);line-height:1;
-  letter-spacing:-.03em;font-weight:730;font-variant-numeric:tabular-nums}
-body.v3 .v3-stat .v3-stat-num i{font-style:normal;color:var(--red)}
-body.v3 .v3-stat .v3-stat-label{display:block;margin-top:var(--s2);font-family:var(--mono);
-  font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-
-/* Safety / fault / gate — ALWAYS L1, never inside a panel or accordion.
-   Deliberately NOT red-filled: a calm, unmissable, permanent banner. */
-body.v3 .v3-safety{background:var(--red-tint);border:1px solid var(--red-line);
-  border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s4) var(--s5);
-  color:var(--ink);font-size:.96875rem}
-body.v3 .v3-safety strong{color:var(--red-dark)}
-body.v3 .v3-safety .v3-label{display:block;margin-bottom:var(--s1);color:var(--red-dark)}
-
-/* ---------- 06 · BUTTONS & LINKS ----------------------------------------- */
-body.v3 .v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  min-height:44px;padding:10px var(--s5);border-radius:var(--r-pill);border:1px solid var(--ink);
-  background:var(--ink);color:#fff;font:inherit;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;
-  text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease),
-  background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-body.v3 .v3-btn:hover{background:#000;color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,22,26,.4)}
-body.v3 .v3-btn:active{transform:translateY(0)}
-body.v3 .v3-btn--red{background:var(--red);border-color:var(--red)}
-body.v3 .v3-btn--red:hover{background:var(--red-dark);border-color:var(--red-dark)}
-body.v3 .v3-btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-body.v3 .v3-btn--ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
-body.v3 .v3-more{font-weight:600;text-decoration:none;color:var(--ink)}
-body.v3 .v3-more::after{content:" →";color:var(--red);transition:transform var(--t-fast) var(--ease);display:inline-block}
-body.v3 .v3-more:hover::after{transform:translateX(3px)}
-
-/* ---------- 07 · TABS — progressive enhancement ONLY ---------------------
-   DEFAULT (no html.v3js): .v3-tablist is display:none; every .v3-panel is
-   visible, stacked in source order, each headed by .v3-panel-head.
-   WITH html.v3js: tablist appears; JS sets hidden / .is-active; only the
-   active panel shows. CSS never hides a panel on its own authority alone —
-   hiding requires BOTH html.v3js AND the JS-set state. */
-body.v3 .v3-tabs{margin-block:var(--s6)}
-body.v3 .v3-tablist{display:none}
-html.v3js body.v3 .v3-tablist{display:flex;flex-wrap:wrap;gap:var(--s1);
-  border-bottom:1px solid var(--line);margin-bottom:var(--s6);overflow-x:auto;scrollbar-width:none}
-html.v3js body.v3 .v3-tablist::-webkit-scrollbar{display:none}
-body.v3 .v3-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;
-  flex:0 0 auto;font-size:.96875rem;font-weight:550;color:var(--muted);white-space:nowrap;
-  padding:var(--s3) var(--s4);margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;
-  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
-body.v3 .v3-tab:hover{color:var(--ink);background:var(--paper-2)}
-body.v3 .v3-tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--red)}
-body.v3 .v3-panel{padding-block:var(--s2)}
-body.v3 .v3-panel + .v3-panel{margin-top:var(--s7)} /* no-JS stacked rhythm */
-html.v3js body.v3 .v3-panel{margin-top:0}
-html.v3js body.v3 .v3-panel[hidden]{display:none!important}
-html.v3js body.v3 .v3-panel.is-active{display:block;animation:v3-panel-in var(--t-med) var(--ease)}
-@keyframes v3-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-body.v3 .v3-panel-head{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin:0 0 var(--s4)}
-html.v3js body.v3 .v3-panel-head{position:absolute;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap} /* tab button already names it */
-
-/* ---------- 08 · ACCORDIONS — native <details>, closed by default -------- */
-body.v3 .v3-acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--sh-inset-hi);margin-bottom:var(--s3);overflow:hidden}
-body.v3 .v3-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);
-  padding:var(--s4) var(--s5);font-weight:600;letter-spacing:-.01em;min-height:52px;
-  transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary::-webkit-details-marker{display:none}
-body.v3 .v3-acc > summary::marker{content:""}
-body.v3 .v3-acc > summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;
-  background:transparent;border:1.5px solid var(--line-2);transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc[open ] > summary::before{background:var(--red);border-color:var(--red)} /* open-state tick */
-body.v3 .v3-acc > summary::after{content:"";flex:0 0 auto;margin-left:auto;width:9px;height:9px;
-  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
-  transform:rotate(45deg) translateY(-2px);transition:transform var(--t-med) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary:hover{background:var(--surface-2)}
-body.v3 .v3-acc > summary:hover::after{border-color:var(--red)}
-body.v3 .v3-acc[open ] > summary{border-bottom:1px solid var(--line)}
-body.v3 .v3-acc[open ] > summary::after{transform:rotate(225deg) translateY(-2px)}
-body.v3 .v3-acc-body{padding:var(--s5)}
-body.v3 .v3-acc-body > :last-child{margin-bottom:0}
-body.v3 .v3-acc .v3-acc{margin:var(--s3) 0 0} /* nested L3-in-L3 / L3-in-L2 */
-body.v3 .v3-acc .v3-acc > summary{padding:var(--s3) var(--s4);font-size:.96875rem}
-
-/* ---------- 09 · SIDE RAIL (towers-style) --------------------------------
-   ≥1024px: sticky left rail + content. <1024px: rail becomes a horizontal
-   bar above content (same markup, no JS). */
-body.v3 .v3-rail-layout{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
-body.v3 .v3-rail{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
-  padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-  box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-rail::-webkit-scrollbar{display:none}
-body.v3 .v3-rail a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;color:var(--ink-2);
-  padding:var(--s2) var(--s4);border-radius:var(--r-pill);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-rail a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--ink);color:#fff}
-body.v3 .v3-rail .v3-rail-label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);align-self:center;flex:0 0 auto}
-@media (min-width:1024px){
-  body.v3 .v3-rail-layout{grid-template-columns:var(--rail-w) minmax(0,1fr);gap:var(--s8)}
-  body.v3 .v3-rail{position:sticky;top:calc(var(--nav-h) + var(--s5));flex-direction:column;overflow:visible;padding:var(--s3)}
-  body.v3 .v3-rail a{white-space:normal;border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-  body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--paper-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
-}
-
-/* ---------- 10 · PHOTO PLATE --------------------------------------------- */
-body.v3 .v3-plate{margin:0;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
-body.v3 .v3-plate--wide img{aspect-ratio:16/9}
-body.v3 .v3-plate figcaption{padding:var(--s3) var(--s4);font-family:var(--mono);font-size:.75rem;
-  letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
-body.v3 .v3-plate figcaption b{color:var(--ink);font-weight:600}
-
-/* ---------- 11 · COMPACT TABLE ------------------------------------------- */
-body.v3 .v3-tablewrap{overflow:auto;max-height:70vh;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5;
-  font-variant-numeric:tabular-nums}
-body.v3 .v3-table caption{text-align:left;padding:var(--s4) var(--s5);font-weight:650;letter-spacing:-.01em}
-body.v3 .v3-table th,body.v3 .v3-table td{padding:10px var(--s4);text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-body.v3 .v3-table thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);
-  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line-2);white-space:nowrap}
-body.v3 .v3-table tbody tr{transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-table tbody tr:hover{background:var(--surface-2)}
-body.v3 .v3-table tbody tr:last-child td{border-bottom:0}
-body.v3 .v3-table td.v3-num,body.v3 .v3-table th.v3-num{text-align:right}
-body.v3 .v3-table .v3-rowhead{font-weight:620;color:var(--ink)}
-
-/* ---------- 12 · FOOTER --------------------------------------------------- */
-body.v3 .v3-footer{margin-top:var(--s10);border-top:1px solid var(--line);background:#fff}
-body.v3 .v3-footer-in{max-width:var(--container);margin-inline:auto;padding:var(--s8) var(--s6);
-  display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:flex-start;justify-content:space-between}
-body.v3 .v3-footer .v3-foot-brand{font-weight:750;letter-spacing:-.02em;font-size:1.0625rem}
-body.v3 .v3-footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-body.v3 .v3-footer nav a{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:550}
-body.v3 .v3-footer nav a:hover{color:var(--red-dark)}
-body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint)}
-
-/* ---------- 13 · RESPONSIVE ---------------------------------------------- */
-@media (max-width:1023px){
-  body.v3 .v3-hero{padding-block:var(--s9) var(--s8)}
-}
-@media (max-width:768px){
-  body.v3{font-size:16px}
-  body.v3 .v3-container{padding-inline:var(--s5)}
-  body.v3 .v3-nav-in{padding-inline:var(--s5);gap:var(--s5)}
-  body.v3 .v3-section{padding-block:var(--s8)}
-  body.v3 .v3-card{padding:var(--s5)}
-  body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
-}
-@media (max-width:640px){
-  /* Labelled-card table reflow: every cell carries data-label in markup. */
-  body.v3 .v3-tablewrap{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}
-  body.v3 .v3-table,body.v3 .v3-table tbody,body.v3 .v3-table tr,body.v3 .v3-table td{display:block;width:100%}
-  body.v3 .v3-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
-  body.v3 .v3-table tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-    box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
-  body.v3 .v3-table td{border-bottom:1px solid var(--line);padding:var(--s2) 0;text-align:left!important}
-  body.v3 .v3-table tr td:last-child{border-bottom:0}
-  body.v3 .v3-table td::before{content:attr(data-label);display:block;font-family:var(--mono);
-    font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
-  body.v3 .v3-table td:not([data-label])::before{content:none}
-}
-@media (max-width:480px){
-  body.v3 .v3-nav{--nav-h:56px}
-  body.v3 .v3-logo small{display:none}
-  body.v3 .v3-hero-actions .v3-btn{flex:1 1 auto}
-  body.v3 .v3-stats{grid-template-columns:1fr 1fr}
-  body.v3 .v3-acc > summary{padding:var(--s4)}
-  body.v3 .v3-acc-body{padding:var(--s4)}
-  body.v3 .v3-footer-in{padding:var(--s7) var(--s5)}
-}
-
-/* ---------- 14 · REDUCED MOTION ------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
-  body.v3 *,body.v3 *::before,body.v3 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  body.v3 .v3-card:hover,body.v3 .v3-btn:hover{transform:none}
-}
-
-/* ---------- 15 · PRINT ------------------------------------------------------
-   White ground; nav/rail/footer-nav hidden. CSS cannot force closed
-   <details> open and cannot un-hide an inactive tab panel — print shows
-   L1 + whatever layers are open/active on screen. Accepted limitation,
-   documented in design-system.md §11. */
-@media print{
-  body.v3{background:#fff;color:#000;font-size:11pt}
-  body.v3 .v3-nav,body.v3 .v3-rail,body.v3 .v3-tablist,body.v3 .v3-hero-actions{display:none!important}
-  body.v3 .v3-hero{padding-block:24pt;border-bottom:1pt solid #000}
-  body.v3 .v3-hero::before,body.v3 .v3-hero::after{display:none}
-  body.v3 .v3-card,body.v3 .v3-plate,body.v3 .v3-acc,body.v3 .v3-tablewrap{
-    box-shadow:none!important;border:1pt solid #999;break-inside:avoid}
-  body.v3 .v3-footer{background:#fff}
-  body.v3 a{color:#000;text-decoration:none}
-}
-</style>
-<style>/* audit-fix Dec 28 (C-2): active pill marker — straight bottom bar; the inset box-shadow wrapped the 999px pill radius and its side strokes cut off mid-height, reading as a clipped top border */
-body.v3 .v3-nav-links a[aria-current="page"]{box-shadow:none;background-image:linear-gradient(var(--red),var(--red));background-size:calc(100% - 28px) 2px;background-position:50% 100%;background-repeat:no-repeat}
-</style>
+<link rel="stylesheet" href="nb.css">
 </head>
-<body class="v3">
-<header class="v3-nav">
-  <div class="v3-nav-in">
-    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-    <nav class="v3-nav-links" aria-label="Main">
-      <a href="learn.html" aria-current="page">LEARN</a>
-      <a href="rig.html">THE RIG</a>
-      <a href="tools.html">TOOLS</a>
-      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
-      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
+    <nav aria-label="Site">
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="rig.html">The Rig</a>
+      <a href="guide-mxr-2000.html">Guides</a>
+      <a href="tools.html">Bench Tools</a>
+      <a href="ampmatch.html">AmpMatch</a>
+      <a href="quiz.html">Quiz</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="v3-hero">
-  <div class="v3-container">
-    <span class="v3-kicker">SPLIT</span>
-    <p class="v3-small" style="margin-top:var(--s3)">Cerwin-Vega DX-9 · Crossovers</p>
-    <h1 class="v3-display">Two pages <em>now.</em></h1>
-    <p class="v3-lede">This page used to hold two jobs at once — a crossover lesson and my own tower build. They&#x27;ve split. The lesson teaches; the build documents. Nothing is duplicated between them.</p>
+
+<main class="wrap">
+
+<section class="hero" style="padding-bottom:30px">
+  <div class="gridtex" aria-hidden="true"></div>
+  <div style="position:relative">
+    <span class="kicker">Split</span>
+    <p class="small" style="margin:0 0 10px">Cerwin-Vega DX-9 · Crossovers</p>
+    <h1 class="page">Two pages <em style="color:var(--amber);font-style:normal">now.</em></h1>
+    <p class="lede">This page used to hold two jobs at once — a crossover lesson and my own tower build. They&#x27;ve split. The lesson teaches; the build documents. Nothing is duplicated between them.</p>
   </div>
 </section>
-<div class="v3-container">
-  <section class="v3-section">
-    <span class="v3-label">Bench note</span>
-    <p class="v3-prose" style="margin-top:var(--s2)">One page tried to teach crossovers and document a tower build at the same time, and it was neither a lesson nor a record — it was a traffic jam. Now each job has its own page, and this one just points at the doors.</p>
-    <div class="v3-grid v3-grid--2" style="margin-top:var(--s7)">
-      <article class="v3-card">
-        <span class="v3-card-meta">Learn · Stage 2</span>
-        <h3>The Lesson</h3>
-        <p>Crossover fundamentals and design decisions, the live Builder calculator, and the ten documented designs as alternatives with their trade-offs.</p>
-        <div class="v3-card-foot"><a class="v3-more" href="learn-crossovers.html">Go to the lesson → learn-crossovers.html</a></div>
-      </article>
-      <article class="v3-card">
-        <span class="v3-card-meta">The Rig · As Built</span>
-        <h3>The Build</h3>
-        <p>My DX-9 external crossover towers, whole: the governing blueprint, wire-by-wire, WS28 umbilical, protection, QA gates and the open-items register.</p>
-        <div class="v3-card-foot"><a class="v3-more" href="rig-dx9-towers.html">Go to the build → rig-dx9-towers.html</a></div>
-      </article>
-    </div>
-  </section>
-</div>
+
+<section class="sect" aria-label="Bench note">
+  <div class="sect-head">
+    <span class="kicker">Bench note</span>
+    <h2 class="sect-t">Two jobs, two pages</h2>
+    <p class="note">One page tried to teach crossovers and document a tower build at the same time, and it was neither a lesson nor a record — it was a traffic jam. Now each job has its own page, and this one just points at the doors.</p>
+  </div>
+  <div class="grid2">
+    <a class="card" href="learn-crossovers.html">
+      <span class="meta">Learn · Stage 2</span>
+      <h3>The Lesson</h3>
+      <p>Crossover fundamentals and design decisions, the live Builder calculator, and the ten documented designs as alternatives with their trade-offs.</p>
+      <span class="go">Go to the lesson → learn-crossovers.html</span>
+    </a>
+    <a class="card" href="rig-dx9-towers.html">
+      <span class="meta">The Rig · As Built</span>
+      <h3>The Build</h3>
+      <p>My DX-9 external crossover towers, whole: the governing blueprint, wire-by-wire, WS28 umbilical, protection, QA gates and the open-items register.</p>
+      <span class="go">Go to the build → rig-dx9-towers.html</span>
+    </a>
+  </div>
+</section>
+
 </main>
-<footer class="v3-footer">
-  <div class="v3-footer-in">
-    <div>
-      <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">Ohm Sweet Ohm</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
-    </nav>
-    <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+
+<footer>
+  <div class="foot-in">
+    <span class="brand">Ohm <i>Sweet</i> Ohm</span>
+    <span class="contact">Ask My AI Audio Expert: <b>COUNT COUILLON</b> · countcouillon@gmail.com · (504) 321-1888</span>
+    <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
 
