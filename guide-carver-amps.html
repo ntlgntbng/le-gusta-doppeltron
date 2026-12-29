@@ -5,399 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carver TFM-45 Repair Guide — ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="The complete Carver TFM-45 repair guide: the TFM-45 power amp (off, safety-gated) — every issue, step and part, in full.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23ffc928%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2758%27%20height%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M12%2024h14v6M52%2024H38v6%27%20fill%3D%27none%27%20stroke%3D%27%2316120c%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3Cpath%20d%3D%27M18%2042q14%2010%2028%200%27%20fill%3D%27none%27%20stroke%3D%27%23e43d2b%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27square%27%2F%3E%3C%2Fsvg%3E">
-<script>document.documentElement.classList.add('v3js');</script>
-<style id="v3-kit">
-/* ==========================================================================
-   v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
-   Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
-   Embed in proofs as: <style id="v3-kit"> …this file, verbatim… <\/style>
-   Tabs gate: panels/tablist behaviour is keyed to html.v3js (see
-   design-system.md §7). Without that class, EVERYTHING renders visible.
-   ========================================================================== */
-
-/* ---------- 00 · TOKENS (on body.v3 so the kit is self-contained) ------ */
-body.v3{
-  --paper:#fbfbfa; --paper-2:#f4f4f2; --surface:#ffffff; --surface-2:#f7f7f5;
-  --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280; --faint:#9aa1ad;
-  --line:#e6e6e3; --line-2:#d9d9d6;
-  --red:#c1271b; --red-dark:#9c1f15; --red-tint:#fdf0ee; --red-line:#f0c9c4;
-  /* Amber is NOT a token for UI use. It exists only inside mesh/glow
-     gradients below, at low opacity. Do not reference it for text,
-     borders, buttons, chips, or states. */
-  --mesh-amber:rgba(255,176,66,.16); --mesh-red:rgba(193,39,27,.10);
-  --mesh-cool:rgba(70,110,180,.07);
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
-  --s7:32px; --s8:40px; --s9:56px; --s10:80px;
-  --r-sm:8px; --r-md:12px; --r-card:18px; --r-lg:24px; --r-pill:999px;
-  --sh-card:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.14);
-  --sh-lift:0 2px 4px rgba(20,22,26,.06),0 16px 36px -14px rgba(20,22,26,.20),0 24px 48px -24px rgba(193,39,27,.10);
-  --sh-nav:0 1px 0 rgba(20,22,26,.06),0 12px 32px -20px rgba(20,22,26,.25);
-  --sh-inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
-  --ease:cubic-bezier(.22,.68,.32,1); --t-fast:160ms; --t-med:220ms;
-  --nav-h:60px; --container:1200px; --rail-w:248px;
-}
-
-/* ---------- 01 · BASE --------------------------------------------------- */
-body.v3{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:clip;text-rendering:optimizeLegibility}
-body.v3 *,body.v3 *::before,body.v3 *::after{box-sizing:border-box}
-body.v3 ::selection{background:var(--red);color:#fff}
-body.v3 img,body.v3 svg,body.v3 video{max-width:100%;height:auto}
-body.v3 p{margin:0 0 var(--s4)} body.v3 p:last-child{margin-bottom:0}
-body.v3 ul,body.v3 ol{margin:0 0 var(--s4);padding-left:1.25em}
-body.v3 li{margin-bottom:var(--s1)}
-body.v3 a{color:var(--ink);text-decoration-color:var(--red-line);text-underline-offset:3px;
-  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
-body.v3 a:hover{color:var(--red-dark);text-decoration-color:var(--red)}
-body.v3 :focus{outline:none}
-body.v3 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
-body.v3 .v3-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--s6)}
-body.v3 .v3-section{padding-block:var(--s9)}
-body.v3 .v3-section + .v3-section{padding-top:0}
-body.v3 .v3-prose{max-width:68ch}
-body.v3 .v3-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-
-/* ---------- 02 · TYPE SCALE (one scale, system stack only) -------------- */
-body.v3 .v3-display{font-size:clamp(2.75rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 var(--s5)}
-body.v3 h1,body.v3 .v3-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:720;margin:0 0 var(--s4)}
-body.v3 h2,body.v3 .v3-h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.024em;font-weight:700;margin:0 0 var(--s3)}
-body.v3 h3,body.v3 .v3-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.014em;font-weight:650;margin:0 0 var(--s2)}
-body.v3 .v3-lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;max-width:62ch}
-body.v3 .v3-small,body.v3 small{font-size:.875rem;line-height:1.55;color:var(--muted)}
-body.v3 .v3-kicker,body.v3 .v3-label{font-family:var(--mono);font-size:.6875rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-body.v3 .v3-kicker{ display:block;margin-bottom:var(--s3)}
-body.v3 code,body.v3 .v3-mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
-
-/* ---------- 03 · STICKY SLIM NAV ---------------------------------------- */
-body.v3 .v3-nav{position:sticky;top:0;z-index:60;height:var(--nav-h);
-  background:rgba(251,251,250,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-  border-bottom:1px solid var(--line);box-shadow:var(--sh-nav)}
-body.v3 .v3-nav-in{max-width:var(--container);margin-inline:auto;height:100%;
-  padding-inline:var(--s6);display:flex;align-items:center;gap:var(--s7)}
-body.v3 .v3-logo{font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink);
-  text-decoration:none;white-space:nowrap;display:flex;flex-direction:column;line-height:1.05}
-body.v3 .v3-logo small{font-family:var(--mono);font-size:.5625rem;font-weight:600;
-  letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
-body.v3 .v3-logo:hover{color:var(--ink)} body.v3 .v3-logo i{color:var(--red);font-style:normal}
-body.v3 .v3-nav-links{display:flex;align-items:center;gap:var(--s2);margin-left:auto;
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-body.v3 .v3-nav-links::-webkit-scrollbar{display:none}
-body.v3 .v3-nav-links a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;
-  color:var(--ink-2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);white-space:nowrap;
-  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-nav-links a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-nav-links a[aria-current="page"]{color:var(--ink);font-weight:650;
-  box-shadow:inset 0 -2px 0 var(--red)}
-
-/* ---------- 04 · HERO + GRADIENT MESH ----------------------------------- */
-body.v3 .v3-hero{position:relative;overflow:hidden;isolation:isolate;
-  padding-block:var(--s10) var(--s9);border-bottom:1px solid var(--line)}
-body.v3 .v3-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(640px 340px at 12% -60px,var(--mesh-red),transparent 68%),
-  radial-gradient(720px 420px at 88% -80px,var(--mesh-amber),transparent 70%),
-  radial-gradient(560px 380px at 62% 118%,var(--mesh-cool),transparent 70%),
-  linear-gradient(180deg,#fff 0%,var(--paper) 78%)}
-body.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:radial-gradient(rgba(20,22,26,.055) 1px,transparent 1.3px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
-body.v3 .v3-hero .v3-display em{font-style:normal;color:var(--red)}
-body.v3 .v3-hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
-
-/* ---------- 05 · CARDS, GRID, CHIPS, STATS ------------------------------- */
-body.v3 .v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5)}
-body.v3 .v3-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-body.v3 .v3-card{position:relative;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);
-  transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
-body.v3 .v3-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-inset-hi);border-color:var(--line-2)}
-body.v3 .v3-card > h3:first-child,body.v3 .v3-card .v3-card-title{margin-top:0}
-body.v3 .v3-card .v3-card-meta{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s3)}
-body.v3 .v3-card .v3-card-foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
-body.v3 a.v3-card{display:block;text-decoration:none;color:inherit}
-body.v3 .v3-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
-body.v3 .v3-chip{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);
-  font-size:.75rem;font-weight:550;letter-spacing:.02em;color:var(--ink-2);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);
-  padding:6px var(--s3);box-shadow:var(--sh-inset-hi);white-space:nowrap}
-body.v3 .v3-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
-body.v3 .v3-chip--plain::before{display:none}
-body.v3 .v3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
-  gap:var(--s5);border-top:1px solid var(--line);padding-top:var(--s6);margin-top:var(--s8)}
-body.v3 .v3-stat .v3-stat-num{display:block;font-size:clamp(2rem,3.6vw,2.875rem);line-height:1;
-  letter-spacing:-.03em;font-weight:730;font-variant-numeric:tabular-nums}
-body.v3 .v3-stat .v3-stat-num i{font-style:normal;color:var(--red)}
-body.v3 .v3-stat .v3-stat-label{display:block;margin-top:var(--s2);font-family:var(--mono);
-  font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-
-/* Safety / fault / gate — ALWAYS L1, never inside a panel or accordion.
-   Deliberately NOT red-filled: a calm, unmissable, permanent banner. */
-body.v3 .v3-safety{background:var(--red-tint);border:1px solid var(--red-line);
-  border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s4) var(--s5);
-  color:var(--ink);font-size:.96875rem}
-body.v3 .v3-safety strong{color:var(--red-dark)}
-body.v3 .v3-safety .v3-label{display:block;margin-bottom:var(--s1);color:var(--red-dark)}
-
-/* ---------- 06 · BUTTONS & LINKS ----------------------------------------- */
-body.v3 .v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  min-height:44px;padding:10px var(--s5);border-radius:var(--r-pill);border:1px solid var(--ink);
-  background:var(--ink);color:#fff;font:inherit;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;
-  text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease),
-  background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-body.v3 .v3-btn:hover{background:#000;color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,22,26,.4)}
-body.v3 .v3-btn:active{transform:translateY(0)}
-body.v3 .v3-btn--red{background:var(--red);border-color:var(--red)}
-body.v3 .v3-btn--red:hover{background:var(--red-dark);border-color:var(--red-dark)}
-body.v3 .v3-btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-body.v3 .v3-btn--ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
-body.v3 .v3-more{font-weight:600;text-decoration:none;color:var(--ink)}
-body.v3 .v3-more::after{content:" →";color:var(--red);transition:transform var(--t-fast) var(--ease);display:inline-block}
-body.v3 .v3-more:hover::after{transform:translateX(3px)}
-
-/* ---------- 07 · TABS — progressive enhancement ONLY ---------------------
-   DEFAULT (no html.v3js): .v3-tablist is display:none; every .v3-panel is
-   visible, stacked in source order, each headed by .v3-panel-head.
-   WITH html.v3js: tablist appears; JS sets hidden / .is-active; only the
-   active panel shows. CSS never hides a panel on its own authority alone —
-   hiding requires BOTH html.v3js AND the JS-set state. */
-body.v3 .v3-tabs{margin-block:var(--s6)}
-body.v3 .v3-tablist{display:none}
-html.v3js body.v3 .v3-tablist{display:flex;flex-wrap:wrap;gap:var(--s1);
-  border-bottom:1px solid var(--line);margin-bottom:var(--s6);overflow-x:auto;scrollbar-width:none}
-html.v3js body.v3 .v3-tablist::-webkit-scrollbar{display:none}
-body.v3 .v3-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;
-  flex:0 0 auto;font-size:.96875rem;font-weight:550;color:var(--muted);white-space:nowrap;
-  padding:var(--s3) var(--s4);margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;
-  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
-body.v3 .v3-tab:hover{color:var(--ink);background:var(--paper-2)}
-body.v3 .v3-tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--red)}
-body.v3 .v3-panel{padding-block:var(--s2)}
-body.v3 .v3-panel + .v3-panel{margin-top:var(--s7)} /* no-JS stacked rhythm */
-html.v3js body.v3 .v3-panel{margin-top:0}
-html.v3js body.v3 .v3-panel[hidden]{display:none!important}
-html.v3js body.v3 .v3-panel.is-active{display:block;animation:v3-panel-in var(--t-med) var(--ease)}
-@keyframes v3-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-body.v3 .v3-panel-head{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin:0 0 var(--s4)}
-html.v3js body.v3 .v3-panel-head{position:absolute;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap} /* tab button already names it */
-
-/* ---------- 08 · ACCORDIONS — native <details>, closed by default -------- */
-body.v3 .v3-acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--sh-inset-hi);margin-bottom:var(--s3);overflow:hidden}
-body.v3 .v3-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);
-  padding:var(--s4) var(--s5);font-weight:600;letter-spacing:-.01em;min-height:52px;
-  transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary::-webkit-details-marker{display:none}
-body.v3 .v3-acc > summary::marker{content:""}
-body.v3 .v3-acc > summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;
-  background:transparent;border:1.5px solid var(--line-2);transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc[open ] > summary::before{background:var(--red);border-color:var(--red)} /* open-state tick */
-body.v3 .v3-acc > summary::after{content:"";flex:0 0 auto;margin-left:auto;width:9px;height:9px;
-  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
-  transform:rotate(45deg) translateY(-2px);transition:transform var(--t-med) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary:hover{background:var(--surface-2)}
-body.v3 .v3-acc > summary:hover::after{border-color:var(--red)}
-body.v3 .v3-acc[open ] > summary{border-bottom:1px solid var(--line)}
-body.v3 .v3-acc[open ] > summary::after{transform:rotate(225deg) translateY(-2px)}
-body.v3 .v3-acc-body{padding:var(--s5)}
-body.v3 .v3-acc-body > :last-child{margin-bottom:0}
-body.v3 .v3-acc .v3-acc{margin:var(--s3) 0 0} /* nested L3-in-L3 / L3-in-L2 */
-body.v3 .v3-acc .v3-acc > summary{padding:var(--s3) var(--s4);font-size:.96875rem}
-
-/* ---------- 09 · SIDE RAIL (towers-style) --------------------------------
-   ≥1024px: sticky left rail + content. <1024px: rail becomes a horizontal
-   bar above content (same markup, no JS). */
-body.v3 .v3-rail-layout{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
-body.v3 .v3-rail{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
-  padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-  box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-rail::-webkit-scrollbar{display:none}
-body.v3 .v3-rail a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;color:var(--ink-2);
-  padding:var(--s2) var(--s4);border-radius:var(--r-pill);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-rail a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--ink);color:#fff}
-body.v3 .v3-rail .v3-rail-label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);align-self:center;flex:0 0 auto}
-@media (min-width:1024px){
-  body.v3 .v3-rail-layout{grid-template-columns:var(--rail-w) minmax(0,1fr);gap:var(--s8)}
-  body.v3 .v3-rail{position:sticky;top:calc(var(--nav-h) + var(--s5));flex-direction:column;overflow:visible;padding:var(--s3)}
-  body.v3 .v3-rail a{white-space:normal;border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-  body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--paper-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
-}
-
-/* ---------- 10 · PHOTO PLATE --------------------------------------------- */
-body.v3 .v3-plate{margin:0;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
-body.v3 .v3-plate--wide img{aspect-ratio:16/9}
-body.v3 .v3-plate figcaption{padding:var(--s3) var(--s4);font-family:var(--mono);font-size:.75rem;
-  letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
-body.v3 .v3-plate figcaption b{color:var(--ink);font-weight:600}
-
-/* ---------- 11 · COMPACT TABLE ------------------------------------------- */
-body.v3 .v3-tablewrap{overflow:auto;max-height:70vh;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5;
-  font-variant-numeric:tabular-nums}
-body.v3 .v3-table caption{text-align:left;padding:var(--s4) var(--s5);font-weight:650;letter-spacing:-.01em}
-body.v3 .v3-table th,body.v3 .v3-table td{padding:10px var(--s4);text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-body.v3 .v3-table thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);
-  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line-2);white-space:nowrap}
-body.v3 .v3-table tbody tr{transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-table tbody tr:hover{background:var(--surface-2)}
-body.v3 .v3-table tbody tr:last-child td{border-bottom:0}
-body.v3 .v3-table td.v3-num,body.v3 .v3-table th.v3-num{text-align:right}
-body.v3 .v3-table .v3-rowhead{font-weight:620;color:var(--ink)}
-
-/* ---------- 12 · FOOTER --------------------------------------------------- */
-body.v3 .v3-footer{margin-top:var(--s10);border-top:1px solid var(--line);background:#fff}
-body.v3 .v3-footer-in{max-width:var(--container);margin-inline:auto;padding:var(--s8) var(--s6);
-  display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:flex-start;justify-content:space-between}
-body.v3 .v3-footer .v3-foot-brand{font-weight:750;letter-spacing:-.02em;font-size:1.0625rem}
-body.v3 .v3-footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-body.v3 .v3-footer nav a{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:550}
-body.v3 .v3-footer nav a:hover{color:var(--red-dark)}
-body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint)}
-
-/* ---------- 13 · RESPONSIVE ---------------------------------------------- */
-@media (max-width:1023px){
-  body.v3 .v3-hero{padding-block:var(--s9) var(--s8)}
-}
-@media (max-width:768px){
-  body.v3{font-size:16px}
-  body.v3 .v3-container{padding-inline:var(--s5)}
-  body.v3 .v3-nav-in{padding-inline:var(--s5);gap:var(--s5)}
-  body.v3 .v3-section{padding-block:var(--s8)}
-  body.v3 .v3-card{padding:var(--s5)}
-  body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
-  /* GC-TFM-01: at phone width the horizontal rail clipped its first pill mid-word;
-     stack the rail so every pill renders fully, wrapping its label if needed. */
-  body.v3 .v3-rail{flex-direction:column;overflow-x:visible;align-items:stretch}
-  body.v3 .v3-rail a{white-space:normal;flex:0 0 auto}
-  body.v3 .v3-rail .v3-rail-label{align-self:flex-start}
-}
-@media (max-width:640px){
-  /* Labelled-card table reflow: every cell carries data-label in markup. */
-  body.v3 .v3-tablewrap{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}
-  body.v3 .v3-table,body.v3 .v3-table tbody,body.v3 .v3-table tr,body.v3 .v3-table td{display:block;width:100%}
-  body.v3 .v3-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
-  body.v3 .v3-table tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-    box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
-  body.v3 .v3-table td{border-bottom:1px solid var(--line);padding:var(--s2) 0;text-align:left!important}
-  body.v3 .v3-table tr td:last-child{border-bottom:0}
-  body.v3 .v3-table td::before{content:attr(data-label);display:block;font-family:var(--mono);
-    font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
-  body.v3 .v3-table td:not([data-label])::before{content:none}
-}
-@media (max-width:480px){
-  body.v3 .v3-nav{--nav-h:56px}
-  body.v3 .v3-logo small{display:none}
-  body.v3 .v3-hero-actions .v3-btn{flex:1 1 auto}
-  body.v3 .v3-stats{grid-template-columns:1fr 1fr}
-  body.v3 .v3-acc > summary{padding:var(--s4)}
-  body.v3 .v3-acc-body{padding:var(--s4)}
-  body.v3 .v3-footer-in{padding:var(--s7) var(--s5)}
-}
-
-/* ---------- 14 · REDUCED MOTION ------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
-  body.v3 *,body.v3 *::before,body.v3 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  body.v3 .v3-card:hover,body.v3 .v3-btn:hover{transform:none}
-}
-
-/* ---------- 15 · PRINT ------------------------------------------------------
-   White ground; nav/rail/footer-nav hidden. CSS cannot force closed
-   <details> open and cannot un-hide an inactive tab panel — print shows
-   L1 + whatever layers are open/active on screen. Accepted limitation,
-   documented in design-system.md §11. */
-@media print{
-  body.v3{background:#fff;color:#000;font-size:11pt}
-  body.v3 .v3-nav,body.v3 .v3-rail,body.v3 .v3-tablist,body.v3 .v3-hero-actions{display:none!important}
-  body.v3 .v3-hero{padding-block:24pt;border-bottom:1pt solid #000}
-  body.v3 .v3-hero::before,body.v3 .v3-hero::after{display:none}
-  body.v3 .v3-card,body.v3 .v3-plate,body.v3 .v3-acc,body.v3 .v3-tablewrap{
-    box-shadow:none!important;border:1pt solid #999;break-inside:avoid}
-  body.v3 .v3-footer{background:#fff}
-  body.v3 a{color:#000;text-decoration:none}
-}
-
-</style>
-<style id="v3-page">
-/* Page-local compatibility styles for transplanted guide content — kit tokens only. */
-body.v3 .fl-ghost{display:none}
-body.v3 .v3-rail-main h4{font-size:1.0625rem;line-height:1.35;font-weight:650;letter-spacing:-.01em;margin:var(--s6) 0 var(--s3)}
-body.v3 .v3-rail-main .small{font-size:.875rem;line-height:1.55}
-body.v3 .v3-rail-main .dim{color:var(--muted)}
-body.v3 .v3-rail-main .lab,body.v3 .v3-rail-main .fl-note-tag{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark)}
-body.v3 .v3-rail-main .card,body.v3 .v3-rail-main .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);margin:var(--s6) 0}
-body.v3 .v3-rail-main blockquote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--r-md);padding:var(--s5) var(--s6);margin:var(--s6) 0}
-body.v3 .v3-rail-main .fl-note{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s5) 0}
-body.v3 .v3-rail-main .tscroll,body.v3 .v3-rail-main .tq-tablewrap{overflow-x:auto;max-width:100%;margin:var(--s4) 0}
-body.v3 .v3-rail-main table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.5;font-variant-numeric:tabular-nums}
-body.v3 .v3-rail-main th,body.v3 .v3-rail-main td{border-bottom:1px solid var(--line);padding:var(--s2) var(--s3);text-align:left;vertical-align:top;overflow-wrap:break-word}
-body.v3 .v3-rail-main th{color:var(--ink-2);font-weight:600}
-body.v3 .v3-rail-main figure.photo{margin:var(--s6) 0}
-body.v3 .v3-rail-main figure.photo img{display:block;border-radius:var(--r-card)}
-body.v3 .v3-rail-main figcaption{font-family:var(--mono);font-size:.8125rem;color:var(--muted);margin-top:var(--s2);line-height:1.55}
-body.v3 .v3-rail-main .chip{display:inline-block;border:1px solid var(--line-2);border-radius:var(--r-pill);padding:2px var(--s3);font-size:.8125rem}
-body.v3 .v3-safety .sb-head{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark)}
-body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
-</style>
+<link rel="stylesheet" href="nb.css">
 </head>
-<body class="v3">
-<header class="v3-nav">
-  <div class="v3-nav-in">
-    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-    <nav class="v3-nav-links" aria-label="Main">
-      <a href="learn.html">LEARN</a>
-      <a href="rig.html">THE RIG</a>
-      <a href="tools.html">TOOLS</a>
-      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
-      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
+    <nav aria-label="Site">
+      <a href="learn.html">Learn</a>
+      <a href="rig.html">The Rig</a>
+      <a href="guide-mxr-2000.html" aria-current="page">Guides</a>
+      <a href="tools.html">Bench Tools</a>
+      <a href="ampmatch.html">AmpMatch</a>
+      <a href="quiz.html">Quiz</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="v3-hero"><div class="v3-container"><span class="fl-ghost" aria-hidden="true">POWER</span>
-<span class="v3-kicker">Projects · Repair guide · Carver</span>
-<h1 class="v3-display">Carver TFM-45 Repair Guide</h1>
-<p class="v3-lede">The TFM-45 power amp only — off, safety-gated — with its full issue list, ordered steps, and consolidated parts. The two MXR-130 receivers moved to their own guide on Dec 25, 2026: <a href="guide-mxr-130.html">MXR-130 Walkthrough &amp; Blueprint</a>, §10 Issue cards.</p>
-<p class="small dim tq-hero-sub">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
-<p class="small tq-hero-sub"><strong>The Rig · Unit story — Status: FAULTED, stays OFF.</strong> No speakers, no live probing, until a verified bench procedure exists.</p>
-<div class="v3-safety" role="note">
-<p class="sb-head">Safety gate — this amp stays off</p>
-<p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</p>
-<p><strong>The supply caps hold charge for WEEKS.</strong> A shorted output device can park up to ~118 V on the speaker terminals. Discharge every cap with the 1 kΩ 25 W resistor assembly and meter-verify under 1 V before touching anything.</p>
-<p><strong>NO speaker relay, NO DC disconnect, NO rail fuses.</strong> The only fuse is the MDA 12 A slo-blo line fuse — never upsize it. The design's other protections are electronic, not fuses: current limiters (Q9/Q10), input muting FETs, DC-offset sensing that collapses the rails, and a 100 °C thermal breaker in the transformer primary.</p>
-<p><strong>A cold-test pass is NOT power-up clearance.</strong></p>
-</div>
-</div></section>
-<div class="v3-container"><div class="v3-rail-layout">
-<nav class="v3-rail" aria-label="On this page"><span class="v3-rail-label">On this page</span>
-<a href="#unit" aria-current="true">Unit: Carver TFM-45 Power Amplifier</a>
-<a href="#parts">Consolidated Parts List</a>
-<a href="#flags">Manual-internal contradictions / unverified flags</a>
-</nav><div class="v3-rail-main">
 
-<div class="card"><p class="lab">The Rig · Lesson this illustrates</p><p><strong>Lesson: Amplification / Bench Skills</strong> — what a faulted magnetic-field power amp teaches about protection, stored charge, and knowing when the answer is “it stays off.”</p><p><a href="rig.html#register">This unit in the Rig register →</a> · <a href="projects.html">Bench log</a></p></div>
-<p class="small"><strong>Jump to:</strong> <a href="#safety-gate">Safety gate</a> · <a href="#issues">Issues 1–8</a> · <a href="#parts">Consolidated parts list</a> · <a href="#flags">Unverified flags</a></p>
-<section class="v3-section" aria-labelledby="unit">
-<h2 id="unit">Unit: Carver TFM-45 Power Amplifier</h2>
+<section class="hero">
+  <div class="gridtex" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <span class="kicker">Projects · Repair guide · Carver</span>
+    <h1 class="page">Carver TFM-45 Repair Guide</h1>
+    <p class="lede">The TFM-45 power amp only — off, safety-gated — with its full issue list, ordered steps, and consolidated parts. The two MXR-130 receivers moved to their own guide on Dec 25, 2026: <a href="guide-mxr-130.html">MXR-130 Walkthrough &amp; Blueprint</a>, §10 Issue cards.</p>
+    <p class="small">Every step, every part named with its details inline. Where a value is illegible or in conflict, I say so; nothing here is guessed. <a href="projects.html">← All projects</a></p>
+    <p class="small"><strong>The Rig · Unit story — Status: FAULTED, stays OFF.</strong> No speakers, no live probing, until a verified bench procedure exists.</p>
+    <ul class="chips">
+      <li class="chip">Unit <b>Carver TFM-45</b></li>
+      <li class="chip warn">Status <b>FAULTED — stays OFF</b></li>
+      <li class="chip">Issues <b>1–8</b></li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- SAFETY: always L1, never folded -->
+  <div class="safety" role="alert">
+    <span class="kicker">Safety gate — this amp stays off</span>
+    <h2>This amp stays off</h2>
+    <p><strong>Unit stays OFF</strong> — no speakers connected, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</p>
+    <p><strong>The supply caps hold charge for WEEKS.</strong> A shorted output device can park up to ~118 V on the speaker terminals. Discharge every cap with the 1 kΩ 25 W resistor assembly and meter-verify under 1 V before touching anything.</p>
+    <p><strong>NO speaker relay, NO DC disconnect, NO rail fuses.</strong> The only fuse is the MDA 12 A slo-blo line fuse — never upsize it. The design's other protections are electronic, not fuses: current limiters (Q9/Q10), input muting FETs, DC-offset sensing that collapses the rails, and a 100 °C thermal breaker in the transformer primary.</p>
+    <p><strong>A cold-test pass is NOT power-up clearance.</strong></p>
+  </div>
+
+  <div class="card">
+<p class="meta">The Rig · Lesson this illustrates</p><p><strong>Lesson: Amplification / Bench Skills</strong> — what a faulted magnetic-field power amp teaches about protection, stored charge, and knowing when the answer is “it stays off.”</p><p><a href="rig.html#register">This unit in the Rig register →</a> · <a href="projects.html">Bench log</a></p>
+  </div>
+
+  <p class="small"><strong>Jump to:</strong> <a href="#safety-gate">Safety gate</a> · <a href="#issues">Issues 1–8</a> · <a href="#parts">Consolidated parts list</a> · <a href="#flags">Unverified flags</a></p>
+
+  <section class="sect" aria-label="Unit">
+    <div class="sect-head">
+      <span class="kicker">Level 1 · Arrival / status</span>
+      <h2 class="sect-t" id="unit">Unit: Carver TFM-45 Power Amplifier</h2>
+    </div>
+    <div class="card">
 <ul>
 <li><strong>Serial:</strong> Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read.</li>
 <li><strong>Status:</strong> OFF — do not power</li>
 <li><strong>Fault summary:</strong> Confirmed first-hand Dec 5, 2026: on power-on both meters swing left-to-right and vibrate rapidly, loud mechanical hum like a fridge compressor, and probing the speaker terminals shot sparks through the meter. Shut off about two weeks before Dec 5, 2026; the Dec 5, 2026 power-on was the first-hand fault confirmation, and the unit has not been powered since Dec 5, 2026. By the manual's own Fault 3 note, a both-channels fault points at the shared power supply and its control loop — not at either amp board. Issues are in the audit's ranked order.</li>
 </ul>
-<h3 id="safety-gate">Safety gate — clear every line before hands go in</h3>
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Safety gate">
+    <div class="sect-head">
+      <span class="kicker">Level 1 · Always visible · Never folded</span>
+      <h2 class="sect-t" id="safety-gate">Safety gate — clear every line before hands go in</h2>
+    </div>
+    <div class="safety" role="alert">
 <ol>
 <li>Unit stays OFF. No speakers connected, nothing on the outputs, no input cables, no live probing — until a verified bench procedure exists. Neither cold checks nor the manual's own Test Procedure (Issue 8) is power-up clearance.</li>
 <li>The supply caps hold charge for WEEKS. Discharge each of the six main caps individually with a 1 kΩ 25 W wirewound resistor assembly on insulated leads — never a plain wire, clip lead, or screwdriver short. (The 1 kΩ assembly is my records' spec; the 25 W wirewound rating is a conservative bench choice whose rating does not appear in my records — see row A1 and the flags.)</li>
@@ -407,8 +86,36 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <li>A cold-test pass is NOT power-up clearance. Cap leakage (including the trimmer-side suspect), the driver chain, the ±11.4 V supply, and triac pumping are all untested by cold checks.</li>
 <li>Meter discipline, every probe, every time: dial on V⎓ (DC volts), red lead physically in the VΩ jack, black in COM. The Dec 5 spark incident happened while probing the speaker terminals with a meter; my symptom report records no meter setting, jack, or cause for it, and none is claimed here. Start on autoranging or a range above the rail voltage; step down only if the first reading is in millivolts.</li>
 </ol>
-<h3 id="issues">Issues (8)</h3>
-<h4 id="issue-1">Issue 1 — PSU control-loop capacitor beside RP1 — the “EVS” cap</h4>
+    </div>
+    <div class="safety" role="alert">
+      <span class="kicker">Per-issue safety steps — collected at Level 1</span>
+      <h2>Every issue's safety step, at full strength</h2>
+      <p>The first step of every issue card below is a safety step. They are collected here at Level 1, at full strength, so no gate sits only inside a folded card — and each one also stands in order inside its own card, where the work is.</p>
+      <ul>
+      <li><b>Issue 1:</b> <strong>SAFETY</strong> — Clear the safety gate above in full: discharge all six main caps individually (1 kΩ 25 W assembly), verify &lt;1 V on each, wait, re-verify for rebound.<ul>
+<li><em>Part IDs (see consolidated parts list below):</em> A1</li>
+</ul>
+</li>
+      <li><b>Issue 2:</b> <strong>SAFETY</strong> — Discharge and verify &lt;1 V per the gate before touching this board. The primary area is mains-referenced.</li>
+      <li><b>Issue 3:</b> <strong>SAFETY</strong> — These are the highest-energy parts in the chassis. My bench research estimate puts ~60–70 J on the pair of cans — an external estimate; the manual states no stored-energy figure. Recomputed per can, each can holds ≈63 J at the 118 V operating rail and ≈70 J at its 125 V rating (≈126–141 J the pair), so treat every can as that class of stored energy. Discharge each can individually and verify &lt;1 V, then re-check for rebound, before any terminal is touched.</li>
+      <li><b>Issue 3:</b> <strong>DISCHARGE — after the test, before any handling</strong> — The leakage test has just charged the can under test to its rated voltage. Before any terminal, lug, or buss link is touched — and before a passing can is refitted or set down as cleared — discharge that can individually with the 1 kΩ 25 W resistor assembly on insulated leads, meter-verify &lt;1 V, wait, and re-check for rebound, per the gate. Repeat after every leakage test, on every can tested. A can that passed the test is a charged can until this step is done.</li>
+      <li><b>Issue 4:</b> <strong>SAFETY</strong> — Per the gate, in full: discharge each of the six main caps individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap, wait, and re-check for rebound, before testing. The ±31 V bank holds charge independently of the big cans — no bank is cleared by another bank's reading.</li>
+      <li><b>Issue 5:</b> <strong>SAFETY</strong> — Per the gate, in full: discharge each cap individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap — not across a bank as a whole — wait, and re-check for rebound, before the board comes out.</li>
+      <li><b>Issue 6:</b> <strong>SAFETY</strong> — Unit unplugged, and per the gate, in full: discharge each cap individually with the 1 kΩ 25 W assembly, meter-verify &lt;1 V on each cap, wait, and re-check for rebound, before hands near the transformer.</li>
+      <li><b>Issue 7:</b> <strong>SAFETY</strong> — Discharge every bank and the amp-board C5 caps (470 µF, one per amp board — Bulletin TFM-45-6 prints C5 as 470 µF/16 V; my fitted caps read 470 µF/40 V) individually, verify &lt;1 V each, wait, and re-check for rebound, before any device test. Ω/diode tests are only valid on a discharged unit.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect" aria-label="Issues">
+    <div class="sect-head">
+      <span class="kicker">Level 2 · Open an issue to read it</span>
+      <h2 class="sect-t" id="issues">Issues (8) — Issues 1–7</h2>
+      <p class="note">Issue 8 is not folded: it is the manual's Test Procedure, reference only, and it stands at Level 1 directly below these cards.</p>
+    </div>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 1 — PSU control-loop capacitor beside RP1 — the “EVS” cap</span><span class="hint">Suspect #1 · PSU control loop</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> Power Supply board 602-00574-01</li>
 <li><strong>Symptom:</strong> Both channels unstable at once; top rail can drift and the supply “pumps” — the documented failure mode for this exact position.</li>
@@ -431,7 +138,11 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </li>
 <li><strong>CHECK</strong> — Record the fitted value, voltage, brand, and the leakage result in my bench notes. This closes the audit's open item on this part's identity.</li>
 </ul>
-<h4 id="issue-2">Issue 2 — Primary drive chain — regulator board + triac</h4>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 2 — Primary drive chain — regulator board + triac</span><span class="hint">Regulator board + triac</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> Regulator board 602-00580-00 + chassis triac</li>
 <li><strong>Symptom:</strong> Loud mechanical hum — the character of a transformer driven asymmetrically by a misfiring triac.</li>
@@ -463,7 +174,11 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </ul>
 </li>
 </ul>
-<h4 id="issue-3">Issue 3 — Main ±118 V filter cans C26 / C27</h4>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 3 — Main ±118 V filter cans C26 / C27</span><span class="hint">Main ±118 V filter cans</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> Chassis cans (final assembly)</li>
 <li><strong>Symptom:</strong> Both-channel hum and meter swing — a leaky top-rail can injects ripple into every downstream rail.</li>
@@ -484,7 +199,11 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </li>
 <li><strong>CHECK</strong> — Inspect the terminal lugs and the bare buss link between the cans while they are out; clean the amber residue and note whether it was under a terminal (weepage) or on the surface (flux/glue).</li>
 </ul>
-<h4 id="issue-4">Issue 4 — ±31 V tier pair — 3900 µF fitted vs 3300 µF specified (C14 / C15)</h4>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 4 — ±31 V tier pair — 3900 µF fitted vs 3300 µF specified (C14 / C15)</span><span class="hint">±31 V tier pair</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> PSU board bank, under C14–C21 silkscreen</li>
 <li><strong>Symptom:</strong> The ±31 V rails feed the ±11.4 V regulators — and the manual states any +11.4 V supply fault causes DC offset at the outputs.</li>
@@ -509,7 +228,11 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </li>
 <li><strong>CHECK</strong> — Note the two hand-soldered-looking blue resistors at the R49 position (±11.4 V network: R44, R46, R49, R54) — origin undetermined in the audit. Read their value in hand and record it; replace only if off-value or heat-damaged.</li>
 </ul>
-<h4 id="issue-5">Issue 5 — PSU solder-side joint condition</h4>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 5 — PSU solder-side joint condition</span><span class="hint">PSU solder side</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> PSU board 602-00574-01, foil side</li>
 <li><strong>Symptom:</strong> Global, both-channel instability — a resistive or intermittent joint in the common supply produces exactly this class of fault.</li>
@@ -527,7 +250,11 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </li>
 <li><strong>CHECK</strong> — If the blackened joint's pad or trace is eaten through, repair the trace with a wire jumper on the foil side and record the net in my notes — do not leave a pressure-only connection.</li>
 </ul>
-<h4 id="issue-6">Issue 6 — Transformer end-winding insulation damage</h4>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 6 — Transformer end-winding insulation damage</span><span class="hint">Transformer insulation</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> Power transformer 617-10032-00</li>
 <li><strong>Symptom:</strong> The component that is audibly humming has torn/frayed end-winding wrap at the bottom edge of one end winding, varnish streaking, and a rust ring on one mounting-foot bolt hole.</li>
@@ -545,7 +272,11 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </li>
 <li><strong>CHECK</strong> — Record the handwritten core markings (“2309 / 6.2396”) and the wrap repair in my notes. Causality (victim vs cause) is NOT settled by the Issue 8 procedure — Issue 8 is reference only, it is not power-up clearance, and it is not to be run. The cold evidence is what can be had while the unit stays off: the winding and insulation tests in this issue can indict the transformer outright, or clear it of gross opens and winding-to-frame shorts — the only faults cold continuity and resistance tests can see — read alongside the power-supply cold checks in Issues 1 and 7. If the cold evidence clears it on those terms, the wrap damage still stands as a defect to repair. Ordering victim versus cause waits for a verified bench procedure — until one exists, the question stays open.</li>
 </ul>
-<h4 id="issue-7">Issue 7 — Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</h4>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Issue 7 — Amp-board asymmetry — trimmer mismatch + red-X'd emitter resistors</span><span class="hint">Amp-board asymmetry</span></summary>
+      <div class="body">
 <ul>
 <li><strong>Board:</strong> Amplifier boards 602-00582-00 (both channels)</li>
 <li><strong>Symptom:</strong> Not the presenting fault — under Fault 3's logic a one-board defect faults one channel. Recorded because the boards are not configured alike and someone has hunted a fault here before.</li>
@@ -576,10 +307,23 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </ul>
 </li>
 </ul>
-<h4 id="issue-8">Issue 8 — The manual's own Test Procedure — reference only, do not run</h4>
+      </div>
+    </details>
+  </section>
+
+  <section class="sect" aria-label="Issue 8">
+    <div class="sect-head">
+      <span class="kicker">Level 1 · Always visible · Reference only — do not run</span>
+      <h2 class="sect-t">Issue 8 — The manual's own Test Procedure — reference only, do not run</h2>
+    </div>
+    <div class="safety" role="alert">
+      <p><strong>STOP — DO NOT RUN THIS PROCEDURE.</strong> Unit stays OFF — no speakers connected, no live probing. Issue 8 is reference only: it reproduces the manual's factory Test Procedure so its values are on record. It is not power-up clearance, no step below is to be executed, and a cold-test pass is not clearance either. The unit stays off until a verified bench procedure exists.</p>
+      <p><strong>REFERENCE ONLY — every step below.</strong> Each step in this card is marked reference-only because the card is a record of the manual's procedure, not a work list. If you landed here mid-card — by search, anchor, or find — go back to the STOP gate above first: no step below is to be executed, in any order, and none of them is power-up clearance.</p>
+    </div>
+    <div class="card">
 <ul>
-<li><strong>STOP — DO NOT RUN THIS PROCEDURE.</strong> Unit stays OFF — no speakers connected, no live probing. Issue 8 is reference only: it reproduces the manual's factory Test Procedure so its values are on record. It is not power-up clearance, no step below is to be executed, and a cold-test pass is not clearance either. The unit stays off until a verified bench procedure exists.</li>
-<li><strong>REFERENCE ONLY — every step below.</strong> Each step in this card is marked reference-only because the card is a record of the manual's procedure, not a work list. If you landed here mid-card — by search, anchor, or find — go back to the STOP gate above first: no step below is to be executed, in any order, and none of them is power-up clearance.</li>
+
+
 <li><strong>Board:</strong> Whole unit</li>
 <li><strong>Symptom:</strong> This is the gate, not a repair. Every value below is the service manual's Test Procedure (Section 5) as transcribed in the digest, under its specified presets and loads. The transcription is not the manual verbatim: the ABORT instruction, the rail-watch wording, and the fuse-verification preset are this guide's additions, and Step 6's expectation expressly overrides the manual's 15 A fuse note — the manual's values themselves are unchanged.</li>
 <li><strong>Evidence:</strong> Required equipment per the manual: variac (20–30 A), AC line current monitor, AC line voltage monitor, digital voltmeter, two 8 Ω 500 W load resistors, distortion analyzer / signal source, oscilloscope (an isolated scope for any primary waveform). No speakers at any point in this procedure. A cold-test pass was not clearance, and neither is this procedure — Issue 8 reproduces the manual's factory Test Procedure for reference only, it is not power-up clearance, and the unit stays OFF until a verified bench procedure exists.</li>
@@ -615,13 +359,70 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 </li>
 <li><strong>SAFETY (reference only — do not run)</strong> — Recorded with the rest of this card, not a step to run and not a presupposition that the unit was just powered: the discharge rule that applies after any power-off to work on the unit is — discharge every bank again, verify &lt;1 V on every cap, wait, re-verify. No exceptions for “it was only on for a second.” Steps 7–8 of the manual (line leakage &lt;0.5 mA / &gt;500 kΩ line-to-chassis, and 1000 VAC hi-pot for one second) require a safety analyzer. They stand on the same terms as the rest of this card — reference only, not steps to run — and nothing in this card returns the unit to service.</li>
 </ul>
-<aside class="fl-note"><span class="fl-note-tag">Bench note</span> Eight issues, one parts list, and a gate that stays shut until a verified procedure exists. That is what a fault looks like when it gets documented instead of chased — the paperwork is the patience, printed.</aside></section>
-<section class="v3-section" aria-labelledby="parts">
-<h2 id="parts">Consolidated Parts List</h2>
-<details class="v3-acc"><summary>Consolidated Parts List</summary><div class="v3-acc-body">
-<p class="scrollcue">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
-<div class="tscroll tq-tablewrap"><table>
-<thead>
+    </div>
+    <p class="note"><b>Bench note —</b> Eight issues, one parts list, and a gate that stays shut until a verified procedure exists. That is what a fault looks like when it gets documented instead of chased — the paperwork is the patience, printed.</p>
+  </section>
+
+  <section class="sect" aria-label="Boards">
+    <div class="sect-head">
+      <span class="kicker">Level 2 · Board groups → Level 3 boards</span>
+      <h2 class="sect-t">Boards</h2>
+      <p class="note">The boards this guide works on, as named in the issue cards. Component-level data lives in the cards and the consolidated parts list; where the source page carries no per-board component table, that gap is stated in the panel, not filled.</p>
+    </div>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Boards named in the issue cards</span><span class="hint">5 boards / assemblies</span></summary>
+      <div class="body">
+        <div class="boardgrid">
+        <details class="l3">
+          <summary><span class="lvl">L3</span><span class="t">PSU board 602-00574-01 — Power Supply</span><span class="hint">Issues 1, 4, 5</span></summary>
+          <div class="body">
+            <p><b>Board:</b> Power Supply board 602-00574-01</p>
+            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
+          </div>
+        </details>
+        <details class="l3">
+          <summary><span class="lvl">L3</span><span class="t">Regulator board 602-00580-00 + chassis triac</span><span class="hint">Issue 2</span></summary>
+          <div class="body">
+            <p><b>Board:</b> Regulator board 602-00580-00 + chassis triac</p>
+            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
+          </div>
+        </details>
+        <details class="l3">
+          <summary><span class="lvl">L3</span><span class="t">Chassis cans (final assembly) — C26 / C27</span><span class="hint">Issue 3</span></summary>
+          <div class="body">
+            <p><b>Board:</b> Chassis cans (final assembly)</p>
+            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
+          </div>
+        </details>
+        <details class="l3">
+          <summary><span class="lvl">L3</span><span class="t">Power transformer 617-10032-00</span><span class="hint">Issue 6</span></summary>
+          <div class="body">
+            <p><b>Board:</b> Power transformer 617-10032-00</p>
+            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
+          </div>
+        </details>
+        <details class="l3">
+          <summary><span class="lvl">L3</span><span class="t">Amplifier boards 602-00582-00 (both channels)</span><span class="hint">Issue 7</span></summary>
+          <div class="body">
+            <p><b>Board:</b> Amplifier boards 602-00582-00 (both channels)</p>
+            <p class="small">Component rows for this board are carried in its issue card above and in the consolidated parts list below. The source page carries no separate per-board component table, so none is built here — the gap is stated, not filled: any value the records do not support would print <span class="nyv">not yet verified</span>.</p>
+          </div>
+        </details>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sect" aria-label="Consolidated parts list">
+    <div class="sect-head">
+      <span class="kicker">Level 2 · Parts tiers</span>
+      <h2 class="sect-t" id="parts">Consolidated Parts List</h2>
+    </div>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Tier A — Discharge assembly, line fuse, bench consumables</span><span class="hint">3 rows · A1, A4, A9</span></summary>
+      <div class="body">
+        <p class="small">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
+        <div class="tbl-wrap"><table class="comp"><thead>
 <tr>
 <th>ID</th>
 <th>Tier</th>
@@ -633,9 +434,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <th>Issue</th>
 <th>Note</th>
 </tr>
-</thead>
-<tbody>
-<tr>
+</thead><tbody><tr>
 <td>A1</td>
 <td>A</td>
 <td>Discharge resistor assembly</td>
@@ -645,8 +444,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Safety gate · Issues 1–8</td>
 <td>The ≈45 s per 9000 µF cap to &lt;1% and peak ≈14 W figures are arithmetic from the 1 kΩ value (118²/1000 ≈ 14 W; RC ≈ 9 s, ×5 ≈ 45 s), not figures from my records — and the 25 W wirewound rating itself does not appear in my records either: they specify only the complete 1 kΩ resistor assembly / discharge stick. The rating is retained as a conservative-direction bench choice, labelled unsourced here, not as a sourced specification. Never discharge with a plain wire or clip short.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>A4</td>
 <td>A</td>
 <td>Line fuse, TFM-45</td>
@@ -656,8 +454,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 8</td>
 <td>The only fuse in the design. Verify against the unit's own rear-panel marking. Never upsize — and ignore the manual Step 6E note about a temporary 15 A fuse; this guide does not authorise it.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>A9</td>
 <td>A</td>
 <td>Bench consumables</td>
@@ -667,8 +464,26 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 5 · Issue 6</td>
 <td>For the PSU reflows and the TFM-45 transformer wrap re-insulation.</td>
-</tr>
+</tr></tbody></table></div>
+      </div>
+    </details>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Tier B — Buy only on a failed test / on indictment</span><span class="hint">12 rows · B1–B12</span></summary>
+      <div class="body">
+        <p class="small">Wide table — scroll sideways for the full row <span aria-hidden="true">→</span> the ID column stays pinned.</p>
+        <div class="tbl-wrap"><table class="comp"><thead>
 <tr>
+<th>ID</th>
+<th>Tier</th>
+<th>Part</th>
+<th>Spec</th>
+<th>Carver P/N</th>
+<th>Qty</th>
+<th>Unit</th>
+<th>Issue</th>
+<th>Note</th>
+</tr>
+</thead><tbody><tr>
 <td>B1</td>
 <td>B</td>
 <td>PSU control-loop capacitor beside RP1 (the “EVS” cap)</td>
@@ -678,8 +493,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 1</td>
 <td>Buy only if the leakage test in Issue 1 indicts it. The documented failure mode is leakage with full capacitance — a capacitance reading alone does not clear it.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B2</td>
 <td>B</td>
 <td>Main filter cans C26 / C27</td>
@@ -689,8 +503,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 3</td>
 <td>Buy only on a failed capacitance/ESR/leakage test. My cans' sleeves are illegible — record the fitted values in Issue 3 step 2 either way.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B3</td>
 <td>B</td>
 <td>±31 V tier caps C14 / C15</td>
@@ -700,8 +513,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>My fitted pair reads 3900 µF with rating illegible. Buy if the fitted pair fails test OR its voltage rating cannot be verified in hand.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B4</td>
 <td>B</td>
 <td>Mid-tier caps C20 / C21</td>
@@ -711,8 +523,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>Buy only on a failed test, and match the fitted part I remove — do not order from either manual reading alone.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B5</td>
 <td>B</td>
 <td>Triac</td>
@@ -722,8 +533,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 2</td>
 <td>Supersedes the 25 A part (318-00077-00) per ECO 1151. The triac is not established faulty and has never been seen in any photo; buy only on a failed cold test in Issue 2 — i.e. only if the fitted triac tests shorted/failed in Issue 2.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B6</td>
 <td>B</td>
 <td>Optocoupler U1 (regulator board 602-00580-00)</td>
@@ -733,8 +543,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 2</td>
 <td>Fault 1's named cause of all supplies staying low. Buy only on a failed optocoupler test.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B7</td>
 <td>B</td>
 <td>Regulator steering transistors Q1–Q4 (regulator board 602-00580-00)</td>
@@ -744,8 +553,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 2</td>
 <td>—</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B8</td>
 <td>B</td>
 <td>PSU op-amps U1 / U2</td>
@@ -755,8 +563,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>Buy only if the cold evidence indicts the control loop. The Test Procedure values in Issue 8 are reference figures, not a planned measurement stage — any decision that would need powered measurements waits for a verified bench procedure.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B9</td>
 <td>B</td>
 <td>±11.4 V regulator parts</td>
@@ -766,8 +573,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 4</td>
 <td>Fault 3's both-channels offset lists live here. Buy only on a short/leak found in the Issue 4 cold tests.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B10</td>
 <td>B</td>
 <td>Power devices, amp boards</td>
@@ -777,8 +583,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 7</td>
 <td>Buy only for a device the Issue 7 cold tests isolate as shorted. My fitted devices are all genuine Toshiba and none is visibly damaged.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B11</td>
 <td>B</td>
 <td>Emitter resistors R94 / R95</td>
@@ -788,8 +593,7 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 7</td>
 <td>Buy only if a red-X'd resistor measures open or drifted. An open sense resistor also breaks the idle setting recorded in Issue 8 — reference only, not a stage to run.</td>
-</tr>
-<tr>
+</tr><tr>
 <td>B12</td>
 <td>B</td>
 <td>Damping pot update (Bulletin TFM-45-4)</td>
@@ -799,15 +603,20 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <td>TFM-45</td>
 <td>Issue 7</td>
 <td>Serial-gated (bulletin header S/N 02760) and my serial is unrecorded — read the rear plate first. Only relevant if a 2K pot proves to sit in the RP2 position.</td>
-</tr>
-</tbody>
-</table></div>
-</div></details>
-</section>
-<section class="v3-section" aria-labelledby="flags">
-<h2 id="flags">Manual-internal contradictions / unverified flags</h2>
-<details class="v3-acc"><summary>Manual-internal contradictions / unverified flags</summary><div class="v3-acc-body">
-<p>Collected from the issue evidence and step text above:</p>
+</tr></tbody></table></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sect" aria-label="Unverified flags">
+    <div class="sect-head">
+      <span class="kicker">Level 2 · Open items stay open</span>
+      <h2 class="sect-t" id="flags">Manual-internal contradictions / unverified flags</h2>
+    </div>
+    <details class="l2">
+      <summary><span class="lvl">L2</span><span class="t">Manual-internal contradictions / unverified flags</span><span class="hint">Collected from the issue evidence and step text</span></summary>
+      <div class="body">
+        <p>Collected from the issue evidence and step text above:</p>
 <ul>
 <li><strong>TFM-45 serial:</strong> "Serial not on record — never photographed; every serial-gated bulletin below is formally unverified for this unit until the rear plate is read." (Unit serial field, Issues 1–8 gate context)</li>
 <li><strong>Issue 1 — EVS cap:</strong> value/voltage illegible — sleeve reads only “EVS −40+85 °C”; do not order from a guessed value.</li>
@@ -819,20 +628,17 @@ body.v3 .v3-hero .small{font-size:.875rem;line-height:1.55;color:var(--muted)}
 <li><strong>Discharge assembly spec:</strong> the complete 1 kΩ resistor assembly is my records' spec; the “25 W wirewound” rating and its ≈45 s / ≈14 W figures are unsourced in my records (the arithmetic checks out; the specification does not appear in them) — see row A1.</li>
 <li><strong>MXR-130 units:</strong> their issue cards and parts rows now live in the MXR-130 guide (guide-mxr-130.html, §10 Issue cards) — their conflicts are preserved there, not merged here.</li>
 </ul>
-</div></details>
-</section>
-<p class="v3-small">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
-</div></div></div>
+      </div>
+    </details>
+  </section>
+
 </main>
-<footer class="v3-footer">
-  <div class="v3-footer-in">
-    <div>
-      <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">Ohm Sweet Ohm</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
-    </nav>
+
+<footer>
+  <div class="foot-in">
+    <span class="brand">Ohm <i>Sweet</i> Ohm</span>
+    <span class="contact">Ask My AI Audio Expert: <b>COUNT COUILLON</b> · countcouillon@gmail.com · (504) 321-1888</span>
+    <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
 
