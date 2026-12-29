@@ -5,385 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bench Skills — ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="Stage 3 hub of the vintage audio learning path: how vintage gear is safely assessed — inspection, cold checks, cleaning, recap logic, and when to gate a unit — with worked examples linked into the Rig.">
-<script>document.documentElement.classList.add('v3js');</script>
-<style id="v3-kit">
-/* ==========================================================================
-   v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
-   Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
-   Embed in proofs as: <style id="v3-kit"> …this file, verbatim… <\/style>
-   Tabs gate: panels/tablist behaviour is keyed to html.v3js (see
-   design-system.md §7). Without that class, EVERYTHING renders visible.
-   ========================================================================== */
-
-/* ---------- 00 · TOKENS (on body.v3 so the kit is self-contained) ------ */
-body.v3{
-  --paper:#fbfbfa; --paper-2:#f4f4f2; --surface:#ffffff; --surface-2:#f7f7f5;
-  --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280; --faint:#9aa1ad;
-  --line:#e6e6e3; --line-2:#d9d9d6;
-  --red:#c1271b; --red-dark:#9c1f15; --red-tint:#fdf0ee; --red-line:#f0c9c4;
-  /* Amber is NOT a token for UI use. It exists only inside mesh/glow
-     gradients below, at low opacity. Do not reference it for text,
-     borders, buttons, chips, or states. */
-  --mesh-amber:rgba(255,176,66,.16); --mesh-red:rgba(193,39,27,.10);
-  --mesh-cool:rgba(70,110,180,.07);
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
-  --s7:32px; --s8:40px; --s9:56px; --s10:80px;
-  --r-sm:8px; --r-md:12px; --r-card:18px; --r-lg:24px; --r-pill:999px;
-  --sh-card:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.14);
-  --sh-lift:0 2px 4px rgba(20,22,26,.06),0 16px 36px -14px rgba(20,22,26,.20),0 24px 48px -24px rgba(193,39,27,.10);
-  --sh-nav:0 1px 0 rgba(20,22,26,.06),0 12px 32px -20px rgba(20,22,26,.25);
-  --sh-inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
-  --ease:cubic-bezier(.22,.68,.32,1); --t-fast:160ms; --t-med:220ms;
-  --nav-h:60px; --container:1200px; --rail-w:248px;
-}
-
-/* ---------- 01 · BASE --------------------------------------------------- */
-body.v3{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:clip;text-rendering:optimizeLegibility}
-body.v3 *,body.v3 *::before,body.v3 *::after{box-sizing:border-box}
-body.v3 ::selection{background:var(--red);color:#fff}
-body.v3 img,body.v3 svg,body.v3 video{max-width:100%;height:auto}
-body.v3 p{margin:0 0 var(--s4)} body.v3 p:last-child{margin-bottom:0}
-body.v3 ul,body.v3 ol{margin:0 0 var(--s4);padding-left:1.25em}
-body.v3 li{margin-bottom:var(--s1)}
-body.v3 a{color:var(--ink);text-decoration-color:var(--red-line);text-underline-offset:3px;
-  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
-body.v3 a:hover{color:var(--red-dark);text-decoration-color:var(--red)}
-body.v3 :focus{outline:none}
-body.v3 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
-body.v3 .v3-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--s6)}
-body.v3 .v3-section{padding-block:var(--s9)}
-body.v3 .v3-section + .v3-section{padding-top:0}
-body.v3 .v3-prose{max-width:68ch}
-body.v3 .v3-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-
-/* ---------- 02 · TYPE SCALE (one scale, system stack only) -------------- */
-body.v3 .v3-display{font-size:clamp(2.75rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 var(--s5)}
-body.v3 h1,body.v3 .v3-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:720;margin:0 0 var(--s4)}
-body.v3 h2,body.v3 .v3-h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.024em;font-weight:700;margin:0 0 var(--s3)}
-body.v3 h3,body.v3 .v3-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.014em;font-weight:650;margin:0 0 var(--s2)}
-body.v3 .v3-lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;max-width:62ch}
-body.v3 .v3-small,body.v3 small{font-size:.875rem;line-height:1.55;color:var(--muted)}
-body.v3 .v3-kicker,body.v3 .v3-label{font-family:var(--mono);font-size:.6875rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-body.v3 .v3-kicker{ display:block;margin-bottom:var(--s3)}
-body.v3 code,body.v3 .v3-mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
-
-/* ---------- 03 · STICKY SLIM NAV ---------------------------------------- */
-body.v3 .v3-nav{position:sticky;top:0;z-index:60;height:var(--nav-h);
-  background:rgba(251,251,250,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-  border-bottom:1px solid var(--line);box-shadow:var(--sh-nav)}
-body.v3 .v3-nav-in{max-width:var(--container);margin-inline:auto;height:100%;
-  padding-inline:var(--s6);display:flex;align-items:center;gap:var(--s7)}
-body.v3 .v3-logo{font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink);
-  text-decoration:none;white-space:nowrap;display:flex;flex-direction:column;line-height:1.05}
-body.v3 .v3-logo small{font-family:var(--mono);font-size:.5625rem;font-weight:600;
-  letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
-body.v3 .v3-logo:hover{color:var(--ink)} body.v3 .v3-logo i{color:var(--red);font-style:normal}
-body.v3 .v3-nav-links{display:flex;align-items:center;gap:var(--s2);margin-left:auto;
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-body.v3 .v3-nav-links::-webkit-scrollbar{display:none}
-body.v3 .v3-nav-links a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;
-  color:var(--ink-2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);white-space:nowrap;
-  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-nav-links a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-nav-links a[aria-current="page"]{color:var(--ink);font-weight:650;
-  box-shadow:inset 0 -2px 0 var(--red)}
-
-/* ---------- 04 · HERO + GRADIENT MESH ----------------------------------- */
-body.v3 .v3-hero{position:relative;overflow:hidden;isolation:isolate;
-  padding-block:var(--s10) var(--s9);border-bottom:1px solid var(--line)}
-body.v3 .v3-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(640px 340px at 12% -60px,var(--mesh-red),transparent 68%),
-  radial-gradient(720px 420px at 88% -80px,var(--mesh-amber),transparent 70%),
-  radial-gradient(560px 380px at 62% 118%,var(--mesh-cool),transparent 70%),
-  linear-gradient(180deg,#fff 0%,var(--paper) 78%)}
-body.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:radial-gradient(rgba(20,22,26,.055) 1px,transparent 1.3px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
-body.v3 .v3-hero .v3-display em{font-style:normal;color:var(--red)}
-body.v3 .v3-hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
-
-/* ---------- 05 · CARDS, GRID, CHIPS, STATS ------------------------------- */
-body.v3 .v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5)}
-body.v3 .v3-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-body.v3 .v3-card{position:relative;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);
-  transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
-body.v3 .v3-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-inset-hi);border-color:var(--line-2)}
-body.v3 .v3-card > h3:first-child,body.v3 .v3-card .v3-card-title{margin-top:0}
-body.v3 .v3-card .v3-card-meta{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s3)}
-body.v3 .v3-card .v3-card-foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
-body.v3 a.v3-card{display:block;text-decoration:none;color:inherit}
-body.v3 .v3-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
-body.v3 .v3-chip{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);
-  font-size:.75rem;font-weight:550;letter-spacing:.02em;color:var(--ink-2);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);
-  padding:6px var(--s3);box-shadow:var(--sh-inset-hi);white-space:nowrap}
-body.v3 .v3-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
-body.v3 .v3-chip--plain::before{display:none}
-body.v3 .v3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
-  gap:var(--s5);border-top:1px solid var(--line);padding-top:var(--s6);margin-top:var(--s8)}
-body.v3 .v3-stat .v3-stat-num{display:block;font-size:clamp(2rem,3.6vw,2.875rem);line-height:1;
-  letter-spacing:-.03em;font-weight:730;font-variant-numeric:tabular-nums}
-body.v3 .v3-stat .v3-stat-num i{font-style:normal;color:var(--red)}
-body.v3 .v3-stat .v3-stat-label{display:block;margin-top:var(--s2);font-family:var(--mono);
-  font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-
-/* Safety / fault / gate — ALWAYS L1, never inside a panel or accordion.
-   Deliberately NOT red-filled: a calm, unmissable, permanent banner. */
-body.v3 .v3-safety{background:var(--red-tint);border:1px solid var(--red-line);
-  border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s4) var(--s5);
-  color:var(--ink);font-size:.96875rem}
-body.v3 .v3-safety strong{color:var(--red-dark)}
-body.v3 .v3-safety .v3-label{display:block;margin-bottom:var(--s1);color:var(--red-dark)}
-
-/* ---------- 06 · BUTTONS & LINKS ----------------------------------------- */
-body.v3 .v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  min-height:44px;padding:10px var(--s5);border-radius:var(--r-pill);border:1px solid var(--ink);
-  background:var(--ink);color:#fff;font:inherit;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;
-  text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease),
-  background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-body.v3 .v3-btn:hover{background:#000;color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,22,26,.4)}
-body.v3 .v3-btn:active{transform:translateY(0)}
-body.v3 .v3-btn--red{background:var(--red);border-color:var(--red)}
-body.v3 .v3-btn--red:hover{background:var(--red-dark);border-color:var(--red-dark)}
-body.v3 .v3-btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-body.v3 .v3-btn--ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
-body.v3 .v3-more{font-weight:600;text-decoration:none;color:var(--ink)}
-body.v3 .v3-more::after{content:" →";color:var(--red);transition:transform var(--t-fast) var(--ease);display:inline-block}
-body.v3 .v3-more:hover::after{transform:translateX(3px)}
-
-/* ---------- 07 · TABS — progressive enhancement ONLY ---------------------
-   DEFAULT (no html.v3js): .v3-tablist is display:none; every .v3-panel is
-   visible, stacked in source order, each headed by .v3-panel-head.
-   WITH html.v3js: tablist appears; JS sets hidden / .is-active; only the
-   active panel shows. CSS never hides a panel on its own authority alone —
-   hiding requires BOTH html.v3js AND the JS-set state. */
-body.v3 .v3-tabs{margin-block:var(--s6)}
-body.v3 .v3-tablist{display:none}
-html.v3js body.v3 .v3-tablist{display:flex;flex-wrap:wrap;gap:var(--s1);
-  border-bottom:1px solid var(--line);margin-bottom:var(--s6);overflow-x:auto;scrollbar-width:none}
-html.v3js body.v3 .v3-tablist::-webkit-scrollbar{display:none}
-body.v3 .v3-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;
-  flex:0 0 auto;font-size:.96875rem;font-weight:550;color:var(--muted);white-space:nowrap;
-  padding:var(--s3) var(--s4);margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;
-  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
-body.v3 .v3-tab:hover{color:var(--ink);background:var(--paper-2)}
-body.v3 .v3-tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--red)}
-body.v3 .v3-panel{padding-block:var(--s2)}
-body.v3 .v3-panel + .v3-panel{margin-top:var(--s7)} /* no-JS stacked rhythm */
-html.v3js body.v3 .v3-panel{margin-top:0}
-html.v3js body.v3 .v3-panel[hidden]{display:none!important}
-html.v3js body.v3 .v3-panel.is-active{display:block;animation:v3-panel-in var(--t-med) var(--ease)}
-@keyframes v3-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-body.v3 .v3-panel-head{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin:0 0 var(--s4)}
-html.v3js body.v3 .v3-panel-head{position:absolute;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap} /* tab button already names it */
-
-/* ---------- 08 · ACCORDIONS — native <details>, closed by default -------- */
-body.v3 .v3-acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--sh-inset-hi);margin-bottom:var(--s3);overflow:hidden}
-body.v3 .v3-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);
-  padding:var(--s4) var(--s5);font-weight:600;letter-spacing:-.01em;min-height:52px;
-  transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary::-webkit-details-marker{display:none}
-body.v3 .v3-acc > summary::marker{content:""}
-body.v3 .v3-acc > summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;
-  background:transparent;border:1.5px solid var(--line-2);transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc[open ] > summary::before{background:var(--red);border-color:var(--red)} /* open-state tick */
-body.v3 .v3-acc > summary::after{content:"";flex:0 0 auto;margin-left:auto;width:9px;height:9px;
-  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
-  transform:rotate(45deg) translateY(-2px);transition:transform var(--t-med) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary:hover{background:var(--surface-2)}
-body.v3 .v3-acc > summary:hover::after{border-color:var(--red)}
-body.v3 .v3-acc[open ] > summary{border-bottom:1px solid var(--line)}
-body.v3 .v3-acc[open ] > summary::after{transform:rotate(225deg) translateY(-2px)}
-body.v3 .v3-acc-body{padding:var(--s5)}
-body.v3 .v3-acc-body > :last-child{margin-bottom:0}
-body.v3 .v3-acc .v3-acc{margin:var(--s3) 0 0} /* nested L3-in-L3 / L3-in-L2 */
-body.v3 .v3-acc .v3-acc > summary{padding:var(--s3) var(--s4);font-size:.96875rem}
-
-/* ---------- 09 · SIDE RAIL (towers-style) --------------------------------
-   ≥1024px: sticky left rail + content. <1024px: rail becomes a horizontal
-   bar above content (same markup, no JS). */
-body.v3 .v3-rail-layout{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
-body.v3 .v3-rail{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
-  padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-  box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-rail::-webkit-scrollbar{display:none}
-body.v3 .v3-rail a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;color:var(--ink-2);
-  padding:var(--s2) var(--s4);border-radius:var(--r-pill);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-rail a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--ink);color:#fff}
-body.v3 .v3-rail .v3-rail-label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);align-self:center;flex:0 0 auto}
-@media (min-width:1024px){
-  body.v3 .v3-rail-layout{grid-template-columns:var(--rail-w) minmax(0,1fr);gap:var(--s8)}
-  body.v3 .v3-rail{position:sticky;top:calc(var(--nav-h) + var(--s5));flex-direction:column;overflow:visible;padding:var(--s3)}
-  body.v3 .v3-rail a{white-space:normal;border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-  body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--paper-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
-}
-
-/* ---------- 10 · PHOTO PLATE --------------------------------------------- */
-body.v3 .v3-plate{margin:0;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
-body.v3 .v3-plate--wide img{aspect-ratio:16/9}
-body.v3 .v3-plate figcaption{padding:var(--s3) var(--s4);font-family:var(--mono);font-size:.75rem;
-  letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
-body.v3 .v3-plate figcaption b{color:var(--ink);font-weight:600}
-
-/* ---------- 11 · COMPACT TABLE ------------------------------------------- */
-body.v3 .v3-tablewrap{overflow:auto;max-height:70vh;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5;
-  font-variant-numeric:tabular-nums}
-body.v3 .v3-table caption{text-align:left;padding:var(--s4) var(--s5);font-weight:650;letter-spacing:-.01em}
-body.v3 .v3-table th,body.v3 .v3-table td{padding:10px var(--s4);text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-body.v3 .v3-table thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);
-  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line-2);white-space:nowrap}
-body.v3 .v3-table tbody tr{transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-table tbody tr:hover{background:var(--surface-2)}
-body.v3 .v3-table tbody tr:last-child td{border-bottom:0}
-body.v3 .v3-table td.v3-num,body.v3 .v3-table th.v3-num{text-align:right}
-body.v3 .v3-table .v3-rowhead{font-weight:620;color:var(--ink)}
-
-/* ---------- 12 · FOOTER --------------------------------------------------- */
-body.v3 .v3-footer{margin-top:var(--s10);border-top:1px solid var(--line);background:#fff}
-body.v3 .v3-footer-in{max-width:var(--container);margin-inline:auto;padding:var(--s8) var(--s6);
-  display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:flex-start;justify-content:space-between}
-body.v3 .v3-footer .v3-foot-brand{font-weight:750;letter-spacing:-.02em;font-size:1.0625rem}
-body.v3 .v3-footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-body.v3 .v3-footer nav a{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:550}
-body.v3 .v3-footer nav a:hover{color:var(--red-dark)}
-body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint)}
-
-/* ---------- 13 · RESPONSIVE ---------------------------------------------- */
-@media (max-width:1023px){
-  body.v3 .v3-hero{padding-block:var(--s9) var(--s8)}
-}
-@media (max-width:768px){
-  body.v3{font-size:16px}
-  body.v3 .v3-container{padding-inline:var(--s5)}
-  body.v3 .v3-nav-in{padding-inline:var(--s5);gap:var(--s5)}
-  body.v3 .v3-section{padding-block:var(--s8)}
-  body.v3 .v3-card{padding:var(--s5)}
-  body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
-}
-@media (max-width:640px){
-  /* Labelled-card table reflow: every cell carries data-label in markup. */
-  body.v3 .v3-tablewrap{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}
-  body.v3 .v3-table,body.v3 .v3-table tbody,body.v3 .v3-table tr,body.v3 .v3-table td{display:block;width:100%}
-  body.v3 .v3-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
-  body.v3 .v3-table tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-    box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
-  body.v3 .v3-table td{border-bottom:1px solid var(--line);padding:var(--s2) 0;text-align:left!important}
-  body.v3 .v3-table tr td:last-child{border-bottom:0}
-  body.v3 .v3-table td::before{content:attr(data-label);display:block;font-family:var(--mono);
-    font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
-  body.v3 .v3-table td:not([data-label])::before{content:none}
-}
-@media (max-width:480px){
-  body.v3 .v3-nav{--nav-h:56px}
-  body.v3 .v3-logo small{display:none}
-  body.v3 .v3-hero-actions .v3-btn{flex:1 1 auto}
-  body.v3 .v3-stats{grid-template-columns:1fr 1fr}
-  body.v3 .v3-acc > summary{padding:var(--s4)}
-  body.v3 .v3-acc-body{padding:var(--s4)}
-  body.v3 .v3-footer-in{padding:var(--s7) var(--s5)}
-}
-
-/* ---------- 14 · REDUCED MOTION ------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
-  body.v3 *,body.v3 *::before,body.v3 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  body.v3 .v3-card:hover,body.v3 .v3-btn:hover{transform:none}
-}
-
-/* ---------- 15 · PRINT ------------------------------------------------------
-   White ground; nav/rail/footer-nav hidden. CSS cannot force closed
-   <details> open and cannot un-hide an inactive tab panel — print shows
-   L1 + whatever layers are open/active on screen. Accepted limitation,
-   documented in design-system.md §11. */
-@media print{
-  body.v3{background:#fff;color:#000;font-size:11pt}
-  body.v3 .v3-nav,body.v3 .v3-rail,body.v3 .v3-tablist,body.v3 .v3-hero-actions{display:none!important}
-  body.v3 .v3-hero{padding-block:24pt;border-bottom:1pt solid #000}
-  body.v3 .v3-hero::before,body.v3 .v3-hero::after{display:none}
-  body.v3 .v3-card,body.v3 .v3-plate,body.v3 .v3-acc,body.v3 .v3-tablewrap{
-    box-shadow:none!important;border:1pt solid #999;break-inside:avoid}
-  body.v3 .v3-footer{background:#fff}
-  body.v3 a{color:#000;text-decoration:none}
-}
-</style>
-<style id="v3-page">
-body.v3 .head{display:flex;align-items:baseline;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s5)}
-body.v3 .head h2{margin:0}
-body.v3 .num,body.v3 .tq-section-no{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;color:var(--red-dark)}
-body.v3 .tag{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-body.v3 .ev-onpage{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s7)}
-body.v3 .ev-onpage a{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.04em;color:var(--ink-2);text-decoration:none;border:1px solid var(--line-2);border-radius:var(--r-pill);padding:var(--s2) var(--s3);background:var(--surface)}
-body.v3 .ev-onpage a:hover{border-color:var(--red);color:var(--red-dark)}
-body.v3 .lab,body.v3 .v3-card-meta{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark);display:block;margin-bottom:var(--s2)}
-body.v3 .val{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin-bottom:var(--s2)}
-body.v3 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5);margin:var(--s5) 0}
-body.v3 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6)}
-body.v3 .fl-note{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:var(--r-md);background:var(--surface-2);padding:var(--s4) var(--s5);margin:var(--s5) 0}
-body.v3 .fl-note-tag{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark);display:block;margin-bottom:var(--s2)}
-body.v3 .mono{font-family:var(--mono)}
-body.v3 .small{font-size:.875rem;line-height:1.55}
-body.v3 .dim{color:var(--muted)}
-body.v3 .pathstrip{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s6)}
-body.v3 .plabel{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-
-body.v3 .tq-safety{margin-top:var(--s6)}
-body.v3 .tq-safety-head{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-dark)}
-body.v3 .tq-figure{margin:var(--s5) 0}
-body.v3 .fl-bandhead{position:relative}
-body.v3 .fl-ghost{display:none}
-body.v3 .takeaways{margin-top:var(--s7)}
-body.v3 .learn-grid{display:grid}
-
-</style>
+<link rel="stylesheet" href="nb.css">
 </head>
-<body class="v3">
-<header class="v3-nav">
-  <div class="v3-nav-in">
-    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-    <nav class="v3-nav-links" aria-label="Main">
-      <a href="learn.html" aria-current="page">LEARN</a>
-      <a href="rig.html">THE RIG</a>
-      <a href="tools.html">TOOLS</a>
-      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
-      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
+    <nav aria-label="Site">
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="rig.html">The Rig</a>
+      <a href="guide-mxr-2000.html">Guides</a>
+      <a href="tools.html">Bench Tools</a>
+      <a href="ampmatch.html">AmpMatch</a>
+      <a href="quiz.html">Quiz</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="v3-hero">
-  <div class="v3-container">
-    <span class="v3-kicker">Learn · Stage 3 · Bench Skills</span>
-    <h1 class="v3-display">Bench Skills</h1>
-    <p class="v3-lede">How vintage gear is safely assessed: the order you look, what you are allowed to conclude at each step, and where the assessment stops. These skills are taught generically — the worked examples live in the Rig, where real units carry real gates.</p>
-    <div style="margin-top:var(--s5)"><p class="v3-small">Learn · Stage 3 · Bench &amp; Restoration Skills — Read before: <a href="learn-fundamentals.html">Fundamentals</a> and the Stage 2 role guides. Read next: the <a href="telemetry.html">Instruments Lab</a>.</p></div>
-  </div>
-</section>
-<div class="v3-container">
-<ul class="v3-chips" style="margin:0 0 var(--s3)"><li class="v3-chip v3-chip--plain"><a href="learn-start-here.html">0 · Start Here</a></li><li class="v3-chip v3-chip--plain"><a href="learn-fundamentals.html">1 · Fundamentals</a></li><li class="v3-chip v3-chip--plain"><a href="learn.html#stage-2">2 · Design &amp; Build</a></li><li class="v3-chip"><a href="learn-bench-skills.html">3 · Bench Skills</a></li><li class="v3-chip v3-chip--plain"><a href="quiz.html">Quiz — Test Yourself</a></li></ul><div style="margin-bottom:var(--s7)"><p class="v3-small">Before: <a href="learn-crossovers.html">Crossovers, Taught</a> (Stage 2) · Next: <a href="telemetry.html">Instruments Lab</a> (Stage 3)</p></div>
-<nav aria-label="On this page" class="ev-onpage"><a href="#assessment-order">The assessment order</a><a href="#visual-inspection">Visual inspection — seen, not inferred</a><a href="#cold-checks">Cold checks</a><a href="#cleaning-deoxit">Cleaning &amp; DeoxIT practice</a><a href="#recap-logic">Recap logic</a><a href="#when-to-stop">When to stop — gating a unit</a><a href="#worked-examples">Worked examples — in the Rig</a></nav>
-<section class="v3-section" id="assessment-order">
-<span class="tq-section-no">01</span>
-<h2 class="tq-band ev-bandhead">The assessment order</h2>
+<main class="wrap">
+<section class="hero"><div class="gridtex" aria-hidden="true"></div><div class="wrap" style="position:relative">
+  
+    <span class="kicker">Learn · Stage 3 · Bench Skills</span>
+    <h1 class="page">Bench Skills</h1>
+    <p class="lede">How vintage gear is safely assessed: the order you look, what you are allowed to conclude at each step, and where the assessment stops. These skills are taught generically — the worked examples live in the Rig, where real units carry real gates.</p>
+    <div><p class="small">Learn · Stage 3 · Bench &amp; Restoration Skills — Read before: <a href="learn-fundamentals.html">Fundamentals</a> and the Stage 2 role guides. Read next: the <a href="telemetry.html">Instruments Lab</a>.</p></div>
+  </div></section>
+
+<section class="sect" aria-label="Learning path"><ul class="chips"><li class="chip"><a href="learn-start-here.html">0 · Start Here</a></li><li class="chip"><a href="learn-fundamentals.html">1 · Fundamentals</a></li><li class="chip"><a href="learn.html#stage-2">2 · Design &amp; Build</a></li><li class="chip"><a href="learn-bench-skills.html">3 · Bench Skills</a></li><li class="chip"><a href="quiz.html">Quiz — Test Yourself</a></li></ul><div><p class="small">Before: <a href="learn-crossovers.html">Crossovers, Taught</a> (Stage 2) · Next: <a href="telemetry.html">Instruments Lab</a> (Stage 3)</p></div>
+<nav aria-label="On this page"><ul class="chips"><li class="chip"><a href="#assessment-order">The assessment order</a></li><li class="chip"><a href="#visual-inspection">Visual inspection — seen, not inferred</a></li><li class="chip"><a href="#cold-checks">Cold checks</a></li><li class="chip"><a href="#cleaning-deoxit">Cleaning &amp; DeoxIT practice</a></li><li class="chip"><a href="#recap-logic">Recap logic</a></li><li class="chip"><a href="#when-to-stop">When to stop — gating a unit</a></li><li class="chip"><a href="#worked-examples">Worked examples — in the Rig</a></li></ul></nav></section><section class="sect" id="assessment-order">
+<div class="sect-head"><span class="kicker">01</span><h2 class="sect-t">The assessment order</h2></div>
 <p>Assessment runs in one direction only: from what you can learn with the unit unpowered and untouched, toward — never starting from — the question of power. Each step exists because the step after it is riskier than the one before, and each step can end the assessment on its own. Skipping ahead does not save time; it spends information you can never get back, because a fault powered is a fault changed.</p>
-<div class="v3-tablewrap"><table class="v3-table">
+<div class="tbl-wrap"><table class="data">
 <thead><tr><th>Order</th><th>Step</th><th>What it can establish</th><th>What it can never establish</th></tr></thead>
 <tbody>
 <tr><td data-l="Order" data-label="Order">1</td><td data-l="Step" data-label="Step">History &amp; exterior</td><td data-l="What it can establish" data-label="What it can establish">What is known about the unit, visible damage, missing or incorrect parts, signs of previous work</td><td data-l="What it can never establish" data-label="What it can never establish">Anything electrical</td></tr>
@@ -393,8 +44,7 @@ body.v3 .learn-grid{display:grid}
 <tr><td data-l="Order" data-label="Order">5</td><td data-l="Step" data-label="Step">Decision</td><td data-l="What it can establish" data-label="What it can establish">A documented verdict: proceed to a verified power-up procedure, repair first, or gate the unit and stop</td><td data-l="What it can never establish" data-label="What it can never establish">—</td></tr>
 </tbody>
 </table></div>
-<div class="tq-safety v3-safety">
-<p class="tq-safety-head">Safety — the standing rules of this hub</p>
+<div class="safety" role="alert"><span class="kicker">Safety — the standing rules of this hub</span>
 <p>Assessment of vintage equipment is unpowered work until a verified procedure for the specific unit says otherwise. The following rules govern every lesson and every worked example linked from this page.</p>
 <ul>
 <li>Mains voltage can be present inside a unit whenever it is plugged in. Internal inspection and cold checks are done unplugged.</li>
@@ -404,11 +54,10 @@ body.v3 .learn-grid{display:grid}
 <li>When the assessment reaches the limit of your training, tools, or documentation, stop. A gated unit is a correct outcome, not a failed one.</li>
 </ul>
 </div>
-</section><section class="v3-section" id="visual-inspection">
-<span class="tq-section-no">02</span>
-<h2 class="tq-band ev-bandhead">Visual inspection — seen, not inferred</h2>
+</section><section class="sect" id="visual-inspection">
+<div class="sect-head"><span class="kicker">02</span><h2 class="sect-t">Visual inspection — seen, not inferred</h2></div>
 <p>Inspection is evidence collection, and its discipline is wording: you record what is in front of you — a discoloured area around a component, a capacitor’s sleeve split, a board that has clearly been worked on before — and you do not promote any of it into a diagnosis on the spot. Heat discolouration near a resistor is a <em>finding</em>; why it happened is a later question, answered with measurements and the unit’s documentation, in that order. Photograph before you touch. The unit you can no longer inspect because you already cleaned, moved, or desoldered something is a lesson every bench teaches exactly once, the expensive way.</p>
-<figure class="tq-figure v3-plate"><svg aria-label="Annotated drawing of two inspection findings: a discoloured area around a component, and a split capacitor sleeve" role="img" style="font-family:'JetBrains Mono',monospace" viewbox="0 0 920 260">
+<figure class="diagram"><svg aria-label="Annotated drawing of two inspection findings: a discoloured area around a component, and a split capacitor sleeve" role="img" style="font-family:'JetBrains Mono',monospace" viewbox="0 0 920 260">
 <rect fill="#fdf6e0" height="170" stroke="#16120c" stroke-width="3" width="880" x="20" y="30"></rect>
 <rect fill="#fff8e8" height="34" stroke="#16120c" stroke-width="2.5" width="150" x="70" y="80"></rect>
 <line stroke="#16120c" stroke-width="2.5" x1="84" x2="84" y1="80" y2="60"></line><line stroke="#16120c" stroke-width="2.5" x1="206" x2="206" y1="80" y2="60"></line>
@@ -423,36 +72,31 @@ body.v3 .learn-grid{display:grid}
 <text fill="#16120c" font-size="12" x="700" y="140">with measurements</text>
 <text fill="#16120c" font-size="11" x="20" y="232">AN ANNOTATED DRAWING — the findings named in the text above, drawn the way they are written down.</text>
 </svg><figcaption>Drawn, not photographed: the two findings this section names — a discoloured area around a component, a capacitor’s sleeve split — recorded as seen, with no diagnosis attached. That wording discipline is the lesson.</figcaption></figure>
-</section><section class="v3-section" id="cold-checks">
-<span class="tq-section-no">03</span>
-<h2 class="tq-band ev-bandhead">Cold checks</h2>
+</section><section class="sect" id="cold-checks">
+<div class="sect-head"><span class="kicker">03</span><h2 class="sect-t">Cold checks</h2></div>
 <p>Cold checks are meter work on an unpowered unit: continuity where a path should be continuous, resistance where a value is documented, a component measured properly — out of circuit where the circuit would corrupt the reading. Their power is negative as much as positive: a cold check that fails stops everything, cheaply and safely. Their limit is the standing rule in the safety panel above, and it is worth meeting twice: <strong>a cold-test pass is not a power-up clearance.</strong> A unit can pass every cold check you own and still be a unit you do not power, because the finding that gates it — damage seen at inspection, a fault in its history — is not a cold-check question at all.</p>
-</section><section class="v3-section" id="cleaning-deoxit">
-<span class="tq-section-no">04</span>
-<h2 class="tq-band ev-bandhead">Cleaning &amp; DeoxIT practice</h2>
+</section><section class="sect" id="cleaning-deoxit">
+<div class="sect-head"><span class="kicker">04</span><h2 class="sect-t">Cleaning &amp; DeoxIT practice</h2></div>
 <p>Cleaning is assessment hygiene before it is anything else: oxidised contacts and dirty control tracks manufacture symptoms — dropouts, crackle, intermittent channels — that imitate real faults, so contacts and controls are cleaned before their behaviour is judged. Contact cleaner of the DeoxIT type is the standard tool for switches, connectors, and potentiometer tracks: applied sparingly, worked through the control’s travel, allowed to do its chemistry, and followed by a re-test. Two fences keep cleaning honest. It is done unplugged, like everything else on this page. And it is never reported as a repair: a control that works after cleaning was contaminated; a fault that survives cleaning is a fault, and it goes back into the assessment as one.</p>
-<aside class="fl-note"><span class="fl-note-tag">Bench note</span> Contact cleaner has ended more “faults” on my bench than any soldering iron I own. Clean first, judge second — the assessment order is not bureaucracy. It is the order that keeps a dirty contact from being diagnosed as a dead board.</aside>
-</section><section class="v3-section" id="recap-logic">
-<span class="tq-section-no">05</span>
-<h2 class="tq-band ev-bandhead">Recap logic</h2>
+<aside class="note"><b>Bench note:</b> Contact cleaner has ended more “faults” on my bench than any soldering iron I own. Clean first, judge second — the assessment order is not bureaucracy. It is the order that keeps a dirty contact from being diagnosed as a dead board.</aside>
+</section><section class="sect" id="recap-logic">
+<div class="sect-head"><span class="kicker">05</span><h2 class="sect-t">Recap logic</h2></div>
 <p>Electrolytic capacitors age whether a unit is used or not, which is why replacing them — a recap — is the most discussed job in vintage audio, and the most often argued about as if it were a religion. The logic taught here is narrower and duller, and it will keep you out of more trouble: capacitors are replaced on <em>evidence and role</em>, not on age alone or fashion alone. A capacitor that measures out of specification, shows physical failure, or sits in a power-supply role where its failure endangers the rest of the unit earns replacement on the record. A network whose components measure in specification and whose documented design depends on their values — a factory crossover network is the standing example — is a different case: there, “cleaned up and checked” and “recapped” are different sentences, and only the true one gets written. Parts are replaced with the value, rating, and type the documentation specifies, recorded designator by designator as the work is done — never from memory, never upgraded by guesswork in a direction the design did not ask for.</p>
-</section><section class="v3-section" id="when-to-stop">
-<span class="tq-section-no">06</span>
-<h2 class="tq-band ev-bandhead">When to stop — gating a unit</h2>
+</section><section class="sect" id="when-to-stop">
+<div class="sect-head"><span class="kicker">06</span><h2 class="sect-t">When to stop — gating a unit</h2></div>
 <p>Every assessment ends in one of three verdicts, and the third is a success state: <strong>proceed</strong>, under a verified procedure for that unit; <strong>repair first</strong>, with the finding named; or <strong>gate</strong> — the unit stays off, unconnected to speakers, its status written down exactly as it stands, until the blocking question is answered. Gating is what a bench does instead of hoping. A gated unit keeps its options; a unit powered past a gate may not. If you take one sentence from this hub to your own bench, take that one.</p>
-</section><section class="v3-section" id="worked-examples">
-<div class="fl-bandhead"><span aria-hidden="true" class="fl-ghost">BENCH</span><span class="tq-section-no">07</span>
-<h2 class="tq-band ev-bandhead">Worked examples — in the Rig</h2></div>
+</section><section class="sect" id="worked-examples">
+<div class="sect-head"><span class="kicker">07</span><h2 class="sect-t">Worked examples — in the Rig</h2></div>
 <p>The skills above are taught generically here on purpose. Their worked examples are real units with real histories, and those stories live whole in the Rig section — this hub links into them rather than retelling them:</p>
-<div class="learn-grid v3-grid">
-<div class="panel ticket tq-card v3-card"><h3><a href="guide-mxr-130.html">MXR-130 — two units, two assessments</a></h3><p>Two receivers of the same model, kept strictly separate, each with its own findings and its own gate. The worked example for why one model’s assessment never borrows another unit’s results.</p></div>
-<div class="panel ticket tq-card v3-card"><h3><a href="guide-mxr-2000.html">MXR-2000 — a gated unit</a></h3><p>A receiver whose story is, so far, an assessment and a decision to stop. Read it as the gating verdict written out in full.</p></div>
-<div class="panel ticket tq-card v3-card"><h3><a href="guide-carver-amps.html">Carver amplifiers — protection, stated plainly</a></h3><p>What a protection scheme does and does not cover, and how that changes what an assessment is allowed to conclude.</p></div>
-<div class="panel ticket tq-card v3-card"><h3><a href="guide-bose-102.html">Bose 10.2 Series II — back in service</a></h3><p>The restoration story is complete, and the pair served in the Dec 25, 2026 Christmas swap. The internals file stays open: the wirewound resistor and wooden-bobbin inductor values and a wire-by-wire trace are still owed.</p></div>
-<div class="panel ticket tq-card v3-card"><h3><a href="bose-301.html">Bose 301 Series V — a rebuild, documented</a></h3><p>Inspection, decision, and rebuild recorded step by step — including which parts of the original design were deliberately left as designed.</p></div>
-<div class="panel ticket tq-card v3-card"><h3><a href="telemetry.html">Instruments Lab</a></h3><p>Stage 3’s other half: the site’s instruments, including the meter-based pre-power audit that bridges Fundamentals and the bench. Cold checks stop being an abstraction once a meter is in your hand — this is where you practise reading one.</p></div>
+<div class="grid">
+<div class="card"><h3><a href="guide-mxr-130.html">MXR-130 — two units, two assessments</a></h3><p>Two receivers of the same model, kept strictly separate, each with its own findings and its own gate. The worked example for why one model’s assessment never borrows another unit’s results.</p></div>
+<div class="card"><h3><a href="guide-mxr-2000.html">MXR-2000 — a gated unit</a></h3><p>A receiver whose story is, so far, an assessment and a decision to stop. Read it as the gating verdict written out in full.</p></div>
+<div class="card"><h3><a href="guide-carver-amps.html">Carver amplifiers — protection, stated plainly</a></h3><p>What a protection scheme does and does not cover, and how that changes what an assessment is allowed to conclude.</p></div>
+<div class="card"><h3><a href="guide-bose-102.html">Bose 10.2 Series II — back in service</a></h3><p>The restoration story is complete, and the pair served in the Dec 25, 2026 Christmas swap. The internals file stays open: the wirewound resistor and wooden-bobbin inductor values and a wire-by-wire trace are still owed.</p></div>
+<div class="card"><h3><a href="bose-301.html">Bose 301 Series V — a rebuild, documented</a></h3><p>Inspection, decision, and rebuild recorded step by step — including which parts of the original design were deliberately left as designed.</p></div>
+<div class="card"><h3><a href="telemetry.html">Instruments Lab</a></h3><p>Stage 3’s other half: the site’s instruments, including the meter-based pre-power audit that bridges Fundamentals and the bench. Cold checks stop being an abstraction once a meter is in your hand — this is where you practise reading one.</p></div>
 </div>
-</section><div class="panel ticket tq-card takeaways v3-card">
+</section><div class="card">
 <h3>Key takeaways</h3>
 <ul>
 <li><strong>Assessment order is fixed:</strong> history and exterior, internal inspection, cold checks, cleaning, decision — in that order, each step able to end the assessment.</li>
@@ -461,22 +105,15 @@ body.v3 .learn-grid{display:grid}
 <li><strong>Recap on evidence and role,</strong> to documented values — and never describe cleaned-and-checked work as a recap.</li>
 <li><strong>Gating a unit is a correct outcome.</strong> Off, unconnected, status written down exactly as it stands.</li>
 </ul>
-</div><p class="small v3-card" style="margin-top:18px">Previous lesson: <a href="learn-crossovers.html">Crossovers, Taught</a> · Next: <a href="telemetry.html">Instruments Lab</a></p>
+</div><p class="small">Previous lesson: <a href="learn-crossovers.html">Crossovers, Taught</a> · Next: <a href="telemetry.html">Instruments Lab</a></p>
 
-</div>
 </main>
-<footer class="v3-footer">
-  <div class="v3-footer-in">
-    <div>
-      <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">Ohm Sweet Ohm</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
-    </nav>
-    <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+<footer>
+  <div class="foot-in">
+    <span class="brand">Ohm <i>Sweet</i> Ohm</span>
+    <span class="contact">Ask My AI Audio Expert: <b>COUNT COUILLON</b> · countcouillon@gmail.com · (504) 321-1888</span>
+    <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
-
 </body>
 </html>
