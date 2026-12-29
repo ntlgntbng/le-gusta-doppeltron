@@ -6,101 +6,33 @@
 <title>Device-Fit Refitter — Bench Tools — ntlgntbng</title>
 <meta name="description" content="Refit an existing PEQ preset to a constrained device — fewer bands, gain and Q limits, shelf support, preamp rules — and see the error curve and a plain-English loss report. Fully offline.">
 <link rel="stylesheet" href="nb.css">
-<style>
-:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--sp7:48px;--sp8:64px;--sp9:96px;--tq-red-sm:#ff6a4d;--tq-paper:#0d0f0e;--tq-cream:#151816;--tq-ink:#ece7db;--tq-bench:#101312;--tq-yellow:#ffb000;--tq-yellow-soft:#8a6100;--tq-red:#ff6a4d;--tq-orange:#ff7a1a;--tq-teal:#2a9d8f;--tq-green:#25c05e;--tq-border:3px solid #ece7db;--tq-shadow-s:5px 5px 0 #000;--tq-shadow:8px 8px 0 #000}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.62;color:var(--tq-ink);background-color:var(--tq-paper);background-image:radial-gradient(circle at 1px 1px, rgba(236,231,219,.10) 1px, transparent 1.45px),linear-gradient(rgba(236,231,219,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(236,231,219,.04) 1px, transparent 1px);background-size:18px 18px,36px 36px,36px 36px}
-.qa-topbar{position:sticky;top:0;z-index:80;background:#ece7db;color:#0d0f0e;border-bottom:4px solid #ff6a4d}
-.qa-topbar-in{max-width:1180px;margin:auto;padding:10px 18px 8px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
-.qa-logo{font-family:"Arial Black",sans-serif;font-size:24px;letter-spacing:-.5px;line-height:1;text-decoration:none;color:#ffb000}
-.qa-logo small{display:block;font-family:ui-monospace,monospace;font-size:9px;letter-spacing:.34em;color:#0d0f0e;margin-top:3px}
-.qa-topbar nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%;flex-wrap:nowrap;margin:0}
-.qa-topbar nav::-webkit-scrollbar{display:none}
-.qa-topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;padding:7px 12px;border:2px solid transparent;background:transparent;color:#0d0f0e}
-.qa-topbar nav a:hover,.qa-topbar nav a[aria-current]{background:#ffb000;color:#ece7db;border-color:#ffb000;box-shadow:3px 3px 0 #ff6a4d}
-.qa-topbar nav span.kicker{align-self:center;flex:0 0 auto;color:#ffb000;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.22em;padding:0 2px}
-.qa-footer{background:#ece7db;color:#0d0f0e;border-top:5px solid #ffb000;padding:34px 18px;margin-top:54px;text-align:center}
-.qa-footer .qa-display{font-family:"Arial Black",sans-serif;font-size:clamp(24px,5vw,44px);line-height:1;color:#ffb000}
-.qa-footer p{font-family:ui-monospace,monospace;font-size:12px;line-height:1.7;letter-spacing:.08em;margin:10px 0 0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,36px)}
-.kicker{font-family:ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ff6a4d}
-h1{font-family:"Arial Black",sans-serif;font-size:clamp(30px,5.4vw,54px);line-height:1.02;margin:.18em 0 .3em;text-transform:uppercase}
-h2{font-family:"Arial Black",sans-serif;font-size:clamp(20px,3vw,28px);text-transform:uppercase;margin:1.4em 0 .5em}
-.card{background:var(--tq-cream);border:var(--tq-border);box-shadow:var(--tq-shadow);padding:24px;margin:22px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-height:44px;padding:12px 20px;border:3px solid #ece7db;background:var(--tq-yellow);color:#ece7db;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 #000;transition:transform .13s ease,box-shadow .13s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
-.btn.ghost{background:var(--tq-cream)}
-input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #ece7db;background:#151816;color:#ece7db;max-width:100%}
-label{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:2px solid #ece7db;padding:7px 9px;text-align:left;vertical-align:top}
-th{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#ece7db;color:#0d0f0e}
-.tscroll{overflow-x:auto}
-:focus-visible{outline:3px solid #ece7db;outline-offset:2px;box-shadow:0 0 0 7px var(--tq-yellow)}
-@media(max-width:640px){.qa-topbar-in{padding:10px 13px 8px}.qa-topbar nav{width:100%}.card{padding:16px}}
-@media print{.qa-topbar,.qa-footer{display:none}body{background:#151816}.card{box-shadow:none}}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:800px){.grid3{grid-template-columns:1fr 1fr}}
-.field{margin:10px 0}.field label{display:block;font-size:14px;margin-bottom:4px}
-.field input,.field select{width:100%}
-textarea{width:100%;font-family:ui-monospace,monospace;font-size:13.5px;line-height:1.5}
-.mono{font-family:ui-monospace,monospace;font-size:13.5px}
-.small{font-size:14px}.note{background:#8a6100;border:2px solid #ece7db;padding:10px 12px;font-size:14.5px}
-.stopbox{background:#4a241c;border:3px solid #ff6a4d;padding:14px 16px;font-weight:600}
-.okbox{background:#223c2e;border:2px solid #ece7db;padding:12px 14px}
-svg.plot{width:100%;height:auto;background:#151816;border:2px solid #ece7db;display:block}
-.legend{font-family:ui-monospace,monospace;font-size:12px;display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}
-.stat{display:flex;gap:22px;flex-wrap:wrap}.stat b{font-family:"Arial Black",sans-serif;font-size:26px;display:block}
-.rowbtns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
-details{margin:10px 0}summary{cursor:pointer;font-weight:700}
-</style>
-<style>
-/* Night Bench chrome for the facelift wrappers (.fl-hero, h2.fl-bar) —
-   re-expressed in nb.css tokens; layout safeguards carried verbatim in
-   effect from the retired chrome block. */
-.fl-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 32px;margin:32px 0;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
-.fl-hero p{margin:0;font-size:1.0625rem;line-height:1.55;max-width:42em}
-.fl-hero strong{text-transform:uppercase}
-.fl-hero .btn{flex:0 0 auto}
-fieldset{min-width:0;max-width:100%}
-legend{max-width:100%;white-space:normal}
-.grid,.grid2,.field{min-width:0}
-input[type="checkbox"]{width:auto}
-.field label input[type="checkbox"]{width:auto;height:auto;padding:0;margin:0 8px 0 0;vertical-align:middle}
-main section{margin-top:48px}
-h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px) bottom left/100% 4px no-repeat,var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
-@media(max-width:640px){.fl-hero{padding:16px 24px}}
-@media print{.fl-hero,h2.fl-bar{box-shadow:none}}
-/* Night Bench recolor overrides: amber buttons keep dark text; ghost and
-   danger/teal buttons keep readable text on the dark theme. */
-.btn{color:#141414}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.danger,.btn.teal,.danger,.st-gate{color:#ece7db}
-</style>
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
     <nav aria-label="Site">
-      <a href="learn.html">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html" aria-current="page">Bench Tools</a>
+      <a href="learn.html">LEARN</a>
+      <a href="rig.html">THE RIG</a>
+      <a href="tools.html" aria-current="page">TOOLS</a>
+      <a href="learn-start-here.html">Start Here</a>
       <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
+      <a href="projects.html">Bench Log</a>
     </nav>
   </div>
 </header>
-<div class="wrap">
-<p class="kicker" style="margin-top:22px">The Bench Tools · Decide &amp; Dial In</p>
-<h1>Device-Fit Refitter</h1>
-<p style="font-size:19px;max-width:46em">You have a preset you like and a device that cannot take it as written — too many bands, a gain past its limit, a shelf it does not support, no preamp at all. Deleting bands 6–10 and clamping the rest is not a refit, it is a different curve with the same filename. I built this to do the honest version: refit the <em>curve</em> to your device&rsquo;s real limits, recompute the preamp from the refitted curve, and show you exactly what was lost, in decibels, before you send anything anywhere.</p>
-<div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-refitter.html" download>Download for offline use</a></div>
+<main id="main" class="wrap">
 
 
-<div class="card" id="tool">
+
+
+
+
+<section class="hero">
+<p class="kicker" style="margin-top:22px">The Bench Tools · Decide &amp; Dial In</p><h1 class="page">Device-Fit Refitter</h1><p style="font-size:19px;max-width:46em">You have a preset you like and a device that cannot take it as written — too many bands, a gain past its limit, a shelf it does not support, no preamp at all. Deleting bands 6–10 and clamping the rest is not a refit, it is a different curve with the same filename. I built this to do the honest version: refit the <em>curve</em> to your device&rsquo;s real limits, recompute the preamp from the refitted curve, and show you exactly what was lost, in decibels, before you send anything anywhere.</p><div class="fl-hero"><p><strong>The standing promise:</strong> every tool works offline — no account, no tracking, your data never leaves your machine. This page is the whole tool: save the file and it runs exactly the same with the network unplugged.</p><a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-refitter.html" download>Download for offline use</a></div>
+</section><div class="card" id="tool">
 <h2 class="fl-bar" style="margin-top:0">The tool</h2>
 <div class="grid2">
 <div>
@@ -145,12 +77,12 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 </div>
 </div>
 </div>
-<details><summary>Or enter / edit filters as a table instead</summary>
+<details class="l3"><summary><span class="lvl">L3</span><span class="t">Or enter / edit filters as a table instead</span><span class="hint"></span></summary><div class="body">
 <p class="small">Use this when your preset lives in a PDF or a forum post. Types: PK (peak), LSQ (low shelf), HSQ (high shelf), LP, HP, NO (notch), APF. After editing, press “Use table as preset”.</p>
 <div class="tscroll"><table><thead><tr><th>Type</th><th>Fc (Hz)</th><th>Gain (dB)</th><th>Q</th><th></th></tr></thead><tbody id="editTable"></tbody></table></div>
 <div class="rowbtns"><button class="btn ghost" id="addRowBtn" type="button">Add row</button><button class="btn ghost" id="useTableBtn" type="button">Use table as preset</button></div>
 <div class="field"><label for="tablePreamp">Source preamp (dB, for reference — the refit recomputes it)</label><input type="number" id="tablePreamp" step="0.1" value="0" style="max-width:160px"></div>
-</details>
+</div></details>
 </div>
 
 <div class="card"><h2 class="fl-bar" style="margin-top:0">Worked example</h2>
@@ -160,14 +92,11 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <div id="demoOut" class="small" aria-live="polite"></div>
 </div>
 
-<div class="card"><h2 class="fl-bar" style="margin-top:0">Why this exists</h2>
-<p>Because the failure is measured, not hypothetical. In a GitHub issue on the Viby player dated 26 December 2026 (<a href="https://github.com/psrisuphan/viby/issues/370">github.com/psrisuphan/viby/issues/370</a>), AutoEq presets allowing gains to ±16 dB met a player validator that accepts only ±12 dB: 19 of 100 strongly-coloured simulated headphones hard-failed with only “Couldn&rsquo;t apply EQ settings.” No curve, no error number, no partial result — just a refusal.</p>
-<p>Contour EQ&rsquo;s guide (<a href="https://contoureq.app/autoeq-to-dongle/">contoureq.app/autoeq-to-dongle</a>) confirms the shape of the problem from the dongle side: band count, filter types, gain limits and preamp support must be checked per model; on a preamp-less dongle a peak boost that needs a preamp still blocks the send; and its refitting happens only inside its own Android app, at send time, with no downloadable refitted file and no published error number. A Head-Fi user asking in public how to convert an oratory preset “into 5 bands” for an RME ADI-2 is the same question with no tool to answer it. This page is that tool: bring any existing preset, pick the real constraints, get a refitted file plus the error you are accepting.</p>
-</div>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Why this exists</span><span class="hint"></span></summary><div class="body"><p>Because the failure is measured, not hypothetical. In a GitHub issue on the Viby player dated 26 December 2026 (<a href="https://github.com/psrisuphan/viby/issues/370">github.com/psrisuphan/viby/issues/370</a>), AutoEq presets allowing gains to ±16 dB met a player validator that accepts only ±12 dB: 19 of 100 strongly-coloured simulated headphones hard-failed with only “Couldn&rsquo;t apply EQ settings.” No curve, no error number, no partial result — just a refusal.</p>
+<p>Contour EQ&rsquo;s guide (<a href="https://contoureq.app/autoeq-to-dongle/">contoureq.app/autoeq-to-dongle</a>) confirms the shape of the problem from the dongle side: band count, filter types, gain limits and preamp support must be checked per model; on a preamp-less dongle a peak boost that needs a preamp still blocks the send; and its refitting happens only inside its own Android app, at send time, with no downloadable refitted file and no published error number. A Head-Fi user asking in public how to convert an oratory preset “into 5 bands” for an RME ADI-2 is the same question with no tool to answer it. This page is that tool: bring any existing preset, pick the real constraints, get a refitted file plus the error you are accepting.</p></div></details>
 
-<div class="card"><h2 class="fl-bar" style="margin-top:0">Data &amp; limits</h2>
-<p class="small">Device table compiled 2026-12-27 from the sources in the table. Only devices documented in those sources appear here; anything else is served by the custom fields above — set the limits from your device&rsquo;s manual, do not guess them.</p>
-<div class="tscroll"><table><thead><tr><th>Target</th><th>Bands</th><th>Gain</th><th>Q</th><th>Shelves</th><th>Preamp</th><th>Source + date</th></tr></thead><tbody id="deviceTable"></tbody></table></div>
+<details class="l2 card"><summary><span class="lvl">L2</span><span class="t">Data &amp; limits</span><span class="hint"></span></summary><div class="body"><p class="small">Device table compiled 2026-12-27 from the sources in the table. Only devices documented in those sources appear here; anything else is served by the custom fields above — set the limits from your device&rsquo;s manual, do not guess them.</p>
+<div class="tscroll"><table class="comp"><thead><tr><th>Target</th><th>Bands</th><th>Gain</th><th>Q</th><th>Shelves</th><th>Preamp</th><th>Source + date</th></tr></thead><tbody id="deviceTable"></tbody></table></div>
 <p>† = not stated in the cited source. The tool fills an editable starting value and the on-screen note flags it; treat it as unverified until you check your device.</p>
 <h3>How the maths works</h3>
 <ul>
@@ -183,15 +112,15 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
 <li>High-pass, low-pass, notch and all-pass source bands are carried into the seed when the budget allows; the greedy stage only ever <em>adds</em> peaks (and shelves at the edges when supported), so an exotic source filter that gets dropped in seeding is recovered only approximately. Its loss appears in the error curve.</li>
 <li>GraphicEQ (fixed-frequency) targets are not refitted here — this tool is for parametric targets. Fixed-band graphic devices need a different fit and are out of scope for v1.</li>
 <li>Device limits age. Firmware updates change band counts and ranges; the table&rsquo;s date is the date of the source, not a promise about today&rsquo;s firmware.</li>
-</ul>
-</div>
+</ul></div></details>
 
 <div class="card"><h2 class="fl-bar" style="margin-top:0">Take it offline</h2>
 <p>This page <em>is</em> the tool. Download the single file below and it runs identically from your disk with the network off — no account, no tracking, your presets never leave your machine. Your files are read locally with the browser&rsquo;s file reader; nothing is transmitted.</p>
 <p><a class="btn" href="https://github.com/ntlgntbng/ohm-sweet-ohm/raw/refs/heads/main/tool-refitter.html" download>Download tool-refitter.html</a>
 <a class="btn ghost" href="https://github.com/ntlgntbng/ohm-sweet-ohm/blob/main/tools-notes/refitter.md">Read the repo notes</a></p>
 </div>
-</div>
+
+</main>
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
@@ -199,6 +128,7 @@ h2.fl-bar{background:linear-gradient(90deg,var(--danger) 0 56px,transparent 56px
     <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
+
 <script>
 "use strict";
 /* ---------- Devices: limits ONLY as documented in research-modern-digital.md (2026-12-27). dagger = not in source, editable default. ---------- */
@@ -384,5 +314,5 @@ $("demoBtn").addEventListener("click",function(){
  document.getElementById("tool").scrollIntoView({behavior:"smooth"});
 });
 </script>
-</body>
-</html>
+
+</body></html>
