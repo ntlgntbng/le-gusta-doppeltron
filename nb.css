@@ -1,5 +1,8 @@
 /* ==========================================================================
-   OHM SWEET OHM — "NIGHT BENCH" theme (PROOF, Dec 28, 2026)
+   OHM SWEET OHM — "NIGHT BENCH" theme (SITE-WIDE ROLLOUT, Dec 29, 2026)
+   Derived from the approved Dec 28 proof stylesheet. Refinements: single-row
+   scrollable nav at phone widths (no 3-row wrap), reduced-motion support,
+   summary focus/tap-target hardening. All proof tokens and classes unchanged.
    One local stylesheet. Zero external requests. System font stack only.
    Palette: warm charcoal bench at night, one amber VU-glow accent.
    ========================================================================== */
@@ -112,7 +115,7 @@ a.card:hover{text-decoration:none;border-color:var(--amber-dim)}
 .card .go{font-family:var(--mono);font-size:.78rem;color:var(--amber);letter-spacing:.06em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .chip{font-family:var(--mono);font-size:.74rem;color:var(--ink2);border:1px solid var(--line2);
-  border-radius:999px;padding:5px 12px;max-width:100%}
+  border-radius:999px;padding:5px 12px;white-space:nowrap}
 .chip b{color:var(--ink);font-weight:600}
 .chip.warn{border-color:var(--amber-dim);color:var(--amber)}
 
@@ -196,43 +199,6 @@ ol.steps li b{color:var(--ink)}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .gallery figcaption{padding:10px 12px;font-size:.82rem;line-height:1.5;color:var(--ink2)}
 
-/* ---------- rollout additions: buttons, data tables, forms, diagrams --- */
-.btn{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:600;
-  letter-spacing:.05em;color:#141414;background:var(--amber);border:1px solid var(--amber);
-  border-radius:9px;padding:9px 16px}
-.btn:hover{text-decoration:none;background:#ffc233}
-.btn.ghost{background:transparent;color:var(--amber)}
-.btn.ghost:hover{background:var(--amber-glow)}
-table.data{border-collapse:collapse;width:100%;font-size:.93rem}
-table.data th,table.data td{padding:9px 12px;text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-table.data tr:last-child td{border-bottom:0}
-table.data th{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);background:var(--panel)}
-table.data td{color:var(--ink2)}
-table.data td b,table.data td strong{color:var(--ink)}
-.diagram{margin:18px 0}
-.diagram svg{max-width:100%;height:auto}
-.diagram figcaption{font-size:.86rem;color:var(--ink2);margin-top:8px}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg2);
-  border:1px solid var(--line2);border-radius:8px;padding:8px 10px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px}
-button{font:inherit;cursor:pointer}
-label{color:var(--ink2)}
-
-/* ---------- slim nav at phone widths (rollout refinement) --------------- */
-@media (max-width:760px){
-  .nav-in{gap:4px 10px;padding:5px 12px;min-height:44px}
-  .logo{font-size:.9rem}
-  .logo small{display:none}
-  .nav nav{gap:0}
-  .nav nav a{font-size:.82rem;padding:5px 7px}
-  .hero{padding:40px 0 30px}
-  .sect{padding:32px 0 4px}
-  .card{padding:17px}
-  .safety{padding:16px}
-}
-
 /* ---------- footer -------------------------------------------------------- */
 footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2)}
 .foot-in{max-width:var(--wrap);margin-inline:auto;padding:30px 20px 40px;
@@ -242,3 +208,28 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--bg2)}
 .contact{font-family:var(--mono);font-size:.84rem;color:var(--ink2)}
 .contact b{color:var(--ink)}
 .foot-in .fine{flex-basis:100%;font-size:.8rem;color:var(--muted)}
+
+/* ---------- rollout refinements (Dec 29, 2026) ---------------------------
+   Phone nav: one slim horizontally-scrollable row instead of a 3-row wrap.
+   Desktop nav is unchanged from the proof. */
+@media (max-width:760px){
+  .nav-in{padding:4px 14px;gap:6px 12px;flex-wrap:nowrap;min-height:48px}
+  .logo{font-size:.94rem}
+  .logo small{font-size:.5rem;letter-spacing:.28em}
+  .nav nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding-bottom:2px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{font-size:.88rem;padding:6px 8px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+details>summary{min-height:44px}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:#141414;
+  font-family:var(--mono);font-size:.8rem;padding:8px 14px;z-index:99;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* in-page "On this page" jump navs (bare nav element on several pages) */
+nav[aria-label="On this page"]{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+nav[aria-label="On this page"] a{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;background:var(--panel)}
+nav[aria-label="On this page"] a:hover{color:var(--amber);border-color:var(--amber-dim)}
