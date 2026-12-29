@@ -6,101 +6,83 @@
 <title>Fundamentals — ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="Stage 1 of the vintage audio learning path: the single definitions reference — signal, level in dBu and dBV against the 0.775 V reference, impedance and load, power and headroom, frequency, decibels, sensitivity, and gain staging.">
 <link rel="stylesheet" href="nb.css">
+<script>document.documentElement.classList.add('v3js');</script>
 </head>
 <body>
-
-<header class="nav">
-  <div class="nav-in">
-    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
-    <nav aria-label="Site">
-      <a href="learn.html" aria-current="page">Learn</a>
-      <a href="rig.html">The Rig</a>
-      <a href="guide-mxr-2000.html">Guides</a>
-      <a href="tools.html">Bench Tools</a>
-      <a href="ampmatch.html">AmpMatch</a>
-      <a href="quiz.html">Quiz</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="gridtex" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative">
-    <span class="kicker">Learn · Stage 1 · Fundamentals</span>
-    <h1 class="page">Fundamentals</h1>
-    <p class="lede">The vocabulary and the physics, defined once. Every other lesson on this path links back to a definition on this page instead of re-explaining it — so if a term stops you anywhere on the site, this is the page it sends you to, and the anchor it sends you to is the definition itself.</p>
-    <p class="small">Learn · Stage 1 · Fundamentals — Read before: <a href="learn-start-here.html">Start Here</a>. Read next: <a href="learn-sources.html">Sources &amp; Formats</a>, the first Stage 2 role guide.</p>
-    <ul class="chips">
-          <li class="chip"><a href="learn-start-here.html">0 · Start Here</a></li>
-          <li class="chip"><a href="learn-fundamentals.html">1 · Fundamentals</a></li>
-          <li class="chip"><a href="learn.html#stage-2">2 · Design &amp; Build</a></li>
-          <li class="chip"><a href="learn-bench-skills.html">3 · Bench Skills</a></li>
-          <li class="chip"><a href="quiz.html">Quiz — Test Yourself</a></li>
-        
-    </ul>
-    <p class="small" style="margin-top:14px">Before: <a href="learn-start-here.html">Start Here</a> · Next: <a href="learn-sources.html">Sources &amp; Formats</a> (Stage 2)</p>
-  </div>
-</section>
-
-<main class="wrap">
-
-    
-      <nav aria-label="On this page" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 4px"><a href="#signal">Signal</a><a href="#level">Level — dBu and dBV</a><a href="#impedance">Impedance</a><a href="#load">Load</a><a href="#power">Power</a><a href="#headroom">Headroom</a><a href="#frequency">Frequency</a><a href="#decibels">Decibels</a><a href="#sensitivity">Sensitivity</a><a href="#gain-staging">Gain staging</a></nav>
-      <section class="sect">
-        <div><p>Ten definitions, in the order the ideas build on each other. Each one is plain first and precise second, and where a worked example earns its place, the arithmetic is shown in full — no step hidden, no number pulled from a specific product unless the page says exactly where it came from.</p></div>
-        <div class="grid" style="margin-top:16px">
-          <article class="card">
-            <span class="meta">01</span>
-            <h3><a href="#signal">Signal</a></h3>
-            <p>A <strong>signal</strong> is the electrical representation of the sound: a voltage that rises and falls in a pattern that mirrors the music.<em></em></p>
-          </article>
-          <article class="card">
-            <span class="meta">02</span>
-            <h3><a href="#level">Level — dBu and dBV</a></h3>
-            <p><strong>Level</strong> is how big a signal is at a given point in the chain, stated as a voltage or as a logarithmic measure against a fixed reference voltage.</p>
-          </article>
-          <article class="card">
-            <span class="meta">03</span>
-            <h3><a href="#impedance">Impedance</a></h3>
-            <p><strong>Impedance</strong> is the opposition a circuit presents to an alternating-current signal, measured in ohms (Ω).<em></em></p>
-          </article>
-          <article class="card">
-            <span class="meta">04</span>
-            <h3><a href="#load">Load</a></h3>
-            <p>A <strong>load</strong> is whatever a stage is being asked to drive — the device drawing power from it.<strong></strong><a href="learn-speakers.html"></a><a href="learn-amplification.html"></a></p>
-          </article>
-          <article class="card">
-            <span class="meta">05</span>
-            <h3><a href="#power">Power</a></h3>
-            <p><strong>Power</strong> is the rate at which electrical energy is delivered, measured in watts (W).<em></em></p>
-          </article>
-          <article class="card">
-            <span class="meta">06</span>
-            <h3><a href="#headroom">Headroom</a></h3>
-            <p><strong>Headroom</strong> is rated capacity held in reserve: the distance, in decibels, between the level you are actually asking for and the maximum a stage can deliver cleanly.</p>
-          </article>
-          <article class="card">
-            <span class="meta">07</span>
-            <h3><a href="#frequency">Frequency</a></h3>
-            <p><strong>Frequency</strong> is how many times per second a signal completes its cycle, measured in hertz (Hz).<em></em></p>
-          </article>
-          <article class="card">
-            <span class="meta">08</span>
-            <h3><a href="#decibels">Decibels</a></h3>
-            <p>The <strong>decibel</strong> (dB) is a logarithmic ratio — a way of comparing two levels that compresses enormous ratios into workable numbers.</p>
-          </article>
-          <article class="card">
-            <span class="meta">09</span>
-            <h3><a href="#sensitivity">Sensitivity</a></h3>
-            <p><strong>Sensitivity</strong> is one word doing two related jobs — how much output a device gives for a stated input — and the lessons keep the two apart:</p>
-          </article>
-          <article class="card">
-            <span class="meta">10</span>
-            <h3><a href="#gain-staging">Gain staging</a></h3>
-            <p><strong>Gain staging</strong> is setting the level at every hand-off in the chain so that each stage receives a signal it can handle and passes on a signal the next stage can use — high enough to stay clear of the stage’s noise floor, low enough to stay clear of its ceiling.</p>
-          </article>
-        </div>
-        <div class="card">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="nav-in"><a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a><nav aria-label="Site"><a href="learn.html" aria-current="page">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-start-here.html">Start Here</a><a href="ampmatch.html">AmpMatch</a><a href="projects.html">Bench Log</a></nav></div></header>
+<section class="hero"><div class="gridtex" aria-hidden="true"></div><div class="wrap" style="position:relative"><div>
+<span class="kicker">Learn · Stage 1 · Fundamentals</span>
+<h1 class="page">Fundamentals</h1>
+<p class="lede">The vocabulary and the physics, defined once. Every other lesson on this path links back to a definition on this page instead of re-explaining it — so if a term stops you anywhere on the site, this is the page it sends you to, and the anchor it sends you to is the definition itself.</p>
+<p class="small">Learn · Stage 1 · Fundamentals — Read before: <a href="learn-start-here.html">Start Here</a>. Read next: <a href="learn-sources.html">Sources &amp; Formats</a>, the first Stage 2 role guide.</p>
+<ul class="chips">
+<li class="chip"><a href="learn-start-here.html">0 · Start Here</a></li>
+<li class="chip"><a href="learn-fundamentals.html">1 · Fundamentals</a></li>
+<li class="chip"><a href="learn.html#stage-2">2 · Design &amp; Build</a></li>
+<li class="chip"><a href="learn-bench-skills.html">3 · Bench Skills</a></li>
+<li class="chip"><a href="quiz.html">Quiz — Test Yourself</a></li>
+</ul>
+<p class="small">Before: <a href="learn-start-here.html">Start Here</a> · Next: <a href="learn-sources.html">Sources &amp; Formats</a> (Stage 2)</p>
+</div></div></section>
+<main id="main" class="wrap">
+<div>
+<nav aria-label="On this page" class="note"><a href="#signal">Signal</a><a href="#level">Level — dBu and dBV</a><a href="#impedance">Impedance</a><a href="#load">Load</a><a href="#power">Power</a><a href="#headroom">Headroom</a><a href="#frequency">Frequency</a><a href="#decibels">Decibels</a><a href="#sensitivity">Sensitivity</a><a href="#gain-staging">Gain staging</a></nav>
+<section class="sect">
+<div><p>Ten definitions, in the order the ideas build on each other. Each one is plain first and precise second, and where a worked example earns its place, the arithmetic is shown in full — no step hidden, no number pulled from a specific product unless the page says exactly where it came from.</p></div>
+<div class="grid2">
+<article class="card">
+<span class="meta">01</span>
+<h3><a href="#signal">Signal</a></h3>
+<p>A <strong>signal</strong> is the electrical representation of the sound: a voltage that rises and falls in a pattern that mirrors the music.<em></em></p>
+</article>
+<article class="card">
+<span class="meta">02</span>
+<h3><a href="#level">Level — dBu and dBV</a></h3>
+<p><strong>Level</strong> is how big a signal is at a given point in the chain, stated as a voltage or as a logarithmic measure against a fixed reference voltage.</p>
+</article>
+<article class="card">
+<span class="meta">03</span>
+<h3><a href="#impedance">Impedance</a></h3>
+<p><strong>Impedance</strong> is the opposition a circuit presents to an alternating-current signal, measured in ohms (Ω).<em></em></p>
+</article>
+<article class="card">
+<span class="meta">04</span>
+<h3><a href="#load">Load</a></h3>
+<p>A <strong>load</strong> is whatever a stage is being asked to drive — the device drawing power from it.<strong></strong><a href="learn-speakers.html"></a><a href="learn-amplification.html"></a></p>
+</article>
+<article class="card">
+<span class="meta">05</span>
+<h3><a href="#power">Power</a></h3>
+<p><strong>Power</strong> is the rate at which electrical energy is delivered, measured in watts (W).<em></em></p>
+</article>
+<article class="card">
+<span class="meta">06</span>
+<h3><a href="#headroom">Headroom</a></h3>
+<p><strong>Headroom</strong> is rated capacity held in reserve: the distance, in decibels, between the level you are actually asking for and the maximum a stage can deliver cleanly.</p>
+</article>
+<article class="card">
+<span class="meta">07</span>
+<h3><a href="#frequency">Frequency</a></h3>
+<p><strong>Frequency</strong> is how many times per second a signal completes its cycle, measured in hertz (Hz).<em></em></p>
+</article>
+<article class="card">
+<span class="meta">08</span>
+<h3><a href="#decibels">Decibels</a></h3>
+<p>The <strong>decibel</strong> (dB) is a logarithmic ratio — a way of comparing two levels that compresses enormous ratios into workable numbers.</p>
+</article>
+<article class="card">
+<span class="meta">09</span>
+<h3><a href="#sensitivity">Sensitivity</a></h3>
+<p><strong>Sensitivity</strong> is one word doing two related jobs — how much output a device gives for a stated input — and the lessons keep the two apart:</p>
+</article>
+<article class="card">
+<span class="meta">10</span>
+<h3><a href="#gain-staging">Gain staging</a></h3>
+<p><strong>Gain staging</strong> is setting the level at every hand-off in the chain so that each stage receives a signal it can handle and passes on a signal the next stage can use — high enough to stay clear of the stage’s noise floor, low enough to stay clear of its ceiling.</p>
+</article>
+</div>
+<div class="panel ticket tq-card takeaways">
 <h3>Key takeaways</h3>
 <ul>
 <li><strong>0 dBu = 0.775 V; 0 dBV = 1.000 V.</strong> Same voltage, two numbers — know which reference a stage is using.</li>
@@ -110,68 +92,70 @@
 <li><strong>Gain staging is done in actual volts</strong> at each hand-off, never by trusting a dial’s markings across two different level references.</li>
 </ul>
 </div>
-        <div class="tbl-wrap"><table class="data">
+<div><div class="tscroll tq-tablewrap fl-stack">
+<div class="tbl-wrap"><table class="comp">
 <thead><tr><th>Claim</th><th>Verdict</th><th>Evidence</th></tr></thead>
 <tbody>
-<tr><td  data-l="Claim" data-label="Claim">“Double the watts, double the loudness.”</td><td data-l="Verdict" data-label="Verdict">False</td><td data-l="Evidence" data-label="Evidence">Arithmetic, shown above: doubling power is +3 dB (10 × log<sub>10</sub> 2). A +10 dB step — the order of change that reads as a large loudness difference — takes ten times the power.</td></tr>
-<tr><td  data-l="Claim" data-label="Claim">“A speaker is 8 ohms.”</td><td data-l="Verdict" data-label="Verdict">Incomplete</td><td data-l="Evidence" data-label="Evidence">Impedance varies with frequency; 8 Ω is a nominal summary of a curve, not a constant. See <a href="#impedance">impedance</a> and <a href="#load">load</a>.</td></tr>
+<tr><td data-l="Claim" data-label="Claim">“Double the watts, double the loudness.”</td><td data-l="Verdict" data-label="Verdict">False</td><td data-l="Evidence" data-label="Evidence">Arithmetic, shown above: doubling power is +3 dB (10 × log<sub>10</sub> 2). A +10 dB step — the order of change that reads as a large loudness difference — takes ten times the power.</td></tr>
+<tr><td data-l="Claim" data-label="Claim">“A speaker is 8 ohms.”</td><td data-l="Verdict" data-label="Verdict">Incomplete</td><td data-l="Evidence" data-label="Evidence">Impedance varies with frequency; 8 Ω is a nominal summary of a curve, not a constant. See <a href="#impedance">impedance</a> and <a href="#load">load</a>.</td></tr>
 </tbody>
 </table></div>
-      </section>
-      <section class="sect">
-        <details class="l2" id="signal">
-          <summary><span class="lvl">L2</span><span class="t">Signal</span></summary>
-          <div class="body">
-            <p>A <strong>signal</strong> is the electrical representation of the sound: a voltage that rises and falls in a pattern that mirrors the music. At the start of the chain the signal is small — it carries the <em>information</em> of the music but almost none of its power. Everything upstream of the speakers handles signal; only the amplification stage adds the power, and only the speakers turn it back into sound. When a lesson says “the signal path,” it means the route that voltage takes, box by box and cable by cable, from source to speaker.</p>
-          </div>
-        </details>
-        <details class="l2" id="level">
-          <summary><span class="lvl">L2</span><span class="t">Level — dBu and dBV</span></summary>
-          <div class="body">
-            <p><strong>Level</strong> is how big a signal is at a given point in the chain, stated as a voltage or as a logarithmic measure against a fixed reference voltage. The two references you will meet constantly are:</p><ul>
+</div></div>
+</section>
+<section class="sect">
+<details class="l2" data-nb="1" id="signal"><summary><span class="lvl">L2</span><span class="t">Signal</span><span class="hint"></span></summary>
+
+<div class="body">
+<p>A <strong>signal</strong> is the electrical representation of the sound: a voltage that rises and falls in a pattern that mirrors the music. At the start of the chain the signal is small — it carries the <em>information</em> of the music but almost none of its power. Everything upstream of the speakers handles signal; only the amplification stage adds the power, and only the speakers turn it back into sound. When a lesson says “the signal path,” it means the route that voltage takes, box by box and cable by cable, from source to speaker.</p>
+</div>
+</details>
+<details class="l2" data-nb="1" id="level"><summary><span class="lvl">L2</span><span class="t">Level — dBu and dBV</span><span class="hint"></span></summary>
+
+<div class="body">
+<p><strong>Level</strong> is how big a signal is at a given point in the chain, stated as a voltage or as a logarithmic measure against a fixed reference voltage. The two references you will meet constantly are:</p><ul>
 <li><strong>dBu</strong> — referenced to <strong>0.775 V</strong>. A level of 0 dBu <em>is</em> 0.775 V; +4 dBu is about 1.23 V.</li>
 <li><strong>dBV</strong> — referenced to <strong>1.000 V</strong>. A level of 0 dBV is exactly 1 V; −10 dBV is about 0.316 V.</li>
 </ul><p>Because the references differ, the same voltage wears two different numbers: 0 dBV works out to about +2.2 dBu. And the two common operating levels in audio sit 11.8 dB apart — a stage working at −10 dBV and a stage expecting +4 dBu are not disagreeing about the music, they are disagreeing about level, by 11.8 dB. That gap is not trivia; it is the worked example waiting for you under <a href="#gain-staging">gain staging</a> below.</p>
-          </div>
-        </details>
-        <details class="l2" id="impedance">
-          <summary><span class="lvl">L2</span><span class="t">Impedance</span></summary>
-          <div class="body">
-            <p><strong>Impedance</strong> is the opposition a circuit presents to an alternating-current signal, measured in ohms (Ω). It is resistance’s AC counterpart, with one complication that matters everywhere in audio: impedance can change with frequency. A speaker is the clearest case — the impedance an amplifier sees is not one number but a curve, lower at some frequencies and higher at others. The single figure printed on a speaker (“8 Ω”) is a <em>nominal</em> value, a summary of that curve, not a promise that the load sits at 8 Ω across the whole band.</p>
-          </div>
-        </details>
-        <details class="l2" id="load">
-          <summary><span class="lvl">L2</span><span class="t">Load</span></summary>
-          <div class="body">
-            <p>A <strong>load</strong> is whatever a stage is being asked to drive — the device drawing power from it. For a power amplifier, the load is the speaker, and the load’s impedance decides how much current the amplifier must deliver for a given output voltage: halve the impedance and, at the same voltage, the current doubles. That is why amplifiers carry a <strong>minimum-load rating</strong>: the lowest impedance they are rated to drive safely, in the mode you are actually running. A minimum-load rating is a gate, not a guideline — a load below it asks the amplifier for current it was not rated to supply. Nominal impedance, minimum impedance, and minimum-load rating are three different numbers, and the <a href="learn-speakers.html">Speakers</a> and <a href="learn-amplification.html">Amplification</a> lessons keep them separate for exactly that reason.</p>
-          </div>
-        </details>
-        <details class="l2" id="power">
-          <summary><span class="lvl">L2</span><span class="t">Power</span></summary>
-          <div class="body">
-            <p><strong>Power</strong> is the rate at which electrical energy is delivered, measured in watts (W). An amplifier’s wattage rating states how much power it is rated to deliver into a stated load, under stated conditions — which is why a wattage figure quoted without its load and its conditions is only half a fact. Power connects to the rest of this page by one piece of arithmetic worth memorising: power follows the <em>square</em> of voltage into a fixed load, so doubling the voltage quadruples the power, and doubling the power needs only about 1.41 times the voltage. Hold that thought; it is what makes the decibel behave the way it does.</p><p class="note"><b>Bench note:</b> I have quoted a wattage figure with no load and no conditions attached and let it land like a complete fact. It was half a fact. The load and the conditions were the other half, and they were still in the car.</p>
-          </div>
-        </details>
-        <details class="l2" id="headroom">
-          <summary><span class="lvl">L2</span><span class="t">Headroom</span></summary>
-          <div class="body">
-            <p><strong>Headroom</strong> is rated capacity held in reserve: the distance, in decibels, between the level you are actually asking for and the maximum a stage can deliver cleanly. Music is not a steady tone — its peaks sit well above its average level — so a stage run at its limit on average has nowhere for the peaks to go, and they are clipped off. Headroom is what the peaks spend. It is also why “how many watts” is the wrong first question: the useful question is how much reserve stands between your loudest moment and the stage’s ceiling, and that is a decibel question, answered under the next two definitions.</p>
-          </div>
-        </details>
-        <details class="l2" id="frequency">
-          <summary><span class="lvl">L2</span><span class="t">Frequency</span></summary>
-          <div class="body">
-            <p><strong>Frequency</strong> is how many times per second a signal completes its cycle, measured in hertz (Hz). Pitch is frequency heard: low frequencies are bass, high frequencies are treble, and human hearing is conventionally described as spanning roughly 20 Hz to 20,000 Hz (20 kHz). Frequency is the axis everything in audio is plotted against — a speaker’s impedance curve, an EQ’s boost, a crossover’s split point are all statements about what happens <em>at which frequency</em>. A crossover, for example, is simply a decision, made in frequency: below this point, this driver; above it, that one.</p>
-          </div>
-        </details>
-        <details class="l2" id="decibels">
-          <summary><span class="lvl">L2</span><span class="t">Decibels</span></summary>
-          <div class="body">
-            <span class="kicker">SCALE</span>
-        <p>The <strong>decibel</strong> (dB) is a logarithmic ratio — a way of comparing two levels that compresses enormous ratios into workable numbers. It is never an amount on its own; it is always a comparison, either between two levels or against a reference (which is where dBu and dBV, above, come from). Two rules generate every decibel figure you will meet:</p><ul>
+</div>
+</details>
+<details class="l2" data-nb="1" id="impedance"><summary><span class="lvl">L2</span><span class="t">Impedance</span><span class="hint"></span></summary>
+
+<div class="body">
+<p><strong>Impedance</strong> is the opposition a circuit presents to an alternating-current signal, measured in ohms (Ω). It is resistance’s AC counterpart, with one complication that matters everywhere in audio: impedance can change with frequency. A speaker is the clearest case — the impedance an amplifier sees is not one number but a curve, lower at some frequencies and higher at others. The single figure printed on a speaker (“8 Ω”) is a <em>nominal</em> value, a summary of that curve, not a promise that the load sits at 8 Ω across the whole band.</p>
+</div>
+</details>
+<details class="l2" data-nb="1" id="load"><summary><span class="lvl">L2</span><span class="t">Load</span><span class="hint"></span></summary>
+
+<div class="body">
+<p>A <strong>load</strong> is whatever a stage is being asked to drive — the device drawing power from it. For a power amplifier, the load is the speaker, and the load’s impedance decides how much current the amplifier must deliver for a given output voltage: halve the impedance and, at the same voltage, the current doubles. That is why amplifiers carry a <strong>minimum-load rating</strong>: the lowest impedance they are rated to drive safely, in the mode you are actually running. A minimum-load rating is a gate, not a guideline — a load below it asks the amplifier for current it was not rated to supply. Nominal impedance, minimum impedance, and minimum-load rating are three different numbers, and the <a href="learn-speakers.html">Speakers</a> and <a href="learn-amplification.html">Amplification</a> lessons keep them separate for exactly that reason.</p>
+</div>
+</details>
+<details class="l2" data-nb="1" id="power"><summary><span class="lvl">L2</span><span class="t">Power</span><span class="hint"></span></summary>
+
+<div class="body">
+<p><strong>Power</strong> is the rate at which electrical energy is delivered, measured in watts (W). An amplifier’s wattage rating states how much power it is rated to deliver into a stated load, under stated conditions — which is why a wattage figure quoted without its load and its conditions is only half a fact. Power connects to the rest of this page by one piece of arithmetic worth memorising: power follows the <em>square</em> of voltage into a fixed load, so doubling the voltage quadruples the power, and doubling the power needs only about 1.41 times the voltage. Hold that thought; it is what makes the decibel behave the way it does.</p><aside class="card"><span class="meta">Bench note</span> I have quoted a wattage figure with no load and no conditions attached and let it land like a complete fact. It was half a fact. The load and the conditions were the other half, and they were still in the car.</aside>
+</div>
+</details>
+<details class="l2" data-nb="1" id="headroom"><summary><span class="lvl">L2</span><span class="t">Headroom</span><span class="hint"></span></summary>
+
+<div class="body">
+<p><strong>Headroom</strong> is rated capacity held in reserve: the distance, in decibels, between the level you are actually asking for and the maximum a stage can deliver cleanly. Music is not a steady tone — its peaks sit well above its average level — so a stage run at its limit on average has nowhere for the peaks to go, and they are clipped off. Headroom is what the peaks spend. It is also why “how many watts” is the wrong first question: the useful question is how much reserve stands between your loudest moment and the stage’s ceiling, and that is a decibel question, answered under the next two definitions.</p>
+</div>
+</details>
+<details class="l2" data-nb="1" id="frequency"><summary><span class="lvl">L2</span><span class="t">Frequency</span><span class="hint"></span></summary>
+
+<div class="body">
+<p><strong>Frequency</strong> is how many times per second a signal completes its cycle, measured in hertz (Hz). Pitch is frequency heard: low frequencies are bass, high frequencies are treble, and human hearing is conventionally described as spanning roughly 20 Hz to 20,000 Hz (20 kHz). Frequency is the axis everything in audio is plotted against — a speaker’s impedance curve, an EQ’s boost, a crossover’s split point are all statements about what happens <em>at which frequency</em>. A crossover, for example, is simply a decision, made in frequency: below this point, this driver; above it, that one.</p>
+</div>
+</details>
+<details class="l2" data-nb="1" id="decibels"><summary><span class="lvl">L2</span><span class="t">Decibels</span><span class="hint"></span></summary>
+
+<div class="body">
+<span class="kicker">SCALE</span>
+<p>The <strong>decibel</strong> (dB) is a logarithmic ratio — a way of comparing two levels that compresses enormous ratios into workable numbers. It is never an amount on its own; it is always a comparison, either between two levels or against a reference (which is where dBu and dBV, above, come from). Two rules generate every decibel figure you will meet:</p><ul>
 <li><strong>Power ratios:</strong> dB = 10 × log<sub>10</sub>(power ratio). Double the power = <strong>+3 dB</strong>. Ten times the power = +10 dB.</li>
 <li><strong>Voltage ratios:</strong> dB = 20 × log<sub>10</sub>(voltage ratio). Double the voltage = +6 dB — which is the same event as quadrupling the power, seen from the other side.</li>
-</ul><div class="note"><p><strong>Worked example — the most misread number in the hobby.</strong> Take an amplifier delivering 50 W and double it to 100 W. The gain is 10 × log<sub>10</sub>(100/50) = 10 × log<sub>10</sub>(2) ≈ <strong>+3 dB</strong> — a real but modest step, not twice as loud. To gain +10 dB takes ten times the power: 500 W against the same speaker. Watts multiply; decibels add; and the decibel is the honest one of the two, because it tracks what the change actually amounts to.</p></div><figure class="diagram"><div style="background:#f7f2e4;border-radius:10px;padding:12px"><svg aria-label="Impedance curve with nominal and minimum marked, beside a decibel ladder" role="img" style="font-family:'JetBrains Mono',monospace" viewbox="0 0 920 300">
+</ul><blockquote class="note"><p><strong>Worked example — the most misread number in the hobby.</strong> Take an amplifier delivering 50 W and double it to 100 W. The gain is 10 × log<sub>10</sub>(100/50) = 10 × log<sub>10</sub>(2) ≈ <strong>+3 dB</strong> — a real but modest step, not twice as loud. To gain +10 dB takes ten times the power: 500 W against the same speaker. Watts multiply; decibels add; and the decibel is the honest one of the two, because it tracks what the change actually amounts to.</p></blockquote><figure class="card"><svg aria-label="Impedance curve with nominal and minimum marked, beside a decibel ladder" role="img" style="font-family:'JetBrains Mono',monospace" viewbox="0 0 920 300">
 <text fill="#b42318" font-size="12" font-weight="700" letter-spacing="2" x="20" y="24">IMPEDANCE IS A CURVE</text>
 <line stroke="#16120c" stroke-width="2.5" x1="60" x2="420" y1="250" y2="250"></line>
 <line stroke="#16120c" stroke-width="2.5" x1="60" x2="60" y1="250" y2="50"></line>
@@ -190,29 +174,28 @@
 <rect fill="#fff8e8" height="52" stroke="#16120c" stroke-width="2.5" width="380" x="500" y="184"></rect>
 <text fill="#16120c" font-size="14" x="516" y="216">×2 voltage = +6 dB</text>
 <text fill="#16120c" font-size="11" x="500" y="266">Watts multiply; decibels add.</text>
-</svg></div><figcaption>Two pictures of the same discipline. Left: a speaker’s impedance is a curve across frequency — the nominal figure is its summary, the minimum is the point the amplifier has to survive. Right: the decibel rules from the worked examples above.</figcaption></figure>
-          </div>
-        </details>
-        <details class="l2" id="sensitivity">
-          <summary><span class="lvl">L2</span><span class="t">Sensitivity</span></summary>
-          <div class="body">
-            <p><strong>Sensitivity</strong> is one word doing two related jobs — how much output a device gives for a stated input — and the lessons keep the two apart:</p><ul>
+</svg><figcaption>Two pictures of the same discipline. Left: a speaker’s impedance is a curve across frequency — the nominal figure is its summary, the minimum is the point the amplifier has to survive. Right: the decibel rules from the worked examples above.</figcaption></figure>
+</div>
+</details>
+<details class="l2" data-nb="1" id="sensitivity"><summary><span class="lvl">L2</span><span class="t">Sensitivity</span><span class="hint"></span></summary>
+
+<div class="body">
+<p><strong>Sensitivity</strong> is one word doing two related jobs — how much output a device gives for a stated input — and the lessons keep the two apart:</p><ul>
 <li><strong>Amplifier input sensitivity</strong> is the input voltage an amplifier needs to reach its full rated power. It is the hinge between the preamp’s world and the power amp’s. One documented example, from the Rig’s own chain notes: the Crown Power-Tech 3 in the Rig is set to a factory input sensitivity of <strong>0.775 V</strong> — which is 0 dBu, the reference from the <a href="#level">level</a> definition above, arriving in a real system.</li>
 <li><strong>Speaker sensitivity</strong> states how much sound a speaker produces for a stated input at a stated distance — conventionally quoted in dB at 1 watt, 1 metre. It is a conversion-efficiency figure: two speakers handed the same watt do not owe you the same loudness, and sensitivity is the number that says by how much they differ.</li>
 </ul><p><strong>Worked example.</strong> Suppose two speakers differ by 3 dB of sensitivity. Handed the same power, one plays 3 dB louder — and by the decibel rule above, the quieter one needs <em>double</em> the power to catch up. Sensitivity differences are amplifier-power differences in disguise.</p>
-          </div>
-        </details>
-        <details class="l2" id="gain-staging">
-          <summary><span class="lvl">L2</span><span class="t">Gain staging</span></summary>
-          <div class="body">
-            <p><strong>Gain staging</strong> is setting the level at every hand-off in the chain so that each stage receives a signal it can handle and passes on a signal the next stage can use — high enough to stay clear of the stage’s noise floor, low enough to stay clear of its ceiling. Every stage has both a floor and a ceiling; gain staging is the discipline of living between them, stage after stage, in actual volts rather than in dial markings.</p><div class="note"><p><strong>Worked example — why dials can lie politely.</strong> A processor switched to −10 dBV operation works 11.8 dB away from a +4 dBu stage (see <a href="#level">level</a>). Its meters and limiter markings are honest <em>in its own reference</em> — but the voltage actually arriving at a power amplifier whose input sensitivity is 0.775 V has to be reckoned in the amplifier’s terms, not read off the processor’s dial at face value. This exact offset is documented on the Rig’s processor chain; the <a href="learn-preamp-processing.html">Preamps &amp; Processing</a> lesson works it through in place.</p></div><p>Get gain staging right and nothing downstream has to rescue you. Get it wrong and no later stage can give back what an earlier stage clipped or buried — which is why this definition, of the ten, is the one the whole path leans on hardest.</p>
-          </div>
-        </details>
-        <p class="small"><p class="small">Every definition on this page is the site’s single reference version. If another page’s wording ever seems to differ, this page is the one that governs — and the anchor links above are stable, so lessons can point at exactly one term.</p></p>
-      </section>
-    
-</main>
+</div>
+</details>
+<details class="l2" data-nb="1" id="gain-staging"><summary><span class="lvl">L2</span><span class="t">Gain staging</span><span class="hint"></span></summary>
 
+<div class="body">
+<p><strong>Gain staging</strong> is setting the level at every hand-off in the chain so that each stage receives a signal it can handle and passes on a signal the next stage can use — high enough to stay clear of the stage’s noise floor, low enough to stay clear of its ceiling. Every stage has both a floor and a ceiling; gain staging is the discipline of living between them, stage after stage, in actual volts rather than in dial markings.</p><blockquote class="note"><p><strong>Worked example — why dials can lie politely.</strong> A processor switched to −10 dBV operation works 11.8 dB away from a +4 dBu stage (see <a href="#level">level</a>). Its meters and limiter markings are honest <em>in its own reference</em> — but the voltage actually arriving at a power amplifier whose input sensitivity is 0.775 V has to be reckoned in the amplifier’s terms, not read off the processor’s dial at face value. This exact offset is documented on the Rig’s processor chain; the <a href="learn-preamp-processing.html">Preamps &amp; Processing</a> lesson works it through in place.</p></blockquote><p>Get gain staging right and nothing downstream has to rescue you. Get it wrong and no later stage can give back what an earlier stage clipped or buried — which is why this definition, of the ten, is the one the whole path leans on hardest.</p>
+</div>
+</details>
+<p class="small"><p class="small">Every definition on this page is the site’s single reference version. If another page’s wording ever seems to differ, this page is the one that governs — and the anchor links above are stable, so lessons can point at exactly one term.</p></p>
+</section>
+</div>
+</main>
 <footer>
   <div class="foot-in">
     <span class="brand">Ohm <i>Sweet</i> Ohm</span>
