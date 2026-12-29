@@ -5,373 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speakers — ntlgntbng · OHM SWEET OHM</title>
 <meta name="description" content="Lesson 4 of the Guide: sensitivity, impedance curves and minimum impedance, power windows, full-range vs multi-way, speakers that require their dedicated EQ, and placement as design — taught against the Cerwin-Vega DX-9 class and the Bose 901 counter-design.">
-<script>document.documentElement.classList.add('v3js');</script>
-<style id="v3-kit">/* ==========================================================================
-   v3-kit.css — ntlgntbng.com Redesign v3 (PROOFS ONLY)
-   Scoped under body.v3. Standalone: does NOT depend on legacy site styles.
-   Embed in proofs as: <style id="v3-kit"> …this file, verbatim… <\/style>
-   Tabs gate: panels/tablist behaviour is keyed to html.v3js (see
-   design-system.md §7). Without that class, EVERYTHING renders visible.
-   ========================================================================== */
-
-/* ---------- 00 · TOKENS (on body.v3 so the kit is self-contained) ------ */
-body.v3{
-  --paper:#fbfbfa; --paper-2:#f4f4f2; --surface:#ffffff; --surface-2:#f7f7f5;
-  --ink:#14161a; --ink-2:#3c414a; --muted:#6b7280; --faint:#9aa1ad;
-  --line:#e6e6e3; --line-2:#d9d9d6;
-  --red:#c1271b; --red-dark:#9c1f15; --red-tint:#fdf0ee; --red-line:#f0c9c4;
-  /* Amber is NOT a token for UI use. It exists only inside mesh/glow
-     gradients below, at low opacity. Do not reference it for text,
-     borders, buttons, chips, or states. */
-  --mesh-amber:rgba(255,176,66,.16); --mesh-red:rgba(193,39,27,.10);
-  --mesh-cool:rgba(70,110,180,.07);
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
-  --s7:32px; --s8:40px; --s9:56px; --s10:80px;
-  --r-sm:8px; --r-md:12px; --r-card:18px; --r-lg:24px; --r-pill:999px;
-  --sh-card:0 1px 2px rgba(20,22,26,.05),0 8px 24px -12px rgba(20,22,26,.14);
-  --sh-lift:0 2px 4px rgba(20,22,26,.06),0 16px 36px -14px rgba(20,22,26,.20),0 24px 48px -24px rgba(193,39,27,.10);
-  --sh-nav:0 1px 0 rgba(20,22,26,.06),0 12px 32px -20px rgba(20,22,26,.25);
-  --sh-inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
-  --ease:cubic-bezier(.22,.68,.32,1); --t-fast:160ms; --t-med:220ms;
-  --nav-h:60px; --container:1200px; --rail-w:248px;
-}
-
-/* ---------- 01 · BASE --------------------------------------------------- */
-body.v3{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
-  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:clip;text-rendering:optimizeLegibility}
-body.v3 *,body.v3 *::before,body.v3 *::after{box-sizing:border-box}
-body.v3 ::selection{background:var(--red);color:#fff}
-body.v3 img,body.v3 svg,body.v3 video{max-width:100%;height:auto}
-body.v3 p{margin:0 0 var(--s4)} body.v3 p:last-child{margin-bottom:0}
-body.v3 ul,body.v3 ol{margin:0 0 var(--s4);padding-left:1.25em}
-body.v3 li{margin-bottom:var(--s1)}
-body.v3 a{color:var(--ink);text-decoration-color:var(--red-line);text-underline-offset:3px;
-  transition:color var(--t-fast) var(--ease),text-decoration-color var(--t-fast) var(--ease)}
-body.v3 a:hover{color:var(--red-dark);text-decoration-color:var(--red)}
-body.v3 :focus{outline:none}
-body.v3 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
-body.v3 .v3-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--s6)}
-body.v3 .v3-section{padding-block:var(--s9)}
-body.v3 .v3-section + .v3-section{padding-top:0}
-body.v3 .v3-prose{max-width:68ch}
-body.v3 .v3-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-
-/* ---------- 02 · TYPE SCALE (one scale, system stack only) -------------- */
-body.v3 .v3-display{font-size:clamp(2.75rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.035em;font-weight:750;margin:0 0 var(--s5)}
-body.v3 h1,body.v3 .v3-h1{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:720;margin:0 0 var(--s4)}
-body.v3 h2,body.v3 .v3-h2{font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.14;letter-spacing:-.024em;font-weight:700;margin:0 0 var(--s3)}
-body.v3 h3,body.v3 .v3-h3{font-size:1.25rem;line-height:1.3;letter-spacing:-.014em;font-weight:650;margin:0 0 var(--s2)}
-body.v3 .v3-lede{font-size:clamp(1.125rem,1.7vw,1.3125rem);line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;max-width:62ch}
-body.v3 .v3-small,body.v3 small{font-size:.875rem;line-height:1.55;color:var(--muted)}
-body.v3 .v3-kicker,body.v3 .v3-label{font-family:var(--mono);font-size:.6875rem;font-weight:600;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-body.v3 .v3-kicker{ display:block;margin-bottom:var(--s3)}
-body.v3 code,body.v3 .v3-mono{font-family:var(--mono);font-size:.92em;font-variant-numeric:tabular-nums}
-
-/* ---------- 03 · STICKY SLIM NAV ---------------------------------------- */
-body.v3 .v3-nav{position:sticky;top:0;z-index:60;height:var(--nav-h);
-  background:rgba(251,251,250,.82);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-  border-bottom:1px solid var(--line);box-shadow:var(--sh-nav)}
-body.v3 .v3-nav-in{max-width:var(--container);margin-inline:auto;height:100%;
-  padding-inline:var(--s6);display:flex;align-items:center;gap:var(--s7)}
-body.v3 .v3-logo{font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:var(--ink);
-  text-decoration:none;white-space:nowrap;display:flex;flex-direction:column;line-height:1.05}
-body.v3 .v3-logo small{font-family:var(--mono);font-size:.5625rem;font-weight:600;
-  letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
-body.v3 .v3-logo:hover{color:var(--ink)} body.v3 .v3-logo i{color:var(--red);font-style:normal}
-body.v3 .v3-nav-links{display:flex;align-items:center;gap:var(--s2);margin-left:auto;
-  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-body.v3 .v3-nav-links::-webkit-scrollbar{display:none}
-body.v3 .v3-nav-links a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;
-  color:var(--ink-2);padding:var(--s2) var(--s3);border-radius:var(--r-pill);white-space:nowrap;
-  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-nav-links a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-nav-links a[aria-current="page"]{color:var(--ink);font-weight:650;
-  box-shadow:inset 0 -2px 0 var(--red)}
-
-/* ---------- 04 · HERO + GRADIENT MESH ----------------------------------- */
-body.v3 .v3-hero{position:relative;overflow:hidden;isolation:isolate;
-  padding-block:var(--s10) var(--s9);border-bottom:1px solid var(--line)}
-body.v3 .v3-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(640px 340px at 12% -60px,var(--mesh-red),transparent 68%),
-  radial-gradient(720px 420px at 88% -80px,var(--mesh-amber),transparent 70%),
-  radial-gradient(560px 380px at 62% 118%,var(--mesh-cool),transparent 70%),
-  linear-gradient(180deg,#fff 0%,var(--paper) 78%)}
-body.v3 .v3-hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-  background-image:radial-gradient(rgba(20,22,26,.055) 1px,transparent 1.3px);background-size:22px 22px;
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 72%);mask-image:linear-gradient(180deg,#000 0%,transparent 72%)}
-body.v3 .v3-hero .v3-display em{font-style:normal;color:var(--red)}
-body.v3 .v3-hero-actions{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s7)}
-
-/* ---------- 05 · CARDS, GRID, CHIPS, STATS ------------------------------- */
-body.v3 .v3-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:var(--s5)}
-body.v3 .v3-grid--2{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-body.v3 .v3-card{position:relative;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);
-  transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
-body.v3 .v3-card:hover{transform:translateY(-3px);box-shadow:var(--sh-lift),var(--sh-inset-hi);border-color:var(--line-2)}
-body.v3 .v3-card > h3:first-child,body.v3 .v3-card .v3-card-title{margin-top:0}
-body.v3 .v3-card .v3-card-meta{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:var(--s3)}
-body.v3 .v3-card .v3-card-foot{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line)}
-body.v3 a.v3-card{display:block;text-decoration:none;color:inherit}
-body.v3 .v3-chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0;padding:0;list-style:none}
-body.v3 .v3-chip{display:inline-flex;align-items:center;gap:var(--s2);font-family:var(--mono);
-  font-size:.75rem;font-weight:550;letter-spacing:.02em;color:var(--ink-2);
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);
-  padding:6px var(--s3);box-shadow:var(--sh-inset-hi);white-space:nowrap}
-body.v3 .v3-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:0 0 auto}
-body.v3 .v3-chip--plain::before{display:none}
-body.v3 .v3-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));
-  gap:var(--s5);border-top:1px solid var(--line);padding-top:var(--s6);margin-top:var(--s8)}
-body.v3 .v3-stat .v3-stat-num{display:block;font-size:clamp(2rem,3.6vw,2.875rem);line-height:1;
-  letter-spacing:-.03em;font-weight:730;font-variant-numeric:tabular-nums}
-body.v3 .v3-stat .v3-stat-num i{font-style:normal;color:var(--red)}
-body.v3 .v3-stat .v3-stat-label{display:block;margin-top:var(--s2);font-family:var(--mono);
-  font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.5}
-
-/* Safety / fault / gate — ALWAYS L1, never inside a panel or accordion.
-   Deliberately NOT red-filled: a calm, unmissable, permanent banner. */
-body.v3 .v3-safety{background:var(--red-tint);border:1px solid var(--red-line);
-  border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s4) var(--s5);
-  color:var(--ink);font-size:.96875rem}
-body.v3 .v3-safety strong{color:var(--red-dark)}
-body.v3 .v3-safety .v3-label{display:block;margin-bottom:var(--s1);color:var(--red-dark)}
-
-/* ---------- 06 · BUTTONS & LINKS ----------------------------------------- */
-body.v3 .v3-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  min-height:44px;padding:10px var(--s5);border-radius:var(--r-pill);border:1px solid var(--ink);
-  background:var(--ink);color:#fff;font:inherit;font-size:.9375rem;font-weight:600;letter-spacing:-.01em;
-  text-decoration:none;cursor:pointer;transition:transform var(--t-fast) var(--ease),
-  background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease)}
-body.v3 .v3-btn:hover{background:#000;color:#fff;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(20,22,26,.4)}
-body.v3 .v3-btn:active{transform:translateY(0)}
-body.v3 .v3-btn--red{background:var(--red);border-color:var(--red)}
-body.v3 .v3-btn--red:hover{background:var(--red-dark);border-color:var(--red-dark)}
-body.v3 .v3-btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-body.v3 .v3-btn--ghost:hover{background:var(--surface);color:var(--ink);border-color:var(--ink)}
-body.v3 .v3-more{font-weight:600;text-decoration:none;color:var(--ink)}
-body.v3 .v3-more::after{content:" →";color:var(--red);transition:transform var(--t-fast) var(--ease);display:inline-block}
-body.v3 .v3-more:hover::after{transform:translateX(3px)}
-
-/* ---------- 07 · TABS — progressive enhancement ONLY ---------------------
-   DEFAULT (no html.v3js): .v3-tablist is display:none; every .v3-panel is
-   visible, stacked in source order, each headed by .v3-panel-head.
-   WITH html.v3js: tablist appears; JS sets hidden / .is-active; only the
-   active panel shows. CSS never hides a panel on its own authority alone —
-   hiding requires BOTH html.v3js AND the JS-set state. */
-body.v3 .v3-tabs{margin-block:var(--s6)}
-body.v3 .v3-tablist{display:none}
-html.v3js body.v3 .v3-tablist{display:flex;flex-wrap:wrap;gap:var(--s1);
-  border-bottom:1px solid var(--line);margin-bottom:var(--s6);overflow-x:auto;scrollbar-width:none}
-html.v3js body.v3 .v3-tablist::-webkit-scrollbar{display:none}
-body.v3 .v3-tab{appearance:none;border:0;background:transparent;font:inherit;cursor:pointer;
-  flex:0 0 auto;font-size:.96875rem;font-weight:550;color:var(--muted);white-space:nowrap;
-  padding:var(--s3) var(--s4);margin-bottom:-1px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;
-  transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
-body.v3 .v3-tab:hover{color:var(--ink);background:var(--paper-2)}
-body.v3 .v3-tab[aria-selected="true"]{color:var(--ink);font-weight:650;border-bottom-color:var(--red)}
-body.v3 .v3-panel{padding-block:var(--s2)}
-body.v3 .v3-panel + .v3-panel{margin-top:var(--s7)} /* no-JS stacked rhythm */
-html.v3js body.v3 .v3-panel{margin-top:0}
-html.v3js body.v3 .v3-panel[hidden]{display:none!important}
-html.v3js body.v3 .v3-panel.is-active{display:block;animation:v3-panel-in var(--t-med) var(--ease)}
-@keyframes v3-panel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-body.v3 .v3-panel-head{font-size:1.25rem;font-weight:650;letter-spacing:-.014em;margin:0 0 var(--s4)}
-html.v3js body.v3 .v3-panel-head{position:absolute;width:1px;height:1px;overflow:hidden;
-  clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap} /* tab button already names it */
-
-/* ---------- 08 · ACCORDIONS — native <details>, closed by default -------- */
-body.v3 .v3-acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);
-  box-shadow:var(--sh-inset-hi);margin-bottom:var(--s3);overflow:hidden}
-body.v3 .v3-acc > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);
-  padding:var(--s4) var(--s5);font-weight:600;letter-spacing:-.01em;min-height:52px;
-  transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary::-webkit-details-marker{display:none}
-body.v3 .v3-acc > summary::marker{content:""}
-body.v3 .v3-acc > summary::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;
-  background:transparent;border:1.5px solid var(--line-2);transition:background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc[open ] > summary::before{background:var(--red);border-color:var(--red)} /* open-state tick */
-body.v3 .v3-acc > summary::after{content:"";flex:0 0 auto;margin-left:auto;width:9px;height:9px;
-  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
-  transform:rotate(45deg) translateY(-2px);transition:transform var(--t-med) var(--ease),border-color var(--t-fast) var(--ease)}
-body.v3 .v3-acc > summary:hover{background:var(--surface-2)}
-body.v3 .v3-acc > summary:hover::after{border-color:var(--red)}
-body.v3 .v3-acc[open ] > summary{border-bottom:1px solid var(--line)}
-body.v3 .v3-acc[open ] > summary::after{transform:rotate(225deg) translateY(-2px)}
-body.v3 .v3-acc-body{padding:var(--s5)}
-body.v3 .v3-acc-body > :last-child{margin-bottom:0}
-body.v3 .v3-acc .v3-acc{margin:var(--s3) 0 0} /* nested L3-in-L3 / L3-in-L2 */
-body.v3 .v3-acc .v3-acc > summary{padding:var(--s3) var(--s4);font-size:.96875rem}
-
-/* ---------- 09 · SIDE RAIL (towers-style) --------------------------------
-   ≥1024px: sticky left rail + content. <1024px: rail becomes a horizontal
-   bar above content (same markup, no JS). */
-body.v3 .v3-rail-layout{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
-body.v3 .v3-rail{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;
-  padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-  box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-rail::-webkit-scrollbar{display:none}
-body.v3 .v3-rail a{flex:0 0 auto;text-decoration:none;font-size:.9375rem;font-weight:550;color:var(--ink-2);
-  padding:var(--s2) var(--s4);border-radius:var(--r-pill);white-space:nowrap;transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
-body.v3 .v3-rail a:hover{background:var(--paper-2);color:var(--ink)}
-body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--ink);color:#fff}
-body.v3 .v3-rail .v3-rail-label{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);padding:var(--s2) var(--s3);align-self:center;flex:0 0 auto}
-@media (min-width:1024px){
-  body.v3 .v3-rail-layout{grid-template-columns:var(--rail-w) minmax(0,1fr);gap:var(--s8)}
-  body.v3 .v3-rail{position:sticky;top:calc(var(--nav-h) + var(--s5));flex-direction:column;overflow:visible;padding:var(--s3)}
-  body.v3 .v3-rail a{white-space:normal;border-radius:var(--r-md);padding:var(--s3) var(--s4)}
-  body.v3 .v3-rail a[aria-current="true"],body.v3 .v3-rail a[aria-current="page"]{background:var(--paper-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--red)}
-}
-
-/* ---------- 10 · PHOTO PLATE --------------------------------------------- */
-body.v3 .v3-plate{margin:0;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-plate img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-2)}
-body.v3 .v3-plate--wide img{aspect-ratio:16/9}
-body.v3 .v3-plate figcaption{padding:var(--s3) var(--s4);font-family:var(--mono);font-size:.75rem;
-  letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);line-height:1.55}
-body.v3 .v3-plate figcaption b{color:var(--ink);font-weight:600}
-
-/* ---------- 11 · COMPACT TABLE ------------------------------------------- */
-body.v3 .v3-tablewrap{overflow:auto;max-height:70vh;background:var(--surface);
-  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card),var(--sh-inset-hi)}
-body.v3 .v3-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.5;
-  font-variant-numeric:tabular-nums}
-body.v3 .v3-table caption{text-align:left;padding:var(--s4) var(--s5);font-weight:650;letter-spacing:-.01em}
-body.v3 .v3-table th,body.v3 .v3-table td{padding:10px var(--s4);text-align:left;vertical-align:top;
-  border-bottom:1px solid var(--line)}
-body.v3 .v3-table thead th{position:sticky;top:0;z-index:1;background:var(--surface-2);
-  font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border-bottom:1px solid var(--line-2);white-space:nowrap}
-body.v3 .v3-table tbody tr{transition:background var(--t-fast) var(--ease)}
-body.v3 .v3-table tbody tr:hover{background:var(--surface-2)}
-body.v3 .v3-table tbody tr:last-child td{border-bottom:0}
-body.v3 .v3-table td.v3-num,body.v3 .v3-table th.v3-num{text-align:right}
-body.v3 .v3-table .v3-rowhead{font-weight:620;color:var(--ink)}
-
-/* ---------- 12 · FOOTER --------------------------------------------------- */
-body.v3 .v3-footer{margin-top:var(--s10);border-top:1px solid var(--line);background:#fff}
-body.v3 .v3-footer-in{max-width:var(--container);margin-inline:auto;padding:var(--s8) var(--s6);
-  display:flex;flex-wrap:wrap;gap:var(--s5) var(--s8);align-items:flex-start;justify-content:space-between}
-body.v3 .v3-footer .v3-foot-brand{font-weight:750;letter-spacing:-.02em;font-size:1.0625rem}
-body.v3 .v3-footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}
-body.v3 .v3-footer nav a{text-decoration:none;color:var(--ink-2);font-size:.9375rem;font-weight:550}
-body.v3 .v3-footer nav a:hover{color:var(--red-dark)}
-body.v3 .v3-footer .v3-foot-note{width:100%;font-size:.8125rem;color:var(--faint)}
-
-/* ---------- 13 · RESPONSIVE ---------------------------------------------- */
-@media (max-width:1023px){
-  body.v3 .v3-hero{padding-block:var(--s9) var(--s8)}
-}
-@media (max-width:768px){
-  body.v3{font-size:16px}
-  body.v3 .v3-container{padding-inline:var(--s5)}
-  body.v3 .v3-nav-in{padding-inline:var(--s5);gap:var(--s5)}
-  body.v3 .v3-section{padding-block:var(--s8)}
-  body.v3 .v3-card{padding:var(--s5)}
-  body.v3 .v3-nav-links .v3-nav-secondary{display:none} /* secondary links yield first */
-}
-@media (max-width:640px){
-  /* Labelled-card table reflow: every cell carries data-label in markup. */
-  body.v3 .v3-tablewrap{max-height:none;overflow:visible;border:0;box-shadow:none;background:transparent}
-  body.v3 .v3-table,body.v3 .v3-table tbody,body.v3 .v3-table tr,body.v3 .v3-table td{display:block;width:100%}
-  body.v3 .v3-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
-  body.v3 .v3-table tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
-    box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s3) var(--s4);margin-bottom:var(--s4)}
-  body.v3 .v3-table td{border-bottom:1px solid var(--line);padding:var(--s2) 0;text-align:left!important}
-  body.v3 .v3-table tr td:last-child{border-bottom:0}
-  body.v3 .v3-table td::before{content:attr(data-label);display:block;font-family:var(--mono);
-    font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
-  body.v3 .v3-table td:not([data-label])::before{content:none}
-}
-@media (max-width:480px){
-  body.v3 .v3-nav{--nav-h:56px}
-  body.v3 .v3-logo small{display:none}
-  body.v3 .v3-hero-actions .v3-btn{flex:1 1 auto}
-  body.v3 .v3-stats{grid-template-columns:1fr 1fr}
-  body.v3 .v3-acc > summary{padding:var(--s4)}
-  body.v3 .v3-acc-body{padding:var(--s4)}
-  body.v3 .v3-footer-in{padding:var(--s7) var(--s5)}
-}
-
-/* ---------- 14 · REDUCED MOTION ------------------------------------------- */
-@media (prefers-reduced-motion:reduce){
-  body.v3 *,body.v3 *::before,body.v3 *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  body.v3 .v3-card:hover,body.v3 .v3-btn:hover{transform:none}
-}
-
-/* ---------- 15 · PRINT ------------------------------------------------------
-   White ground; nav/rail/footer-nav hidden. CSS cannot force closed
-   <details> open and cannot un-hide an inactive tab panel — print shows
-   L1 + whatever layers are open/active on screen. Accepted limitation,
-   documented in design-system.md §11. */
-@media print{
-  body.v3{background:#fff;color:#000;font-size:11pt}
-  body.v3 .v3-nav,body.v3 .v3-rail,body.v3 .v3-tablist,body.v3 .v3-hero-actions{display:none!important}
-  body.v3 .v3-hero{padding-block:24pt;border-bottom:1pt solid #000}
-  body.v3 .v3-hero::before,body.v3 .v3-hero::after{display:none}
-  body.v3 .v3-card,body.v3 .v3-plate,body.v3 .v3-acc,body.v3 .v3-tablewrap{
-    box-shadow:none!important;border:1pt solid #999;break-inside:avoid}
-  body.v3 .v3-footer{background:#fff}
-  body.v3 a{color:#000;text-decoration:none}
-}
-</style>
-<style id="v3-page">
-/* page-local: legacy content classes from the live page, restyled with kit tokens only */
-body.v3 .tq-section-no{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.14em;color:var(--red);display:block;margin-bottom:var(--s2)}
-body.v3 .pathstrip,body.v3 .ev-onpage{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s5)}
-body.v3 .pathstrip a,body.v3 .ev-onpage a{font-size:.9375rem;font-weight:550;color:var(--ink-2);text-decoration:none}
-body.v3 .pathstrip a:hover,body.v3 .ev-onpage a:hover{color:var(--red-dark)}
-body.v3 .pathline{font-size:.875rem;color:var(--muted);margin-top:var(--s4)}
-body.v3 .chainrow{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:stretch;margin-block:var(--s5)}
-body.v3 .chainnode{border:1px solid var(--line-2);border-radius:var(--r-md);padding:var(--s3) var(--s4);background:var(--surface);font-family:var(--mono);font-size:.85rem;display:flex;align-items:center}
-body.v3 .chainnode.hot{border-color:var(--red);color:var(--red-dark);font-weight:700}
-body.v3 .chainarrow{display:flex;align-items:center;color:var(--muted)}
-body.v3 .fl-note{border-left:3px solid var(--red);background:var(--paper-2);border-radius:var(--r-sm);padding:var(--s4) var(--s5);margin-block:var(--s5)}
-body.v3 .panel{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sh-card),var(--sh-inset-hi);padding:var(--s6);margin-block:var(--s5)}
-body.v3 .tq-safety{background:var(--red-tint);border:1px solid var(--red-line);border-left:4px solid var(--red);border-radius:var(--r-md);padding:var(--s5);margin-block:var(--s5)}
-body.v3 .tq-safety-head{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red-dark);margin-bottom:var(--s3)}
-body.v3 .tq-figure{margin:var(--s5) 0}
-body.v3 .tq-figure figcaption{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-top:var(--s2);line-height:1.55}
-body.v3 .altblock .lab{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s3)}
-body.v3 .fl-bandhead{margin-bottom:var(--s4)}
-</style>
+<link rel="stylesheet" href="nb.css">
 </head>
-<body class="v3">
-<header class="v3-nav">
-  <div class="v3-nav-in">
-    <a class="v3-logo" href="index.html">ntlgntbng<small>Ohm Sweet Ohm</small></a>
-    <nav class="v3-nav-links" aria-label="Main">
-      <a href="learn.html" aria-current="page">LEARN</a>
-      <a href="rig.html">THE RIG</a>
-      <a href="tools.html">TOOLS</a>
-      <a class="v3-nav-secondary" href="learn-start-here.html">Start Here</a>
-      <a class="v3-nav-secondary" href="ampmatch.html">AmpMatch</a>
-      <a class="v3-nav-secondary" href="projects.html">Bench Log</a>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="index.html">Ohm <i>Sweet</i> Ohm<small>ntlgntbng</small></a>
+    <nav aria-label="Site">
+      <a href="learn.html" aria-current="page">Learn</a>
+      <a href="rig.html">The Rig</a>
+      <a href="guide-mxr-2000.html">Guides</a>
+      <a href="tools.html">Bench Tools</a>
+      <a href="ampmatch.html">AmpMatch</a>
+      <a href="quiz.html">Quiz</a>
     </nav>
   </div>
 </header>
-<main>
-<section class="v3-hero">
-  <div class="v3-container">
-    <span class="v3-kicker">Learn · Stage 2 · Speakers</span>
-    <h1 class="v3-display">Speakers</h1>
-    <p class="v3-lede">Sensitivity, impedance, power windows, and placement — the stage that turns a signal into sound, and the stage where a headline number is most likely to be only half the record.</p>
-    <p class="v3-small">Learn · Stage 2 · Speakers — Read before: <a href="learn-amplification.html">Amplification</a> · Read next: <a href="learn-eq.html">EQ</a><br/>Catalogue specs on this page come from the AmpMatch speaker dataset; a figure the dataset does not carry is printed as missing, never filled in.</p>
-    <nav aria-label="Learning path" class="pathstrip"><a class="tq-chip" href="learn-start-here.html">Start Here</a><a class="tq-chip" href="learn-fundamentals.html">Fundamentals</a><span aria-current="true" class="tq-chip on">Design &amp; Build</span><a class="tq-chip" href="learn-bench-skills.html">Bench Skills</a>
-<a class="tq-chip" href="quiz.html">Quiz — Test Yourself</a></nav>
-    <p class="pathline">Before: <a href="learn-amplification.html">Amplification</a> · Next: <a href="learn-eq.html">EQ</a></p>
-    <nav aria-label="On this page" class="ev-onpage"><a href="#what-this-stage-does">What this stage does</a><a href="#why-this-matters">Why this matters</a><a href="#fundamentals">Fundamentals</a><a href="#design-decisions">The design decisions</a><a href="#reference-classes">The reference classes</a><a href="#alternatives">Alternatives</a><a href="#key-takeaways">Key takeaways</a><a href="#myth-vs-fact">Myth vs fact</a><a href="#safety-limits">Safety / limits</a></nav>
-  </div>
-</section>
-<div class="v3-container">
-<section class="v3-section" id="what-this-stage-does"><span class="tq-section-no">01</span><h2 class="tq-band ev-bandhead">What this stage does</h2><p>The speaker is the last stage of the chain and the only one that moves air. Everything upstream delivers an electrical signal; the speaker’s job is to turn that signal into sound — and, seen from the amplifier, to be the <strong>load</strong> (the electrical opposition, in ohms, that the amp has to drive — see <a href="learn-fundamentals.html#impedance">Fundamentals: impedance</a>) that the whole system was designed around.</p><div class="chainrow"><div class="chainnode">Amplifier<br/><span class="small">power, into a stated load</span></div><div class="chainarrow">→</div><div class="chainnode hot">Speaker<br/><span class="small">signal in, sound out</span></div><div class="chainarrow">→</div><div class="chainnode">The room<br/><span class="small">placement is part of the design</span></div></div><p>No jargon yet, one plain sentence: pick the wrong speaker for the amp — or the amp for the speaker — and no amount of upstream quality repairs the mismatch.</p></section><section class="v3-section" id="why-this-matters"><span class="tq-section-no">02</span><h2 class="tq-band ev-bandhead">Why this matters</h2><blockquote class="why"><p><strong>Why this matters —</strong> a speaker’s headline numbers are three separate claims, and each one can mislead on its own. Sensitivity without its measurement basis, a nominal impedance with no minimum, and a power figure with no window all look complete on a listing. Read together, from the record, they tell you whether a pairing is legitimate before you spend anything.</p></blockquote><p>Speakers are also where this hobby keeps its most expensive lesson: the speaker is the stage most likely to carry a <em>requirement</em> — a dedicated EQ, a corner, a minimum amplifier — that a listing mentions last, if at all.</p></section><section class="v3-section" id="fundamentals"><span class="tq-section-no">03</span><h2 class="tq-band ev-bandhead">Fundamentals</h2><div class="v3-tabs" data-v3-tabs><div class="v3-tablist" role="tablist" aria-label="Fundamentals"><button class="v3-tab" type="button" role="tab" id="sp-tab-1" aria-selected="true" aria-controls="sp-panel-1">Sensitivity</button><button class="v3-tab" type="button" role="tab" id="sp-tab-2" aria-selected="false" aria-controls="sp-panel-2" tabindex="-1">Impedance curves and minimum impedance</button><button class="v3-tab" type="button" role="tab" id="sp-tab-3" aria-selected="false" aria-controls="sp-panel-3" tabindex="-1">Power windows</button><button class="v3-tab" type="button" role="tab" id="sp-tab-4" aria-selected="false" aria-controls="sp-panel-4" tabindex="-1">Full-range and multi-way</button></div><section class="v3-panel" role="tabpanel" id="sp-panel-1" aria-labelledby="sp-tab-1" tabindex="0"><h3 class="v3-panel-head">Sensitivity</h3><p><strong>Sensitivity</strong> is how much sound a speaker produces for a stated input, at a stated distance — most often quoted as decibels at 1 watt, 1 metre (dB at 1W/1m), or at 2.83 volts, 1 metre (see <a href="learn-fundamentals.html#sensitivity">Fundamentals: sensitivity</a> and <a href="learn-fundamentals.html#decibels">decibels</a>). The basis is part of the number. A figure measured in a narrow frequency band, at a different voltage, or at a different distance is a different measurement, and comparing it against a standard full-range rating is comparing two different things.</p><figure class="tq-figure"><svg aria-label="Sensitivity bars for the speakers documented on this page, decibels as recorded on this page; the AR-3a figure's basis is not stated" role="img" style="font-family:'JetBrains Mono',monospace" viewBox="0 0 920 306">
+<main class="wrap">
+<section class="hero"><div class="gridtex" aria-hidden="true"></div><div class="wrap" style="position:relative">
+  
+    <span class="kicker">Learn · Stage 2 · Speakers</span>
+    <h1 class="page">Speakers</h1>
+    <p class="lede">Sensitivity, impedance, power windows, and placement — the stage that turns a signal into sound, and the stage where a headline number is most likely to be only half the record.</p>
+    <p class="small">Learn · Stage 2 · Speakers — Read before: <a href="learn-amplification.html">Amplification</a> · Read next: <a href="learn-eq.html">EQ</a><br/>Catalogue specs on this page come from the AmpMatch speaker dataset; a figure the dataset does not carry is printed as missing, never filled in.</p>
+    <nav aria-label="Learning path"><a class="chip" href="learn-start-here.html">Start Here</a><a class="chip" href="learn-fundamentals.html">Fundamentals</a><span aria-current="true" class="chip">Design &amp; Build</span><a class="chip" href="learn-bench-skills.html">Bench Skills</a>
+<a class="chip" href="quiz.html">Quiz — Test Yourself</a></nav>
+    <p class="small">Before: <a href="learn-amplification.html">Amplification</a> · Next: <a href="learn-eq.html">EQ</a></p>
+    <nav aria-label="On this page"><ul class="chips"><li class="chip"><a href="#what-this-stage-does">What this stage does</a></li><li class="chip"><a href="#why-this-matters">Why this matters</a></li><li class="chip"><a href="#fundamentals">Fundamentals</a></li><li class="chip"><a href="#design-decisions">The design decisions</a></li><li class="chip"><a href="#reference-classes">The reference classes</a></li><li class="chip"><a href="#alternatives">Alternatives</a></li><li class="chip"><a href="#key-takeaways">Key takeaways</a></li><li class="chip"><a href="#myth-vs-fact">Myth vs fact</a></li><li class="chip"><a href="#safety-limits">Safety / limits</a></li></ul></nav>
+  </div></section>
+
+<section class="sect" id="what-this-stage-does"><div class="sect-head"><span class="kicker">01</span><h2 class="sect-t">What this stage does</h2></div><p>The speaker is the last stage of the chain and the only one that moves air. Everything upstream delivers an electrical signal; the speaker’s job is to turn that signal into sound — and, seen from the amplifier, to be the <strong>load</strong> (the electrical opposition, in ohms, that the amp has to drive — see <a href="learn-fundamentals.html#impedance">Fundamentals: impedance</a>) that the whole system was designed around.</p><p class="chain">Amplifier — power, into a stated load → <b>Speaker — signal in, sound out</b> → The room — placement is part of the design</p><p>No jargon yet, one plain sentence: pick the wrong speaker for the amp — or the amp for the speaker — and no amount of upstream quality repairs the mismatch.</p></section><section class="sect" id="why-this-matters"><div class="sect-head"><span class="kicker">02</span><h2 class="sect-t">Why this matters</h2></div><blockquote class="note"><p><strong>Why this matters —</strong> a speaker’s headline numbers are three separate claims, and each one can mislead on its own. Sensitivity without its measurement basis, a nominal impedance with no minimum, and a power figure with no window all look complete on a listing. Read together, from the record, they tell you whether a pairing is legitimate before you spend anything.</p></blockquote><p>Speakers are also where this hobby keeps its most expensive lesson: the speaker is the stage most likely to carry a <em>requirement</em> — a dedicated EQ, a corner, a minimum amplifier — that a listing mentions last, if at all.</p></section><section class="sect" id="fundamentals"><div class="sect-head"><span class="kicker">03</span><h2 class="sect-t">Fundamentals</h2></div><details class="l2" id="sp-panel-1"><summary><span class="lvl">L2</span><span class="t">Sensitivity</span></summary><div class="body"><p><strong>Sensitivity</strong> is how much sound a speaker produces for a stated input, at a stated distance — most often quoted as decibels at 1 watt, 1 metre (dB at 1W/1m), or at 2.83 volts, 1 metre (see <a href="learn-fundamentals.html#sensitivity">Fundamentals: sensitivity</a> and <a href="learn-fundamentals.html#decibels">decibels</a>). The basis is part of the number. A figure measured in a narrow frequency band, at a different voltage, or at a different distance is a different measurement, and comparing it against a standard full-range rating is comparing two different things.</p><figure class="diagram"><svg aria-label="Sensitivity bars for the speakers documented on this page, decibels as recorded on this page; the AR-3a figure's basis is not stated" role="img" style="font-family:'JetBrains Mono',monospace" viewBox="0 0 920 306">
 <text fill="#b42318" font-size="12" font-weight="700" letter-spacing="2" x="20" y="24">SENSITIVITY — dB, AS RECORDED ON THIS PAGE</text>
 <text fill="#16120c" font-size="13" x="20" y="66">Klipsch La Scala</text><rect fill="#0c7a78" height="22" stroke="#16120c" stroke-width="2" width="576" x="300" y="50"></rect><text fill="#16120c" font-size="13" font-weight="700" x="884" y="67">104</text>
 <text fill="#16120c" font-size="13" x="20" y="108">Infinity Kappa 9</text><rect fill="#0c7a78" height="22" stroke="#16120c" stroke-width="2" width="528" x="300" y="92"></rect><text fill="#16120c" font-size="13" font-weight="700" x="836" y="109">102</text>
@@ -380,78 +43,40 @@ body.v3 .fl-bandhead{margin-bottom:var(--s4)}
 <text fill="#16120c" font-size="13" x="20" y="234">KEF LS3/5A (15-ohm)</text><rect fill="#0c7a78" height="22" stroke="#16120c" stroke-width="2" width="60" x="300" y="218"></rect><text fill="#16120c" font-size="13" font-weight="700" x="368" y="235">82.5</text>
 <text fill="#16120c" font-size="11" x="20" y="268">Bars drawn from an 80 dB baseline so the gaps stay visible — and a gap here is power:</text>
 <text fill="#16120c" font-size="11" x="20" y="288">15 dB is roughly thirty times the watts (see §04). The Bose 901 Series I is not drawn: Bose never published a figure for it.</text>
-</svg><figcaption>Sensitivity, from the records on this page. Most figures are dB at 1W/1m; the AR-3a’s 86 dB is AR’s own figure with its basis not stated, so it is plotted as recorded, not as a confirmed 1W/1m figure. Figures with a different basis (the 301 Series V’s 79 dB narrow-band 1V figure) are not plotted, because they cannot be lined up against these.</figcaption></figure></section><section class="v3-panel" role="tabpanel" id="sp-panel-2" aria-labelledby="sp-tab-2" tabindex="0"><h3 class="v3-panel-head">Impedance curves and minimum impedance</h3><p>A speaker’s impedance is not one number. It varies with <strong>frequency</strong> (how many cycles per second the signal completes — <a href="learn-fundamentals.html#frequency">Fundamentals: frequency</a>), tracing a curve across the range. The catalogue number is the <em>nominal</em> impedance; the lowest point on that curve is the <strong>minimum impedance</strong>, and the minimum is what your amplifier actually has to survive. A 6-ohm nominal speaker that dips to 4.8 ohms asks a 4.8-ohm question of the amp, whatever the badge says.</p></section><section class="v3-panel" role="tabpanel" id="sp-panel-3" aria-labelledby="sp-tab-3" tabindex="0"><h3 class="v3-panel-head">Power windows</h3><p>Most speaker records state a <strong>power window</strong>: a minimum recommended amplifier power and a maximum (see <a href="learn-fundamentals.html#power">Fundamentals: power</a>). Below the window, the speaker may never reach a useful level without the amp straining; above it, you are outside the maker’s recommendation. A maximum with no minimum — or the reverse — is a partial record, and this page prints it as partial rather than completing it.</p></section><section class="v3-panel" role="tabpanel" id="sp-panel-4" aria-labelledby="sp-tab-4" tabindex="0"><h3 class="v3-panel-head">Full-range and multi-way</h3><p>A <strong>multi-way</strong> speaker splits the range between drivers — woofer, midrange, tweeter — using a crossover (the network that routes each band to its driver; taught in full at <a href="learn-crossovers.html">Crossovers, Taught</a>). A design that asks one driver, or one repeated driver array, to cover the range makes a different trade: fewer crossover decisions, more demanded of each driver — and, in the 901’s case below, a dedicated equaliser doing part of the work a crossover-and-driver layout does elsewhere.</p></section></div></section><section class="v3-section" id="design-decisions"><span class="tq-section-no">04</span><h2 class="tq-band ev-bandhead">The design decisions</h2><ul>
+</svg><figcaption>Sensitivity, from the records on this page. Most figures are dB at 1W/1m; the AR-3a’s 86 dB is AR’s own figure with its basis not stated, so it is plotted as recorded, not as a confirmed 1W/1m figure. Figures with a different basis (the 301 Series V’s 79 dB narrow-band 1V figure) are not plotted, because they cannot be lined up against these.</figcaption></figure></div></details>
+<details class="l2" id="sp-panel-2"><summary><span class="lvl">L2</span><span class="t">Impedance curves and minimum impedance</span></summary><div class="body"><p>A speaker’s impedance is not one number. It varies with <strong>frequency</strong> (how many cycles per second the signal completes — <a href="learn-fundamentals.html#frequency">Fundamentals: frequency</a>), tracing a curve across the range. The catalogue number is the <em>nominal</em> impedance; the lowest point on that curve is the <strong>minimum impedance</strong>, and the minimum is what your amplifier actually has to survive. A 6-ohm nominal speaker that dips to 4.8 ohms asks a 4.8-ohm question of the amp, whatever the badge says.</p></div></details>
+<details class="l2" id="sp-panel-3"><summary><span class="lvl">L2</span><span class="t">Power windows</span></summary><div class="body"><p>Most speaker records state a <strong>power window</strong>: a minimum recommended amplifier power and a maximum (see <a href="learn-fundamentals.html#power">Fundamentals: power</a>). Below the window, the speaker may never reach a useful level without the amp straining; above it, you are outside the maker’s recommendation. A maximum with no minimum — or the reverse — is a partial record, and this page prints it as partial rather than completing it.</p></div></details>
+<details class="l2" id="sp-panel-4"><summary><span class="lvl">L2</span><span class="t">Full-range and multi-way</span></summary><div class="body"><p>A <strong>multi-way</strong> speaker splits the range between drivers — woofer, midrange, tweeter — using a crossover (the network that routes each band to its driver; taught in full at <a href="learn-crossovers.html">Crossovers, Taught</a>). A design that asks one driver, or one repeated driver array, to cover the range makes a different trade: fewer crossover decisions, more demanded of each driver — and, in the 901’s case below, a dedicated equaliser doing part of the work a crossover-and-driver layout does elsewhere.</p></div></details></section><section class="sect" id="design-decisions"><div class="sect-head"><span class="kicker">04</span><h2 class="sect-t">The design decisions</h2></div><ul>
 <li><strong>Sensitivity vs amplifier size.</strong> A sensitive speaker reaches a given level on far less power. The gap is arithmetic, not taste: roughly 101 dB at 1W/1m (the DX-9 class) against roughly 86 dB (a low-sensitivity design such as the AR-3a in the alternatives) is a 15 dB difference — the low-sensitivity speaker needs on the order of thirty times the power for the same level at 1 metre.</li>
 <li><strong>Nominal impedance vs the dip.</strong> Decide on the minimum, not the nominal. Check the speaker’s minimum against the amplifier’s minimum-load rating (previous lesson: <a href="learn-amplification.html">Amplification</a>).</li>
 <li><strong>The power window vs your amp’s rating.</strong> Your amp should sit inside the speaker’s window — and the window is a recommendation from the maker’s record, not a promise that any level inside it is safe for any programme material.</li>
 <li><strong>Placement as design.</strong> Some speakers are designed around where they stand: reflecting designs use the wall behind them, corner horns use the corner itself. Placement is not setup trivia for these designs; it is a component. A speaker that needs a corner, bought for a room with no usable corner, is a mismatch no amplifier fixes.</li>
 <li><strong>Requirements before price.</strong> If the record carries a <em>special requirement</em> — a dedicated EQ, an interconnect, a common-ground amplifier — that requirement is part of the purchase. Price the whole system the speaker demands, not the cabinets alone.</li>
-</ul><aside class="fl-note"><span class="fl-note-tag">Bench note</span> Requirements before price is the line I underlined after learning it in the usual order: speaker first, requirement discovered second, system repriced third. Read the record’s fine print while the record is still a listing and not yet furniture.</aside></section><section class="v3-section" id="reference-classes"><div class="fl-bandhead"><span class="tq-section-no">05</span>
-<h2 class="tq-band ev-bandhead">The reference classes</h2></div><h3>Reference class 1 — big, sensitive, multi-way floorstanders: the Cerwin-Vega DX-9 class</h3><p>The position: large drivers, high sensitivity, a multi-way crossover doing the band-splitting, and a load stated plainly. The DX-9’s catalogue record: <strong>4 ohms nominal, 101 dB sensitivity at 1W/1m, 400 W maximum, no factory minimum-power figure found</strong> — that last blank is printed as a blank. From my own pair’s record: factory crossovers at <strong>250 Hz / 5,000 Hz, 12 dB/octave</strong>, with self-resetting tweeter protection. My pair runs its factory crossovers — cleaned up, pads repaired, new fuses, original components checked and left in place. <strong>Not recapped.</strong> The external crossover towers built for them are not yet in service.</p><aside class="fl-note"><span class="fl-note-tag">Bench note</span> My pair runs its factory crossovers — cleaned up, checked, not recapped — while the external towers I built for them wait on their gates. The factory network is not the consolation prize. It is the network these speakers were voiced with, it is the one in service, and the towers earn their place by passing their gates, not by being newer.</aside><h3>Reference class 2 — the counter-design: Bose 901</h3><p>The opposite position: an array of identical drivers (eight rear-facing, one front-facing per cabinet on the Series I), no conventional multi-way split — and the frequency shaping moved out of the cabinet into a <strong>dedicated Active EQ that is required, not optional</strong>. The 901 Series I record: <strong>8 ohms, 25–270 W power window, and no sensitivity figure — Bose never published one for the Series I</strong>, so any sensitivity claimed for it in a listing is unverified. Its placement is also part of the design: a Direct/Reflecting layout uses the wall behind the cabinet as part of the presentation.</p><p>This is the model <strong>special-requirements case</strong> for the whole Guide: a speaker whose record carries a requirement the pairing has to satisfy before power or load are even discussed. AmpMatch teaches it the same way — the requirement is checked as its own gate. The next lesson, <a href="learn-eq.html">EQ</a>, is built around it.</p><div class="panel ticket tq-card rig-pointer">
+</ul><aside class="note"><b>Bench note:</b> Requirements before price is the line I underlined after learning it in the usual order: speaker first, requirement discovered second, system repriced third. Read the record’s fine print while the record is still a listing and not yet furniture.</aside></section><section class="sect" id="reference-classes"><div class="sect-head"><span class="kicker">05</span><h2 class="sect-t">The reference classes</h2></div><h3>Reference class 1 — big, sensitive, multi-way floorstanders: the Cerwin-Vega DX-9 class</h3><p>The position: large drivers, high sensitivity, a multi-way crossover doing the band-splitting, and a load stated plainly. The DX-9’s catalogue record: <strong>4 ohms nominal, 101 dB sensitivity at 1W/1m, 400 W maximum, no factory minimum-power figure found</strong> — that last blank is printed as a blank. From my own pair’s record: factory crossovers at <strong>250 Hz / 5,000 Hz, 12 dB/octave</strong>, with self-resetting tweeter protection. My pair runs its factory crossovers — cleaned up, pads repaired, new fuses, original components checked and left in place. <strong>Not recapped.</strong> The external crossover towers built for them are not yet in service.</p><aside class="note"><b>Bench note:</b> My pair runs its factory crossovers — cleaned up, checked, not recapped — while the external towers I built for them wait on their gates. The factory network is not the consolation prize. It is the network these speakers were voiced with, it is the one in service, and the towers earn their place by passing their gates, not by being newer.</aside><h3>Reference class 2 — the counter-design: Bose 901</h3><p>The opposite position: an array of identical drivers (eight rear-facing, one front-facing per cabinet on the Series I), no conventional multi-way split — and the frequency shaping moved out of the cabinet into a <strong>dedicated Active EQ that is required, not optional</strong>. The 901 Series I record: <strong>8 ohms, 25–270 W power window, and no sensitivity figure — Bose never published one for the Series I</strong>, so any sensitivity claimed for it in a listing is unverified. Its placement is also part of the design: a Direct/Reflecting layout uses the wall behind the cabinet as part of the presentation.</p><p>This is the model <strong>special-requirements case</strong> for the whole Guide: a speaker whose record carries a requirement the pairing has to satisfy before power or load are even discussed. AmpMatch teaches it the same way — the requirement is checked as its own gate. The next lesson, <a href="learn-eq.html">EQ</a>, is built around it.</p><div class="card">
 <p><strong>See it applied — the rig section.</strong></p>
 <p>The DX-9 towers and their factory crossovers, as built: <a href="rig-dx9-towers.html">The DX-9 Tower Build</a>.</p>
 <p>The 901 and its Active EQ, as a system: <a href="bose-901-eq.html">Bose 901 Series I + Active EQ</a>.</p>
 <p>A smaller Bose rebuild, worked end to end: <a href="bose-301.html">Bose 301 Series V Rebuild</a>.</p>
-</div></section><section class="v3-section" id="alternatives"><span class="tq-section-no">06</span><h2 class="tq-band ev-bandhead">Alternatives</h2><p>Each block below is generated from the same catalogue AmpMatch uses, so a model is described the same way everywhere it appears on this site. Costs follow the Guide’s standing rule: a figure appears only where priced evidence exists in the redesign’s price research — for these speaker models, none was in that evidence set, so every block is marked † for the fallback line: price varies — check sold listings.</p><details class="v3-acc"><summary><a href="ampmatch.html">Cerwin-Vega DX-7</a> (1992–1997)</summary><div class="v3-acc-body"><p class="lab">Design position — Same family, smaller cabinet — sensitivity kept, scale reduced</p><p><strong>What you’d gain:</strong> 98 dB at 1W/1m and a 5–255 W window on the catalogue record — most of the DX-9 class’s easy-drive character in a smaller box.</p><p><strong>What you’d give up:</strong> Three decibels of sensitivity and 145 W of maximum against the DX-9’s record (101 dB, 400 W), on the same 4-ohm nominal load. The catalogue carries no minimum-impedance figure for either model, so the dip question stays open on both.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="v3-acc"><summary><a href="ampmatch.html">Klipsch La Scala</a> (original, 1963–2005)</summary><div class="v3-acc-body"><p class="lab">Design position — Horn loading — sensitivity as the whole design</p><p><strong>What you’d gain:</strong> 104 dB at 1W/1m on the record — the highest sensitivity in this set — on an 8-ohm nominal load, so small amplifiers reach serious levels.</p><p><strong>What you’d give up:</strong> A 100 W maximum-continuous ceiling, far below the DX-9 class’s 400 W, and a horn cabinet whose size and placement demands are the design, not a side effect. Sensitivity this high also shows you every upstream flaw at lower volume-knob settings.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="v3-acc"><summary><a href="ampmatch.html">Acoustic Research AR-3a</a> (1967–1975)</summary><div class="v3-acc-body"><p class="lab">Design position — Low sensitivity, acoustic suspension — power buys the level</p><p><strong>What you’d gain:</strong> A documented 25–100 W window and a classic sealed-box design whose record is honest about its basis: the 86 dB sensitivity is AR’s own figure, basis not stated.</p><p><strong>What you’d give up:</strong> 86 dB against the DX-9 class’s 101 dB is roughly thirty times the power for the same level — and the load is 4 ohms nominal, with one secondary compilation reporting dips to roughly 2.7–3.2 ohms and no single reliably published minimum in the record. Your amplifier budget does the work this design declines to do.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="v3-acc"><summary><a href="ampmatch.html">Bose 301 Series V</a> (c.2002–2016)</summary><div class="v3-acc-body"><p class="lab">Design position — The minimum-impedance lesson — nominal is not the load</p><p><strong>What you’d gain:</strong> A fully documented record: 6 ohms nominal with a <strong>4.8-ohm minimum</strong> (50 Hz–15 kHz, IEC-268-5), a 10–150 W recommended window, and 75 W continuous per IEC 268-5.</p><p><strong>What you’d give up:</strong> Its published 79 dB sensitivity is a narrow-band 1V service-manual figure — explicitly <em>not</em> a standard 1W/1m or 2.83V/1m rating — so it cannot be lined up against the other figures on this page. That is the lesson, and it is also the give-up: the headline number looks terrible precisely because it is an honest, non-standard measurement.</p><p><strong>Estimated cost:</strong> price varies †</p><p><strong>In the Rig?</strong> Yes — <a href="bose-301.html">See it applied: the 301 Series V rebuild →</a></p></div></details><details class="v3-acc"><summary><a href="ampmatch.html">Infinity Kappa 9</a> (1987–1989)</summary><div class="v3-acc-body"><p class="lab">Design position — The extreme load — a nominal rating that hides a sub-1-ohm dip</p><p><strong>What you’d gain:</strong> 102 dB at 1W/1m and a 60–340 W window on the record, with output few speakers in this set can match on paper.</p><p><strong>What you’d give up:</strong> The record’s own warning: impedance dips below 1 ohm (reported ~0.8 ohm near 33 Hz and ~7 kHz) despite a 4-to-6-ohm nominal rating, and it <strong>requires a high-current amplifier stable into sub-1-ohm loads</strong>. The minimum figure comes from published measurement and forum reports, not the factory sheet — stated that way because that is what the record says.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="v3-acc"><summary><a href="ampmatch.html">KEF LS3/5A</a> (original 15-ohm version, 1975–1998)</summary><div class="v3-acc-body"><p class="lab">Design position — High impedance, low sensitivity — the small-monitor trade</p><p><strong>What you’d gain:</strong> A 15-ohm nominal load is an easy electrical ask of almost any amplifier, and the record is version-precise: these are the original 15-ohm figures, not the later 11-ohm revision’s.</p><p><strong>What you’d give up:</strong> 82.5 dB at 1W/1m and a narrow 30–80 W window. The record warns plainly: do not exceed the recommended amplifier range — the small driver is easily damaged by overdriving. Easy load, unforgiving ceiling.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details></section><section class="v3-section" id="key-takeaways"><span class="tq-section-no">07</span><h2 class="tq-band ev-bandhead">Key takeaways</h2><div class="panel ticket tq-card takeaways"><ul>
+</div></section><section class="sect" id="alternatives"><div class="sect-head"><span class="kicker">06</span><h2 class="sect-t">Alternatives</h2></div><p>Each block below is generated from the same catalogue AmpMatch uses, so a model is described the same way everywhere it appears on this site. Costs follow the Guide’s standing rule: a figure appears only where priced evidence exists in the redesign’s price research — for these speaker models, none was in that evidence set, so every block is marked † for the fallback line: price varies — check sold listings.</p><details class="l2"><summary><span class="lvl">L2</span><span class="t"><a href="ampmatch.html">Cerwin-Vega DX-7</a> (1992–1997)</span></summary><div class="body"><p>Design position — Same family, smaller cabinet — sensitivity kept, scale reduced</p><p><strong>What you’d gain:</strong> 98 dB at 1W/1m and a 5–255 W window on the catalogue record — most of the DX-9 class’s easy-drive character in a smaller box.</p><p><strong>What you’d give up:</strong> Three decibels of sensitivity and 145 W of maximum against the DX-9’s record (101 dB, 400 W), on the same 4-ohm nominal load. The catalogue carries no minimum-impedance figure for either model, so the dip question stays open on both.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="l2"><summary><span class="lvl">L2</span><span class="t"><a href="ampmatch.html">Klipsch La Scala</a> (original, 1963–2005)</span></summary><div class="body"><p>Design position — Horn loading — sensitivity as the whole design</p><p><strong>What you’d gain:</strong> 104 dB at 1W/1m on the record — the highest sensitivity in this set — on an 8-ohm nominal load, so small amplifiers reach serious levels.</p><p><strong>What you’d give up:</strong> A 100 W maximum-continuous ceiling, far below the DX-9 class’s 400 W, and a horn cabinet whose size and placement demands are the design, not a side effect. Sensitivity this high also shows you every upstream flaw at lower volume-knob settings.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="l2"><summary><span class="lvl">L2</span><span class="t"><a href="ampmatch.html">Acoustic Research AR-3a</a> (1967–1975)</span></summary><div class="body"><p>Design position — Low sensitivity, acoustic suspension — power buys the level</p><p><strong>What you’d gain:</strong> A documented 25–100 W window and a classic sealed-box design whose record is honest about its basis: the 86 dB sensitivity is AR’s own figure, basis not stated.</p><p><strong>What you’d give up:</strong> 86 dB against the DX-9 class’s 101 dB is roughly thirty times the power for the same level — and the load is 4 ohms nominal, with one secondary compilation reporting dips to roughly 2.7–3.2 ohms and no single reliably published minimum in the record. Your amplifier budget does the work this design declines to do.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="l2"><summary><span class="lvl">L2</span><span class="t"><a href="ampmatch.html">Bose 301 Series V</a> (c.2002–2016)</span></summary><div class="body"><p>Design position — The minimum-impedance lesson — nominal is not the load</p><p><strong>What you’d gain:</strong> A fully documented record: 6 ohms nominal with a <strong>4.8-ohm minimum</strong> (50 Hz–15 kHz, IEC-268-5), a 10–150 W recommended window, and 75 W continuous per IEC 268-5.</p><p><strong>What you’d give up:</strong> Its published 79 dB sensitivity is a narrow-band 1V service-manual figure — explicitly <em>not</em> a standard 1W/1m or 2.83V/1m rating — so it cannot be lined up against the other figures on this page. That is the lesson, and it is also the give-up: the headline number looks terrible precisely because it is an honest, non-standard measurement.</p><p><strong>Estimated cost:</strong> price varies †</p><p><strong>In the Rig?</strong> Yes — <a href="bose-301.html">See it applied: the 301 Series V rebuild →</a></p></div></details><details class="l2"><summary><span class="lvl">L2</span><span class="t"><a href="ampmatch.html">Infinity Kappa 9</a> (1987–1989)</span></summary><div class="body"><p>Design position — The extreme load — a nominal rating that hides a sub-1-ohm dip</p><p><strong>What you’d gain:</strong> 102 dB at 1W/1m and a 60–340 W window on the record, with output few speakers in this set can match on paper.</p><p><strong>What you’d give up:</strong> The record’s own warning: impedance dips below 1 ohm (reported ~0.8 ohm near 33 Hz and ~7 kHz) despite a 4-to-6-ohm nominal rating, and it <strong>requires a high-current amplifier stable into sub-1-ohm loads</strong>. The minimum figure comes from published measurement and forum reports, not the factory sheet — stated that way because that is what the record says.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details><details class="l2"><summary><span class="lvl">L2</span><span class="t"><a href="ampmatch.html">KEF LS3/5A</a> (original 15-ohm version, 1975–1998)</span></summary><div class="body"><p>Design position — High impedance, low sensitivity — the small-monitor trade</p><p><strong>What you’d gain:</strong> A 15-ohm nominal load is an easy electrical ask of almost any amplifier, and the record is version-precise: these are the original 15-ohm figures, not the later 11-ohm revision’s.</p><p><strong>What you’d give up:</strong> 82.5 dB at 1W/1m and a narrow 30–80 W window. The record warns plainly: do not exceed the recommended amplifier range — the small driver is easily damaged by overdriving. Easy load, unforgiving ceiling.</p><p><strong>Estimated cost:</strong> price varies †</p></div></details></section><section class="sect" id="key-takeaways"><div class="sect-head"><span class="kicker">07</span><h2 class="sect-t">Key takeaways</h2></div><div class="card"><ul>
 <li>Read sensitivity with its basis attached, or do not compare it at all.</li>
 <li>Decide pairings on minimum impedance, never on the nominal figure alone.</li>
 <li>Keep your amplifier inside the speaker’s stated power window — and treat a missing end of the window as missing, not as permission.</li>
 <li>Placement is a design input for reflecting and corner designs, not an afterthought.</li>
 <li>A special requirement (the 901’s dedicated EQ is the model case) is part of the speaker. Buy the system, or do not buy the speaker.</li>
-</ul></div></section><section class="v3-section" id="myth-vs-fact"><span class="tq-section-no">08</span><h2 class="tq-band ev-bandhead">Myth vs fact</h2><div class="v3-tablewrap"><table class="v3-table"><thead><tr><th>Claim</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>
+</ul></div></section><section class="sect" id="myth-vs-fact"><div class="sect-head"><span class="kicker">08</span><h2 class="sect-t">Myth vs fact</h2></div><div class="tbl-wrap"><table class="data"><thead><tr><th>Claim</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>
 <tr><td data-l="Claim" data-label="Claim">“Sensitivity figures can be compared straight off the listing.”</td><td data-l="Verdict" data-label="Verdict"><strong>Fact: no.</strong> Bases differ, and some are non-standard.</td><td data-l="Evidence" data-label="Evidence">The 301 Series V record: its 79 dB is a narrow-band 1V service-manual figure, explicitly not a 1W/1m or 2.83V/1m rating (Bose 301 Series V Service Manual, 2002). The 901 Series I record: Bose published no sensitivity at all — listing figures for it are unverified.</td></tr>
 <tr><td data-l="Claim" data-label="Claim">“An 8-ohm (or 6-ohm) speaker is an 8-ohm load.”</td><td data-l="Verdict" data-label="Verdict"><strong>Fact: nominal is not minimum.</strong></td><td data-l="Evidence" data-label="Evidence">301 Series V: 6 ohms nominal, 4.8 ohms minimum in its service manual. Kappa 9: 4–6 ohms nominal, with reported dips to ~0.8 ohm in the catalogue record’s measurement reports.</td></tr>
 <tr><td data-l="Claim" data-label="Claim">“The 901’s EQ is an optional accessory.”</td><td data-l="Verdict" data-label="Verdict"><strong>Fact: it is a requirement.</strong></td><td data-l="Evidence" data-label="Evidence">The 901 Series I catalogue record, from the Bose 901 Series I &amp; II Service Manual: the speakers require their dedicated Active Equalizer in the chain and will not perform correctly without it.</td></tr>
-</tbody></table></div></section><section class="v3-section" id="safety-limits"><span class="tq-section-no">09</span><h2 class="tq-band ev-bandhead">Safety / limits</h2><div class="tq-safety"><p class="tq-safety-head">Limits — stated plainly</p>
-<p>An amplifier’s protection circuits guard the amplifier and DC faults. They do not cap a clean signal, and clean power above a driver’s limits damages speakers — on the reference rig, the Crown’s clean output can still damage the DX-9’s tweeters. The volume control is the limiter.</p>
-<p>This page does not cover repairing drivers, reconing, or refoaming, and it does not clear any individual used speaker for purchase: a catalogue record describes a model, never the condition of the pair in front of you.</p></div><p class="pathline">Previous lesson: <a href="learn-amplification.html">Amplification</a> · Next lesson: <a href="learn-eq.html">EQ</a> · The Rig case study for this stage: <a href="rig-dx9-towers.html">DX-9 towers</a> and <a href="bose-901-eq.html">901 + EQ</a></p></section>
-</div>
+</tbody></table></div></section><section class="sect" id="safety-limits"><div class="sect-head"><span class="kicker">09</span><h2 class="sect-t">Safety / limits</h2></div><div class="safety" role="alert"><span class="kicker">Limits — stated plainly</span>
+<p>An amplifier’s protection circuits guard the amplifier and DC faults. They do not cap a clean signal, and clean power above a driver’s limits damages speakers — on the reference rig, the DH-500’s clean output can still damage the DX-9’s tweeters. The volume control is the limiter.</p>
+<p>This page does not cover repairing drivers, reconing, or refoaming, and it does not clear any individual used speaker for purchase: a catalogue record describes a model, never the condition of the pair in front of you.</p></div><p class="small">Previous lesson: <a href="learn-amplification.html">Amplification</a> · Next lesson: <a href="learn-eq.html">EQ</a> · The Rig case study for this stage: <a href="rig-dx9-towers.html">DX-9 towers</a> and <a href="bose-901-eq.html">901 + EQ</a></p></section>
 </main>
-<footer class="v3-footer">
-  <div class="v3-footer-in">
-    <div>
-      <div class="v3-foot-brand">ntlgntbng</div>
-      <p class="v3-small">Ohm Sweet Ohm</p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="learn.html">LEARN</a><a href="rig.html">THE RIG</a><a href="tools.html">TOOLS</a><a href="learn-fundamentals.html">Fundamentals</a><a href="learn.html#stage-2">Guides</a><a href="telemetry.html">Instruments</a><a href="signal-chains.html">Signal Chains</a><a href="rig.html#unit-stories">Unit Stories</a><a href="rig.html#register">Gear &amp; Valuation</a>
-    </nav>
-    
-    <p class="v3-foot-note">Ask My AI Audio Expert: COUNT COUILLON · countcouillon@gmail.com · (504) 321-1888</p>
+<footer>
+  <div class="foot-in">
+    <span class="brand">Ohm <i>Sweet</i> Ohm</span>
+    <span class="contact">Ask My AI Audio Expert: <b>COUNT COUILLON</b> · countcouillon@gmail.com · (504) 321-1888</span>
+    <span class="fine">First person, from my bench. Where a readout could not be verified, it says so on the page — open items stay open.</span>
   </div>
 </footer>
-<script>
-(function () {
-  function initTabs(root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    if (!tabs.length) return;
-    function panelFor(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab, p = panelFor(t);
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (p) { p.hidden = !on; p.classList.toggle('is-active', on); }
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab, false); });
-      tab.addEventListener('keydown', function (e) {
-        var j = null;
-        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') j = 0;
-        else if (e.key === 'End') j = tabs.length - 1;
-        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
-      });
-    });
-    var start = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
-    select(start, false);
-  }
-  document.querySelectorAll('[data-v3-tabs]').forEach(initTabs);
-})();
-</script>
-
 </body>
 </html>
